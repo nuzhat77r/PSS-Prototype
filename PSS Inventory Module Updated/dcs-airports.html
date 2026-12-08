@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>DCS Airports | US-Bangla Inventory</title>
+    <link rel="stylesheet" href="css/dcs-airports.css">
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+        <a href="index.html" class="sidebar-brand-link">
+            <div class="sidebar-brand">
+                <div class="brand-content">
+                    <i class="fa-solid fa-plane-up brand-icon"></i>
+                    <span class="sidebar-brand-text">PSS-Inventory</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+        </a>
+        <div class="sidebar-menu">
+            <!-- Aircraft Manage -->
+            <div class="submodule-header">Aircraft Manage</div>
+            <a href="aircraft-cabins.html" class="feature-link"><i class="fa-solid fa-chair"></i><span>Aircraft Cabins</span></a>
+            <a href="aircraft-types.html" class="feature-link"><i class="fa-solid fa-plane"></i><span>Aircraft Types</span></a>
+            <a href="aircraft-configuration.html" class="feature-link"><i class="fa-solid fa-jet-fighter-up"></i><span>Aircraft Configuration</span></a>
+            <a href="seat-mapping.html" class="feature-link"><i class="fa-solid fa-map"></i><span>Seat Mapping</span></a>
+
+            <!-- Ancillary & SSR Groups (expandable) -->
+            <div class="submenu-container">
+                <div class="feature-link submenu-trigger" id="ancillaryTrigger" aria-expanded="false">
+                    <a class="link-content" href="ancillary-management.html" id="ancillaryTextLink">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Ancillary &amp; SSR Groups</span>
+                    </a>
+                    <span class="toggle-icon" id="expandIconBtn">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </span>
+                </div>
+                <div class="submenu-items" id="ancillarySubmenuItems">
+                    <a href="ancillary-management.html" class="submenu-item"><i class="fa-solid fa-cube"></i><span>Ancillary Management</span></a>
+                    <a href="ssr-management.html" class="submenu-item"><i class="fa-solid fa-tag"></i><span>SSR Management</span></a>
+                </div>
+            </div>
+
+            <a href="rbds-setup.html" class="feature-link"><i class="fa-solid fa-cube"></i><span>RBDs Setup</span></a>
+            <a href="offer-template.html" class="feature-link"><i class="fa-solid fa-file-contract"></i><span>Offer Template</span></a>
+
+            <!-- Airport Manage -->
+            <div class="submodule-header">Airport Manage</div>
+            <a href="operating-airports.html" class="feature-link"><i class="fa-solid fa-building"></i><span>Operating Airports</span></a>
+            <a href="dcs-airports.html" class="feature-link active"><i class="fa-solid fa-terminal"></i><span>DCS Airports</span></a>
+            <a href="city-pairs.html" class="feature-link"><i class="fa-solid fa-route"></i><span>City Pairs (Route)</span></a>
+            <a href="metropoliton-city.html" class="feature-link"><i class="fa-solid fa-city"></i><span>Metropoliton City</span></a>
+
+            <!-- Flight Schedule -->
+            <div class="submodule-header">Flight Schedule</div>
+            <a href="flight-schedules.html" class="feature-link"><i class="fa-solid fa-calendar-week"></i><span>Flight Schedules</span></a>
+            <a href="flight-lists.html" class="feature-link"><i class="fas fa-list"></i><span>Flight Lists</span></a>
+            <a href="connecting-flights.html" class="feature-link"><i class="fa-solid fa-link"></i><span>Connecting Flights</span></a>
+            <a href="flight-timetable.html" class="feature-link"><i class="fa-solid fa-calendar-alt"></i><span>Flight Timetable</span></a>
+            <a href="availabilities-tracking.html" class="feature-link"><i class="fa-solid fa-chart-line"></i><span>Availabilities Tracking</span></a>
+        </div>
+    </nav>
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <!-- Module Buttons -->
+        <div class="module-buttons">
+            <button class="module-btn inventory active">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                Inventory
+            </button>
+            <button class="module-btn pricing">
+                <i class="fa-solid fa-dollar-sign"></i>
+                Pricing
+            </button>
+            <button class="module-btn sales">
+                <i class="fa-solid fa-shopping-cart"></i>
+                Sales
+            </button>
+            <button class="module-btn postflight">
+                <i class="fa-solid fa-plane-arrival"></i>
+                Post Flight Management
+            </button>
+            <button class="module-btn reports">
+                <i class="fa-solid fa-chart-pie"></i>
+                Reports
+            </button>
+            <button class="module-btn administration" id="adminButton">
+                <i class="fa-solid fa-cogs"></i>
+                Administration
+            </button>
+        </div>
+
+        <!-- Right: Admin Login Section -->
+        <div class="topbar-right">
+            <!-- Admin Login Info -->
+            <div class="admin-login">
+                <div class="admin-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div class="admin-info">
+                    <span class="admin-name">Admin User</span>
+                    <span class="admin-status">
+                        <span class="status-dot"></span>
+                        Online
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- Split Layout -->
+        <div class="split-layout" id="splitLayout">
+            <!-- Table Container (50%) -->
+            <div class="table-container">
+                <!-- Table Header with title on left, search on right -->
+                <div class="table-header">
+                    <h2 class="table-title">DCS Airports</h2>
+                    <div class="search-filter-container">
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="Search airport, IATA, Type B, email...">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                        <div class="filter-dropdown">
+                            <label for="statusFilter">Status:</label>
+                            <select id="statusFilter" class="filter-select">
+                                <option value="all">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="deactivated">Deactivated</option>
+                            </select>
+                        </div>
+                        <div class="action-buttons-group">
+                            <button class="btn-columns" id="columnToggleBtn" type="button" aria-haspopup="true" aria-expanded="false" title="Choose columns to hide">
+                                <i class="fas fa-table-columns"></i>
+                                Show / Hide
+                                <span class="col-hidden-badge" id="colHiddenBadge" style="display:none;"></span>
+                            </button>
+                            <button class="btn-activity-log" id="activityLogBtn">
+                                <i class="fas fa-history"></i>
+                                Activity Log
+                            </button>
+                            <button class="btn-secondary" id="exportDataBtn">
+                                <i class="fas fa-download"></i>
+                                Export Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table with horizontal scrolling -->
+                <div class="table-responsive-wrapper">
+                    <div class="table-responsive">
+                        <table class="dcs-table" id="dcsTable">
+                            <thead>
+                                <tr>
+                                    <th data-sort="airportName">
+                                        <div class="column-name-two-line">
+                                            <div class="sort-indicator-container">
+                                                <span class="column-name-text">
+                                                    <span class="line1">Airport Name</span>
+                                                </span>
+                                                <span class="sort-indicator"><i class="fas fa-sort"></i></span>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th data-sort="iataCode">
+                                        <div class="column-name-two-line">
+                                            <div class="sort-indicator-container">
+                                                <span class="column-name-text">
+                                                    <span class="line1">IATA Code</span>
+                                                </span>
+                                                <span class="sort-indicator"><i class="fas fa-sort"></i></span>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th data-sort="typeBAddress">
+                                        <div class="column-name-two-line">
+                                            <div class="sort-indicator-container">
+                                                <span class="column-name-text">
+                                                    <span class="line1">Type B</span>
+                                                    <span class="line2">Address 1</span>
+                                                </span>
+                                                <span class="sort-indicator"><i class="fas fa-sort"></i></span>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th data-sort="email">
+                                        <div class="column-name-two-line">
+                                            <div class="sort-indicator-container">
+                                                <span class="column-name-text">
+                                                    <span class="line1">Email</span>
+                                                </span>
+                                                <span class="sort-indicator"><i class="fas fa-sort"></i></span>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th data-sort="pnlTimeLimit">
+                                        <div class="column-name-two-line">
+                                            <div class="sort-indicator-container">
+                                                <span class="column-name-text">
+                                                    <span class="line1">PNL Time</span>
+                                                    <span class="line2">Limit (min)</span>
+                                                </span>
+                                                <span class="sort-indicator"><i class="fas fa-sort"></i></span>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th data-sort="adlTimeLimit">
+                                        <div class="column-name-two-line">
+                                            <div class="sort-indicator-container">
+                                                <span class="column-name-text">
+                                                    <span class="line1">ADL Time</span>
+                                                    <span class="line2">Limit (min)</span>
+                                                </span>
+                                                <span class="sort-indicator"><i class="fas fa-sort"></i></span>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th data-sort="startCheckin">
+                                        <div class="column-name-two-line">
+                                            <div class="sort-indicator-container">
+                                                <span class="column-name-text">
+                                                    <span class="line1">Start</span>
+                                                    <span class="line2">Check-in (min)</span>
+                                                </span>
+                                                <span class="sort-indicator"><i class="fas fa-sort"></i></span>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th data-sort="endCheckin">
+                                        <div class="column-name-two-line">
+                                            <div class="sort-indicator-container">
+                                                <span class="column-name-text">
+                                                    <span class="line1">End</span>
+                                                    <span class="line2">Check-in (min)</span>
+                                                </span>
+                                                <span class="sort-indicator"><i class="fas fa-sort"></i></span>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th data-sort="depTerm">
+                                        <div class="column-name-two-line">
+                                            <div class="sort-indicator-container">
+                                                <span class="column-name-text">
+                                                    <span class="line1">Dep.</span>
+                                                    <span class="line2">Term</span>
+                                                </span>
+                                                <span class="sort-indicator"><i class="fas fa-sort"></i></span>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th data-sort="arrTerm">
+                                        <div class="column-name-two-line">
+                                            <div class="sort-indicator-container">
+                                                <span class="column-name-text">
+                                                    <span class="line1">Arr.</span>
+                                                    <span class="line2">Term</span>
+                                                </span>
+                                                <span class="sort-indicator"><i class="fas fa-sort"></i></span>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th data-sort="sendSsrDoc">
+                                        <div class="column-name-two-line">
+                                            <div class="sort-indicator-container">
+                                                <span class="column-name-text">
+                                                    <span class="line1">Send SSR DOC in</span>
+                                                    <span class="line2">PNL/ADL/PRL</span>
+                                                </span>
+                                                <span class="sort-indicator"><i class="fas fa-sort"></i></span>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th data-sort="externalDcs">
+                                        <div class="column-name-two-line">
+                                            <div class="sort-indicator-container">
+                                                <span class="column-name-text">
+                                                    <span class="line1">External</span>
+                                                    <span class="line2">DCs</span>
+                                                </span>
+                                                <span class="sort-indicator"><i class="fas fa-sort"></i></span>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th data-sort="goShowLimit">
+                                        <div class="column-name-two-line">
+                                            <div class="sort-indicator-container">
+                                                <span class="column-name-text">
+                                                    <span class="line1">Go-show time</span>
+                                                    <span class="line2">limit (days)</span>
+                                                </span>
+                                                <span class="sort-indicator"><i class="fas fa-sort"></i></span>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th>
+                                        <div class="column-name-two-line">
+                                            <span class="column-name-text">
+                                                <span class="line1">History</span>
+                                            </span>
+                                        </div>
+                                    </th>
+                                    <th>
+                                        <div class="column-name-two-line">
+                                            <span class="column-name-text">
+                                                <span class="line1">Actions</span>
+                                            </span>
+                                        </div>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                <!-- Data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination-container">
+                    <div class="pagination-info" id="pageInfo">
+                        Showing 1 to 20 of 55 entries
+                    </div>
+                    <div class="pagination-controls">
+                        <button class="pagination-btn" id="firstPage">
+                            <i class="fas fa-angle-double-left"></i>
+                        </button>
+                        <button class="pagination-btn" id="prevPage">
+                            <i class="fas fa-angle-left"></i>
+                        </button>
+                        <div class="pagination-numbers" id="pageNumbers">
+                            <!-- Page numbers will be populated by JavaScript -->
+                        </div>
+                        <button class="pagination-btn" id="nextPage">
+                            <i class="fas fa-angle-right"></i>
+                        </button>
+                        <button class="pagination-btn" id="lastPage">
+                            <i class="fas fa-angle-double-right"></i>
+                        </button>
+                        <div>
+                            <span>Go to:</span>
+                            <input type="number" min="1" class="page-input" id="pageInput">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Form Container (50% - Hidden by default) -->
+            <div class="edit-form-container" id="editFormContainer">
+                <!-- Edit Form Header -->
+                <div class="edit-form-header">
+                    <h3 class="edit-form-title" id="editFormTitle">Edit DCS Airport</h3>
+                    <div class="edit-form-actions">
+                        <button class="btn-save" id="saveEditBtn">Save Changes</button>
+                        <button class="btn-cancel-edit" id="cancelEditBtn">Cancel</button>
+                    </div>
+                </div>
+                
+                <!-- Edit Form Content - UPDATED LAYOUT -->
+                <div class="edit-form-content" id="editFormContent">
+                    <!-- Airport Information Section -->
+                    <div class="form-section">
+                        <div class="form-section-header">
+                            Airport Information
+                        </div>
+                        <div class="form-section-content">
+                            <!-- Row 1: IATA Code and Airport Name -->
+                            <div class="form-row">
+                                <div class="form-field-group">
+                                    <label class="form-field-label">IATA Code</label>
+                                    <div class="form-field-control">
+                                        <input type="text" class="form-control" id="editIataCode" placeholder="e.g., CAN">
+                                    </div>
+                                </div>
+                                <div class="form-field-group">
+                                    <label class="form-field-label">Airport Name</label>
+                                    <div class="form-field-control">
+                                        <input type="text" class="form-control" id="editAirportName" placeholder="e.g., Guangzhou">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Main Information Section -->
+                    <div class="form-section">
+                        <div class="form-section-header">
+                            Main Information
+                        </div>
+                        <div class="form-section-content">
+                            <!-- Row 1: Type B Address 1 and 2 -->
+                            <div class="form-row">
+                                <div class="form-field-group">
+                                    <label class="form-field-label">Type B Address 1</label>
+                                    <div class="form-field-control">
+                                        <input type="text" class="form-control" id="editTypeBAddress1" placeholder="e.g., PEKKMCA">
+                                    </div>
+                                </div>
+                                <div class="form-field-group">
+                                    <label class="form-field-label">Type B Address 2</label>
+                                    <div class="form-field-control">
+                                        <input type="text" class="form-control" id="editTypeBAddress2" placeholder="Optional">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Row 2: Type B Address Man and Email -->
+                            <div class="form-row">
+                                <div class="form-field-group">
+                                    <label class="form-field-label">Type B Address Man</label>
+                                    <div class="form-field-control">
+                                        <input type="text" class="form-control" id="editTypeBAddressMan" placeholder="Optional">
+                                    </div>
+                                </div>
+                                <div class="form-field-group">
+                                    <label class="form-field-label">Email</label>
+                                    <div class="form-field-control">
+                                        <input type="email" class="form-control" id="editEmail" placeholder="airport@example.com">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Row 3: Start Check-in and End Check-in -->
+                            <div class="form-row">
+                                <div class="form-field-group">
+                                    <label class="form-field-label">Start Check-in (min)</label>
+                                    <div class="form-field-control">
+                                        <input type="number" class="form-control" id="editStartCheckin" value="0">
+                                    </div>
+                                </div>
+                                <div class="form-field-group">
+                                    <label class="form-field-label">End Check-in (min)</label>
+                                    <div class="form-field-control">
+                                        <input type="number" class="form-control" id="editEndCheckin" value="0">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Row 4: Start Boarding and End Boarding -->
+                            <div class="form-row">
+                                <div class="form-field-group">
+                                    <label class="form-field-label">Start Boarding (min)</label>
+                                    <div class="form-field-control">
+                                        <input type="number" class="form-control" id="editStartBoarding" value="0">
+                                    </div>
+                                </div>
+                                <div class="form-field-group">
+                                    <label class="form-field-label">End Boarding (min)</label>
+                                    <div class="form-field-control">
+                                        <input type="number" class="form-control" id="editEndBoarding" value="0">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Row 5: PNL Time Limit and ADL Time Limit -->
+                            <div class="form-row">
+                                <div class="form-field-group">
+                                    <label class="form-field-label">PNL Time Limit (min)</label>
+                                    <div class="form-field-control">
+                                        <input type="number" class="form-control" id="editPnlTimeLimit" value="1200">
+                                    </div>
+                                </div>
+                                <div class="form-field-group">
+                                    <label class="form-field-label">ADL Time Limit (min)</label>
+                                    <div class="form-field-control">
+                                        <input type="number" class="form-control" id="editAdlTimeLimit" value="170">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Row 6: Airport Control Time and Multiple ADL -->
+                            <div class="form-row">
+                                <div class="form-field-group">
+                                    <label class="form-field-label">Airport Control Time (min)</label>
+                                    <div class="form-field-control">
+                                        <input type="number" class="form-control" id="editAirportControlTime" value="200">
+                                    </div>
+                                </div>
+                                <div class="form-field-group">
+                                    <div class="checkbox-group">
+                                        <input type="checkbox" id="editMultipleAdl">
+                                        <label class="form-field-label">Multiple ADL</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Options Section - UPDATED -->
+                    <div class="form-section">
+                        <div class="form-section-header">
+                            Options
+                        </div>
+                        <div class="form-section-content">
+                            <!-- Terminal Configuration -->
+                            <div class="terminal-configuration">
+                                <h4 style="font-size: 13px; margin-bottom: 10px; color: var(--form-accent);">TERMINAL CONFIGURATION</h4>
+                                <div class="form-row">
+                                    <div class="form-field-group">
+                                        <label class="form-field-label">Departure terminal</label>
+                                        <div class="form-field-control">
+                                            <input type="text" class="form-control" id="editDepartureTerminal" placeholder="Enter departure terminal">
+                                        </div>
+                                    </div>
+                                    <div class="form-field-group">
+                                        <label class="form-field-label">Arrival terminal</label>
+                                        <div class="form-field-control">
+                                            <input type="text" class="form-control" id="editArrivalTerminal" placeholder="Enter arrival terminal">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Sales Closing Table - UPDATED: Single row with 4 columns -->
+                            <div style="margin-top: 20px; margin-bottom: 20px;">
+                                <h4 style="font-size: 13px; margin-bottom: 10px; color: var(--form-accent);">SALES CLOSING (MINUTES)</h4>
+                                <table class="sales-closing-table">
+                                    <thead>
+                                        <tr>
+                                            <th>BO</th>
+                                            <th>Extranet Agency</th>
+                                            <th>Web</th>
+                                            <th>GDS & Partner</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><input type="number" id="salesClosingBo" value="2"></td>
+                                            <td><input type="number" id="salesClosingExtranet" value="2"></td>
+                                            <td><input type="number" id="salesClosingWeb" value="2"></td>
+                                            <td><input type="number" id="salesClosingGds" value="2"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <!-- Settings Section -->
+                            <div class="settings-section">
+                                <h4 style="font-size: 13px; margin-bottom: 10px; color: var(--form-accent);">SETTINGS</h4>
+                                <div class="options-grid">
+                                    <div class="option-column">
+                                        <div class="option-item">
+                                            <input type="checkbox" id="editClassicBoarding">
+                                            <label class="option-label">Classic boarding</label>
+                                        </div>
+                                        <div class="option-item">
+                                            <input type="checkbox" id="editBarcodeReader">
+                                            <label class="option-label">Bar code reader</label>
+                                        </div>
+                                        <div class="option-item">
+                                            <input type="checkbox" id="editRealWeight">
+                                            <label class="option-label">Real weight</label>
+                                        </div>
+                                    </div>
+                                    <div class="option-column">
+                                        <div class="option-item">
+                                            <input type="checkbox" id="editAutoReloadPnl" checked>
+                                            <label class="option-label">Auto reload PNL</label>
+                                        </div>
+                                        <div class="option-item">
+                                            <input type="checkbox" id="editAllowGoShow">
+                                            <label class="option-label">Allow GoShow</label>
+                                        </div>
+                                        <div class="option-item">
+                                            <input type="checkbox" id="editOrderByClass">
+                                            <label class="option-label">Order PNL/ADL by class of service instead of by RBD</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Additional Options -->
+                            <div class="additional-options">
+                                <h4 style="font-size: 13px; margin-bottom: 10px; color: var(--form-accent);">ADDITIONAL OPTIONS</h4>
+                                <div class="options-grid">
+                                    <div class="option-column">
+                                        <div class="option-item">
+                                            <input type="checkbox" id="editAllowSpaceNames">
+                                            <label class="option-label">Allow space in name and surname for PNL/ADL</label>
+                                        </div>
+                                    </div>
+                                    <div class="option-column">
+                                        <div class="option-item">
+                                            <input type="checkbox" id="editPnlCapitalLetters">
+                                            <label class="option-label">PNL in capital letters</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- GoShow Configuration -->
+                            <div class="goshow-configuration">
+                                <h4 style="font-size: 13px; margin-bottom: 10px; color: var(--form-accent);">GOSHOW CONFIGURATION</h4>
+                                <div class="form-row">
+                                    <div class="form-field-group">
+                                        <label class="form-field-label">GoShow Time Limit (days)</label>
+                                        <div class="form-field-control">
+                                            <input type="number" class="form-control" id="editGoShowTimeLimit" value="365">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Minimum/Maximum Connection Times Section -->
+                    <div class="form-section">
+                        <div class="form-section-header">
+                            Minimum/Maximum Connection Times (min)
+                        </div>
+                        <div class="form-section-content">
+                            <div class="connection-times-grid">
+                                <!-- Domestic to Domestic -->
+                                <div class="connection-time-group">
+                                    <label class="connection-time-label">Domestic to domestic</label>
+                                    <div class="connection-time-inputs">
+                                        <div class="connection-time-input">
+                                            <small>min CT</small>
+                                            <input type="number" class="form-control" id="editDomesticDomesticMin" value="30">
+                                        </div>
+                                        <div class="connection-time-input">
+                                            <small>max CT</small>
+                                            <input type="number" class="form-control" id="editDomesticDomesticMax" value="1440">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- International to Domestic -->
+                                <div class="connection-time-group">
+                                    <label class="connection-time-label">International to domestic</label>
+                                    <div class="connection-time-inputs">
+                                        <div class="connection-time-input">
+                                            <small>min CT</small>
+                                            <input type="number" class="form-control" id="editInternationalDomesticMin" value="30">
+                                        </div>
+                                        <div class="connection-time-input">
+                                            <small>max CT</small>
+                                            <input type="number" class="form-control" id="editInternationalDomesticMax" value="1440">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Domestic to International -->
+                                <div class="connection-time-group">
+                                    <label class="connection-time-label">Domestic to international</label>
+                                    <div class="connection-time-inputs">
+                                        <div class="connection-time-input">
+                                            <small>min CT</small>
+                                            <input type="number" class="form-control" id="editDomesticInternationalMin" value="30">
+                                        </div>
+                                        <div class="connection-time-input">
+                                            <small>max CT</small>
+                                            <input type="number" class="form-control" id="editDomesticInternationalMax" value="1440">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- International to International -->
+                                <div class="connection-time-group">
+                                    <label class="connection-time-label">International to international</label>
+                                    <div class="connection-time-inputs">
+                                        <div class="connection-time-input">
+                                            <small>min CT</small>
+                                            <input type="number" class="form-control" id="editInternationalInternationalMin" value="30">
+                                        </div>
+                                        <div class="connection-time-input">
+                                            <small>max CT</small>
+                                            <input type="number" class="form-control" id="editInternationalInternationalMax" value="1440">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Parameters Section - UPDATED -->
+                    <div class="form-section">
+                        <div class="form-section-header">
+                            Parameters
+                        </div>
+                        <div class="form-section-content">
+                            <!-- Bag Tag Selection - UPDATED -->
+                            <div class="form-row">
+                                <div class="form-field-group">
+                                    <label class="form-field-label">Bag Tag</label>
+                                    <div class="form-field-control">
+                                        <select class="form-control" id="editBagTag">
+                                            <option value="automated">Automated</option>
+                                            <option value="manual">Manual</option>
+                                            <option value="mixed">Mixed</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 8 Selection Options in 4x2 Grid -->
+                            <div class="parameters-grid" style="margin-top: 20px;">
+                                <div class="parameter-group">
+                                    <!-- Left Column (4 options) -->
+                                    <div class="parameter-item">
+                                        <div class="checkbox-group">
+                                            <input type="checkbox" id="editGroupCheckin">
+                                            <label class="form-field-label">Group Check-in Activated</label>
+                                        </div>
+                                    </div>
+                                    <div class="parameter-item">
+                                        <div class="checkbox-group">
+                                            <input type="checkbox" id="editSamePnrCheckin">
+                                            <label class="form-field-label">Only passenger from same PNR</label>
+                                        </div>
+                                    </div>
+                                    <div class="parameter-item">
+                                        <div class="checkbox-group">
+                                            <input type="checkbox" id="editAuthorizeThroughCheckin">
+                                            <label class="form-field-label">Authorize through check-in</label>
+                                        </div>
+                                    </div>
+                                    <div class="parameter-item">
+                                        <div class="checkbox-group">
+                                            <input type="checkbox" id="editSpecialCounterBaggage">
+                                            <label class="form-field-label">Special counter for baggage</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="parameter-group">
+                                    <!-- Right Column (4 options) -->
+                                    <div class="parameter-item">
+                                        <div class="checkbox-group">
+                                            <input type="checkbox" id="editGroupBaggagePooling">
+                                            <label class="form-field-label">Activate group baggage pooling</label>
+                                        </div>
+                                    </div>
+                                    <div class="parameter-item">
+                                        <div class="checkbox-group">
+                                            <input type="checkbox" id="editExcessBaggagePayment">
+                                            <label class="form-field-label">Excess baggage payment in DCS</label>
+                                        </div>
+                                    </div>
+                                    <div class="parameter-item">
+                                        <div class="checkbox-group">
+                                            <input type="checkbox" id="editSendSsrDoc" checked>
+                                            <label class="form-field-label">Send SSR DOC in PNL/ADL/PRL</label>
+                                        </div>
+                                    </div>
+                                    <div class="parameter-item">
+                                        <div class="checkbox-group">
+                                            <input type="checkbox" id="editPriorityMvt" checked>
+                                            <label class="form-field-label">Priority to MVT message's data</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Other Parameters -->
+                            <div class="parameters-grid" style="margin-top: 20px;">
+                                <div class="parameter-group">
+                                    <div class="parameter-item">
+                                        <label class="form-field-label">PAL Time Limit (min)</label>
+                                        <div class="form-field-control">
+                                            <input type="number" class="form-control" id="editPalTimeLimit" value="0">
+                                        </div>
+                                    </div>
+                                    <div class="parameter-item">
+                                        <label class="form-field-label">CAL Time Limit (min)</label>
+                                        <div class="form-field-control">
+                                            <input type="number" class="form-control" id="editCalTimeLimit" value="0">
+                                        </div>
+                                    </div>
+                                    <div class="parameter-item">
+                                        <label class="form-field-label">PAL Type B Address 1</label>
+                                        <div class="form-field-control">
+                                            <input type="text" class="form-control" id="editPalTypeBAddress1" placeholder="Optional">
+                                        </div>
+                                    </div>
+                                    <div class="parameter-item">
+                                        <label class="form-field-label">PAL Type B Address Man</label>
+                                        <div class="form-field-control">
+                                            <input type="text" class="form-control" id="editPalTypeBAddressMan" placeholder="Optional">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="parameter-group">
+                                    <div class="parameter-item">
+                                        <label class="form-field-label">PAL Type B Address 2</label>
+                                        <div class="form-field-control">
+                                            <input type="text" class="form-control" id="editPalTypeBAddress2" placeholder="Optional">
+                                        </div>
+                                    </div>
+                                    <div class="parameter-item">
+                                        <label class="form-field-label">PAL Email</label>
+                                        <div class="form-field-control">
+                                            <input type="email" class="form-control" id="editPalEmail" placeholder="Optional">
+                                        </div>
+                                    </div>
+                                    <div class="parameter-item">
+                                        <label class="form-field-label">APIS Contact Name</label>
+                                        <div class="form-field-control">
+                                            <input type="text" class="form-control" id="editApisContactName" placeholder="Optional">
+                                        </div>
+                                    </div>
+                                    <div class="parameter-item">
+                                        <label class="form-field-label">APIS Phone Number</label>
+                                        <div class="form-field-control">
+                                            <input type="text" class="form-control" id="editApisPhone" placeholder="Optional">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Last row for APIS Email -->
+                            <div class="form-row" style="margin-top: 15px;">
+                                <div class="form-field-group">
+                                    <label class="form-field-label">APIS Email</label>
+                                    <div class="form-field-control">
+                                        <input type="email" class="form-control" id="editApisEmail" placeholder="Optional">
+                                    </div>
+                                </div>
+                                <div class="form-field-group">
+                                    <!-- Empty cell for alignment -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h3 class="modal-title">Confirm Deletion</h3>
+                <button class="modal-close" id="closeDeleteModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <p class="modal-message" id="modalMessage">
+                Are you sure you want to delete this DCS airport? This action cannot be undone.
+            </p>
+            <div class="modal-actions">
+                <button class="btn-modal btn-modal-cancel" id="cancelDelete">Cancel</button>
+                <button class="btn-modal btn-modal-delete" id="confirmDelete">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Activity Log Modal -->
+    <div class="modal-overlay" id="activityLogModal">
+        <div class="modal-content al-modal-content">
+            <!-- Header -->
+            <div class="al-header">
+                <div class="al-header-top">
+                    <div class="al-header-left">
+                        <div class="al-header-icon"><i class="fas fa-history"></i></div>
+                        <div class="al-header-text">
+                            <h2>Activity Log</h2>
+                            <p>Track all DCS airport configuration changes</p>
+                        </div>
+                    </div>
+                    <button class="al-close-btn" id="closeActivityLogModal"><i class="fas fa-times" style="pointer-events:none;"></i></button>
+                </div>
+                <div class="al-stats-bar">
+                    <div class="al-stat"><i class="fas fa-plus-circle al-stat-icon added"></i><span class="al-stat-label">Added</span><span class="al-stat-count" id="alStatAdded">0</span></div>
+                    <div class="al-stat"><i class="fas fa-edit al-stat-icon edited"></i><span class="al-stat-label">Edited</span><span class="al-stat-count" id="alStatEdited">0</span></div>
+                    <div class="al-stat"><i class="fas fa-trash al-stat-icon deleted"></i><span class="al-stat-label">Deleted</span><span class="al-stat-count" id="alStatDeleted">0</span></div>
+                    <div class="al-stat"><i class="fas fa-download al-stat-icon export"></i><span class="al-stat-label">Exports</span><span class="al-stat-count" id="alStatExport">0</span></div>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="al-toolbar">
+                <div class="al-filter-tabs" id="alFilterTabs">
+                    <button class="al-filter-tab f-all"    data-filter="all">All</button>
+                    <button class="al-filter-tab"          data-filter="added">Added</button>
+                    <button class="al-filter-tab"          data-filter="edited">Edited</button>
+                    <button class="al-filter-tab"          data-filter="deleted">Deleted</button>
+                    <button class="al-filter-tab"          data-filter="view">View</button>
+                </div>
+                <div class="al-search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="alSearchInput" placeholder="Search logs…">
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="al-body">
+                <div class="al-timeline" id="alTimeline"></div>
+            </div>
+
+            <!-- Footer -->
+            <div class="al-footer">
+                <span class="al-count-text" id="alCountText">0 entries</span>
+                <button class="al-export-btn" id="alExportBtn"><i class="fas fa-download"></i> Export Log</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Modal -->
+    <div class="modal-overlay" id="historyModal">
+        <div class="modal-content al-modal-content">
+            <!-- Header -->
+            <div class="al-header">
+                <div class="al-header-top">
+                    <div class="al-header-left">
+                        <div class="al-header-icon"><i class="fas fa-history"></i></div>
+                        <div class="al-header-text">
+                            <h2 id="historyModalTitle">Airport History</h2>
+                            <p id="historyModalMessage">Showing history for <span id="historyAirportName">Airport Name</span></p>
+                        </div>
+                    </div>
+                    <button class="al-close-btn" id="closeHistoryModal"><i class="fas fa-times" style="pointer-events:none;"></i></button>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="al-body">
+                <div class="al-timeline" id="historyTimeline"></div>
+            </div>
+
+            <!-- Footer -->
+            <div class="al-footer">
+                <span class="al-count-text" id="historyCountText">0 entries</span>
+                <button class="al-export-btn" id="closeHistoryBtn"><i class="fas fa-check"></i> Close</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- SheetJS for Excel export -->
+    
+    
+    
+
+    <!-- SHOW / HIDE COLUMNS -->
+    
+    <!-- COLOR CUSTOMIZER TOGGLE -->
+    <button class="color-customizer-toggle" id="customizerToggleBtn" title="Customize Theme">
+        <i class="fa-solid fa-palette"></i>
+        THEME
+    </button>
+
+    <!-- COLOR CUSTOMIZER PANEL -->
+    <div class="color-customizer-panel" id="customizerPanel">
+        <div class="customizer-header">
+            <h6><i class="fa-solid fa-palette"></i> Color Customizer</h6>
+            <button class="customizer-close" id="customizerClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="customizer-body">
+            <!-- Presets -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Theme Presets</div>
+                <div class="preset-swatches" id="presetSwatches">
+                    <div class="preset-swatch active" data-preset="navy" style="background:#00275e" title="Navy Blue (Default)"></div>
+                    <div class="preset-swatch" data-preset="teal" style="background:#0d6e6e" title="Teal"></div>
+                    <div class="preset-swatch" data-preset="slate" style="background:#1e293b" title="Dark Slate"></div>
+                    <div class="preset-swatch" data-preset="emerald" style="background:#065f46" title="Emerald"></div>
+                    <div class="preset-swatch" data-preset="crimson" style="background:#7f1d1d" title="Crimson"></div>
+                    <div class="preset-swatch" data-preset="purple" style="background:#4c1d95" title="Purple"></div>
+                    <div class="preset-swatch" data-preset="indigo" style="background:#312e81" title="Indigo"></div>
+                    <div class="preset-swatch" data-preset="orange" style="background:#7c2d12" title="Burnt Orange"></div>
+                    <div class="preset-swatch" data-preset="rose" style="background:#9f1239" title="Rose"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Sidebar</div>
+                <div class="color-row">
+                    <label>Sidebar Background</label>
+                    <input type="color" id="cc-sidebar-bg" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Header Highlight</label>
+                    <input type="color" id="cc-header-highlight" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Hover Border</label>
+                    <input type="color" id="cc-hover-border" value="#d32f2f">
+                </div>
+            </div>
+
+            <!-- Primary Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Primary Brand</div>
+                <div class="color-row">
+                    <label>Primary Color</label>
+                    <input type="color" id="cc-primary" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Primary Light</label>
+                    <input type="color" id="cc-primary-light" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Table Header</label>
+                    <input type="color" id="cc-table-header" value="#00275e">
+                </div>
+            </div>
+
+            <!-- Status Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Status Colors</div>
+                <div class="color-row">
+                    <label>Success</label>
+                    <input type="color" id="cc-success" value="#10b981">
+                </div>
+                <div class="color-row">
+                    <label>Warning</label>
+                    <input type="color" id="cc-warning" value="#f59e0b">
+                </div>
+                <div class="color-row">
+                    <label>Danger</label>
+                    <input type="color" id="cc-danger" value="#ef4444">
+                </div>
+            </div>
+
+            <!-- Page Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Page & Content</div>
+                <div class="color-row">
+                    <label>Page Background</label>
+                    <input type="color" id="cc-bg-body" value="#f4f7fa">
+                </div>
+                <div class="color-row">
+                    <label>Day Box Selected</label>
+                    <input type="color" id="cc-day-selected" value="#00275e">
+                </div>
+            </div>
+        </div>
+        <div class="customizer-footer">
+            <button class="customizer-btn reset" id="customizerReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <button class="customizer-btn apply" id="customizerApply"><i class="fa-solid fa-check"></i> Apply & Save</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="js/dcs-airports.js"></script>
+</body>
+</html>

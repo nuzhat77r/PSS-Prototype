@@ -1,0 +1,265 @@
+/*
+ * "Ocean Blue": the Sales module's default theme (pss_sales/src/index.css, data-theme 'teal'), expressed in the
+ * design's own theme variables (--pss-*), so every prototype page takes the Sales colours without any layout
+ * change. It is the default theme; the prototype's other themes stay available in the 🎨 picker.
+ */
+:root[data-theme='sales'] .dz-page {
+  --pss-header-gradient: linear-gradient(115deg, #051c33 0%, #0b3a5e 22%, #0369a1 44%, #0891b2 60%, #0b3a5e 80%, #051c33 100%);
+  --pss-header-text: rgba(255, 255, 255, 0.95);
+  --pss-header-text-muted: rgba(255, 255, 255, 0.65);
+  --pss-header-border: rgba(103, 232, 249, 0.18);
+  --pss-nav-btn-color: rgba(255, 255, 255, 0.78);
+  --pss-nav-btn-hover-bg: rgba(255, 255, 255, 0.1);
+  --pss-nav-btn-hover-color: #ffffff;
+  --pss-nav-active-bg: rgba(34, 211, 238, 0.18);
+  --pss-nav-active-color: #ffffff;
+  --pss-nav-active-bar: #22d3ee;
+  --pss-header-icon: rgba(255, 255, 255, 0.85);
+
+  --pss-sidebar-gradient: linear-gradient(180deg, #051c33 0%, #0b3a5e 35%, #075985 70%, #0e7490 100%);
+  --pss-sidebar-text: rgba(255, 255, 255, 0.9);
+  --pss-sidebar-muted: rgba(255, 255, 255, 0.62);
+  --pss-sidebar-border: rgba(255, 255, 255, 0.08);
+  --pss-sidebar-sub-bg: rgba(5, 28, 51, 0.28);
+  --pss-sidebar-active-bg: linear-gradient(90deg, rgba(34, 211, 238, 0.28), rgba(255, 255, 255, 0.08));
+  --pss-sidebar-active-text: #ffffff;
+  --pss-sidebar-active-bar: #67e8f9;
+  --pss-sidebar-hover-bg: rgba(255, 255, 255, 0.08);
+  --pss-sidebar-hover-text: #ffffff;
+
+  --pss-body-bg: #f2f8fc;
+  --pss-primary: #0c4a6e;
+  --pss-primary-dark: #082f49;
+  --pss-primary-light: #f0f9ff;
+  --pss-primary-rgb: 12, 74, 110;
+  --pss-accent: #06b6d4;
+  --pss-accent-dark: #0891b2;
+  --pss-body-primary: #0369a1;
+  --pss-body-primary-dk: #0c4a6e;
+  --pss-body-primary-lt: #e0f2fe;
+  --pss-body-bg-tint: #f0f9ff;
+  --pss-body-rgb: 3, 105, 161;
+  --pss-body-accent: #06b6d4;
+  --pss-body-accent-lt: #cffafe;
+  --pss-light-theme: 0;
+}
+
+/* The Sales motion: flowing header with a light sweep, slowly drifting sidebar, glowing active tab. */
+@keyframes sales-ocean-flow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes sales-ocean-depth { 0% { background-position: 50% 0%; } 50% { background-position: 50% 100%; } 100% { background-position: 50% 0%; } }
+@keyframes sales-ocean-sweep { 0% { background-position: -60% 0; } 100% { background-position: 160% 0; } }
+@keyframes sales-ocean-glow { 0%, 100% { box-shadow: 0 2px 10px rgba(34, 211, 238, 0.45); } 50% { box-shadow: 0 2px 16px rgba(34, 211, 238, 0.9); } }
+
+:root[data-theme='sales'] .dz-page .main_header {
+  background-size: 300% 300% !important;
+  animation: sales-ocean-flow 16s ease infinite;
+  box-shadow: 0 2px 16px -4px rgba(8, 47, 73, 0.45) !important;
+}
+:root[data-theme='sales'] .dz-page .main_header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(103, 232, 249, 0.9) 50%, transparent 100%) no-repeat;
+  background-size: 40% 100%;
+  animation: sales-ocean-sweep 6s linear infinite;
+}
+:root[data-theme='sales'] .dz-page .main_sidebar {
+  background-size: 100% 250% !important;
+  animation: sales-ocean-depth 22s ease infinite;
+  box-shadow: 4px 0 24px -4px rgba(8, 47, 73, 0.35);
+}
+:root[data-theme='sales'] .dz-page .menu_item.active,
+:root[data-theme='sales'] .dz-page .submenu_item.active {
+  box-shadow: inset 3px 0 0 #67e8f9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme='sales'] .dz-page .main_header,
+  :root[data-theme='sales'] .dz-page .main_header::after,
+  :root[data-theme='sales'] .dz-page .main_sidebar,
+  .dz-page .main_header .nav_button.active::after {
+    animation: none !important;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Top bar + sidebar in the Sales look, like Inventory, Sales and FFP, under every theme (colours from the
+   theme's --pss-* variables; sizes unchanged, so page content keeps its place).
+   ─────────────────────────────────────────────────────────────────────────── */
+.dz-page .main_header,
+.dz-page .main_sidebar {
+  font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Brand (as the Sales header logo) */
+.dz-page .pss-brand { display: flex; align-items: center; gap: 8px; width: auto !important; font-weight: 700 !important; }
+.dz-page .pss-brand-icon {
+  width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, 0.15); color: #fff; font-size: 16px;
+}
+.dz-page .pss-brand-icon .mdi { transform: rotate(45deg); }
+.dz-page .pss-brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+.dz-page .pss-brand-title { font-size: 14px; font-weight: 700; letter-spacing: 0.025em; color: #fff; }
+.dz-page .pss-brand-sub { font-size: 9px; font-weight: 400; letter-spacing: 0.2em; color: rgba(255, 255, 255, 0.5); margin-top: -2px; }
+
+/* Module tabs (as the Sales header tabs) */
+.dz-page .main_header .nav_button {
+  position: relative;
+  gap: 6px;
+  margin: 0 1px !important;
+  padding: 6px 12px !important;
+  border: none !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.6) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+.dz-page .main_header .nav_button .nav_icon {
+  margin-right: 0 !important;
+  font-size: 15px !important;
+  color: inherit !important;
+}
+.dz-page .main_header .nav_button:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+}
+.dz-page .main_header .nav_button.active,
+.dz-page .main_header .nav_button.active:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  backdrop-filter: blur(4px);
+}
+.dz-page .main_header .nav_button.active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--pss-nav-active-bar);
+  animation: sales-ocean-glow 3s ease-in-out infinite;
+}
+.dz-page .main_header .header_icon { color: rgba(255, 255, 255, 0.6) !important; font-size: 18px; }
+.dz-page .main_header .header_icon:hover { color: #fff !important; }
+
+/* Sidebar header (as the Sales drawer header) */
+.dz-page .main_sidebar .sidebar_header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 12px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: transparent !important;
+}
+.dz-page .main_sidebar.collapsed .sidebar_header { justify-content: center; }
+.dz-page .main_sidebar .sidebar_header,
+.dz-page .main_sidebar .sidebar_header_text,
+.dz-page .main_sidebar .sidebar_header_text span {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+.dz-page .main_sidebar .sidebar_toggle_header {
+  color: rgba(255, 255, 255, 0.4) !important;
+  background: transparent; border: none; border-radius: 6px; cursor: pointer; padding: 4px; font-size: 18px; line-height: 1;
+}
+.dz-page .main_sidebar .sidebar_toggle_header:hover { color: #fff !important; background: rgba(255, 255, 255, 0.1) !important; }
+
+/* Sidebar groups and items (as the Sales .nav-item and its sub-items) */
+.dz-page .main_sidebar .sidebar_menu { padding: 8px !important; }
+.dz-page .main_sidebar .menu_item {
+  gap: 12px;
+  margin: 0 0 2px !important;
+  padding: 8px 12px !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.dz-page .main_sidebar.collapsed .menu_item { padding: 10px 0 !important; }
+.dz-page .main_sidebar .menu_item .menu_icon {
+  font-size: 16px !important;
+  min-width: 18px !important;
+  color: inherit !important;
+  opacity: 1 !important;
+}
+.dz-page .main_sidebar .menu_item .menu_expand_icon { font-size: 14px !important; color: inherit !important; opacity: 0.6; }
+.dz-page .main_sidebar .menu_item:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+}
+.dz-page .main_sidebar .menu_item.active,
+.dz-page .main_sidebar .menu_item.active:hover {
+  background: var(--pss-sidebar-active-bg) !important;
+  box-shadow: inset 3px 0 0 var(--pss-sidebar-active-bar) !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+.dz-page .main_sidebar .submenu {
+  margin: 2px 0 6px 24px !important;
+  padding: 0 0 0 12px !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: transparent !important;
+}
+.dz-page .main_sidebar .submenu_item {
+  display: block;
+  margin: 0 0 2px !important;
+  padding: 6px 8px !important;
+  border: none !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.dz-page .main_sidebar .submenu_item:hover {
+  color: rgba(255, 255, 255, 0.85) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+.dz-page .main_sidebar .submenu_item.active,
+.dz-page .main_sidebar .submenu_item.active:hover {
+  color: #fff !important;
+  font-weight: 600 !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Ancillaries: the design's navy fills and gold accents follow the selected theme */
+.dz-page.dz-Ancillaries {
+  --gold: var(--pss-accent-dark);
+  --gold-2: var(--pss-accent);
+  --gold-pale: var(--pss-primary-light);
+}
+.dz-page.dz-Ancillaries .cat-btn.active,
+.dz-page.dz-Ancillaries .view-btn.active,
+.dz-page.dz-Ancillaries .subcat-chip.active,
+.dz-page.dz-Ancillaries .tb-btn-primary,
+.dz-page.dz-Ancillaries .m-btn-save,
+.dz-page.dz-Ancillaries .modal-x:hover {
+  background: var(--pss-body-primary);
+  border-color: var(--pss-body-primary);
+  color: #ffffff;
+}
+.dz-page.dz-Ancillaries .tb-btn-primary:hover,
+.dz-page.dz-Ancillaries .m-btn-save:hover {
+  background: var(--pss-body-primary-dk);
+  border-color: var(--pss-body-primary-dk);
+  box-shadow: 0 4px 14px rgba(var(--pss-body-rgb), 0.25);
+}

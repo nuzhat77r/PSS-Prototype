@@ -1,0 +1,4 @@
+.venv/
+ffp.db
+ffp.db-*
+__pycache__/

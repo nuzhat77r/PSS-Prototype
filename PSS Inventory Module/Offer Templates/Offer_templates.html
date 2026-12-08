@@ -1,0 +1,3239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offer Templates | US-Bangla Inventory</title>
+    <!-- Fonts, Icons, Bootstrap -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* ----- CORE VARIABLES ----- */
+        :root {
+            --sidebar-bg: #00275e;
+            --header-highlight-bg: #1A3C7A;
+            --hover-bg: rgba(255, 255, 255, 0.1);
+            --hover-border: #d32f2f;
+            --sidebar-width: 260px;
+            --sidebar-collapsed-width: 60px;
+            --text-grey: #b0c4de;
+            --bg-body: #f4f7fa;
+            --card-bg: #ffffff;
+            --text-main: #333;
+            --border-color: #e2e8f0;
+            --input-bg: #f8fafc;
+            --topbar-bg: #ffffff;
+            --topbar-height: 64px;
+            --topbar-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            --module-hover-bg: #d2e3fc;
+            --module-inventory: #e8f5e9;
+            --module-pricing: #e3f2fd;
+            --module-sales: #fff3e0;
+            --module-postflight: #f3e5f5;
+            --module-reports: #eceff1;
+            --module-admin: #ffebee;
+            --module-inventory-text: #2e7d32;
+            --module-pricing-text: #1565c0;
+            --module-sales-text: #ef6c00;
+            --module-postflight-text: #7b1fa2;
+            --module-reports-text: #455a64;
+            --module-admin-text: #c62828;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            display: flex;
+            min-height: 100vh;
+            max-height: 100vh;
+            overflow: hidden;
+            transition: margin-left 0.3s ease;
+        }
+
+        /* ===== SIDEBAR STYLES ===== */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background-color: var(--sidebar-bg);
+            color: #ffffff;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            transition: width 0.3s ease, transform 0.3s ease;
+        }
+
+        .sidebar.collapsed {
+            width: var(--sidebar-collapsed-width);
+        }
+
+        .sidebar.collapsed .sidebar-brand-text,
+        .sidebar.collapsed .feature-link span,
+        .sidebar.collapsed .submodule-header,
+        .sidebar.collapsed .submenu-item span,
+        .sidebar.collapsed .toggle-icon { display: none; }
+        .sidebar.collapsed .submenu-items { display: none !important; }
+
+        .sidebar.collapsed .feature-link {
+            padding: 10px;
+            justify-content: center;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar.collapsed .feature-link i {
+            margin-right: 0;
+            font-size: 15px;
+        }
+
+        .sidebar.collapsed .feature-link:hover {
+            padding-left: 10px;
+        }
+
+        .sidebar-brand-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .sidebar-brand {
+            padding: 14px 16px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            min-height: 58px;
+        }
+
+        .brand-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .brand-icon {
+            font-size: 20px;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .sidebar-brand-text {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .sidebar-toggle {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 7px;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-menu {
+            padding-bottom: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .submodule-header {
+            background-color: var(--header-highlight-bg);
+            color: #fff;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+            margin-bottom: 2px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .submodule-header:first-of-type { margin-top: 0; }
+
+        .feature-link {
+            display: flex;
+            align-items: center;
+            padding: 10px 12px 10px 22px;
+            color: var(--text-grey);
+            text-decoration: none;
+            font-size: 13.8px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .feature-link i {
+            width: 17px;
+            font-size: 13.8px;
+            opacity: 0.7;
+            transition: 0.2s;
+            margin-right: 9px;
+            flex-shrink: 0;
+        }
+
+        .feature-link:hover {
+            background-color: var(--hover-bg);
+            color: #ffffff;
+            padding-left: 24px;
+            border-left-color: var(--hover-border);
+        }
+
+        .feature-link:hover i {
+            opacity: 1;
+            color: #ffffff;
+        }
+
+        .feature-link.active {
+            background-color: var(--hover-bg);
+            color: white;
+            border-left-color: var(--hover-border);
+            font-weight: 600;
+        }
+
+        .feature-link.active i {
+            opacity: 1;
+            color: #ffffff;
+        }
+
+        /* Submenu */
+        .submenu-trigger { justify-content: space-between; cursor: default; }
+        .submenu-trigger .link-content {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .submenu-trigger .link-content:hover { color: #fff; }
+        .toggle-icon {
+            font-size: 13px;
+            width: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            flex-shrink: 0;
+        }
+        .toggle-icon:hover { background: rgba(255,255,255,0.15); }
+        .sidebar .toggle-icon i { margin-right: 0; pointer-events: none; width: auto; font-size: 13px; opacity: 1; color: #fff; }
+        .submenu-trigger[aria-expanded="true"] .toggle-icon { transform: rotate(90deg); }
+
+        .submenu-items {
+            padding-left: 28px;
+            margin: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .submenu-items.expanded { max-height: 200px; }
+
+        .submenu-item {
+            display: flex;
+            align-items: center;
+            padding: 7px 10px;
+            color: var(--text-grey);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+            white-space: nowrap;
+            overflow: hidden;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, padding-left 0.2s, border-color 0.2s;
+        }
+        .submenu-item i { width: 14px; font-size: 11px; margin-right: 8px; opacity: 0.6; }
+        .submenu-item:hover {
+            background: var(--hover-bg);
+            color: #fff;
+            border-left-color: var(--hover-border);
+            padding-left: 14px;
+        }
+
+        .sidebar::-webkit-scrollbar { width: 5px; }
+        .sidebar::-webkit-scrollbar-track { background: transparent; }
+        .sidebar::-webkit-scrollbar-thumb { background: #3e5c9a; border-radius: 4px; }
+        .sidebar::-webkit-scrollbar-thumb:hover { background: #5a7ec4; }
+
+        /* ===== TOP BAR STYLES ===== */
+        .top-bar {
+            position: fixed;
+            left: var(--sidebar-width);
+            right: 0;
+            top: 0;
+            height: var(--topbar-height);
+            background-color: var(--topbar-bg);
+            box-shadow: var(--topbar-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            z-index: 999;
+            transition: left 0.3s ease;
+        }
+
+        .sidebar.collapsed+.top-bar { left: var(--sidebar-collapsed-width); }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            margin-top: var(--topbar-height);
+            flex-grow: 1;
+            padding: 10px;
+            background-color: var(--bg-body);
+            transition: margin-left 0.3s ease;
+            height: calc(100vh - var(--topbar-height));
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar.collapsed+.top-bar+.main-content { margin-left: var(--sidebar-collapsed-width); }
+
+        .module-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px 0;
+            flex-grow: 1;
+            max-width: calc(100% - 200px);
+        }
+
+        .module-buttons::-webkit-scrollbar { height: 4px; }
+        .module-buttons::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 2px; }
+        .module-buttons::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 2px; }
+
+        .module-btn {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+            padding: 0 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-width: 150px;
+            height: 46px;
+            text-align: left;
+        }
+
+        .module-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .module-btn i { font-size: 16px; width: 24px; text-align: center; }
+
+        .module-btn.inventory { background-color: var(--module-inventory); color: var(--module-inventory-text); border-left: 4px solid var(--module-inventory-text); }
+        .module-btn.pricing { background-color: var(--module-pricing); color: var(--module-pricing-text); border-left: 4px solid var(--module-pricing-text); }
+        .module-btn.sales { background-color: var(--module-sales); color: var(--module-sales-text); border-left: 4px solid var(--module-sales-text); }
+        .module-btn.postflight { background-color: var(--module-postflight); color: var(--module-postflight-text); border-left: 4px solid var(--module-postflight-text); }
+        .module-btn.reports { background-color: var(--module-reports); color: var(--module-reports-text); border-left: 4px solid var(--module-reports-text); }
+        .module-btn.administration { background-color: var(--module-admin); color: var(--module-admin-text); border-left: 4px solid var(--module-admin-text); }
+
+        .topbar-right { display: flex; align-items: center; gap: 15px; }
+
+        .admin-login {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 8px 18px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease;
+            min-width: 150px;
+            border: 1px solid #e0e0e0;
+            background-color: #f8f9fa;
+        }
+
+        .admin-login:hover { background-color: #e9ecef; }
+
+        .admin-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #00275e 0%, #1A3C7A 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            box-shadow: 0 2px 5px rgba(0, 39, 94, 0.3);
+        }
+
+        .admin-info { display: flex; flex-direction: column; flex-grow: 1; }
+        .admin-name { font-size: 14px; font-weight: 700; color: #00275e; }
+        .admin-status { font-size: 12px; color: #5f6368; display: flex; align-items: center; gap: 6px; }
+        .status-dot { width: 8px; height: 8px; background-color: #34a853; border-radius: 50%; display: inline-block; }
+
+        /* ===== SEARCH AND FILTER BAR ===== */
+        .search-filter-bar {
+            background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+            border-radius: 12px;
+            padding: 0;
+            box-shadow: 0 4px 20px rgba(0, 39, 94, 0.08);
+            margin-bottom: 10px;
+            border: 1px solid #dce8f8;
+            flex-shrink: 0;
+            display: none;
+            overflow: visible;
+        }
+
+        .search-filter-bar.visible { display: block; }
+
+        /* --- Header bar (soft light tint that blends with the page) --- */
+        .sfb-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 18px;
+            background: linear-gradient(135deg, #eef4fc 0%, #dde9f8 100%);
+            border-bottom: 1px solid #cfddf0;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .sfb-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #00275e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        .sfb-title i { font-size: 13px; color: #2f6fd0; }
+
+        .sfb-actions { display: flex; gap: 8px; align-items: center; }
+
+        .sfb-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            height: 32px;
+            white-space: nowrap;
+        }
+
+        .sfb-btn.apply {
+            background: #00275e;
+            color: #fff;
+        }
+        .sfb-btn.apply:hover { background: #1a3c7a; }
+
+        .sfb-btn.clear {
+            background: #fff;
+            color: #1a3c7a;
+            border: 1px solid #b9cbe6;
+        }
+        .sfb-btn.clear:hover { background: #eef4fc; border-color: #8aa6d4; }
+
+        /* --- Section divider label --- */
+        .sfb-section-label {
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #1a3c7a;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 14px 20px 2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sfb-section-label i {
+            font-size: 10px;
+            color: #fff;
+            background: linear-gradient(135deg, #00275e, #1a3c7a);
+            width: 20px; height: 20px; border-radius: 6px;
+            display: inline-flex; align-items: center; justify-content: center;
+        }
+
+        .sfb-section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, #dce8f8, transparent);
+            margin-left: 4px;
+        }
+
+        /* --- Single unified search + filter row --- */
+        .sfb-row {
+            display: grid;
+            grid-template-columns: 1.3fr 1.2fr 1.5fr 1.25fr 0.85fr 1.15fr 1.15fr 1.05fr;
+            gap: 14px 14px;
+            padding: 16px 20px 18px;
+        }
+
+        @media (max-width: 1450px) {
+            .sfb-row { grid-template-columns: repeat(4, 1fr); }
+        }
+        @media (max-width: 820px) {
+            .sfb-row { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* --- Field group --- */
+        .sfb-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .sfb-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #00275e;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .sfb-label i { font-size: 10px; opacity: 0.65; }
+
+        .sfb-input, .sfb-select {
+            height: 40px;
+            padding: 0 13px;
+            border: 1.5px solid #aebfdb;
+            border-radius: 9px;
+            font-size: 12.5px;
+            font-family: 'Inter', sans-serif;
+            background: #fbfcfe;
+            color: #2d3748;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+        .sfb-input:hover, .sfb-select:hover { border-color: #8aa6d4; background: #fff; }
+
+        .sfb-input::placeholder { color: #a0aec0; font-size: 12px; }
+
+        .sfb-input:focus, .sfb-select:focus {
+            outline: none;
+            border-color: #00275e;
+            box-shadow: 0 0 0 3px rgba(0,39,94,0.08);
+            background: #fafcff;
+        }
+
+        .sfb-select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300275e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 11px;
+            padding-right: 30px;
+        }
+
+        /* Paired inputs (airline code + flight num) */
+        .sfb-input-pair { display: flex; gap: 6px; }
+        .sfb-input-pair .sfb-input.code { flex: 0 0 52px; padding: 0 8px; text-align: center; font-weight: 700; }
+        .sfb-input-pair .sfb-input.nums { flex: 1; }
+
+        /* Load factor pair */
+        .sfb-range-pair { display: flex; align-items: center; gap: 6px; }
+        .sfb-range-pair .sfb-input { flex: 1; text-align: center; }
+        .sfb-range-sep { font-size: 12px; color: #94a3b8; font-weight: 600; flex-shrink: 0; }
+
+        /* ===== CUSTOM DROPDOWN ===== */
+        .sfb-dropdown {
+            position: relative;
+        }
+
+        .sfb-dropdown-trigger {
+            height: 40px;
+            padding: 0 32px 0 13px;
+            border: 1.5px solid #aebfdb;
+            border-radius: 9px;
+            font-size: 12.5px;
+            font-family: 'Inter', sans-serif;
+            background: #fbfcfe;
+            color: #2d3748;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            user-select: none;
+            transition: all 0.2s ease;
+            width: 100%;
+            position: relative;
+        }
+
+        .sfb-dropdown-trigger:hover { border-color: #8aa6d4; background: #fff; }
+        .sfb-dropdown-trigger.active { border-color: #00275e; box-shadow: 0 0 0 3px rgba(0,39,94,0.08); }
+
+        .sfb-dropdown-trigger .dd-label {
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 12px;
+            color: #a0aec0;
+        }
+
+        .sfb-dropdown-trigger .dd-label.has-value { color: #2d3748; font-weight: 600; }
+
+        .sfb-dropdown-trigger .dd-arrow {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 10px;
+            color: #00275e;
+            transition: transform 0.2s ease;
+            pointer-events: none;
+        }
+
+        .sfb-dropdown-trigger.active .dd-arrow { transform: translateY(-50%) rotate(180deg); }
+
+        .sfb-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            min-width: 100%;
+            width: max-content;
+            max-width: 260px;
+            background: #fff;
+            border: 1.5px solid #dce8f8;
+            border-radius: 9px;
+            box-shadow: 0 8px 30px rgba(0,39,94,0.13);
+            z-index: 9999;
+            display: none;
+            overflow: hidden;
+        }
+
+        .sfb-dropdown-menu.open { display: block; }
+
+        .sfb-dd-header {
+            padding: 8px 10px;
+            background: #f8faff;
+            border-bottom: 1px solid #e8f0fa;
+            display: flex;
+            gap: 6px;
+        }
+
+        .sfb-dd-hbtn {
+            flex: 1;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid;
+            transition: all 0.15s ease;
+        }
+
+        .sfb-dd-hbtn.sel-all { background: #e8f5e9; color: #1b5e20; border-color: #a5d6a7; }
+        .sfb-dd-hbtn.sel-all:hover { background: #c8e6c9; }
+        .sfb-dd-hbtn.desel-all { background: #fff3e0; color: #bf360c; border-color: #ffcc80; }
+        .sfb-dd-hbtn.desel-all:hover { background: #ffe0b2; }
+
+        .sfb-dd-search {
+            padding: 7px 10px;
+            border-bottom: 1px solid #e8f0fa;
+        }
+
+        .sfb-dd-search input {
+            width: 100%;
+            height: 28px;
+            padding: 0 8px;
+            border: 1px solid #dce8f8;
+            border-radius: 5px;
+            font-size: 11.5px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .sfb-dd-search input:focus { border-color: #00275e; }
+
+        .sfb-dd-list { max-height: 200px; overflow-y: auto; }
+        .sfb-dd-list::-webkit-scrollbar { width: 4px; }
+        .sfb-dd-list::-webkit-scrollbar-thumb { background: #c1cfe0; border-radius: 4px; }
+
+        .sfb-dd-option {
+            padding: 8px 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12.5px;
+            color: #374151;
+            transition: background 0.15s ease;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .sfb-dd-option:last-child { border-bottom: none; }
+        .sfb-dd-option:hover { background: #f0f7ff; }
+        .sfb-dd-option.selected { background: #eff6ff; color: #00275e; font-weight: 600; }
+
+        .sfb-dd-check {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            border: 1.5px solid #dce8f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.15s ease;
+        }
+
+        .sfb-dd-option.selected .sfb-dd-check {
+            background: #00275e;
+            border-color: #00275e;
+        }
+
+        .sfb-dd-check i { font-size: 9px; color: #fff; display: none; }
+        .sfb-dd-option.selected .sfb-dd-check i { display: block; }
+
+        /* Badge for selected count */
+        .sfb-dd-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            background: #00275e;
+            color: #fff;
+            border-radius: 9px;
+            font-size: 10px;
+            font-weight: 700;
+            margin-left: 4px;
+            flex-shrink: 0;
+        }
+
+        /* keep old classes referenced in JS for compat */
+        .filter-search-btn { display: none; }
+        .custom-dropdown-menu { display: none !important; }
+        .dropdown-option { display: none !important; }
+
+        /* ===== TABLE SECTION ===== */
+        .table-section {
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .data-table-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .table-header {
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .table-header-left { display: flex; align-items: center; gap: 12px; }
+        .table-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #00275e;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .table-action-buttons { display: flex; gap: 8px; }
+        .table-action-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            white-space: nowrap;
+            height: 38px;
+        }
+
+        .table-action-btn.primary { background-color: #00275e; color: white; }
+        .table-action-btn.primary:hover { background-color: #1A3C7A; }
+        .table-action-btn.secondary { background-color: #f0f0f0; color: #333; }
+        .table-action-btn.tertiary { background-color: #f8f9fa; color: #00275e; border: 1px solid #d1d9e0; }
+
+        .table-container { overflow-x: auto; overflow-y: auto; flex: 1; min-height: 0; }
+
+        /* ----- CUSTOM TABLE WITH CENTERED COLUMNS ----- */
+        .table-custom {
+            margin: 0;
+            width: 100%;
+            font-size: 0.9rem;
+            border-collapse: separate;
+            border-spacing: 0;
+            min-width: 900px;
+        }
+
+        .table-custom thead th {
+            background-color: #00275e;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #e2e8f0;
+            padding: 12px 15px;
+            white-space: nowrap;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .table-custom thead th:nth-child(4),
+        .table-custom thead th:nth-child(5),
+        .table-custom thead th:nth-child(6),
+        .table-custom thead th:nth-child(7),
+        .table-custom thead th:nth-child(8) {
+            text-align: center;
+        }
+
+        .table-custom tbody td {
+            padding: 10px 15px;
+            vertical-align: middle;
+            border-top: 1px solid #e2e8f0;
+            color: #333;
+            font-weight: 500;
+            font-size: 0.8rem;
+        }
+
+        .table-custom tbody td:nth-child(4),
+        .table-custom tbody td:nth-child(5),
+        .table-custom tbody td:nth-child(6),
+        .table-custom tbody td:nth-child(7),
+        .table-custom tbody td:nth-child(8) {
+            text-align: center;
+        }
+
+        .table-custom tbody tr:hover { background-color: #f8fafc; }
+
+        /* Status badges — matched to Aircraft Configuration page */
+        .status-toggle {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .status-toggle:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .status-active { background-color: #d1fae5; color: #065f46; }
+        .status-inactive { background-color: #fee2e2; color: #991b1b; }
+
+        .icon-cell { text-align: center; }
+        .icon-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: transparent;
+            border: 1px solid #d1d9e0;
+            color: #64748b;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin: 0 auto;
+            text-decoration: none;
+        }
+
+        .icon-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .settings-btn { background-color: rgba(59, 130, 246, 0.1); color: #3b82f6; border-color: rgba(59, 130, 246, 0.3); }
+        .restrictions-btn { background-color: rgba(245, 158, 11, 0.1); color: #f59e0b; border-color: rgba(245, 158, 11, 0.3); }
+        .history-btn { background-color: rgba(16, 185, 129, 0.1); color: #10b981; border-color: rgba(16, 185, 129, 0.3); }
+
+        .action-cell { display: flex; gap: 6px; justify-content: center; }
+        .action-btn-small {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: transparent;
+            border: 1px solid #d1d9e0;
+            color: #64748b;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .action-btn-small:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .edit-btn:hover { background-color: rgba(59, 130, 246, 0.1); color: #3b82f6; border-color: #3b82f6; }
+        .delete-btn:hover { background-color: rgba(239, 68, 68, 0.1); color: #ef4444; border-color: #ef4444; }
+        .duplicate-btn:hover { background-color: rgba(139, 92, 246, 0.1); color: #8b5cf6; border-color: #8b5cf6; }
+
+        .table-footer {
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e2e8f0;
+            background-color: #f8fafc;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .entries-info { font-size: 14px; color: #64748b; display: flex; align-items: center; gap: 8px; }
+        .pagination-controls { display: flex; align-items: center; gap: 8px; }
+        .pagination-btn {
+            min-width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 0 8px;
+        }
+
+        .pagination-btn:hover:not(.disabled) {
+            background-color: #f1f5f9;
+            border-color: #00275e;
+            color: #00275e;
+        }
+
+        .pagination-btn.active {
+            background-color: #00275e;
+            border-color: #00275e;
+            color: white;
+            font-weight: 700;
+        }
+
+        .pagination-btn.disabled { opacity: 0.5; cursor: not-allowed; }
+        .pagination-numbers { display: flex; gap: 4px; }
+        .page-number {
+            min-width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e2e8f0;
+            background-color: white;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #475569;
+        }
+
+        .page-number:hover { background-color: #f1f5f9; }
+        .page-number.active {
+            background-color: #00275e;
+            color: white;
+            border-color: #00275e;
+            font-weight: 700;
+        }
+
+        .page-input {
+            width: 55px;
+            padding: 6px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+            text-align: center;
+        }
+        .page-input:focus { outline: none; border-color: #00275e; }
+
+        /* ===== MODAL STYLES ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #00275e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.2s;
+        }
+        .modal-close:hover { color: #00275e; }
+
+        .form-group { margin-bottom: 18px; }
+        .form-label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #00275e;
+            font-size: 14px;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d9e0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: #00275e;
+            box-shadow: 0 0 0 3px rgba(0, 39, 94, 0.1);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #eaeaea;
+        }
+
+        .modal-btn {
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .modal-btn.primary { background-color: #00275e; color: white; }
+        .modal-btn.primary:hover { background-color: #1A3C7A; }
+        .modal-btn.secondary { background-color: #f0f0f0; color: #333; border: 1px solid #d1d9e0; }
+
+        /* ===== History modal — refreshed design (data unchanged) ===== */
+        #historyModal .modal-content {
+            max-width: 640px; width: 94%; padding: 0; border-radius: 16px;
+            overflow: hidden; box-shadow: 0 28px 64px rgba(0,0,0,0.22);
+        }
+        .hist-header {
+            background: linear-gradient(135deg,#00275e 0%,#1a3c7a 55%,#0d4fa8 100%);
+            padding: 22px 26px; display: flex; align-items: center; justify-content: space-between;
+            position: relative; overflow: hidden;
+        }
+        .hist-header::before {
+            content: ''; position: absolute; top: -50px; right: -40px; width: 160px; height: 160px;
+            background: rgba(255,255,255,0.05); border-radius: 50%; pointer-events: none;
+        }
+        .hist-header-left { display: flex; align-items: center; gap: 14px; position: relative; z-index: 2; }
+        .hist-header-icon {
+            width: 46px; height: 46px; background: rgba(255,255,255,0.15); border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; font-size: 20px; color: #fff;
+            backdrop-filter: blur(6px); flex-shrink: 0;
+        }
+        .hist-header-text h2 { font-size: 18px; font-weight: 700; color: #fff; margin: 0 0 2px; }
+        .hist-header-text p { font-size: 12.5px; color: rgba(255,255,255,0.6); margin: 0; }
+        .hist-close-btn {
+            background: rgba(255,255,255,0.12); border: 1.5px solid rgba(255,255,255,0.22); color: #fff;
+            width: 36px; height: 36px; border-radius: 9px; cursor: pointer; font-size: 15px;
+            display: flex; align-items: center; justify-content: center; transition: background 0.2s;
+            position: relative; z-index: 2; flex-shrink: 0;
+        }
+        .hist-close-btn:hover { background: rgba(255,255,255,0.26); }
+        .hist-body { padding: 20px 24px; }
+        .hist-footer { padding: 14px 24px; border-top: 1px solid #e2e8f0; background: #f8fafc; display: flex; justify-content: flex-end; }
+
+        .history-container { max-height: 420px; overflow-y: auto; }
+        .history-item {
+            background-color: #fff;
+            padding: 18px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #00275e;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+        .history-item:last-child { margin-bottom: 0; }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #e2e8f0;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .history-user {
+            font-weight: 700;
+            color: #00275e;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+        .history-user .hist-avatar {
+            width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+            background: linear-gradient(135deg,#00275e,#1a3c7a); color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 700;
+        }
+
+        .history-date {
+            font-size: 12px;
+            color: #475569;
+            background-color: #f1f5f9;
+            padding: 5px 11px;
+            border-radius: 20px;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .history-date i { color: #94a3b8; font-size: 11px; }
+
+        .history-action { font-size: 14px; color: #333; }
+        .history-action-text { margin-bottom: 12px; }
+
+        .action-badge {
+            padding: 3px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+        .action-created { background-color: #d1fae5; color: #065f46; }
+
+        .history-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 18px;
+            background: #f8fafc;
+            border: 1px solid #eef2f7;
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+        .history-detail-item { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .history-detail-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; }
+        .history-detail-value { font-size: 13px; font-weight: 600; color: #1e293b; word-break: break-word; }
+
+        .history-restrictions-btn {
+            font-size: 13px;
+            color: #fff;
+            padding: 9px 16px;
+            background-color: #00275e;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 14px;
+            font-weight: 600;
+        }
+        .history-restrictions-btn:hover {
+            background-color: #1a3c7a;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,39,94,0.2);
+        }
+
+        .activity-log-summary {
+            background: linear-gradient(135deg, #00275e 0%, #1A3C7A 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .summary-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            min-width: 120px;
+        }
+        .summary-value { font-size: 28px; font-weight: 800; margin-bottom: 5px; }
+        .summary-label { font-size: 13px; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        .activity-log-filters { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .activity-log-filter { flex: 1; min-width: 200px; }
+
+        .activity-log-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .activity-log-table thead {
+            background-color: #f8f9fa;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .activity-log-table th {
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 700;
+            color: #00275e;
+        }
+
+        .activity-log-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .activity-log-badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .badge-creation { background-color: #e8f5e9; color: #2e7d32; }
+        .badge-modification { background-color: #e3f2fd; color: #1565c0; }
+        .badge-deletion { background-color: #ffebee; color: #c62828; }
+        .badge-status { background-color: #fff3e0; color: #ef6c00; }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00275e 0%, #1A3C7A 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        .user-cell { display: flex; align-items: center; }
+        .activity-log-empty { text-align: center; padding: 40px 20px; color: #666; display: none; }
+
+        /* ===== Activity Log (al-*) timeline design, matching Aircraft Types ===== */
+        #activityLogModal .modal-content{max-width:880px;width:94%;padding:0;border-radius:16px;overflow:hidden;box-shadow:0 28px 64px rgba(0,0,0,0.22);max-height:90vh;display:flex;flex-direction:column;}
+        .al-header{background:linear-gradient(135deg,#00275e 0%,#1a3c7a 55%,#0d4fa8 100%);padding:24px 28px 20px;position:relative;overflow:hidden}
+        .al-header::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;background:rgba(255,255,255,0.05);border-radius:50%;pointer-events:none;z-index:0}
+        .al-header::after{content:'';position:absolute;bottom:-70px;right:100px;width:240px;height:240px;background:rgba(255,255,255,0.04);border-radius:50%;pointer-events:none;z-index:0}
+        .al-header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;position:relative;z-index:2}
+        .al-header-left{display:flex;align-items:center;gap:14px}
+        .al-header-icon{width:46px;height:46px;background:rgba(255,255,255,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;backdrop-filter:blur(6px);flex-shrink:0}
+        .al-header-text h2{font-size:20px;font-weight:700;color:#fff;margin:0 0 2px}
+        .al-header-text p{font-size:13px;color:rgba(255,255,255,0.6);margin:0}
+        .al-close-btn{background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.22);color:#fff;width:36px;height:36px;border-radius:9px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:background 0.2s;flex-shrink:0;position:relative;z-index:10}
+        .al-close-btn:hover{background:rgba(255,255,255,0.26)}
+        .al-stats-bar{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:2}
+        .al-stat{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.16);border-radius:10px;padding:8px 16px;display:flex;align-items:center;gap:8px;backdrop-filter:blur(4px)}
+        .al-stat-icon{font-size:13px}
+        .al-stat-icon.added{color:#6ee7b7}
+        .al-stat-icon.edited{color:#93c5fd}
+        .al-stat-icon.deleted{color:#fca5a5}
+        .al-stat-icon.export{color:#fde68a}
+        .al-stat-label{font-size:12px;color:rgba(255,255,255,0.6)}
+        .al-stat-count{font-size:15px;font-weight:700;color:#fff}
+        .al-toolbar{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid #e2e8f0;background:#f8fafc;gap:12px;flex-wrap:wrap}
+        .al-filter-tabs{display:flex;gap:6px;flex-wrap:wrap}
+        .al-filter-tab{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;border:1.5px solid #e2e8f0;cursor:pointer;transition:all 0.18s;background:#fff;color:#64748b}
+        .al-filter-tab:hover{background:#f1f5f9;border-color:#cbd5e1}
+        .al-filter-tab.f-all{background:#00275e;color:#fff;border-color:#00275e}
+        .al-filter-tab.f-added{background:#d1fae5;color:#065f46;border-color:#6ee7b7}
+        .al-filter-tab.f-edited{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+        .al-filter-tab.f-deleted{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+        .al-filter-tab.f-export{background:#fef3c7;color:#92400e;border-color:#fde68a}
+        .al-search-box{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #e2e8f0;border-radius:8px;padding:7px 12px;transition:border-color 0.2s}
+        .al-search-box:focus-within{border-color:#00275e}
+        .al-search-box i{color:#94a3b8;font-size:13px}
+        .al-search-box input{border:none;outline:none;background:transparent;font-size:13px;color:#334155;width:175px}
+        .al-body{flex:1;max-height:380px;overflow-y:auto}
+        .al-body::-webkit-scrollbar{width:5px}
+        .al-body::-webkit-scrollbar-track{background:#f1f5f9}
+        .al-body::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:10px}
+        .al-timeline{padding:14px 22px;display:flex;flex-direction:column;gap:9px}
+        .al-entry{display:flex;align-items:flex-start;gap:14px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:13px 15px;transition:box-shadow 0.18s,border-color 0.18s;animation:alEntryIn 0.28s ease both}
+        .al-entry:hover{box-shadow:0 4px 16px rgba(0,0,0,0.07);border-color:#cbd5e1}
+        @keyframes alEntryIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+        .al-entry-icon{width:36px;height:36px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px}
+        .al-entry-icon.added{background:#d1fae5;color:#059669}
+        .al-entry-icon.edited{background:#dbeafe;color:#2563eb}
+        .al-entry-icon.deleted{background:#fee2e2;color:#dc2626}
+        .al-entry-icon.export{background:#fef3c7;color:#d97706}
+        .al-entry-body{flex:1;min-width:0}
+        .al-entry-top{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
+        .al-badge{padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:0.4px;flex-shrink:0}
+        .al-badge.added{background:#d1fae5;color:#065f46}
+        .al-badge.edited{background:#dbeafe;color:#1e40af}
+        .al-badge.deleted{background:#fee2e2;color:#991b1b}
+        .al-badge.export{background:#fef3c7;color:#92400e}
+        .al-entry-detail{font-size:12px;color:#64748b;line-height:1.55}
+        .al-entry-meta{display:flex;align-items:center;gap:14px;margin-top:6px;flex-wrap:wrap}
+        .al-meta-item{display:flex;align-items:center;gap:5px;font-size:11px;color:#94a3b8}
+        .al-meta-item i{font-size:10px}
+        .al-empty{text-align:center;padding:48px 24px;color:#94a3b8}
+        .al-empty i{font-size:36px;margin-bottom:12px;display:block;color:#cbd5e1}
+        .al-empty p{font-size:14px;margin:0}
+        .al-footer{display:flex;align-items:center;justify-content:space-between;padding:13px 22px;border-top:1px solid #e2e8f0;background:#f8fafc}
+        .al-count-text{font-size:12px;color:#94a3b8}
+        .al-export-btn{display:flex;align-items:center;gap:7px;padding:7px 16px;background:#00275e;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;transition:background 0.2s}
+        .al-export-btn:hover{background:#1a3c7a}
+
+        .confirmation-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 36px;
+        }
+
+        .danger-icon { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3); }
+        .warning-icon { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3); }
+        .confirmation-title { font-size: 22px; font-weight: 700; color: #00275e; margin-bottom: 10px; }
+
+        .template-details {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: left;
+            border: 1px solid #e2e8f0;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .delete-warning {
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 6px;
+            padding: 12px;
+            margin: 15px 0;
+            text-align: left;
+        }
+
+        .modal-btn.delete { background-color: #ef4444; color: white; }
+        .modal-btn.duplicate { background-color: #8b5cf6; color: white; }
+    </style>
+    <style>
+        /* ====== COLOR CUSTOMIZER PANEL (SHARED COMPONENT) ====== */
+        .color-customizer-toggle {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary, #00275e);
+            color: white;
+            border: none;
+            border-radius: 8px 0 0 8px;
+            padding: 10px 8px;
+            cursor: grab;
+            z-index: 1100;
+            box-shadow: -2px 2px 8px rgba(0,0,0,0.2);
+            writing-mode: vertical-lr;
+            text-orientation: mixed;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+        .color-customizer-toggle:hover { background: var(--primary-light, #1A3C7A); }
+        .color-customizer-toggle i { writing-mode: horizontal-tb; font-size: 13px; }
+
+        /* Docked to the left edge — mirror of the default right dock */
+        .color-customizer-toggle.docked-left {
+            border-radius: 0 8px 8px 0;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Dropped away from an edge — becomes a normal floating pill button */
+        .color-customizer-toggle.floating {
+            writing-mode: horizontal-tb;
+            text-orientation: initial;
+            border-radius: 8px;
+            padding: 10px 16px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+        }
+        .color-customizer-toggle.floating i { font-size: 14px; }
+
+        .color-customizer-panel {
+            position: fixed;
+            right: -380px;
+            top: 0;
+            width: 380px;
+            height: 100vh;
+            background: #fff;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+            z-index: 1200;
+            transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .color-customizer-panel.open { right: 0; }
+
+        .customizer-header {
+            background: linear-gradient(135deg, var(--primary, #00275e) 0%, var(--primary-light, #1A3C7A) 100%);
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .customizer-header h6 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .customizer-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .customizer-close:hover { background: rgba(255,255,255,0.35); }
+
+        .customizer-body {
+            padding: 16px 20px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+        .customizer-body::-webkit-scrollbar { width: 4px; }
+        .customizer-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        .customizer-section {
+            margin-bottom: 20px;
+        }
+        .customizer-section-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #64748b;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .color-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .color-row label {
+            font-size: 0.8rem;
+            color: #334155;
+            font-weight: 500;
+            flex: 1;
+        }
+        .color-row input[type="color"] {
+            width: 38px;
+            height: 28px;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 1px;
+            cursor: pointer;
+            background: none;
+        }
+
+        .customizer-preset-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+        .preset-swatches {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .preset-swatch {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.15s, border-color 0.15s;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }
+        .preset-swatch:hover { transform: scale(1.15); border-color: #64748b; }
+        .preset-swatch.active { border-color: #1e293b; transform: scale(1.1); }
+
+        .customizer-footer {
+            padding: 12px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+            background: #f8fafc;
+        }
+        .customizer-btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid;
+            transition: all 0.2s;
+        }
+        .customizer-btn.apply {
+            background: var(--primary, #00275e);
+            color: white;
+            border-color: var(--primary, #00275e);
+        }
+        .customizer-btn.apply:hover { background: var(--primary-light, #1A3C7A); }
+        .customizer-btn.reset {
+            background: white;
+            color: #64748b;
+            border-color: #cbd5e1;
+        }
+        .customizer-btn.reset:hover { background: #f1f5f9; color: #334155; }
+    </style>
+</head>
+<body>
+    <!-- SIDEBAR (unchanged) -->
+    <nav class="sidebar" id="sidebar">
+        <a href="../Inventory Homepage/Inventory_Homepage.html" class="sidebar-brand-link">
+            <div class="sidebar-brand">
+                <div class="brand-content">
+                    <i class="fa-solid fa-plane-up brand-icon"></i>
+                    <span class="sidebar-brand-text">PSS-Inventory</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+        </a>
+        <div class="sidebar-menu">
+            <!-- Aircraft Manage -->
+            <div class="submodule-header">Aircraft Manage</div>
+            <a href="../Aircraft Cabins/Aircraft_cabins.html" class="feature-link"><i class="fa-solid fa-chair"></i><span>Aircraft Cabins</span></a>
+            <a href="../Aircraft Types/Aircraft_types.html" class="feature-link"><i class="fa-solid fa-plane"></i><span>Aircraft Types</span></a>
+            <a href="../Aircraft Configuration/Aircraft_Configuration.html" class="feature-link"><i class="fa-solid fa-jet-fighter-up"></i><span>Aircraft Configuration</span></a>
+            <a href="../Seat Mapping/Seat_Mapping.html" class="feature-link"><i class="fa-solid fa-map"></i><span>Seat Mapping</span></a>
+
+            <!-- Ancillary & SSR Groups (expandable) -->
+            <div class="submenu-container">
+                <div class="feature-link submenu-trigger" id="ancillaryTrigger" aria-expanded="false">
+                    <a class="link-content" href="../Ancillary & SSR Groups/Ancillary.html" id="ancillaryTextLink">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Ancillary &amp; SSR Groups</span>
+                    </a>
+                    <span class="toggle-icon" id="expandIconBtn">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </span>
+                </div>
+                <div class="submenu-items" id="ancillarySubmenuItems">
+                    <a href="../Ancillary & SSR Groups/Ancillary.html" class="submenu-item">
+                        <i class="fa-solid fa-cube"></i><span>Ancillary Management</span>
+                    </a>
+                    <a href="../Ancillary & SSR Groups/SSR_Management.html" class="submenu-item">
+                        <i class="fa-solid fa-tag"></i><span>SSR Management</span>
+                    </a>
+                </div>
+            </div>
+
+            <a href="../RBDs Setup/RBDs_setup.html" class="feature-link"><i class="fa-solid fa-cube"></i><span>RBDs Setup</span></a>
+            <a href="../Offer Templates/Offer_templates.html" class="feature-link active"><i class="fa-solid fa-file-contract"></i><span>Offer Template</span></a>
+
+            <!-- Airport Manage -->
+            <div class="submodule-header">Airport Manage</div>
+            <a href="../Operating Airports/Operating_airports.html" class="feature-link"><i class="fa-solid fa-building"></i><span>Operating Airports</span></a>
+            <a href="../DCS Airports/Dcs_airports.html" class="feature-link"><i class="fa-solid fa-terminal"></i><span>DCS Airports</span></a>
+            <a href="../City Pairs/City_pairs.html" class="feature-link"><i class="fa-solid fa-route"></i><span>City Pairs (Route)</span></a>
+            <a href="../Metropoliton City/Metropoliton_city.html" class="feature-link"><i class="fa-solid fa-city"></i><span>Metropoliton City</span></a>
+
+            <!-- Flight Schedule -->
+            <div class="submodule-header">Flight Schedule</div>
+            <a href="../Flight Schedules/Flight_schedules.html" class="feature-link"><i class="fa-solid fa-calendar-week"></i><span>Flight Schedules</span></a>
+            <a href="../Flight List/Flight_list.html" class="feature-link"><i class="fas fa-list"></i><span>Flight Lists</span></a>
+            <a href="../Connecting Flight/Connecting_flights.html" class="feature-link"><i class="fa-solid fa-link"></i><span>Connecting Flights</span></a>
+            <a href="../Flight Timetable/Flight_timetable.html" class="feature-link"><i class="fa-solid fa-calendar-alt"></i><span>Flight Timetable</span></a>
+            <a href="../Availabilities Tracking/Availabilities_tracking.html" class="feature-link"><i class="fa-solid fa-chart-line"></i><span>Availabilities Tracking</span></a>
+        </div>
+    </nav>
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <div class="module-buttons">
+            <button class="module-btn inventory active"><i class="fa-solid fa-boxes-stacked"></i>Inventory</button>
+            <button class="module-btn pricing"><i class="fa-solid fa-dollar-sign"></i>Pricing</button>
+            <button class="module-btn sales"><i class="fa-solid fa-shopping-cart"></i>Sales</button>
+            <button class="module-btn postflight"><i class="fa-solid fa-plane-arrival"></i>Post Flight Management</button>
+            <button class="module-btn reports"><i class="fa-solid fa-chart-pie"></i>Reports</button>
+            <button class="module-btn administration" id="adminButton"><i class="fa-solid fa-cogs"></i>Administration</button>
+        </div>
+        <div class="topbar-right">
+            <div class="admin-login">
+                <div class="admin-icon"><i class="fa-solid fa-user-tie"></i></div>
+                <div class="admin-info"><span class="admin-name">Admin User</span><span class="admin-status"><span class="status-dot"></span>Online</span></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- SEARCH FILTER BAR -->
+        <div class="search-filter-bar" id="searchFilterBar">
+
+            <!-- Header -->
+            <div class="sfb-header">
+                <div class="sfb-title"><i class="fa-solid fa-sliders"></i> Quick Search &amp; Filters</div>
+                <div class="sfb-actions">
+                    <button class="sfb-btn apply" id="applyFiltersBtn"><i class="fa-solid fa-magnifying-glass"></i> Apply</button>
+                    <button class="sfb-btn clear" id="clearFiltersBtn"><i class="fa-solid fa-rotate-left"></i> Clear All</button>
+                </div>
+            </div>
+
+            <!-- Unified search + filter row -->
+            <div class="sfb-row">
+                <div class="sfb-field">
+                    <div class="sfb-label"><i class="fa-solid fa-magnifying-glass"></i> Search Template</div>
+                    <input type="text" class="sfb-input" id="searchFilter" placeholder="ID, Offer Name...">
+                </div>
+                <div class="sfb-field">
+                    <div class="sfb-label"><i class="fa-solid fa-list"></i> Flight List</div>
+                    <input type="text" class="sfb-input" id="flightListFilter" placeholder="e.g. Flight1, Flight2...">
+                </div>
+                <div class="sfb-field">
+                    <div class="sfb-label"><i class="fa-solid fa-plane"></i> Partner's Flight Number</div>
+                    <div class="sfb-input-pair">
+                        <input type="text" class="sfb-input code" placeholder="BS" id="airlineCode" maxlength="4">
+                        <input type="text" class="sfb-input nums" placeholder="107, 108, 321..." id="flightNumbers">
+                    </div>
+                </div>
+                <div class="sfb-field">
+                    <div class="sfb-label"><i class="fa-solid fa-gauge-high"></i> Load Factor (%)</div>
+                    <div class="sfb-range-pair">
+                        <input type="text" class="sfb-input" placeholder="From" id="loadFactorFrom">
+                        <span class="sfb-range-sep">—</span>
+                        <input type="text" class="sfb-input" placeholder="To" id="loadFactorTo">
+                    </div>
+                </div>
+                <div class="sfb-field">
+                    <div class="sfb-label"><i class="fa-solid fa-circle-half-stroke"></i> Status</div>
+                    <select class="sfb-select" id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="deactivated">Deactivated</option>
+                    </select>
+                </div>
+                <div class="sfb-field">
+                    <div class="sfb-label"><i class="fa-solid fa-route"></i> City Pairs</div>
+                    <div class="sfb-dropdown" id="sfbCityPairsDropdown">
+                        <div class="sfb-dropdown-trigger" id="sfbCityPairsTrigger">
+                            <span class="dd-label" id="sfbCityPairsLabel">Select city pairs</span>
+                            <i class="fa-solid fa-chevron-down dd-arrow"></i>
+                        </div>
+                        <div class="sfb-dropdown-menu" id="sfbCityPairsMenu">
+                            <div class="sfb-dd-header">
+                                <button class="sfb-dd-hbtn sel-all" id="sfbCityPairsSelAll">Select All</button>
+                                <button class="sfb-dd-hbtn desel-all" id="sfbCityPairsDeselAll">Clear</button>
+                            </div>
+                            <div class="sfb-dd-search"><input type="text" placeholder="Search city pairs..." id="sfbCityPairsSearch"></div>
+                            <div class="sfb-dd-list" id="sfbCityPairsList"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sfb-field">
+                    <div class="sfb-label"><i class="fa-solid fa-plane-up"></i> Aircraft Types</div>
+                    <div class="sfb-dropdown" id="sfbAircraftDropdown">
+                        <div class="sfb-dropdown-trigger" id="sfbAircraftTrigger">
+                            <span class="dd-label" id="sfbAircraftLabel">Select aircraft types</span>
+                            <i class="fa-solid fa-chevron-down dd-arrow"></i>
+                        </div>
+                        <div class="sfb-dropdown-menu" id="sfbAircraftMenu">
+                            <div class="sfb-dd-header">
+                                <button class="sfb-dd-hbtn sel-all" id="sfbAircraftSelAll">Select All</button>
+                                <button class="sfb-dd-hbtn desel-all" id="sfbAircraftDeselAll">Clear</button>
+                            </div>
+                            <div class="sfb-dd-search"><input type="text" placeholder="Search aircraft..." id="sfbAircraftSearch"></div>
+                            <div class="sfb-dd-list" id="sfbAircraftList"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sfb-field">
+                    <div class="sfb-label"><i class="fa-solid fa-code-branch"></i> Code Share Type</div>
+                    <div class="sfb-dropdown" id="sfbCodeShareDropdown">
+                        <div class="sfb-dropdown-trigger" id="sfbCodeShareTrigger">
+                            <span class="dd-label" id="sfbCodeShareLabel">Select type</span>
+                            <i class="fa-solid fa-chevron-down dd-arrow"></i>
+                        </div>
+                        <div class="sfb-dropdown-menu" id="sfbCodeShareMenu">
+                            <div class="sfb-dd-list" id="sfbCodeShareList"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hidden legacy elements so old JS IDs don't break -->
+            <div style="display:none">
+                <div id="cityPairsMenu"></div>
+                <div id="aircraftTypesMenu"></div>
+                <div id="codeShareTypeMenu"></div>
+                <div id="cityPairsSelect"><span></span></div>
+                <div id="aircraftTypesSelect"><span></span></div>
+                <div id="codeShareTypeSelect"><span></span></div>
+            </div>
+        </div>
+
+        <!-- TABLE SECTION -->
+        <div class="table-section">
+            <div class="data-table-card">
+                <div class="table-header">
+                    <div class="table-header-left"><h6 class="table-title"><i class="fa-solid fa-file-contract"></i><span>Offer Templates Lists</span></h6><div class="entries-info"><span id="entriesCount">30</span> entries</div></div>
+                    <div class="table-action-buttons">
+                        <button class="table-action-btn primary" id="addOfferTemplateBtn"><i class="fa-solid fa-plus"></i>Add Offer Template</button>
+                        <button class="table-action-btn tertiary" id="toggleFiltersBtn"><i class="fa-solid fa-filter"></i>Search by Filter</button>
+                        <button class="table-action-btn tertiary" id="exportBtn"><i class="fa-solid fa-download"></i>Export Data</button>
+                        <button class="table-action-btn secondary" id="activityLogBtn"><i class="fa-solid fa-list-check"></i>Activity Log</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="table table-custom" id="offerTemplatesTable">
+                        <thead><tr><th>ID</th><th>Offer Name</th><th>Category</th><th>Status</th><th>Settings</th><th>Restrictions</th><th>Actions</th><th>History</th></tr></thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+                <div class="table-footer">
+                    <div class="entries-info" id="pageInfo">Showing 1 to 15 of 30 entries</div>
+                    <div class="pagination-controls">
+                        <button class="pagination-btn" id="firstPage"><i class="fas fa-angle-double-left"></i></button>
+                        <button class="pagination-btn" id="prevPage"><i class="fas fa-angle-left"></i></button>
+                        <div class="pagination-numbers" id="pageNumbers"></div>
+                        <button class="pagination-btn" id="nextPage"><i class="fas fa-angle-right"></i></button>
+                        <button class="pagination-btn" id="lastPage"><i class="fas fa-angle-double-right"></i></button>
+                        <div><span>Go to:</span><input type="number" min="1" class="page-input" id="pageInput"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODALS -->
+    <div class="modal-overlay" id="offerModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3 class="modal-title"><i class="fa-solid fa-file-contract"></i><span id="modalTitle">Add New Offer Template</span></h3><button class="modal-close" id="modalClose">&times;</button></div>
+            <form id="offerForm">
+                <div class="form-group"><label class="form-label">ID</label><input type="number" class="form-input" id="templateId" name="id" required></div>
+                <div class="form-group"><label class="form-label">Offer Name</label><input type="text" class="form-input" id="templateName" name="name" required></div>
+                <div class="form-group"><label class="form-label">Category</label><input type="text" class="form-input" id="templateCategory" name="category"></div>
+                <div class="form-group"><label class="form-label">Status</label><select class="form-select" id="templateStatus" name="status" required><option value="active">Active</option><option value="deactivated">Deactivated</option></select></div>
+                <div class="modal-footer"><button type="button" class="modal-btn secondary" id="modalCancel">Cancel</button><button type="submit" class="modal-btn primary" id="modalSubmit">Create</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="historyModal">
+        <div class="modal-content hist-modal">
+            <div class="hist-header">
+                <div class="hist-header-left">
+                    <div class="hist-header-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                    <div class="hist-header-text">
+                        <h2 id="historyModalTitle">Template History</h2>
+                        <p>Change history &amp; audit record</p>
+                    </div>
+                </div>
+                <button class="hist-close-btn" id="historyModalClose"><i class="fa-solid fa-times" style="pointer-events:none;"></i></button>
+            </div>
+            <div class="hist-body history-container" id="historyContent"></div>
+            <div class="hist-footer"><button type="button" class="modal-btn primary" id="historyModalCloseBtn">Close</button></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="activityLogModal">
+        <div class="modal-content">
+            <!-- Header -->
+            <div class="al-header">
+                <div class="al-header-top">
+                    <div class="al-header-left">
+                        <div class="al-header-icon"><i class="fas fa-history"></i></div>
+                        <div class="al-header-text">
+                            <h2>Activity Log</h2>
+                            <p>Track all offer template changes</p>
+                        </div>
+                    </div>
+                    <button class="al-close-btn" id="activityLogModalClose" style="position:relative;z-index:10;"><i class="fas fa-times" style="pointer-events:none;"></i></button>
+                </div>
+                <div class="al-stats-bar">
+                    <div class="al-stat"><i class="fas fa-plus-circle al-stat-icon added"></i><span class="al-stat-label">Created</span><span class="al-stat-count" id="alStatAdded">0</span></div>
+                    <div class="al-stat"><i class="fas fa-edit al-stat-icon edited"></i><span class="al-stat-label">Modified</span><span class="al-stat-count" id="alStatEdited">0</span></div>
+                    <div class="al-stat"><i class="fas fa-right-left al-stat-icon export"></i><span class="al-stat-label">Status</span><span class="al-stat-count" id="alStatStatus">0</span></div>
+                    <div class="al-stat"><i class="fas fa-trash al-stat-icon deleted"></i><span class="al-stat-label">Deleted</span><span class="al-stat-count" id="alStatDeleted">0</span></div>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="al-toolbar">
+                <div class="al-filter-tabs" id="alFilterTabs">
+                    <button class="al-filter-tab f-all" data-filter="all">All</button>
+                    <button class="al-filter-tab"       data-filter="added">Creation</button>
+                    <button class="al-filter-tab"       data-filter="edited">Modification</button>
+                    <button class="al-filter-tab"       data-filter="export">Status</button>
+                    <button class="al-filter-tab"       data-filter="deleted">Deletion</button>
+                </div>
+                <div class="al-search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="activitySearch" placeholder="Search logs…">
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="al-body">
+                <div class="al-timeline" id="alTimeline"></div>
+            </div>
+
+            <!-- Footer -->
+            <div class="al-footer">
+                <span class="al-count-text" id="alCountText">0 entries</span>
+                <button class="al-export-btn" id="activityLogExportBtn"><i class="fas fa-download"></i> Export Log</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="deleteConfirmationModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3 class="modal-title"><i class="fa-solid fa-trash-can"></i><span>Delete</span></h3><button class="modal-close" id="deleteModalClose">&times;</button></div>
+            <div class="confirmation-content">
+                <div class="confirmation-icon danger-icon"><i class="fa-solid fa-exclamation-triangle"></i></div>
+                <h4 class="confirmation-title">Confirm Deletion</h4>
+                <p class="confirmation-message" id="deleteConfirmationMessage"></p>
+                <div class="delete-warning"><div class="warning-header"><i class="fa-solid fa-exclamation-circle"></i><span class="warning-title">Warning</span></div><p class="warning-text">This action is permanent.</p></div>
+                <div class="template-details" id="deleteTemplateDetails"></div>
+                <div class="confirmation-buttons"><button class="modal-btn cancel" id="deleteCancelBtn">Cancel</button><button class="modal-btn delete" id="deleteConfirmBtn"><i class="fa-solid fa-trash-can"></i>Delete</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="duplicateConfirmationModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3 class="modal-title"><i class="fa-solid fa-copy"></i><span>Duplicate</span></h3><button class="modal-close" id="duplicateModalClose">&times;</button></div>
+            <div class="confirmation-content">
+                <div class="confirmation-icon warning-icon"><i class="fa-solid fa-clone"></i></div>
+                <h4 class="confirmation-title">Confirm Duplication</h4>
+                <p class="confirmation-message" id="duplicateConfirmationMessage"></p>
+                <div class="template-details" id="duplicateTemplateDetails"></div>
+                <div class="confirmation-buttons"><button class="modal-btn cancel" id="duplicateCancelBtn">Cancel</button><button class="modal-btn duplicate" id="duplicateConfirmBtn"><i class="fa-solid fa-copy"></i>Duplicate</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STATUS CHANGE CONFIRMATION MODAL -->
+    <div class="modal-overlay" id="statusConfirmationModal">
+        <div class="modal-content" style="max-width:440px;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="statusModalTitle">
+                    <i class="fa-solid fa-toggle-on" id="statusModalIcon"></i>
+                    <span id="statusModalHeading">Change Status</span>
+                </h3>
+                <button class="modal-close" id="statusModalClose">&times;</button>
+            </div>
+            <div class="confirmation-content">
+                <div class="confirmation-icon" id="statusConfirmIcon" style="width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:28px;">
+                    <i id="statusConfirmIconInner" class="fa-solid fa-circle-check"></i>
+                </div>
+                <h4 class="confirmation-title" id="statusConfirmTitle">Confirm Status Change</h4>
+                <p class="confirmation-message" id="statusConfirmMessage"></p>
+                <div class="template-details" id="statusTemplateDetails" style="margin:14px 0;"></div>
+                <div style="background:#fff8e1;border:1px solid #ffe082;border-radius:6px;padding:11px 14px;margin:10px 0 4px;text-align:left;">
+                    <div style="display:flex;align-items:center;gap:7px;font-weight:700;color:#b45309;font-size:13px;margin-bottom:4px;">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Note
+                    </div>
+                    <p style="font-size:12.5px;color:#78350f;margin:0;" id="statusModalNote">Changing status will affect this template's availability.</p>
+                </div>
+                <div class="confirmation-buttons" style="margin-top:18px;">
+                    <button class="modal-btn cancel" id="statusCancelBtn">Cancel</button>
+                    <button class="modal-btn" id="statusConfirmBtn" style="background:#ef4444;color:#fff;">
+                        <i class="fa-solid fa-circle-check" id="statusConfirmBtnIcon"></i>
+                        <span id="statusConfirmBtnText">Confirm</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function() {
+            // ----- UPDATED DATA ARRAYS -----
+            // 1. Expanded City Pairs (US-Bangla operates these)
+            const cityPairsData = [
+                "All", "DAC - CGP", "DAC - JSR", "DAC - CXB", "DAC - SPD", "DAC - RJH",
+                "DAC - ZYL", "DAC - BZL", "CGP - JSR", "DAC - BKK", "DAC - KTM",
+                "DAC - MCT", "DAC - AUH", "DAC - SHJ", "DAC - DXB", "DAC - DOH",
+                "DAC - KWI", "DAC - RUH", "DAC - JED", "DAC - SIN", "DAC - KUL",
+                "DAC - HKG", "DAC - CAN", "DAC - CCU", "DAC - DEL", "DAC - BOM"
+            ];
+            // 2. Expanded Aircraft Types
+            const aircraftTypesData = [
+                "All", "Airbus A330-300", "Boeing 737-800", "Boeing 737-900ER",
+                "ATR 72-600", "ATR 42-600", "Bombardier Q400", "Airbus A320-200",
+                "Airbus A321-200", "Boeing 787-8", "Boeing 787-9", "Embraer E190"
+            ];
+            // 3. Updated Code Share Types
+            const codeShareTypesData = [
+                "All",
+                "Code share marketing block seat",
+                "Code share marketing free flow",
+                "Code share operating block seat",
+                "Code share operating free flow",
+                "Wet Lease"
+            ];
+
+            const historyUsers = ["devadmin", "admin", "super admin", "Afrin MS", "John Doe"];
+
+            // Core data
+            let offerTemplatesData = [];
+            let activityLogData = [];
+            let currentPage = 1;
+            const rowsPerPage = 15;
+            let filteredData = [];
+            let currentEditId = null;
+            let currentDeleteId = null;
+            let currentDuplicateId = null;
+
+            // ----- Helper functions -----
+            function generateActivityLogData(count) {
+                let arr = [];
+                const actions = ['Creation', 'Modification', 'Deletion', 'Status Change'];
+                const users = ['devadmin', 'admin', 'super admin', 'Afrin MS', 'John Doe', 'shahin.ahmed', 'nasrin.sultana', 'rakib.hasan', 'farzana.khan', 'sohel.rahman'];
+                const now = new Date();
+                
+                for (let i = 0; i < count; i++) {
+                    let d = new Date(now);
+                    d.setDate(d.getDate() - Math.floor(Math.random() * 90));
+                    d.setHours(Math.floor(Math.random() * 24));
+                    d.setMinutes(Math.floor(Math.random() * 60));
+                    
+                    let act = actions[Math.floor(Math.random() * actions.length)];
+                    let user = users[Math.floor(Math.random() * users.length)];
+                    let t = offerTemplatesData.length ? offerTemplatesData[Math.floor(Math.random() * offerTemplatesData.length)] : { name: 'Sample Template', id: 101, category: 'B737' };
+                    
+                    let details = '';
+                    switch(act) {
+                        case 'Creation':
+                            details = `Created new template "${t.name}" with ID ${t.id}`;
+                            break;
+                        case 'Modification':
+                            details = `Modified template "${t.name}" - Updated ${Math.random() > 0.5 ? 'category' : 'status'}`;
+                            break;
+                        case 'Deletion':
+                            details = `Deleted template "${t.name}"`;
+                            break;
+                        case 'Status Change':
+                            details = `Changed status of "${t.name}" to ${t.status}`;
+                            break;
+                    }
+                    
+                    arr.push({
+                        id: i + 1,
+                        date: d,
+                        formattedDate: d.toLocaleDateString('en-GB', {
+                            day: '2-digit',
+                            month: '2-digit',
+                            year: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        }).replace(',', ''),
+                        user: user,
+                        action: act,
+                        template: t.name,
+                        templateId: t.id,
+                        templateCategory: t.category || '-',
+                        details: details
+                    });
+                }
+                return arr.sort((a, b) => b.date - a.date);
+            }
+
+            function initializeSampleData() {
+                if (offerTemplatesData.length === 0) {
+                    offerTemplatesData = [
+                        { id: 101, name: 'BS321 INT DAC-CGP-MCT', category: 'Boeing 737-800', status: 'active' },
+                        { id: 102, name: 'CGP-Domestic BOEING', category: 'Boeing 737-800', status: 'active' },
+                        { id: 103, name: 'BS217 / 218 S2 AJD', category: 'Boeing 737-800', status: 'deactivated' },
+                        { id: 104, name: 'BS307 DAC-SIN', category: 'Aircraft', status: 'active' },
+                        { id: 105, name: 'BS308 SIN-DAC', category: 'Boeing 737-800', status: 'deactivated' },
+                        { id: 106, name: 'BS201 INTL DAC CCU', category: 'Boeing 737-800', status: 'active' },
+                        { id: 107, name: 'CGP 2024', category: 'ATR72-600', status: 'active' },
+                        { id: 108, name: 'JSR 2024', category: 'ATR72-600', status: 'deactivated' },
+                        { id: 109, name: 'BS334 DOH-CGP/DAC', category: 'DOH-CGP/DAC', status: 'active' },
+                        { id: 110, name: 'MLE BS337', category: 'Boeing 737-800', status: 'active' },
+                        { id: 111, name: 'MLE-DAC BS338', category: 'Boeing 737-800', status: 'deactivated' },
+                        { id: 112, name: 'BS-333 Domestic CGP', category: 'Boeing 737-800', status: 'active' },
+                        { id: 113, name: 'S2AJE AJF BS321 INTL DAC-CGP-MCT', category: 'Boeing 737-800', status: 'active' },
+                        { id: 114, name: 'S2-AJE/AJF BS346', category: 'SHJ-DAC', status: 'deactivated' },
+                        { id: 115, name: 'S2-AJE/AJF BS201 Dhaka-Kolkata', category: 'DAC-CCU', status: 'active' },
+                        { id: 116, name: 'DAC-CAN ALL ECO', category: 'Boeing 737-800', status: 'active' },
+                        { id: 117, name: '307 E & F DAC-SIN 2023', category: 'B 738 ALL ECONOMY', status: 'deactivated' },
+                        { id: 118, name: 'DAC-DXB/SHJ/AUH A330', category: 'UAE', status: 'active' },
+                        { id: 119, name: 'MLE BS337 S2-AJE/AJF-ADDITIONAL', category: 'Boeing 737-800', status: 'deactivated' },
+                        { id: 120, name: 'AUH DAC/CGP-ALL ECO', category: 'Boeing 737-800', status: 'active' }
+                    ];
+                }
+                activityLogData = generateActivityLogData(30);
+            }
+
+            const DATA_VERSION = 'v3_inactive_status';
+            function loadDataFromStorage() {
+                let savedVersion = localStorage.getItem('offerTemplatesDataVersion');
+                let saved = localStorage.getItem('offerTemplatesData');
+                if (saved && savedVersion === DATA_VERSION) {
+                    offerTemplatesData = JSON.parse(saved);
+                } else {
+                    // Clear old data and reinitialize with new 20-offer dataset
+                    localStorage.removeItem('offerTemplatesData');
+                    localStorage.removeItem('activityLogData');
+                    initializeSampleData();
+                    localStorage.setItem('offerTemplatesDataVersion', DATA_VERSION);
+                }
+                
+                // Load or initialize activity log
+                let savedLog = localStorage.getItem('activityLogData');
+                if (savedLog) {
+                    // Cap to 30 most-recent entries (handles older 150-entry caches)
+                    activityLogData = JSON.parse(savedLog).slice(0, 30);
+                    // Convert date strings back to Date objects
+                    activityLogData.forEach(item => {
+                        item.date = new Date(item.date);
+                    });
+                } else {
+                    activityLogData = generateActivityLogData(30);
+                    saveActivityLogToStorage();
+                }
+            }
+
+            function saveDataToStorage() {
+                localStorage.setItem('offerTemplatesData', JSON.stringify(offerTemplatesData));
+                localStorage.setItem('offerTemplatesDataVersion', DATA_VERSION);
+                // Regenerate activity log with updated template names
+                activityLogData = generateActivityLogData(30);
+                saveActivityLogToStorage();
+            }
+
+            function saveActivityLogToStorage() {
+                localStorage.setItem('activityLogData', JSON.stringify(activityLogData));
+            }
+
+            function renumberIds() {
+                offerTemplatesData.sort((a, b) => a.id - b.id);
+                offerTemplatesData.forEach((t, idx) => t.id = 101 + idx);
+                saveDataToStorage();
+            }
+
+            function getNextId() {
+                return offerTemplatesData.length ? Math.max(...offerTemplatesData.map(t => t.id)) + 1 : 101;
+            }
+
+            // ----- NEW Dropdown system -----
+            const sfbDropdownState = {
+                cityPairs:   { selected: new Set(), data: cityPairsData },
+                aircraft:    { selected: new Set(), data: aircraftTypesData },
+                codeShare:   { selected: new Set(), data: codeShareTypesData }
+            };
+
+            function buildSfbDropdown(key, listId, searchId, triggerLabelId, triggerId) {
+                const state = sfbDropdownState[key];
+                const listEl = document.getElementById(listId);
+                const searchEl = searchId ? document.getElementById(searchId) : null;
+
+                function renderOptions(filter) {
+                    listEl.innerHTML = '';
+                    const q = (filter || '').toLowerCase();
+                    state.data.forEach(item => {
+                        if (item === 'All') return;
+                        if (q && !item.toLowerCase().includes(q)) return;
+                        const opt = document.createElement('div');
+                        opt.className = 'sfb-dd-option' + (state.selected.has(item) ? ' selected' : '');
+                        opt.dataset.value = item;
+                        opt.innerHTML = `<span>${item}</span><div class="sfb-dd-check"><i class="fa-solid fa-check"></i></div>`;
+                        opt.onclick = (e) => {
+                            e.stopPropagation();
+                            state.selected.has(item) ? state.selected.delete(item) : state.selected.add(item);
+                            opt.classList.toggle('selected', state.selected.has(item));
+                            updateSfbTrigger(key, triggerLabelId);
+                            // For code share: close on select
+                            if (key === 'codeShare') closeSfbDropdown(key);
+                        };
+                        listEl.appendChild(opt);
+                    });
+                }
+
+                renderOptions('');
+                if (searchEl) {
+                    searchEl.addEventListener('input', (e) => { e.stopPropagation(); renderOptions(e.target.value); });
+                    searchEl.addEventListener('click', (e) => e.stopPropagation());
+                }
+
+                // Select All / Clear buttons
+                const selAllId  = key === 'cityPairs' ? 'sfbCityPairsSelAll'  : key === 'aircraft' ? 'sfbAircraftSelAll'  : null;
+                const deselAllId = key === 'cityPairs' ? 'sfbCityPairsDeselAll' : key === 'aircraft' ? 'sfbAircraftDeselAll' : null;
+                if (selAllId) {
+                    document.getElementById(selAllId).onclick = (e) => {
+                        e.stopPropagation();
+                        state.data.forEach(item => { if (item !== 'All') state.selected.add(item); });
+                        renderOptions(searchEl ? searchEl.value : '');
+                        updateSfbTrigger(key, triggerLabelId);
+                    };
+                    document.getElementById(deselAllId).onclick = (e) => {
+                        e.stopPropagation();
+                        state.selected.clear();
+                        renderOptions(searchEl ? searchEl.value : '');
+                        updateSfbTrigger(key, triggerLabelId);
+                    };
+                }
+
+                // Toggle trigger
+                const trigger = document.getElementById(triggerId);
+                trigger.onclick = (e) => {
+                    e.stopPropagation();
+                    const isOpen = trigger.classList.contains('active');
+                    closeAllSfbDropdowns();
+                    if (!isOpen) openSfbDropdown(key, trigger);
+                };
+            }
+
+            const sfbDropdownKeys = {
+                cityPairs: { triggerId: 'sfbCityPairsTrigger', menuId: 'sfbCityPairsMenu' },
+                aircraft:  { triggerId: 'sfbAircraftTrigger',  menuId: 'sfbAircraftMenu' },
+                codeShare: { triggerId: 'sfbCodeShareTrigger',  menuId: 'sfbCodeShareMenu' }
+            };
+
+            function openSfbDropdown(key, trigger) {
+                const { menuId } = sfbDropdownKeys[key];
+                trigger.classList.add('active');
+                document.getElementById(menuId).classList.add('open');
+            }
+
+            function closeSfbDropdown(key) {
+                const { triggerId, menuId } = sfbDropdownKeys[key];
+                document.getElementById(triggerId).classList.remove('active');
+                document.getElementById(menuId).classList.remove('open');
+            }
+
+            function closeAllSfbDropdowns() {
+                Object.keys(sfbDropdownKeys).forEach(k => closeSfbDropdown(k));
+            }
+
+            function updateSfbTrigger(key, labelId) {
+                const state = sfbDropdownState[key];
+                const label = document.getElementById(labelId);
+                const sz = state.selected.size;
+                if (sz === 0) {
+                    label.className = 'dd-label';
+                    label.textContent = key === 'cityPairs' ? 'Select city pairs' : key === 'aircraft' ? 'Select aircraft types' : 'Select type';
+                } else if (sz === 1) {
+                    label.className = 'dd-label has-value';
+                    label.textContent = Array.from(state.selected)[0];
+                } else {
+                    label.className = 'dd-label has-value';
+                    label.innerHTML = `${sz} selected <span class="sfb-dd-badge">${sz}</span>`;
+                }
+            }
+
+            function initDropdowns() {
+                buildSfbDropdown('cityPairs', 'sfbCityPairsList', 'sfbCityPairsSearch', 'sfbCityPairsLabel', 'sfbCityPairsTrigger');
+                buildSfbDropdown('aircraft',  'sfbAircraftList',  'sfbAircraftSearch',  'sfbAircraftLabel',  'sfbAircraftTrigger');
+                buildSfbDropdown('codeShare', 'sfbCodeShareList', null,                 'sfbCodeShareLabel', 'sfbCodeShareTrigger');
+
+                // Close dropdowns when clicking outside
+                document.addEventListener('click', closeAllSfbDropdowns);
+            }
+
+            // legacy stub so old references don't crash
+            function updateDropdownDisplay() {}
+
+            // ----- Filtering: Search by ID, Name, Category and Status filter -----
+            function applyFilters() {
+                filteredData = [...offerTemplatesData];
+                const statusVal = document.getElementById('statusFilter').value;
+                if (statusVal) filteredData = filteredData.filter(o => o.status === statusVal);
+                const searchVal = document.getElementById('searchFilter').value.trim().toLowerCase();
+                if (searchVal) filteredData = filteredData.filter(o => o.id.toString().includes(searchVal) || o.name.toLowerCase().includes(searchVal) || (o.category && o.category.toLowerCase().includes(searchVal)));
+                const flightList = document.getElementById('flightListFilter').value.toLowerCase().trim();
+                if (flightList) filteredData = filteredData.filter(o => o.name.toLowerCase().includes(flightList));
+                // New dropdown filters (filter by category match for aircraft; name match for city pairs/codeshare)
+                const selAircraft = sfbDropdownState.aircraft.selected;
+                if (selAircraft.size > 0) filteredData = filteredData.filter(o => {
+                    const cat = (o.category || '').toLowerCase();
+                    return Array.from(selAircraft).some(a => cat.includes(a.toLowerCase()) || a.toLowerCase().includes(cat));
+                });
+                const selCityPairs = sfbDropdownState.cityPairs.selected;
+                if (selCityPairs.size > 0) filteredData = filteredData.filter(o => {
+                    const name = o.name.toLowerCase();
+                    return Array.from(selCityPairs).some(cp => {
+                        const parts = cp.replace(/\s/g,'').split('-');
+                        return parts.some(p => name.includes(p.toLowerCase()));
+                    });
+                });
+                const selCS = sfbDropdownState.codeShare.selected;
+                if (selCS.size > 0) filteredData = filteredData.filter(o => {
+                    const name = (o.name + ' ' + (o.category || '')).toLowerCase();
+                    return Array.from(selCS).some(cs => name.includes(cs.toLowerCase().split(' ')[0]));
+                });
+            }
+
+            // ----- Table rendering -----
+            function renderTable() {
+                applyFilters();
+                let start = (currentPage - 1) * rowsPerPage;
+                let end = start + rowsPerPage;
+                let pageData = filteredData.slice(start, end);
+                let tbody = document.getElementById('tableBody');
+                tbody.innerHTML = '';
+
+                pageData.forEach(o => {
+                    let tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${o.id}</td>
+                        <td>${o.name}</td>
+                        <td>${o.category || ''}</td>
+                        <td><button class="status-toggle ${o.status === 'active' ? 'status-active' : 'status-inactive'}" data-id="${o.id}" data-status="${o.status}">${o.status === 'active' ? 'Active' : 'Deactivated'}</button></td>
+                        <td class="icon-cell"><a href="Settings.html?id=${o.id}&name=${encodeURIComponent(o.name)}&category=${encodeURIComponent(o.category || '')}&status=${o.status}" target="_blank" class="icon-btn settings-btn" data-id="${o.id}"><i class="fa-solid fa-gear"></i></a></td>
+                        <td class="icon-cell"><a href="Restrictions.html?id=${o.id}&name=${encodeURIComponent(o.name)}" target="_blank" class="icon-btn restrictions-btn" data-id="${o.id}"><i class="fa-solid fa-ban"></i></a></td>
+                        <td class="action-cell"><button class="action-btn-small edit-btn" data-id="${o.id}"><i class="fa-solid fa-pencil"></i></button><button class="action-btn-small delete-btn" data-id="${o.id}"><i class="fa-solid fa-trash"></i></button><button class="action-btn-small duplicate-btn" data-id="${o.id}"><i class="fa-solid fa-copy"></i></button></td>
+                        <td class="icon-cell"><button class="icon-btn history-btn" data-id="${o.id}"><i class="fa-solid fa-eye"></i></button></td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                document.getElementById('entriesCount').innerText = filteredData.length;
+                updatePagination();
+                attachRowEvents();
+            }
+
+            function updatePagination() {
+                let total = filteredData.length;
+                let pages = Math.ceil(total / rowsPerPage);
+                let start = total > 0 ? (currentPage - 1) * rowsPerPage + 1 : 0;
+                let end = Math.min(currentPage * rowsPerPage, total);
+                document.getElementById('pageInfo').innerText = `Showing ${start} to ${end} of ${total} entries`;
+                document.getElementById('firstPage').disabled = currentPage === 1;
+                document.getElementById('prevPage').disabled = currentPage === 1;
+                document.getElementById('nextPage').disabled = currentPage === pages || pages === 0;
+                document.getElementById('lastPage').disabled = currentPage === pages || pages === 0;
+                document.getElementById('pageInput').value = currentPage;
+                document.getElementById('pageInput').max = pages;
+                let pnums = document.getElementById('pageNumbers');
+                pnums.innerHTML = '';
+                if (pages > 1) {
+                    let addPage = (p) => {
+                        let sp = document.createElement('span');
+                        sp.className = 'page-number' + (p === currentPage ? ' active' : '');
+                        sp.textContent = p;
+                        sp.onclick = () => { currentPage = p; renderTable(); };
+                        pnums.appendChild(sp);
+                    };
+                    addPage(1);
+                    if (pages > 2) {
+                        let s = Math.max(2, currentPage - 1);
+                        let e = Math.min(pages - 1, currentPage + 1);
+                        if (s > 2) pnums.innerHTML += '<span class="page-number">...</span>';
+                        for (let i = s; i <= e; i++) addPage(i);
+                        if (e < pages - 1) pnums.innerHTML += '<span class="page-number">...</span>';
+                    }
+                    if (pages > 1) addPage(pages);
+                }
+            }
+
+            function attachRowEvents() {
+                document.querySelectorAll('.status-toggle').forEach(btn => {
+                    btn.onclick = (e) => {
+                        let id = +btn.dataset.id;
+                        let currentStatus = btn.dataset.status;
+                        showStatusConfirmModal(id, currentStatus);
+                    };
+                });
+                document.querySelectorAll('.edit-btn').forEach(btn => {
+                    btn.onclick = () => {
+                        let id = +btn.dataset.id;
+                        let t = offerTemplatesData.find(o => o.id === id);
+                        if (t) showEditModal(t);
+                    };
+                });
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.onclick = () => { currentDeleteId = +btn.dataset.id; showDeleteModal(); };
+                });
+                document.querySelectorAll('.duplicate-btn').forEach(btn => {
+                    btn.onclick = () => { currentDuplicateId = +btn.dataset.id; showDuplicateModal(); };
+                });
+                document.querySelectorAll('.history-btn').forEach(btn => {
+                    btn.onclick = () => { let id = +btn.dataset.id; showHistoryModal(id); };
+                });
+            }
+
+            // ----- Modal functions -----
+            function showEditModal(t) {
+                document.getElementById('modalTitle').innerText = 'Edit Offer Template';
+                document.getElementById('modalSubmit').innerText = 'Update';
+                document.getElementById('templateId').value = t.id;
+                document.getElementById('templateName').value = t.name;
+                document.getElementById('templateCategory').value = t.category || '';
+                document.getElementById('templateStatus').value = t.status;
+                currentEditId = t.id;
+                document.getElementById('offerModal').style.display = 'flex';
+            }
+
+            function showModal() {
+                currentEditId = null;
+                document.getElementById('modalTitle').innerText = 'Add New Offer Template';
+                document.getElementById('modalSubmit').innerText = 'Create';
+                document.getElementById('templateId').value = getNextId();
+                document.getElementById('templateName').value = '';
+                document.getElementById('templateCategory').value = '';
+                document.getElementById('templateStatus').value = 'active';
+                document.getElementById('offerModal').style.display = 'flex';
+            }
+
+            function hideModal() {
+                document.getElementById('offerModal').style.display = 'none';
+                document.getElementById('offerForm').reset();
+                currentEditId = null;
+            }
+
+            function showHistoryModal(id) {
+                let t = offerTemplatesData.find(o => o.id === id);
+                if (!t) return;
+                
+                document.getElementById('historyModalTitle').innerText = `History - ${t.name}`;
+                let hc = document.getElementById('historyContent');
+                hc.innerHTML = '';
+                
+                // Single history entry with random user from historyUsers array
+                let randomUser = historyUsers[Math.floor(Math.random() * historyUsers.length)];
+                let historyDate = new Date();
+                historyDate.setDate(historyDate.getDate() - Math.floor(Math.random() * 30));
+                
+                let formattedDate = historyDate.toLocaleDateString('en-GB', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                }).replace(',', '');
+                
+                hc.innerHTML = `
+                    <div class="history-item">
+                        <div class="history-header">
+                            <div class="history-user"><span class="hist-avatar">${randomUser.charAt(0).toUpperCase()}</span> ${randomUser}</div>
+                            <div class="history-date"><i class="fa-solid fa-clock"></i> ${formattedDate}</div>
+                        </div>
+                        <div class="history-action">
+                            <div class="history-action-text">
+                                <span class="action-badge action-created">Created</span>
+                            </div>
+                            <div class="history-details">
+                                <div class="history-detail-item">
+                                    <span class="history-detail-label">Template ID:</span>
+                                    <span class="history-detail-value">${t.id}</span>
+                                </div>
+                                <div class="history-detail-item">
+                                    <span class="history-detail-label">Name:</span>
+                                    <span class="history-detail-value">${t.name}</span>
+                                </div>
+                                <div class="history-detail-item">
+                                    <span class="history-detail-label">Category:</span>
+                                    <span class="history-detail-value">${t.category || '-'}</span>
+                                </div>
+                                <div class="history-detail-item">
+                                    <span class="history-detail-label">Status:</span>
+                                    <span class="history-detail-value">${t.status}</span>
+                                </div>
+                            </div>
+                            <a href="Restrictions_log.html?id=${t.id}&name=${encodeURIComponent(t.name)}" target="_blank" class="history-restrictions-btn" data-template-id="${t.id}" data-template-name="${t.name}">
+                                <i class="fa-solid fa-list"></i> Show Restrictions Log
+                            </a>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('historyModal').style.display = 'flex';
+            }
+
+            function hideHistoryModal() { document.getElementById('historyModal').style.display = 'none'; }
+
+            // ----- Status Confirmation Modal -----
+            let currentStatusId = null;
+            let currentStatusTarget = null;
+
+            function showStatusConfirmModal(id, currentStatus) {
+                let t = offerTemplatesData.find(o => o.id === id);
+                if (!t) return;
+                currentStatusId = id;
+                currentStatusTarget = currentStatus === 'active' ? 'deactivated' : 'active';
+
+                let toInactive = currentStatusTarget === 'deactivated';
+                let icon = document.getElementById('statusConfirmIcon');
+                let iconInner = document.getElementById('statusConfirmIconInner');
+                let title = document.getElementById('statusConfirmTitle');
+                let msg = document.getElementById('statusConfirmMessage');
+                let note = document.getElementById('statusModalNote');
+                let btn = document.getElementById('statusConfirmBtn');
+                let btnIcon = document.getElementById('statusConfirmBtnIcon');
+                let btnText = document.getElementById('statusConfirmBtnText');
+                let heading = document.getElementById('statusModalHeading');
+                let modalIcon = document.getElementById('statusModalIcon');
+
+                if (toInactive) {
+                    icon.style.background = '#fef2f2';
+                    icon.style.color = '#ef4444';
+                    iconInner.className = 'fa-solid fa-circle-xmark';
+                    title.textContent = 'Deactivate Offer Template?';
+                    msg.textContent = `You are about to set "${t.name}" to Inactive.`;
+                    note.textContent = 'Deactivating this template will make it unavailable for new offers until reactivated.';
+                    btn.style.background = '#ef4444';
+                    btnIcon.className = 'fa-solid fa-circle-xmark';
+                    btnText.textContent = 'Deactivate';
+                    heading.textContent = 'Deactivate Template';
+                    modalIcon.className = 'fa-solid fa-toggle-off';
+                } else {
+                    icon.style.background = '#f0fdf4';
+                    icon.style.color = '#22c55e';
+                    iconInner.className = 'fa-solid fa-circle-check';
+                    title.textContent = 'Activate Offer Template?';
+                    msg.textContent = `You are about to set "${t.name}" to Active.`;
+                    note.textContent = 'Activating this template will make it available for use immediately.';
+                    btn.style.background = '#22c55e';
+                    btnIcon.className = 'fa-solid fa-circle-check';
+                    btnText.textContent = 'Activate';
+                    heading.textContent = 'Activate Template';
+                    modalIcon.className = 'fa-solid fa-toggle-on';
+                }
+
+                document.getElementById('statusTemplateDetails').innerHTML = `
+                    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:11px 14px;text-align:left;">
+                        <div style="display:flex;gap:8px;margin-bottom:6px;font-size:12.5px;"><span style="color:#64748b;min-width:80px;">ID:</span><strong>${t.id}</strong></div>
+                        <div style="display:flex;gap:8px;margin-bottom:6px;font-size:12.5px;"><span style="color:#64748b;min-width:80px;">Name:</span><strong>${t.name}</strong></div>
+                        <div style="display:flex;gap:8px;font-size:12.5px;"><span style="color:#64748b;min-width:80px;">Category:</span><strong>${t.category || '-'}</strong></div>
+                    </div>`;
+
+                document.getElementById('statusConfirmationModal').style.display = 'flex';
+            }
+
+            function hideStatusModal() {
+                document.getElementById('statusConfirmationModal').style.display = 'none';
+                currentStatusId = null;
+                currentStatusTarget = null;
+            }
+
+            function confirmStatusChange() {
+                if (!currentStatusId || !currentStatusTarget) return;
+                let idx = offerTemplatesData.findIndex(t => t.id === currentStatusId);
+                if (idx >= 0) {
+                    offerTemplatesData[idx].status = currentStatusTarget;
+                    saveDataToStorage();
+                    renderTable();
+                }
+                hideStatusModal();
+            }
+
+            function showDeleteModal() {
+                let t = offerTemplatesData.find(o => o.id === currentDeleteId);
+                if (!t) return;
+                document.getElementById('deleteConfirmationMessage').innerText = `Delete "${t.name}"?`;
+                document.getElementById('deleteTemplateDetails').innerHTML = `<div class="detail-row"><span class="detail-label">ID:</span><span class="detail-value">${t.id}</span></div><div class="detail-row"><span class="detail-label">Name:</span><span class="detail-value">${t.name}</span></div><div class="detail-row"><span class="detail-label">Status:</span><span class="detail-value">${t.status}</span></div>`;
+                document.getElementById('deleteConfirmationModal').style.display = 'flex';
+            }
+
+            function hideDeleteModal() {
+                document.getElementById('deleteConfirmationModal').style.display = 'none';
+                currentDeleteId = null;
+            }
+
+            function deleteTemplate(id) {
+                let idx = offerTemplatesData.findIndex(o => o.id === id);
+                if (idx >= 0) { 
+                    offerTemplatesData.splice(idx, 1); 
+                    renumberIds(); 
+                    renderTable(); 
+                }
+                hideDeleteModal();
+            }
+
+            function showDuplicateModal() {
+                let t = offerTemplatesData.find(o => o.id === currentDuplicateId);
+                if (!t) return;
+                document.getElementById('duplicateConfirmationMessage').innerText = `Duplicate "${t.name}"?`;
+                document.getElementById('duplicateTemplateDetails').innerHTML = `<div class="detail-row"><span class="detail-label">Original ID:</span><span class="detail-value">${t.id}</span></div><div class="detail-row"><span class="detail-label">New ID:</span><span class="detail-value">${getNextId()}</span></div><div class="detail-row"><span class="detail-label">Original Name:</span><span class="detail-value">${t.name}</span></div><div class="detail-row"><span class="detail-label">New Name:</span><span class="detail-value">${t.name}-Copy</span></div>`;
+                document.getElementById('duplicateConfirmationModal').style.display = 'flex';
+            }
+
+            function hideDuplicateModal() {
+                document.getElementById('duplicateConfirmationModal').style.display = 'none';
+                currentDuplicateId = null;
+            }
+
+            function duplicateTemplate(id) {
+                let orig = offerTemplatesData.find(o => o.id === id);
+                if (orig) {
+                    let copy = { ...orig, id: getNextId(), name: orig.name + '-Copy' };
+                    offerTemplatesData.unshift(copy);
+                    renumberIds();
+                    currentPage = 1;
+                    renderTable();
+                }
+                hideDuplicateModal();
+            }
+
+            // ----- Activity Log Functions (al-* timeline design) -----
+            const OT_CATS = {
+                'Creation':      { key:'added',   label:'CREATION',     icon:'fa-plus-circle' },
+                'Modification':  { key:'edited',  label:'MODIFICATION', icon:'fa-pen' },
+                'Status Change': { key:'export',  label:'STATUS',       icon:'fa-right-left' },
+                'Deletion':      { key:'deleted', label:'DELETION',     icon:'fa-trash' }
+            };
+            let alActiveFilter = 'all';
+            function alCatOf(action){ return (OT_CATS[action] || OT_CATS['Modification']).key; }
+
+            function initActivityLog() {
+                alActiveFilter = 'all';
+                document.querySelectorAll('#alFilterTabs .al-filter-tab').forEach(b => {
+                    b.className = 'al-filter-tab';
+                    if (b.dataset.filter === 'all') b.classList.add('f-all');
+                    b.onclick = () => {
+                        alActiveFilter = b.dataset.filter;
+                        document.querySelectorAll('#alFilterTabs .al-filter-tab').forEach(x => x.className = 'al-filter-tab');
+                        const cls = alActiveFilter === 'all' ? 'f-all'
+                                  : alActiveFilter === 'added'   ? 'f-added'
+                                  : alActiveFilter === 'edited'  ? 'f-edited'
+                                  : alActiveFilter === 'deleted' ? 'f-deleted' : 'f-export';
+                        b.classList.add(cls);
+                        filterActivityLog();
+                    };
+                });
+                const si = document.getElementById('activitySearch');
+                if (si) { si.value = ''; si.oninput = filterActivityLog; }
+                filterActivityLog();
+            }
+
+            function getFilteredActivityLog() {
+                const searchText = (document.getElementById('activitySearch')?.value || '').toLowerCase();
+                return activityLogData.filter(item => {
+                    if (alActiveFilter !== 'all' && alCatOf(item.action) !== alActiveFilter) return false;
+                    if (searchText) {
+                        const s = `${item.template} ${item.details} ${item.user} ${item.action}`.toLowerCase();
+                        if (!s.includes(searchText)) return false;
+                    }
+                    return true;
+                });
+            }
+
+            function updateAlStats() {
+                const counts = { added:0, edited:0, export:0, deleted:0 };
+                activityLogData.forEach(i => { const k = alCatOf(i.action); if (counts[k] !== undefined) counts[k]++; });
+                document.getElementById('alStatAdded').textContent   = counts.added;
+                document.getElementById('alStatEdited').textContent  = counts.edited;
+                document.getElementById('alStatStatus').textContent  = counts.export;
+                document.getElementById('alStatDeleted').textContent = counts.deleted;
+            }
+
+            function filterActivityLog() {
+                updateAlStats();
+                const filtered = getFilteredActivityLog();
+                const timeline = document.getElementById('alTimeline');
+                const countText = document.getElementById('alCountText');
+                if (countText) countText.textContent = `${filtered.length} entr${filtered.length === 1 ? 'y' : 'ies'}`;
+                if (!timeline) return;
+
+                if (filtered.length === 0) {
+                    timeline.innerHTML = `<div class="al-empty"><i class="fas fa-inbox"></i><p>No log entries found</p></div>`;
+                    return;
+                }
+
+                const shown = filtered.slice(0, 30);
+                timeline.innerHTML = shown.map((item, i) => {
+                    const meta = OT_CATS[item.action] || OT_CATS['Modification'];
+                    const d = new Date(item.date);
+                    const dateStr = d.toLocaleDateString('en-GB', { day:'2-digit', month:'2-digit', year:'numeric' });
+                    const timeStr = d.toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
+                    return `
+                        <div class="al-entry" style="animation-delay:${i * 0.03}s">
+                            <div class="al-entry-icon ${meta.key}"><i class="fas ${meta.icon}"></i></div>
+                            <div class="al-entry-body">
+                                <div class="al-entry-top">
+                                    <span class="al-badge ${meta.key}">${meta.label}</span>
+                                    <span style="font-size:13px;font-weight:600;color:#1e293b;">${item.template}</span>
+                                </div>
+                                <div class="al-entry-detail">${item.details}</div>
+                                <div class="al-entry-meta">
+                                    <span class="al-meta-item"><i class="fas fa-user"></i>${item.user}</span>
+                                    <span class="al-meta-item"><i class="fas fa-clock"></i>${dateStr} ${timeStr}</span>
+                                    <span class="al-meta-item"><i class="fas fa-hashtag"></i>ID ${item.templateId} · ${item.templateCategory}</span>
+                                </div>
+                            </div>
+                        </div>`;
+                }).join('');
+
+                if (filtered.length > 30) {
+                    timeline.innerHTML += `<div style="text-align:center;color:#94a3b8;font-size:12px;padding:8px 0 2px;">Showing first 30 of ${filtered.length} entries — refine your search to see more.</div>`;
+                }
+            }
+
+            function exportActivityLog() {
+                // Export the currently filtered (tab + search) entries
+                const filtered = getFilteredActivityLog();
+
+                // Generate CSV
+                let csv = 'Date,Time,User,Action,Template ID,Template Name,Category,Details\n';
+                
+                filtered.forEach(item => {
+                    const date = new Date(item.date);
+                    const formattedDate = date.toLocaleDateString('en-GB');
+                    const formattedTime = date.toLocaleTimeString('en-GB');
+                    
+                    csv += `"${formattedDate}","${formattedTime}","${item.user}","${item.action}",${item.templateId},"${item.template}","${item.templateCategory}","${item.details}"\n`;
+                });
+                
+                // Download CSV
+                const blob = new Blob([csv], { type: 'text/csv' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `activity_log_${new Date().toISOString().split('T')[0]}.csv`;
+                link.click();
+                URL.revokeObjectURL(url);
+            }
+
+            // ----- Event Listeners -----
+            document.addEventListener('DOMContentLoaded', function() {
+                loadDataFromStorage();
+                initDropdowns();
+                renderTable();
+
+                document.getElementById('sidebarToggle').onclick = (e) => {
+                    e.preventDefault();
+                    const collapsed = document.getElementById('sidebar').classList.toggle('collapsed');
+                    let icon = document.querySelector('#sidebarToggle i');
+                    if (collapsed) {
+                        icon.classList.remove('fa-chevron-left');
+                        icon.classList.add('fa-chevron-right');
+                    } else {
+                        icon.classList.remove('fa-chevron-right');
+                        icon.classList.add('fa-chevron-left');
+                    }
+                    localStorage.setItem('sidebarCollapsed', collapsed);
+                };
+                if (localStorage.getItem('sidebarCollapsed') === 'true') {
+                    document.getElementById('sidebar').classList.add('collapsed');
+                    document.querySelector('#sidebarToggle i').classList.replace('fa-chevron-left', 'fa-chevron-right');
+                }
+
+                // Active sidebar link is set via the hardcoded `active` class in the markup.
+
+                // Submenu toggle for Ancillary & SSR Groups
+                const ancillaryTrigger = document.getElementById('ancillaryTrigger');
+                const expandIconBtn = document.getElementById('expandIconBtn');
+                const ancillarySubmenuItems = document.getElementById('ancillarySubmenuItems');
+                if (ancillaryTrigger && expandIconBtn && ancillarySubmenuItems) {
+                    expandIconBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const isExpanded = ancillaryTrigger.getAttribute('aria-expanded') === 'true';
+                        ancillaryTrigger.setAttribute('aria-expanded', !isExpanded);
+                        ancillarySubmenuItems.classList.toggle('expanded', !isExpanded);
+                    });
+                }
+
+                document.getElementById('toggleFiltersBtn').onclick = () => {
+                    document.getElementById('searchFilterBar').classList.toggle('visible');
+                };
+
+                document.getElementById('applyFiltersBtn').onclick = () => { currentPage = 1; renderTable(); };
+                document.getElementById('clearFiltersBtn').onclick = () => {
+                    document.querySelectorAll('#searchFilter, #statusFilter, #flightListFilter, #airlineCode, #flightNumbers, #loadFactorFrom, #loadFactorTo').forEach(e => e.value = '');
+                    // Reset new dropdown state
+                    Object.keys(sfbDropdownState).forEach(k => {
+                        sfbDropdownState[k].selected.clear();
+                        // Re-render options (deselect all visually)
+                        const listMap = { cityPairs: 'sfbCityPairsList', aircraft: 'sfbAircraftList', codeShare: 'sfbCodeShareList' };
+                        const labelMap = { cityPairs: 'sfbCityPairsLabel', aircraft: 'sfbAircraftLabel', codeShare: 'sfbCodeShareLabel' };
+                        document.querySelectorAll('#' + listMap[k] + ' .sfb-dd-option').forEach(opt => opt.classList.remove('selected'));
+                        updateSfbTrigger(k, labelMap[k]);
+                    });
+                    closeAllSfbDropdowns();
+                    currentPage = 1;
+                    renderTable();
+                };
+
+                document.getElementById('statusFilter').addEventListener('change', () => { currentPage = 1; renderTable(); });
+                document.getElementById('searchFilter').addEventListener('input', () => { currentPage = 1; renderTable(); });
+
+                document.getElementById('addOfferTemplateBtn').onclick = showModal;
+
+                document.getElementById('activityLogBtn').onclick = () => {
+                    initActivityLog();
+                    document.getElementById('activityLogModal').style.display = 'flex';
+                };
+                
+                document.getElementById('activityLogModalClose').onclick = () => document.getElementById('activityLogModal').style.display = 'none';
+
+                document.getElementById('activityLogExportBtn').onclick = exportActivityLog;
+
+                document.getElementById('offerForm').onsubmit = (e) => {
+                    e.preventDefault();
+                    let id = +document.getElementById('templateId').value;
+                    let name = document.getElementById('templateName').value.trim();
+                    let cat = document.getElementById('templateCategory').value.trim();
+                    let st = document.getElementById('templateStatus').value;
+
+                    if (currentEditId) {
+                        let idx = offerTemplatesData.findIndex(t => t.id === currentEditId);
+                        if (idx >= 0) offerTemplatesData[idx] = { id, name, category: cat, status: st };
+                    } else {
+                        if (offerTemplatesData.some(t => t.id === id)) { alert('ID already exists'); return; }
+                        offerTemplatesData.unshift({ id, name, category: cat, status: st });
+                    }
+                    renumberIds();
+                    hideModal();
+                    currentPage = 1;
+                    renderTable();
+                };
+
+                document.getElementById('modalClose').onclick = hideModal;
+                document.getElementById('modalCancel').onclick = hideModal;
+                document.getElementById('historyModalClose').onclick = hideHistoryModal;
+                document.getElementById('historyModalCloseBtn').onclick = hideHistoryModal;
+                document.getElementById('deleteModalClose').onclick = hideDeleteModal;
+                document.getElementById('deleteCancelBtn').onclick = hideDeleteModal;
+                document.getElementById('deleteConfirmBtn').onclick = () => { if (currentDeleteId) deleteTemplate(currentDeleteId); };
+                document.getElementById('duplicateModalClose').onclick = hideDuplicateModal;
+                document.getElementById('duplicateCancelBtn').onclick = hideDuplicateModal;
+                document.getElementById('duplicateConfirmBtn').onclick = () => { if (currentDuplicateId) duplicateTemplate(currentDuplicateId); };
+                document.getElementById('statusModalClose').onclick = hideStatusModal;
+                document.getElementById('statusCancelBtn').onclick = hideStatusModal;
+                document.getElementById('statusConfirmBtn').onclick = confirmStatusChange;
+
+                document.getElementById('exportBtn').onclick = () => {
+                    let csv = 'ID,Name,Category,Status\n';
+                    filteredData.forEach(o => csv += `${o.id},"${o.name}","${o.category || ''}","${o.status}"\n`);
+                    let blob = new Blob([csv]);
+                    let url = URL.createObjectURL(blob);
+                    let lnk = document.createElement('a');
+                    lnk.href = url;
+                    lnk.download = 'templates.csv';
+                    lnk.click();
+                };
+
+                document.getElementById('firstPage').onclick = () => { if (currentPage > 1) { currentPage = 1; renderTable(); } };
+                document.getElementById('prevPage').onclick = () => { if (currentPage > 1) { currentPage--; renderTable(); } };
+                document.getElementById('nextPage').onclick = () => { let pages = Math.ceil(filteredData.length / rowsPerPage); if (currentPage < pages) { currentPage++; renderTable(); } };
+                document.getElementById('lastPage').onclick = () => { let pages = Math.ceil(filteredData.length / rowsPerPage); if (currentPage < pages) { currentPage = pages; renderTable(); } };
+                document.getElementById('pageInput').onchange = function() {
+                    let p = +this.value;
+                    let pages = Math.ceil(filteredData.length / rowsPerPage);
+                    if (!isNaN(p) && p >= 1 && p <= pages) { currentPage = p; renderTable(); }
+                };
+
+                document.querySelectorAll('.modal-overlay').forEach(m => {
+                    m.addEventListener('click', function(e) {
+                        if (e.target === this) {
+                            if (this.id === 'offerModal') hideModal();
+                            else if (this.id === 'historyModal') hideHistoryModal();
+                            else if (this.id === 'deleteConfirmationModal') hideDeleteModal();
+                            else if (this.id === 'duplicateConfirmationModal') hideDuplicateModal();
+                            else if (this.id === 'statusConfirmationModal') hideStatusModal();
+                            else if (this.id === 'activityLogModal') this.style.display = 'none';
+                        }
+                    });
+                });
+
+                document.getElementById('adminButton').onclick = () => {
+                    window.location.href = '../../PSS Admin Module/Homepage/Homepage.html';
+                };
+            });
+        })();
+    </script>
+
+    <!-- COLOR CUSTOMIZER TOGGLE -->
+    <button class="color-customizer-toggle" id="customizerToggleBtn" title="Customize Theme">
+        <i class="fa-solid fa-palette"></i>
+        THEME
+    </button>
+
+    <!-- COLOR CUSTOMIZER PANEL -->
+    <div class="color-customizer-panel" id="customizerPanel">
+        <div class="customizer-header">
+            <h6><i class="fa-solid fa-palette"></i> Color Customizer</h6>
+            <button class="customizer-close" id="customizerClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="customizer-body">
+            <!-- Presets -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Theme Presets</div>
+                <div class="preset-swatches" id="presetSwatches">
+                    <div class="preset-swatch active" data-preset="navy" style="background:#00275e" title="Navy Blue (Default)"></div>
+                    <div class="preset-swatch" data-preset="teal" style="background:#0d6e6e" title="Teal"></div>
+                    <div class="preset-swatch" data-preset="slate" style="background:#1e293b" title="Dark Slate"></div>
+                    <div class="preset-swatch" data-preset="emerald" style="background:#065f46" title="Emerald"></div>
+                    <div class="preset-swatch" data-preset="crimson" style="background:#7f1d1d" title="Crimson"></div>
+                    <div class="preset-swatch" data-preset="purple" style="background:#4c1d95" title="Purple"></div>
+                    <div class="preset-swatch" data-preset="indigo" style="background:#312e81" title="Indigo"></div>
+                    <div class="preset-swatch" data-preset="orange" style="background:#7c2d12" title="Burnt Orange"></div>
+                    <div class="preset-swatch" data-preset="rose" style="background:#9f1239" title="Rose"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Sidebar</div>
+                <div class="color-row">
+                    <label>Sidebar Background</label>
+                    <input type="color" id="cc-sidebar-bg" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Header Highlight</label>
+                    <input type="color" id="cc-header-highlight" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Hover Border</label>
+                    <input type="color" id="cc-hover-border" value="#d32f2f">
+                </div>
+            </div>
+
+            <!-- Primary Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Primary Brand</div>
+                <div class="color-row">
+                    <label>Primary Color</label>
+                    <input type="color" id="cc-primary" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Primary Light</label>
+                    <input type="color" id="cc-primary-light" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Table Header</label>
+                    <input type="color" id="cc-table-header" value="#00275e">
+                </div>
+            </div>
+
+            <!-- Status Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Status Colors</div>
+                <div class="color-row">
+                    <label>Success</label>
+                    <input type="color" id="cc-success" value="#10b981">
+                </div>
+                <div class="color-row">
+                    <label>Warning</label>
+                    <input type="color" id="cc-warning" value="#f59e0b">
+                </div>
+                <div class="color-row">
+                    <label>Danger</label>
+                    <input type="color" id="cc-danger" value="#ef4444">
+                </div>
+            </div>
+
+            <!-- Page Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Page & Content</div>
+                <div class="color-row">
+                    <label>Page Background</label>
+                    <input type="color" id="cc-bg-body" value="#f4f7fa">
+                </div>
+                <div class="color-row">
+                    <label>Day Box Selected</label>
+                    <input type="color" id="cc-day-selected" value="#00275e">
+                </div>
+            </div>
+        </div>
+        <div class="customizer-footer">
+            <button class="customizer-btn reset" id="customizerReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <button class="customizer-btn apply" id="customizerApply"><i class="fa-solid fa-check"></i> Apply & Save</button>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        const COLOR_PREFS_KEY = 'colorPreferences';
+
+        const presetThemes = {
+            navy:    { sidebar: '#00275e', headerHL: '#1A3C7A', primary: '#00275e', primaryLight: '#1A3C7A', hoverBorder: '#d32f2f', tableHeader: '#00275e', daySelected: '#00275e' },
+            teal:    { sidebar: '#0d4d4d', headerHL: '#0d6e6e', primary: '#0d6e6e', primaryLight: '#0d9488', hoverBorder: '#f59e0b', tableHeader: '#0d4d4d', daySelected: '#0d6e6e' },
+            slate:   { sidebar: '#0f172a', headerHL: '#1e293b', primary: '#1e293b', primaryLight: '#334155', hoverBorder: '#3b82f6', tableHeader: '#0f172a', daySelected: '#1e293b' },
+            emerald: { sidebar: '#052e16', headerHL: '#065f46', primary: '#065f46', primaryLight: '#047857', hoverBorder: '#f59e0b', tableHeader: '#052e16', daySelected: '#065f46' },
+            crimson: { sidebar: '#450a0a', headerHL: '#7f1d1d', primary: '#7f1d1d', primaryLight: '#991b1b', hoverBorder: '#f59e0b', tableHeader: '#450a0a', daySelected: '#7f1d1d' },
+            purple:  { sidebar: '#2e1065', headerHL: '#4c1d95', primary: '#4c1d95', primaryLight: '#5b21b6', hoverBorder: '#f59e0b', tableHeader: '#2e1065', daySelected: '#4c1d95' },
+            indigo:  { sidebar: '#1e1b4b', headerHL: '#312e81', primary: '#312e81', primaryLight: '#3730a3', hoverBorder: '#f59e0b', tableHeader: '#1e1b4b', daySelected: '#312e81' },
+            orange:  { sidebar: '#431407', headerHL: '#7c2d12', primary: '#7c2d12', primaryLight: '#9a3412', hoverBorder: '#3b82f6', tableHeader: '#431407', daySelected: '#7c2d12' },
+            rose:     { sidebar: '#4c0519', headerHL: '#9f1239', primary: '#9f1239', primaryLight: '#be123c', hoverBorder: '#f59e0b', tableHeader: '#4c0519', daySelected: '#9f1239' }
+        };
+
+        function applyCSSVars(prefs) {
+            const root = document.documentElement;
+            if (prefs.sidebar)      root.style.setProperty('--sidebar-bg', prefs.sidebar);
+            if (prefs.headerHL)     root.style.setProperty('--header-highlight-bg', prefs.headerHL);
+            if (prefs.primary)      root.style.setProperty('--primary', prefs.primary);
+            if (prefs.primaryLight) root.style.setProperty('--primary-light', prefs.primaryLight);
+            if (prefs.hoverBorder)  root.style.setProperty('--hover-border', prefs.hoverBorder);
+            if (prefs.success)      root.style.setProperty('--success', prefs.success);
+            if (prefs.warning)      root.style.setProperty('--warning', prefs.warning);
+            if (prefs.danger)       root.style.setProperty('--danger', prefs.danger);
+            if (prefs.bgBody)       root.style.setProperty('--bg-body', prefs.bgBody);
+            if (prefs.daySelected)  root.style.setProperty('--day-box-selected', prefs.daySelected);
+            // Update table header gradient via CSS variable workaround
+            if (prefs.tableHeader) {
+                document.querySelectorAll('.table-custom thead th').forEach(th => {
+                    th.style.background = `linear-gradient(180deg, ${prefs.tableHeader} 0%, ${prefs.primary || prefs.tableHeader} 100%)`;
+                });
+            }
+        }
+
+        function syncInputsToPrefs(prefs) {
+            if (prefs.sidebar)      document.getElementById('cc-sidebar-bg').value = prefs.sidebar;
+            if (prefs.headerHL)     document.getElementById('cc-header-highlight').value = prefs.headerHL;
+            if (prefs.hoverBorder)  document.getElementById('cc-hover-border').value = prefs.hoverBorder;
+            if (prefs.primary)      document.getElementById('cc-primary').value = prefs.primary;
+            if (prefs.primaryLight) document.getElementById('cc-primary-light').value = prefs.primaryLight;
+            if (prefs.tableHeader)  document.getElementById('cc-table-header').value = prefs.tableHeader;
+            if (prefs.success)      document.getElementById('cc-success').value = prefs.success;
+            if (prefs.warning)      document.getElementById('cc-warning').value = prefs.warning;
+            if (prefs.danger)       document.getElementById('cc-danger').value = prefs.danger;
+            if (prefs.bgBody)       document.getElementById('cc-bg-body').value = prefs.bgBody;
+            if (prefs.daySelected)  document.getElementById('cc-day-selected').value = prefs.daySelected;
+        }
+
+        function getInputPrefs() {
+            return {
+                sidebar:      document.getElementById('cc-sidebar-bg').value,
+                headerHL:     document.getElementById('cc-header-highlight').value,
+                hoverBorder:  document.getElementById('cc-hover-border').value,
+                primary:      document.getElementById('cc-primary').value,
+                primaryLight: document.getElementById('cc-primary-light').value,
+                tableHeader:  document.getElementById('cc-table-header').value,
+                success:      document.getElementById('cc-success').value,
+                warning:      document.getElementById('cc-warning').value,
+                danger:       document.getElementById('cc-danger').value,
+                bgBody:       document.getElementById('cc-bg-body').value,
+                daySelected:  document.getElementById('cc-day-selected').value,
+            };
+        }
+
+        // Load saved color prefs
+        try {
+            const saved = localStorage.getItem(COLOR_PREFS_KEY);
+            if (saved) { const p = JSON.parse(saved); applyCSSVars(p); syncInputsToPrefs(p); }
+        } catch(e) {}
+
+        // Make the color customizer toggle draggable anywhere on the page.
+        // Docks (vertical tab) when dropped near the left/right edge, otherwise
+        // becomes a free-floating horizontal button wherever it's placed.
+        (function() {
+            const btn = document.getElementById('customizerToggleBtn');
+            const DRAG_POS_KEY = 'colorCustomizerTogglePos';
+            const EDGE_DOCK_THRESHOLD = 40;
+            let dragging = false, moved = false, startX = 0, startY = 0, startLeft = 0, startTop = 0;
+
+            function clamp(value, max) {
+                if (typeof value !== 'number' || !isFinite(value)) value = 0;
+                if (typeof max !== 'number' || !isFinite(max)) max = 0;
+                return Math.max(0, Math.min(value, max));
+            }
+
+            function isValidPos(pos) {
+                if (!pos || typeof pos !== 'object') return false;
+                if (pos.mode !== 'left' && pos.mode !== 'right' && pos.mode !== 'floating') return false;
+                if (typeof pos.top !== 'number' || !isFinite(pos.top)) return false;
+                if (pos.mode === 'floating' && (typeof pos.left !== 'number' || !isFinite(pos.left))) return false;
+                return true;
+            }
+
+            function applyPosition(pos) {
+                btn.classList.remove('docked-left', 'floating');
+                btn.style.transform = 'none';
+                const top = clamp(pos.top, window.innerHeight - btn.offsetHeight);
+                if (pos.mode === 'left') {
+                    btn.style.left = '0px';
+                    btn.style.right = 'auto';
+                    btn.style.top = top + 'px';
+                    btn.classList.add('docked-left');
+                } else if (pos.mode === 'right') {
+                    btn.style.right = '0px';
+                    btn.style.left = 'auto';
+                    btn.style.top = top + 'px';
+                } else {
+                    const left = clamp(pos.left, window.innerWidth - btn.offsetWidth);
+                    btn.style.left = left + 'px';
+                    btn.style.right = 'auto';
+                    btn.style.top = top + 'px';
+                    btn.classList.add('floating');
+                }
+            }
+
+            try {
+                const raw = localStorage.getItem(DRAG_POS_KEY);
+                if (raw) {
+                    const saved = JSON.parse(raw);
+                    if (isValidPos(saved)) {
+                        applyPosition(saved);
+                    } else {
+                        localStorage.removeItem(DRAG_POS_KEY);
+                    }
+                }
+            } catch (e) {
+                try { localStorage.removeItem(DRAG_POS_KEY); } catch (e2) {}
+            }
+
+            btn.addEventListener('mousedown', function(e) {
+                dragging = true;
+                moved = false;
+                const rect = btn.getBoundingClientRect();
+                startX = e.clientX;
+                startY = e.clientY;
+                startLeft = rect.left;
+                startTop = rect.top;
+                // Switch to free left/top positioning while dragging
+                btn.style.left = startLeft + 'px';
+                btn.style.right = 'auto';
+                btn.style.top = startTop + 'px';
+                btn.style.transform = 'none';
+                btn.style.transition = 'none';
+                btn.style.cursor = 'grabbing';
+                document.body.style.userSelect = 'none';
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', function(e) {
+                if (!dragging) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+                const newLeft = clamp(startLeft + dx, window.innerWidth - btn.offsetWidth);
+                const newTop = clamp(startTop + dy, window.innerHeight - btn.offsetHeight);
+                btn.style.left = newLeft + 'px';
+                btn.style.top = newTop + 'px';
+                // Live preview of the mode it will snap to on drop
+                if (newLeft <= EDGE_DOCK_THRESHOLD) {
+                    btn.classList.add('docked-left');
+                    btn.classList.remove('floating');
+                } else if (window.innerWidth - (newLeft + btn.offsetWidth) <= EDGE_DOCK_THRESHOLD) {
+                    btn.classList.remove('docked-left', 'floating');
+                } else {
+                    btn.classList.add('floating');
+                    btn.classList.remove('docked-left');
+                }
+            });
+
+            document.addEventListener('mouseup', function() {
+                if (!dragging) return;
+                dragging = false;
+                btn.style.transition = '';
+                btn.style.cursor = 'grab';
+                document.body.style.userSelect = '';
+                if (moved) {
+                    const rect = btn.getBoundingClientRect();
+                    let pos;
+                    if (rect.left <= EDGE_DOCK_THRESHOLD) {
+                        pos = { mode: 'left', top: rect.top };
+                    } else if (window.innerWidth - rect.right <= EDGE_DOCK_THRESHOLD) {
+                        pos = { mode: 'right', top: rect.top };
+                    } else {
+                        pos = { mode: 'floating', top: rect.top, left: rect.left };
+                    }
+                    applyPosition(pos);
+                    try { localStorage.setItem(DRAG_POS_KEY, JSON.stringify(pos)); } catch (e) {}
+                }
+            });
+
+            btn.addEventListener('click', function(e) {
+                if (moved) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    moved = false;
+                }
+            }, true);
+        })();
+
+        document.getElementById('customizerToggleBtn').addEventListener('click', () => {
+            document.getElementById('customizerPanel').classList.toggle('open');
+        });
+        document.getElementById('customizerClose').addEventListener('click', () => {
+            document.getElementById('customizerPanel').classList.remove('open');
+        });
+
+        // Preset swatches
+        document.querySelectorAll('.preset-swatch').forEach(swatch => {
+            swatch.addEventListener('click', function() {
+                document.querySelectorAll('.preset-swatch').forEach(s => s.classList.remove('active'));
+                this.classList.add('active');
+                const theme = presetThemes[this.dataset.preset];
+                if (theme) { applyCSSVars(theme); syncInputsToPrefs(theme); }
+            });
+        });
+
+        // Live preview on color input change
+        document.querySelectorAll('.customizer-body input[type="color"]').forEach(inp => {
+            inp.addEventListener('input', () => applyCSSVars(getInputPrefs()));
+        });
+
+        // Apply & Save
+        document.getElementById('customizerApply').addEventListener('click', () => {
+            const prefs = getInputPrefs();
+            applyCSSVars(prefs);
+            localStorage.setItem(COLOR_PREFS_KEY, JSON.stringify(prefs));
+            document.getElementById('customizerPanel').classList.remove('open');
+        });
+
+        // Reset
+        document.getElementById('customizerReset').addEventListener('click', () => {
+            localStorage.removeItem(COLOR_PREFS_KEY);
+            const defaults = presetThemes.navy;
+            applyCSSVars({ ...defaults, success: '#10b981', warning: '#f59e0b', danger: '#ef4444', bgBody: '#f4f7fa', daySelected: '#00275e' });
+            syncInputsToPrefs({ ...defaults, success: '#10b981', warning: '#f59e0b', danger: '#ef4444', bgBody: '#f4f7fa', daySelected: '#00275e' });
+            document.querySelectorAll('.preset-swatch').forEach(s => s.classList.remove('active'));
+            document.querySelector('[data-preset="navy"]').classList.add('active');
+        });
+    })();
+    </script>
+</body>
+</html>

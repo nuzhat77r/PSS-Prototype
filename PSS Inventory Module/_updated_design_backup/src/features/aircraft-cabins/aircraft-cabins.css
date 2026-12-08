@@ -1,0 +1,39 @@
+/* Aircraft Cabins: styles of the prototype that the shared components don't cover. */
+.show-check {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 2px solid #00275e;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  vertical-align: middle;
+  display: inline-grid;
+  place-content: center;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.show-check::after {
+  content: '';
+  width: 6px;
+  height: 11px;
+  border: solid #fff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) scale(0);
+  margin-top: -2px;
+  transition: transform 0.12s;
+}
+.show-check:checked { background: #00275e; }
+.show-check:checked::after { transform: rotate(45deg) scale(1); }
+.show-check:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(0, 39, 94, 0.25); }
+
+.cabins-table thead th:nth-child(n + 2):nth-child(-n + 7),
+.cabins-table thead th:nth-child(8) { text-align: center; }
+.cabins-table tbody td:nth-child(n + 2):nth-child(-n + 7) { text-align: center; }
+
+.cabin-modal .modal-dialog { max-width: 640px; }
+.cabin-modal .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+.cabin-modal .check-row { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 4px 0 8px; }
+.cabin-modal .check-item { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; color: var(--primary); font-size: 0.9rem; margin: 0; }
+@media (max-width: 575px) { .cabin-modal .form-grid-2 { grid-template-columns: 1fr; } }

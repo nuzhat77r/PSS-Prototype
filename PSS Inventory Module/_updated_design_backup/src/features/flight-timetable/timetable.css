@@ -1,0 +1,3 @@
+/* Page-level layout for the timetable screen (the prototype's <main class="main-content"> padding). */
+.tt-proto { display: block; padding: 6px; background: transparent; font-family: 'Inter', system-ui, sans-serif; min-height: 0; }
+.tt-proto .state-tag.current { margin-left: 6px; }

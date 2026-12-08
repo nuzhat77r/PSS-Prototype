@@ -1,0 +1,7 @@
+/* Page-level layout for the Flight Schedules screens (the prototype's <main class="main-content"> rules, adapted to the app shell). */
+.fs-proto { display: block; background: transparent; font-family: 'Inter', system-ui, sans-serif; }
+.fs-proto .fs-page { display: flex; flex-direction: column; height: calc(100vh - var(--topbar-height, 70px) - 28px); overflow: hidden; min-width: 0; }
+.fs-proto #addScheduleView { display: block; padding: 6px; height: auto; max-height: calc(100vh - var(--topbar-height, 70px) - 28px); overflow-y: auto; }
+.fs-proto #bgJobView { display: block; padding: 14px 14px 30px; height: auto; max-height: calc(100vh - var(--topbar-height, 70px) - 28px); overflow-y: auto; }
+.fs-proto .fs-pub-toast { position: fixed; top: 24px; right: 28px; z-index: 99999; min-width: 320px; max-width: 420px; background: #fff; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.18); overflow: hidden; animation: fs-proto-slideInToast 0.35s cubic-bezier(.4,0,.2,1); }
+.fs-proto .fs-field-error { color: #dc2626; font-size: 12px; margin-top: 4px; }

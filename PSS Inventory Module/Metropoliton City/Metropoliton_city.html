@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metropolitan City | US-Bangla Inventory</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        /* --- CORE VARIABLES (unchanged) --- */
+        :root {
+            --sidebar-bg: #00275e;
+            --header-highlight-bg: #1A3C7A;
+            --hover-bg: rgba(255, 255, 255, 0.1);
+            --hover-border: #d32f2f;
+            --sidebar-width: 260px;
+            --sidebar-collapsed-width: 60px;
+            --text-grey: #b0c4de;
+            
+            --bg-body: #f4f7fa;
+            --card-bg: #ffffff;
+            --text-main: #333;
+            --border-color: #e2e8f0;
+            --input-bg: #f8fafc;
+            
+            --topbar-bg: #ffffff;
+            --topbar-height: 70px;
+            --topbar-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            
+            --module-inventory: #e8f5e9;
+            --module-pricing: #e3f2fd;
+            --module-sales: #fff3e0;
+            --module-postflight: #f3e5f5;
+            --module-reports: #eceff1;
+            --module-admin: #ffebee;
+            
+            --module-inventory-text: #2e7d32;
+            --module-pricing-text: #1565c0;
+            --module-sales-text: #ef6c00;
+            --module-postflight-text: #7b1fa2;
+            --module-reports-text: #455a64;
+            --module-admin-text: #c62828;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            margin: 0;
+            padding: 0;
+            display: flex; 
+            min-height: 100vh;
+            transition: margin-left 0.3s ease;
+            overflow: hidden;
+        }
+
+/* --- 1. SIDEBAR STYLES --- */
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    background-color: var(--sidebar-bg);
+    color: #ffffff;
+    position: fixed;
+    left: 0;
+    top: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.15);
+    z-index: 1000;
+    transition: width 0.3s ease, transform 0.3s ease;
+}
+.sidebar.collapsed { width: var(--sidebar-collapsed-width); }
+.sidebar.collapsed .sidebar-brand-text { display: none; }
+.sidebar.collapsed .feature-link span,
+.sidebar.collapsed .submodule-header,
+.sidebar.collapsed .submenu-item span,
+.sidebar.collapsed .toggle-icon { display: none; }
+.sidebar.collapsed .submenu-items { display: none !important; }
+.sidebar.collapsed .feature-link { padding: 10px; justify-content: center; border-left: 3px solid transparent; }
+.sidebar.collapsed .feature-link i { margin-right: 0; font-size: 15px; }
+.sidebar.collapsed .feature-link:hover { padding-left: 10px; }
+.sidebar-brand-link { text-decoration: none; color: inherit; }
+.sidebar-brand {
+    padding: 14px 16px;
+    background-color: rgba(0,0,0,0.2);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; min-height: 58px;
+}
+.brand-content { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+.brand-icon { font-size: 20px; color: #ffffff; flex-shrink: 0; }
+.sidebar-brand-text {
+    font-size: 20px; font-weight: 700; letter-spacing: -0.3px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    color: #ffffff; line-height: 1.2;
+}
+.sidebar-toggle {
+    background: transparent; border: none; color: white; font-size: 20px;
+    cursor: pointer; padding: 7px; border-radius: 4px; transition: background-color 0.2s ease;
+    display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; flex-shrink: 0;
+}
+.sidebar-toggle:hover { background-color: rgba(255, 255, 255, 0.1); }
+.sidebar-menu { padding-bottom: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+.submodule-header {
+    background-color: var(--header-highlight-bg); color: #fff; padding: 8px 16px;
+    font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+    margin-top: 10px; margin-bottom: 2px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: all 0.3s ease; white-space: nowrap; overflow: hidden;
+}
+.submodule-header:first-of-type { margin-top: 0; }
+.feature-link {
+    display: flex; align-items: center; padding: 10px 12px 10px 22px;
+    color: var(--text-grey); text-decoration: none; font-size: 13.8px; font-weight: 500;
+    transition: all 0.2s ease; border-left: 3px solid transparent; white-space: nowrap; overflow: hidden;
+}
+.feature-link i { width: 17px; font-size: 13.8px; opacity: 0.7; transition: 0.2s; margin-right: 9px; flex-shrink: 0; }
+.feature-link:hover { background-color: var(--hover-bg); color: #ffffff; padding-left: 24px; border-left-color: var(--hover-border); }
+.feature-link:hover i { opacity: 1; color: #ffffff; }
+.feature-link.active { background-color: var(--hover-bg); color: white; border-left-color: var(--hover-border); font-weight: 600; }
+.feature-link.active i { opacity: 1; color: #ffffff; }
+.submenu-trigger { justify-content: space-between; cursor: default; }
+.submenu-trigger .link-content { display: flex; align-items: center; flex: 1; color: inherit; text-decoration: none; cursor: pointer; }
+.submenu-trigger .link-content:hover { color: #fff; }
+.toggle-icon { font-size: 13px; width: 24px; display: flex; align-items: center; justify-content: center; padding: 4px; border-radius: 4px; cursor: pointer; transition: transform 0.2s, background 0.2s; flex-shrink: 0; }
+.toggle-icon:hover { background: rgba(255,255,255,0.15); }
+.sidebar .toggle-icon i { margin-right: 0; pointer-events: none; width: auto; font-size: 13px; opacity: 1; color: #fff; }
+.submenu-trigger[aria-expanded="true"] .toggle-icon { transform: rotate(90deg); }
+.submenu-items { padding-left: 28px; margin: 0; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+.submenu-items.expanded { max-height: 200px; }
+.submenu-item {
+    display: flex; align-items: center; padding: 7px 10px; color: var(--text-grey);
+    text-decoration: none; font-size: 13px; font-weight: 500; border-left: 3px solid transparent;
+    white-space: nowrap; overflow: hidden; cursor: pointer;
+    transition: background 0.2s, color 0.2s, padding-left 0.2s, border-color 0.2s;
+}
+.submenu-item i { width: 14px; font-size: 11px; margin-right: 8px; opacity: 0.6; }
+.submenu-item:hover { background: var(--hover-bg); color: #fff; border-left-color: var(--hover-border); padding-left: 14px; }
+.sidebar::-webkit-scrollbar { width: 5px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: #3e5c9a; border-radius: 4px; }
+.sidebar::-webkit-scrollbar-thumb:hover { background: #5a7ec4; }
+
+        /* --- TOP BAR STYLES (unchanged) --- */
+        .top-bar {
+            position: fixed;
+            left: var(--sidebar-width);
+            right: 0;
+            top: 0;
+            height: var(--topbar-height);
+            background-color: var(--topbar-bg);
+            box-shadow: var(--topbar-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            z-index: 999;
+            transition: left 0.3s ease;
+        }
+
+        .sidebar.collapsed + .top-bar {
+            left: var(--sidebar-collapsed-width);
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            margin-top: var(--topbar-height);
+            flex-grow: 1;
+            padding: 20px 25px;
+            background: linear-gradient(145deg, #f0f5fe 0%, #eef2f9 100%);
+            transition: margin-left 0.3s ease;
+            height: calc(100vh - var(--topbar-height));
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar.collapsed + .top-bar + .main-content {
+            margin-left: var(--sidebar-collapsed-width);
+        }
+
+        .module-buttons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 10px 0;
+            flex-grow: 1;
+            max-width: calc(100% - 200px);
+        }
+        .module-buttons::-webkit-scrollbar { height: 4px; }
+        .module-buttons::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 2px; }
+        .module-buttons::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 2px; }
+        
+        .module-btn {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            padding: 0 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-width: 160px;
+            height: 48px;
+            text-align: left;
+            background-color: transparent;
+        }
+        .module-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        .module-btn i { font-size: 16px; width: 24px; text-align: center; }
+        .module-btn.inventory { background-color: var(--module-inventory); color: var(--module-inventory-text); border-left: 4px solid var(--module-inventory-text); }
+        .module-btn.inventory.active { background-color: #c8e6c9; font-weight: 700; }
+        .module-btn.pricing { background-color: var(--module-pricing); color: var(--module-pricing-text); border-left: 4px solid var(--module-pricing-text); }
+        .module-btn.sales { background-color: var(--module-sales); color: var(--module-sales-text); border-left: 4px solid var(--module-sales-text); }
+        .module-btn.postflight { background-color: var(--module-postflight); color: var(--module-postflight-text); border-left: 4px solid var(--module-postflight-text); }
+        .module-btn.reports { background-color: var(--module-reports); color: var(--module-reports-text); border-left: 4px solid var(--module-reports-text); }
+        .module-btn.administration { background-color: var(--module-admin); color: var(--module-admin-text); border-left: 4px solid var(--module-admin-text); }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .admin-login {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease;
+            min-width: 160px;
+            border: 1px solid #e0e0e0;
+            background-color: #f8f9fa;
+        }
+        .admin-login:hover { background-color: #e9ecef; }
+        .admin-icon {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, #00275e 0%, #1A3C7A 100%);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 18px;
+            box-shadow: 0 2px 5px rgba(0, 39, 94, 0.3);
+        }
+        .admin-info { display: flex; flex-direction: column; flex-grow: 1; }
+        .admin-name { font-size: 14px; font-weight: 700; color: #00275e; }
+        .admin-status { font-size: 12px; color: #5f6368; display: flex; align-items: center; gap: 6px; }
+        .status-dot { width: 8px; height: 8px; background-color: #34a853; border-radius: 50%; display: inline-block; }
+
+        /* --- Metropolitan City content - fit height --- */
+        .metro-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 15px;
+            flex-shrink: 0;
+        }
+        .metro-header h2 {
+            font-weight: 700;
+            color: #00275e;
+            margin: 0;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 0 2px 4px rgba(0,39,94,0.1);
+        }
+        .metro-header h2 i {
+            font-size: 2rem;
+            color: var(--hover-border);
+        }
+        .btn-primary-custom {
+            background-color: #00275e;
+            border: none;
+            padding: 10px 22px;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(0,39,94,0.3);
+            color: white;
+        }
+        .btn-primary-custom:hover {
+            background-color: #1A3C7A;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 14px rgba(0,39,94,0.25);
+        }
+        .btn-outline-secondary-custom {
+            border: 1px solid #ced4da;
+            color: #495057;
+            background-color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        .btn-outline-secondary-custom:hover {
+            background-color: #e9ecef;
+            border-color: #adb5bd;
+        }
+        /* Activity log button (after new button) */
+        .btn-activity-log {
+            background-color: #6c5ce7;
+            border: none;
+            padding: 10px 22px;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(108,92,231,0.3);
+            color: white;
+        }
+        .btn-activity-log:hover {
+            background-color: #5b4bc4;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 14px rgba(108,92,231,0.25);
+        }
+
+        .metro-card {
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            box-shadow: 0 15px 30px rgba(0,39,94,0.08), 0 4px 12px rgba(0,0,0,0.02);
+            border: 1px solid rgba(255,255,255,0.7);
+            overflow: hidden;
+            padding: 0;
+            margin-bottom: 0;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .search-section {
+            background: linear-gradient(135deg, #f6faff 0%, #ffffff 100%);
+            padding: 14px 20px;
+            border-bottom: 1px solid rgba(0,39,94,0.08);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .search-box {
+            flex: 1 1 300px;
+            position: relative;
+        }
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 11px;
+            color: #8a9cb0;
+            font-size: 1rem;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px 10px 42px;
+            border: 1px solid #dde2e8;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            background-color: white;
+            transition: 0.2s;
+        }
+        .search-box input:focus {
+            outline: none;
+            border-color: #00275e;
+            box-shadow: 0 0 0 3px rgba(0,39,94,0.1);
+        }
+
+        .filter-badge {
+            background-color: white;
+            border-radius: 30px;
+            padding: 5px 18px;
+            border: 1px solid #dee2e6;
+            font-weight: 500;
+            color: #495057;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .filter-badge:hover, .filter-badge.active {
+            background-color: #00275e;
+            color: white;
+            border-color: #00275e;
+        }
+
+        /* --- scrollable table wrapper - 15 rows --- */
+        .table-wrapper {
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+            scrollbar-width: thin;
+        }
+        .table-wrapper::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .table-wrapper::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .table-wrapper::-webkit-scrollbar-thumb {
+            background: #b3b3b3;
+            border-radius: 10px;
+        }
+        .table-wrapper::-webkit-scrollbar-thumb:hover {
+            background: #8a8a8a;
+        }
+
+        .table-metro {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .table-metro thead tr {
+            background-color: #00275e !important;
+        }
+        .table-metro th {
+            background-color: #00275e;
+            color: white !important;
+            font-weight: 700;
+            font-size: 0.81rem;
+            text-transform: uppercase;
+            letter-spacing: 0.27px;
+            padding: 14px 10px;
+            border-bottom: 2px solid #1e3a6b;
+            vertical-align: middle;
+            text-align: left;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .table-metro td {
+            padding: 10.5px 10px;
+            border-bottom: 1px solid #e6edf5;
+            vertical-align: middle;
+            color: #1e2a3a;
+            font-weight: 500;
+            background-color: rgba(255,255,255,0.7);
+            text-align: left;
+            font-size: 0.9rem;
+        }
+        .table-metro tbody tr:hover td {
+            background-color: #f6fbff;
+        }
+        .metro-code-badge {
+            background: linear-gradient(145deg, #e0e9fa, #cddaf2);
+            color: #00275e;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 3px 8px;
+            border-radius: 27px;
+            display: inline-block;
+            letter-spacing: 0.45px;
+            box-shadow: 0 2px 4px rgba(0,39,94,0.1);
+        }
+        .airport-tag {
+            background: #eef2f6;
+            background: linear-gradient(145deg, #f0f5fc, #e2eaf3);
+            color: #1e3c72;
+            padding: 3px 8px;
+            border-radius: 22px;
+            font-size: 0.77rem;
+            font-weight: 500;
+            margin: 0 3px 3px 0;
+            display: inline-block;
+            white-space: nowrap;
+            border: 1px solid #d2dfee;
+        }
+        .airport-tag i {
+            font-size: 0.63rem;
+            margin-left: 4px;
+            color: #7f8c8d;
+            cursor: pointer;
+        }
+        .airport-tag i:hover { color: #d32f2f; }
+
+        .action-icons {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 5px;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        .action-icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 7px;
+            font-size: 0.9rem;
+            color: #2c3e50;
+            border: 1px solid #cbd6e4;
+            transition: all 0.15s ease;
+            cursor: pointer;
+            text-decoration: none;
+            flex-shrink: 0;
+            background-color: #f0f7ff;
+        }
+        .action-icon-btn i { font-size: 0.9rem; }
+        .action-icon-btn.edit {
+            background-color: #e9f0fa;
+            color: #1e5f9e;
+            border-color: #bdd1ec;
+        }
+        .action-icon-btn.delete {
+            background-color: #fee9e7;
+            color: #bc2c2c;
+            border-color: #f3cfcc;
+        }
+        .action-icon-btn.duplicate {
+            background-color: #e7f3e9;
+            color: #2d7a4b;
+            border-color: #c0e0cb;
+        }
+        .action-icon-btn:hover {
+            transform: scale(1.05);
+            filter: brightness(0.98);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+        }
+
+        .add-airport-link {
+            color: #1e6f9c;
+            font-size: 0.77rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px dashed #9aa9b9;
+            padding: 3px 7px;
+            border-radius: 22px;
+            background: white;
+            transition: 0.15s;
+            white-space: nowrap;
+        }
+        .add-airport-link:hover {
+            background-color: #e3f0fa;
+            border-color: #1e6f9c;
+        }
+
+        /* --- pagination with page numbers --- */
+        .pagination-advanced {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 14px 20px;
+            background: #ffffffd9;
+            backdrop-filter: blur(4px);
+            border-top: 1px solid rgba(0,39,94,0.08);
+            gap: 20px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+        .pagination-metro {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .page-item {
+            list-style: none;
+            display: inline-block;
+        }
+        .page-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+            height: 40px;
+            padding: 0 8px;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            color: #00275e;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.15s;
+        }
+        .page-link i {
+            font-size: 0.9rem;
+        }
+        .page-link.active {
+            background-color: #00275e;
+            color: white;
+            border-color: #00275e;
+        }
+        .page-link:hover:not(.active) {
+            background-color: #e9ecf3;
+            border-color: #b0c4de;
+        }
+        .pagination-info {
+            font-size: 0.95rem;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        /* --- Activity Log Modal (reduced width) --- */
+        .modal-activity-log .modal-dialog {
+            max-width: 700px; /* reduced width */
+        }
+        .modal-activity-log .modal-content {
+            border: none;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 39, 94, 0.3);
+        }
+        .modal-activity-log .modal-header {
+            background: linear-gradient(135deg, #1e2b4f, #2a3f6e);
+            color: white;
+            border-bottom: none;
+            padding: 1.5rem 2rem;
+        }
+        .modal-activity-log .modal-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .modal-activity-log .modal-title i {
+            font-size: 1.8rem;
+            color: #ffd700;
+        }
+        .modal-activity-log .modal-body {
+            background: #f8fbff;
+            padding: 2rem;
+        }
+        .modal-activity-log .activity-timeline {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        .modal-activity-log .activity-item {
+            display: flex;
+            gap: 20px;
+            padding: 18px 0;
+            border-bottom: 1px solid #e9ecf2;
+            transition: background 0.2s;
+        }
+        .modal-activity-log .activity-item:hover {
+            background: rgba(0, 39, 94, 0.02);
+        }
+        .modal-activity-log .activity-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(145deg, #eef4ff, #e0e9fa);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00275e;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+        .modal-activity-log .activity-content {
+            flex: 1;
+        }
+        .modal-activity-log .activity-title {
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        .modal-activity-log .activity-description {
+            color: #475569;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        .modal-activity-log .activity-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        .modal-activity-log .activity-meta i {
+            margin-right: 5px;
+            width: 16px;
+            color: #6c5ce7;
+        }
+        .modal-activity-log .badge-activity {
+            background: #e6f0ff;
+            color: #00275e;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+        .modal-activity-log .modal-footer {
+            background: #f1f5f9;
+            border-top: 1px solid #dbe4f0;
+            padding: 1.2rem 2rem;
+        }
+        .modal-activity-log .btn-close-activity {
+            background: white;
+            border: 1px solid #cbd5e1;
+            color: #1e293b;
+            padding: 10px 30px;
+            border-radius: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .modal-activity-log .btn-close-activity:hover {
+            background: #eef2f6;
+            border-color: #94a3b8;
+        }
+
+        /* ===== Activity Log (al-* timeline design, scoped to #activityLogModal) ===== */
+        #activityLogModal .modal-dialog{max-width:760px}
+        #activityLogModal .modal-content{border-radius:16px;border:none;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,0.15)}
+        #activityLogModal .modal-body{padding:0;background:#fff;max-height:none;overflow:visible}
+        #activityLogModal .al-header{background:linear-gradient(135deg,#00275e 0%,#1a3c7a 55%,#0d4fa8 100%);padding:24px 28px 20px;position:relative;overflow:hidden}
+        #activityLogModal .al-header::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;background:rgba(255,255,255,0.05);border-radius:50%;pointer-events:none;z-index:0}
+        #activityLogModal .al-header::after{content:'';position:absolute;bottom:-70px;right:100px;width:240px;height:240px;background:rgba(255,255,255,0.04);border-radius:50%;pointer-events:none;z-index:0}
+        #activityLogModal .al-header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;position:relative;z-index:2}
+        #activityLogModal .al-header-left{display:flex;align-items:center;gap:14px}
+        #activityLogModal .al-header-icon{width:46px;height:46px;background:rgba(255,255,255,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;backdrop-filter:blur(6px);flex-shrink:0}
+        #activityLogModal .al-header-text h2{font-size:20px;font-weight:700;color:#fff;margin:0 0 2px}
+        #activityLogModal .al-header-text p{font-size:13px;color:rgba(255,255,255,0.6);margin:0}
+        #activityLogModal .al-close-btn{background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.22);color:#fff;width:36px;height:36px;border-radius:9px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:background 0.2s;flex-shrink:0;position:relative;z-index:10}
+        #activityLogModal .al-close-btn:hover{background:rgba(255,255,255,0.26)}
+        #activityLogModal .al-stats-bar{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:2}
+        #activityLogModal .al-stat{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.16);border-radius:10px;padding:8px 16px;display:flex;align-items:center;gap:8px;backdrop-filter:blur(4px)}
+        #activityLogModal .al-stat-icon{font-size:13px}
+        #activityLogModal .al-stat-icon.added{color:#6ee7b7}
+        #activityLogModal .al-stat-icon.edited{color:#93c5fd}
+        #activityLogModal .al-stat-icon.deleted{color:#fca5a5}
+        #activityLogModal .al-stat-icon.export{color:#fde68a}
+        #activityLogModal .al-stat-label{font-size:12px;color:rgba(255,255,255,0.6)}
+        #activityLogModal .al-stat-count{font-size:15px;font-weight:700;color:#fff}
+        #activityLogModal .al-toolbar{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid #e2e8f0;background:#f8fafc;gap:12px;flex-wrap:wrap}
+        #activityLogModal .al-filter-tabs{display:flex;gap:6px;flex-wrap:wrap}
+        #activityLogModal .al-filter-tab{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;border:1.5px solid #e2e8f0;cursor:pointer;transition:all 0.18s;background:#fff;color:#64748b}
+        #activityLogModal .al-filter-tab:hover{background:#f1f5f9;border-color:#cbd5e1}
+        #activityLogModal .al-filter-tab.f-all{background:#00275e;color:#fff;border-color:#00275e}
+        #activityLogModal .al-filter-tab.f-added{background:#d1fae5;color:#065f46;border-color:#6ee7b7}
+        #activityLogModal .al-filter-tab.f-edited{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+        #activityLogModal .al-filter-tab.f-deleted{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+        #activityLogModal .al-filter-tab.f-export{background:#fef3c7;color:#92400e;border-color:#fde68a}
+        #activityLogModal .al-search-box{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #e2e8f0;border-radius:8px;padding:7px 12px;transition:border-color 0.2s}
+        #activityLogModal .al-search-box:focus-within{border-color:#00275e}
+        #activityLogModal .al-search-box i{color:#94a3b8;font-size:13px}
+        #activityLogModal .al-search-box input{border:none;outline:none;background:transparent;font-size:13px;color:#334155;width:155px}
+        #activityLogModal .al-body{max-height:380px;overflow-y:auto}
+        #activityLogModal .al-body::-webkit-scrollbar{width:5px}
+        #activityLogModal .al-body::-webkit-scrollbar-track{background:#f1f5f9}
+        #activityLogModal .al-body::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:10px}
+        #activityLogModal .al-timeline{padding:14px 22px;display:flex;flex-direction:column;gap:9px}
+        @keyframes alEntryIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+        #activityLogModal .al-entry{display:flex;align-items:flex-start;gap:14px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:13px 15px;transition:box-shadow 0.18s,border-color 0.18s;animation:alEntryIn 0.28s ease both}
+        #activityLogModal .al-entry:hover{box-shadow:0 4px 16px rgba(0,0,0,0.07);border-color:#cbd5e1}
+        #activityLogModal .al-entry-icon{width:36px;height:36px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px}
+        #activityLogModal .al-entry-icon.added{background:#d1fae5;color:#059669}
+        #activityLogModal .al-entry-icon.edited{background:#dbeafe;color:#2563eb}
+        #activityLogModal .al-entry-icon.deleted{background:#fee2e2;color:#dc2626}
+        #activityLogModal .al-entry-icon.export{background:#fef3c7;color:#d97706}
+        #activityLogModal .al-entry-body{flex:1;min-width:0}
+        #activityLogModal .al-entry-top{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
+        #activityLogModal .al-badge{padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:0.4px;flex-shrink:0}
+        #activityLogModal .al-badge.added{background:#d1fae5;color:#065f46}
+        #activityLogModal .al-badge.edited{background:#dbeafe;color:#1e40af}
+        #activityLogModal .al-badge.deleted{background:#fee2e2;color:#991b1b}
+        #activityLogModal .al-badge.export{background:#fef3c7;color:#92400e}
+        #activityLogModal .al-entry-detail{font-size:12px;color:#64748b;line-height:1.55}
+        #activityLogModal .al-entry-meta{display:flex;align-items:center;gap:14px;margin-top:6px;flex-wrap:wrap}
+        #activityLogModal .al-meta-item{display:flex;align-items:center;gap:5px;font-size:11px;color:#94a3b8}
+        #activityLogModal .al-meta-item i{font-size:10px}
+        #activityLogModal .al-empty{text-align:center;padding:48px 24px;color:#94a3b8}
+        #activityLogModal .al-empty i{font-size:36px;margin-bottom:12px;display:block;color:#cbd5e1}
+        #activityLogModal .al-footer{display:flex;align-items:center;justify-content:space-between;padding:13px 22px;border-top:1px solid #e2e8f0;background:#f8fafc}
+        #activityLogModal .al-count-text{font-size:12px;color:#94a3b8}
+        #activityLogModal .al-export-btn{display:flex;align-items:center;gap:7px;padding:7px 16px;background:#00275e;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;transition:background 0.2s}
+        #activityLogModal .al-export-btn:hover{background:#1a3c7a}
+
+        /* Modal styles (existing) */
+        .modal-content {
+            border: none;
+            border-radius: 24px;
+            box-shadow: 0 30px 50px rgba(0,39,94,0.2);
+        }
+        .modal-header {
+            background: linear-gradient(135deg, #00275e, #123772);
+            color: white;
+            border-bottom: none;
+            border-radius: 24px 24px 0 0;
+            padding: 1.2rem 1.5rem;
+        }
+        .modal-header .btn-close {
+            filter: brightness(0) invert(1);
+            opacity: 0.8;
+        }
+        .modal-title {
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+        .modal-body {
+            padding: 1.8rem 1.8rem 1.2rem;
+        }
+        .modal-footer {
+            border-top: 1px solid #eef2f7;
+            padding: 1.2rem 1.5rem;
+            background: #f9fcff;
+            border-radius: 0 0 24px 24px;
+        }
+        .form-label {
+            font-weight: 600;
+            color: #1e3a5f;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        .form-control, .form-select {
+            border-radius: 14px;
+            padding: 12px 15px;
+            border: 1.5px solid #e2e9f2;
+            background-color: #ffffff;
+            transition: 0.2s;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #00275e;
+            box-shadow: 0 0 0 4px rgba(0,39,94,0.1);
+        }
+        .airport-checkbox-group {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1.5px solid #e2e9f2;
+            border-radius: 18px;
+            padding: 15px;
+            background: #fafdff;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .airport-check-item {
+            flex: 0 0 auto;
+            width: auto;
+            min-width: 100px;
+        }
+        .btn-smart {
+            background: #00275e;
+            color: white;
+            border-radius: 14px;
+            padding: 12px 25px;
+            font-weight: 600;
+            border: none;
+            transition: all 0.2s;
+        }
+        .btn-smart:hover {
+            background: #1a3f7a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 18px rgba(0,39,94,0.25);
+        }
+        .btn-smart-outline {
+            background: white;
+            border: 1.5px solid #c8d2e0;
+            color: #2b4b7a;
+            border-radius: 14px;
+            padding: 12px 25px;
+            font-weight: 600;
+        }
+        .btn-smart-outline:hover {
+            background: #eaf1fb;
+            border-color: #00275e;
+        }
+    </style>
+    <style>
+        /* ====== COLOR CUSTOMIZER PANEL (SHARED COMPONENT) ====== */
+        .color-customizer-toggle {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary, #00275e);
+            color: white;
+            border: none;
+            border-radius: 8px 0 0 8px;
+            padding: 10px 8px;
+            cursor: grab;
+            z-index: 1100;
+            box-shadow: -2px 2px 8px rgba(0,0,0,0.2);
+            writing-mode: vertical-lr;
+            text-orientation: mixed;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+        .color-customizer-toggle:hover { background: var(--primary-light, #1A3C7A); }
+        .color-customizer-toggle i { writing-mode: horizontal-tb; font-size: 13px; }
+
+        /* Docked to the left edge — mirror of the default right dock */
+        .color-customizer-toggle.docked-left {
+            border-radius: 0 8px 8px 0;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Dropped away from an edge — becomes a normal floating pill button */
+        .color-customizer-toggle.floating {
+            writing-mode: horizontal-tb;
+            text-orientation: initial;
+            border-radius: 8px;
+            padding: 10px 16px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+        }
+        .color-customizer-toggle.floating i { font-size: 14px; }
+
+        .color-customizer-panel {
+            position: fixed;
+            right: -380px;
+            top: 0;
+            width: 380px;
+            height: 100vh;
+            background: #fff;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+            z-index: 1200;
+            transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .color-customizer-panel.open { right: 0; }
+
+        .customizer-header {
+            background: linear-gradient(135deg, var(--primary, #00275e) 0%, var(--primary-light, #1A3C7A) 100%);
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .customizer-header h6 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .customizer-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .customizer-close:hover { background: rgba(255,255,255,0.35); }
+
+        .customizer-body {
+            padding: 16px 20px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+        .customizer-body::-webkit-scrollbar { width: 4px; }
+        .customizer-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        .customizer-section {
+            margin-bottom: 20px;
+        }
+        .customizer-section-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #64748b;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .color-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .color-row label {
+            font-size: 0.8rem;
+            color: #334155;
+            font-weight: 500;
+            flex: 1;
+        }
+        .color-row input[type="color"] {
+            width: 38px;
+            height: 28px;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 1px;
+            cursor: pointer;
+            background: none;
+        }
+
+        .customizer-preset-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+        .preset-swatches {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .preset-swatch {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.15s, border-color 0.15s;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }
+        .preset-swatch:hover { transform: scale(1.15); border-color: #64748b; }
+        .preset-swatch.active { border-color: #1e293b; transform: scale(1.1); }
+
+        .customizer-footer {
+            padding: 12px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+            background: #f8fafc;
+        }
+        .customizer-btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid;
+            transition: all 0.2s;
+        }
+        .customizer-btn.apply {
+            background: var(--primary, #00275e);
+            color: white;
+            border-color: var(--primary, #00275e);
+        }
+        .customizer-btn.apply:hover { background: var(--primary-light, #1A3C7A); }
+        .customizer-btn.reset {
+            background: white;
+            color: #64748b;
+            border-color: #cbd5e1;
+        }
+        .customizer-btn.reset:hover { background: #f1f5f9; color: #334155; }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+        <a href="../Inventory Homepage/Inventory_Homepage.html" class="sidebar-brand-link">
+            <div class="sidebar-brand">
+                <div class="brand-content">
+                    <i class="fa-solid fa-plane-up brand-icon"></i>
+                    <span class="sidebar-brand-text">PSS-Inventory</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+        </a>
+        <div class="sidebar-menu">
+            <!-- Aircraft Manage -->
+            <div class="submodule-header">Aircraft Manage</div>
+            <a href="../Aircraft Cabins/Aircraft_cabins.html" class="feature-link"><i class="fa-solid fa-chair"></i><span>Aircraft Cabins</span></a>
+            <a href="../Aircraft Types/Aircraft_types.html" class="feature-link"><i class="fa-solid fa-plane"></i><span>Aircraft Types</span></a>
+            <a href="../Aircraft Configuration/Aircraft_Configuration.html" class="feature-link"><i class="fa-solid fa-jet-fighter-up"></i><span>Aircraft Configuration</span></a>
+            <a href="../Seat Mapping/Seat_Mapping.html" class="feature-link"><i class="fa-solid fa-map"></i><span>Seat Mapping</span></a>
+
+            <!-- Ancillary & SSR Groups (expandable) -->
+            <div class="submenu-container">
+                <div class="feature-link submenu-trigger" id="ancillaryTrigger" aria-expanded="false">
+                    <a class="link-content" href="../Ancillary & SSR Groups/Ancillary.html" id="ancillaryTextLink">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Ancillary &amp; SSR Groups</span>
+                    </a>
+                    <span class="toggle-icon" id="expandIconBtn">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </span>
+                </div>
+                <div class="submenu-items" id="ancillarySubmenuItems">
+                    <a href="../Ancillary & SSR Groups/Ancillary.html" class="submenu-item">
+                        <i class="fa-solid fa-cube"></i><span>Ancillary Management</span>
+                    </a>
+                    <a href="../Ancillary & SSR Groups/SSR_Management.html" class="submenu-item">
+                        <i class="fa-solid fa-tag"></i><span>SSR Management</span>
+                    </a>
+                </div>
+            </div>
+
+            <a href="../RBDs Setup/RBDs_setup.html" class="feature-link"><i class="fa-solid fa-cube"></i><span>RBDs Setup</span></a>
+            <a href="../Offer Templates/Offer_templates.html" class="feature-link"><i class="fa-solid fa-file-contract"></i><span>Offer Template</span></a>
+
+            <!-- Airport Manage -->
+            <div class="submodule-header">Airport Manage</div>
+            <a href="../Operating Airports/Operating_airports.html" class="feature-link"><i class="fa-solid fa-building"></i><span>Operating Airports</span></a>
+            <a href="../DCS Airports/Dcs_airports.html" class="feature-link"><i class="fa-solid fa-terminal"></i><span>DCS Airports</span></a>
+            <a href="../City Pairs/City_pairs.html" class="feature-link"><i class="fa-solid fa-route"></i><span>City Pairs (Route)</span></a>
+            <a href="../Metropoliton City/Metropoliton_city.html" class="feature-link active"><i class="fa-solid fa-city"></i><span>Metropoliton City</span></a>
+
+            <!-- Flight Schedule -->
+            <div class="submodule-header">Flight Schedule</div>
+            <a href="../Flight Schedules/Flight_schedules.html" class="feature-link"><i class="fa-solid fa-calendar-week"></i><span>Flight Schedules</span></a>
+            <a href="../Flight List/Flight_list.html" class="feature-link"><i class="fas fa-list"></i><span>Flight Lists</span></a>
+            <a href="../Connecting Flight/Connecting_flights.html" class="feature-link"><i class="fa-solid fa-link"></i><span>Connecting Flights</span></a>
+            <a href="../Flight Timetable/Flight_timetable.html" class="feature-link"><i class="fa-solid fa-calendar-alt"></i><span>Flight Timetable</span></a>
+            <a href="../Availabilities Tracking/Availabilities_tracking.html" class="feature-link"><i class="fa-solid fa-chart-line"></i><span>Availabilities Tracking</span></a>
+        </div>
+    </nav>
+
+    <!-- TOP BAR (unchanged) -->
+    <header class="top-bar">
+        <div class="module-buttons">
+            <button class="module-btn inventory active"><i class="fa-solid fa-boxes-stacked"></i>Inventory</button>
+            <button class="module-btn pricing"><i class="fa-solid fa-dollar-sign"></i>Pricing</button>
+            <button class="module-btn sales"><i class="fa-solid fa-shopping-cart"></i>Sales</button>
+            <button class="module-btn postflight"><i class="fa-solid fa-plane-arrival"></i>Post Flight Management</button>
+            <button class="module-btn reports"><i class="fa-solid fa-chart-pie"></i>Reports</button>
+            <button class="module-btn administration" id="adminButton"><i class="fa-solid fa-cogs"></i>Administration</button>
+        </div>
+        <div class="topbar-right">
+            <div class="admin-login">
+                <div class="admin-icon"><i class="fa-solid fa-user-tie"></i></div>
+                <div class="admin-info">
+                    <span class="admin-name">Admin User</span>
+                    <span class="admin-status"><span class="status-dot"></span>Online</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="metro-header">
+            <h2><i class="fa-solid fa-city"></i> Metropolitan City</h2>
+            <div>
+                <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#newMetroModal"><i class="fa-solid fa-plus"></i> New Metropolitan City</button>
+                <button class="btn btn-activity-log ms-2" id="activityLogBtn"><i class="fa-regular fa-clock me-2"></i> Activity Log</button>
+            </div>
+        </div>
+
+        <div class="metro-card">
+            <div class="search-section">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search by Metro Code, City, Country..." id="metroSearchInput">
+                </div>
+                <div class="d-flex gap-2 flex-wrap" id="continentFilters">
+                    <span class="filter-badge active" data-continent="All">All</span>
+                    <span class="filter-badge" data-continent="Europe">Europe</span>
+                    <span class="filter-badge" data-continent="Asia">Asia</span>
+                    <span class="filter-badge" data-continent="Americas">Americas</span>
+                    <span class="filter-badge" data-continent="Africa">Africa</span>
+                    <span class="filter-badge" data-continent="Oceania">Australia</span>
+                </div>
+            </div>
+
+            <!-- scrollable table wrapper -->
+            <div class="table-wrapper">
+                <table class="table-metro" id="metroTable">
+                    <thead>
+                        <tr>
+                            <th>Metro Code</th>
+                            <th>City Name</th>
+                            <th>Country/Region</th>
+                            <th>Airports (IATA)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="metroTableBody">
+                        <!-- rows from JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- pagination with page numbers -->
+            <div class="pagination-advanced" id="advancedPagination">
+                <div class="pagination-info" id="paginationInfo"></div>
+                <div class="pagination-metro" id="paginationControls"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL: New/Edit Metro -->
+    <div class="modal fade" id="newMetroModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle"><i class="fa-solid fa-city me-2"></i> Create Metropolitan City</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="metroForm">
+                        <input type="hidden" id="editIndex" value="-1">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Metro Code <span class="text-danger">*</span></label>
+                                <select class="form-select" id="metroCodeSelect" required>
+                                    <option value="">-- Select Metro Code --</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">City Name</label>
+                                <input type="text" class="form-control" id="metroName" readonly placeholder="Auto-filled">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Region / Country</label>
+                                <input type="text" class="form-control" id="metroRegion" readonly placeholder="Auto-filled">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Continent</label>
+                                <input type="text" class="form-control" id="metroContinent" readonly placeholder="Auto-filled">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Select Airports (IATA) to include</label>
+                                <div class="airport-checkbox-group" id="airportCheckboxGroup"></div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-smart-outline" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-smart" id="saveMetroBtn"><i class="fa-regular fa-floppy-disk me-2"></i> Save City</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACTIVITY LOG MODAL (reduced width) -->
+    <div class="modal fade modal-activity-log" id="activityLogModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <!-- Header -->
+                    <div class="al-header">
+                        <div class="al-header-top">
+                            <div class="al-header-left">
+                                <div class="al-header-icon"><i class="fas fa-history"></i></div>
+                                <div class="al-header-text">
+                                    <h2>Activity Log</h2>
+                                    <p>Track all metropolitan city changes</p>
+                                </div>
+                            </div>
+                            <button type="button" class="al-close-btn" data-bs-dismiss="modal" aria-label="Close"><i class="fas fa-times" style="pointer-events:none;"></i></button>
+                        </div>
+                        <div class="al-stats-bar">
+                            <div class="al-stat"><i class="fas fa-plus-circle al-stat-icon added"></i><span class="al-stat-label">Added</span><span class="al-stat-count" id="metroAlStatAdded">0</span></div>
+                            <div class="al-stat"><i class="fas fa-edit al-stat-icon edited"></i><span class="al-stat-label">Edited</span><span class="al-stat-count" id="metroAlStatEdited">0</span></div>
+                            <div class="al-stat"><i class="fas fa-trash al-stat-icon deleted"></i><span class="al-stat-label">Deleted</span><span class="al-stat-count" id="metroAlStatDeleted">0</span></div>
+                            <div class="al-stat"><i class="fas fa-download al-stat-icon export"></i><span class="al-stat-label">Exports</span><span class="al-stat-count" id="metroAlStatExport">0</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Toolbar -->
+                    <div class="al-toolbar">
+                        <div class="al-filter-tabs" id="metroAlFilterTabs">
+                            <button type="button" class="al-filter-tab f-all" data-filter="all">All</button>
+                            <button type="button" class="al-filter-tab"       data-filter="added">Added</button>
+                            <button type="button" class="al-filter-tab"       data-filter="edited">Edited</button>
+                            <button type="button" class="al-filter-tab"       data-filter="deleted">Deleted</button>
+                        </div>
+                        <div class="al-search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="metroAlSearch" placeholder="Search logs…">
+                        </div>
+                    </div>
+
+                    <!-- Timeline -->
+                    <div class="al-body">
+                        <div class="al-timeline" id="metroAlTimeline"></div>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="al-footer">
+                        <span class="al-count-text" id="metroAlCount">0 entries</span>
+                        <button type="button" class="al-export-btn" id="metroAlExport"><i class="fas fa-download"></i> Export Log</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // ---------- SIDEBAR, TOPBAR etc ----------
+            const sidebar = document.getElementById('sidebar');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const adminButton = document.getElementById('adminButton');
+            
+            // ── Ancillary text click → navigate ──
+            document.getElementById('ancillaryTextLink').addEventListener('click', function(e) {
+                e.stopPropagation();
+                document.querySelectorAll('.feature-link, .submenu-item').forEach(el => el.classList.remove('active'));
+                this.closest('.submenu-trigger').classList.add('active');
+            });
+
+            // ── Toggle icon → expand / collapse submenu ──
+            document.getElementById('expandIconBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const trigger = document.getElementById('ancillaryTrigger');
+                const items   = document.getElementById('ancillarySubmenuItems');
+                const expanded = trigger.getAttribute('aria-expanded') === 'true';
+                trigger.setAttribute('aria-expanded', !expanded);
+                items.classList.toggle('expanded', !expanded);
+            });
+
+            // ── Submenu item navigation ──
+            document.getElementById('ancillarySubmenuItems').addEventListener('click', function(e) {
+                const item = e.target.closest('.submenu-item');
+                if (!item) return;
+                e.preventDefault();
+                e.stopPropagation();
+                document.querySelectorAll('.feature-link, .submenu-item').forEach(el => el.classList.remove('active'));
+                item.classList.add('active');
+                window.location.href = item.getAttribute('href');
+            });
+
+            // ── Sidebar collapse ──
+            sidebarToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const collapsed = sidebar.classList.toggle('collapsed');
+                const icon = this.querySelector('i');
+                icon.classList.toggle('fa-chevron-left', !collapsed);
+                icon.classList.toggle('fa-chevron-right', collapsed);
+                localStorage.setItem('sidebarCollapsed', collapsed);
+            });
+
+            // Restore saved state
+            if (localStorage.getItem('sidebarCollapsed') === 'true') {
+                sidebar.classList.add('collapsed');
+                sidebarToggle.querySelector('i').classList.replace('fa-chevron-left', 'fa-chevron-right');
+            }
+
+            // ── Admin navigation ──
+            adminButton.addEventListener('click', function() {
+                window.location.href = '../../PSS Admin Module/Homepage/Homepage.html';
+            });
+
+            // ── Module button active state ──
+            document.querySelector('.module-buttons').addEventListener('click', function(e) {
+                const btn = e.target.closest('.module-btn');
+                if (!btn) return;
+                document.querySelectorAll('.module-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+
+            // ---------- FULL METRO DATABASE (all continents) ----------
+            const metroDatabase = [
+                { code: 'LON', name: 'London', region: 'United Kingdom', continent: 'Europe', airports: ['LHR', 'LGW', 'STN', 'LTN', 'LCY', 'SEN'] },
+                { code: 'NYC', name: 'New York', region: 'USA', continent: 'Americas', airports: ['JFK', 'LGA', 'EWR', 'SWF'] },
+                { code: 'PAR', name: 'Paris', region: 'France', continent: 'Europe', airports: ['CDG', 'ORY', 'BVA'] },
+                { code: 'TYO', name: 'Tokyo', region: 'Japan', continent: 'Asia', airports: ['NRT', 'HND', 'OKO'] },
+                { code: 'ROM', name: 'Rome', region: 'Italy', continent: 'Europe', airports: ['FCO', 'CIA'] },
+                { code: 'CHI', name: 'Chicago', region: 'USA', continent: 'Americas', airports: ['ORD', 'MDW', 'RFD'] },
+                { code: 'MIL', name: 'Milan', region: 'Italy', continent: 'Europe', airports: ['MXP', 'LIN', 'BGY'] },
+                { code: 'WAS', name: 'Washington D.C.', region: 'USA', continent: 'Americas', airports: ['IAD', 'DCA', 'BWI'] },
+                { code: 'BER', name: 'Berlin', region: 'Germany', continent: 'Europe', airports: ['BER', 'SXF'] },
+                { code: 'MOW', name: 'Moscow', region: 'Russia', continent: 'Europe', airports: ['SVO', 'DME', 'VKO'] },
+                { code: 'MAD', name: 'Madrid', region: 'Spain', continent: 'Europe', airports: ['MAD'] },
+                { code: 'BCN', name: 'Barcelona', region: 'Spain', continent: 'Europe', airports: ['BCN'] },
+                { code: 'FRA', name: 'Frankfurt', region: 'Germany', continent: 'Europe', airports: ['FRA', 'HHN'] },
+                { code: 'AMS', name: 'Amsterdam', region: 'Netherlands', continent: 'Europe', airports: ['AMS'] },
+                { code: 'DXB', name: 'Dubai', region: 'UAE', continent: 'Asia', airports: ['DXB', 'DWC'] },
+                { code: 'SYD', name: 'Sydney', region: 'Australia', continent: 'Oceania', airports: ['SYD'] },
+                { code: 'MEX', name: 'Mexico City', region: 'Mexico', continent: 'Americas', airports: ['MEX'] },
+                { code: 'BOM', name: 'Mumbai', region: 'India', continent: 'Asia', airports: ['BOM'] },
+                { code: 'PEK', name: 'Beijing', region: 'China', continent: 'Asia', airports: ['PEK', 'PKX'] },
+                { code: 'SAO', name: 'Sao Paulo', region: 'Brazil', continent: 'Americas', airports: ['GRU', 'CGH'] },
+                { code: 'JNB', name: 'Johannesburg', region: 'South Africa', continent: 'Africa', airports: ['JNB'] },
+                { code: 'IST', name: 'Istanbul', region: 'Turkey', continent: 'Asia', airports: ['IST', 'SAW'] },
+                { code: 'CAI', name: 'Cairo', region: 'Egypt', continent: 'Africa', airports: ['CAI'] },
+                { code: 'CPT', name: 'Cape Town', region: 'South Africa', continent: 'Africa', airports: ['CPT'] },
+                { code: 'MEL', name: 'Melbourne', region: 'Australia', continent: 'Oceania', airports: ['MEL'] }
+            ];
+
+            // Master data (all cities)
+            let masterCities = metroDatabase.map(c => ({ ...c }));
+
+            // Filtered data (based on search & continent)
+            let filteredCities = [...masterCities];
+
+            // Pagination variables
+            let currentPage = 1;
+            let rowsPerPage = 15;
+
+            // Active continent filter
+            let activeContinent = 'All';
+
+            // Populate dropdown
+            const metroSelect = document.getElementById('metroCodeSelect');
+            metroDatabase.forEach(city => {
+                const option = document.createElement('option');
+                option.value = city.code;
+                option.textContent = `${city.code} - ${city.name}`;
+                metroSelect.appendChild(option);
+            });
+
+            const airportContainer = document.getElementById('airportCheckboxGroup');
+
+            function updateModalFromCode(selectedCode) {
+                const city = metroDatabase.find(c => c.code === selectedCode);
+                if (city) {
+                    document.getElementById('metroName').value = city.name;
+                    document.getElementById('metroRegion').value = city.region;
+                    document.getElementById('metroContinent').value = city.continent;
+                    let checkboxesHtml = '';
+                    city.airports.forEach(ap => {
+                        checkboxesHtml += `<div class="form-check airport-check-item">
+                            <input class="form-check-input" type="checkbox" value="${ap}" id="airport_${ap}" checked>
+                            <label class="form-check-label" for="airport_${ap}">${ap}</label>
+                        </div>`;
+                    });
+                    airportContainer.innerHTML = checkboxesHtml;
+                } else {
+                    document.getElementById('metroName').value = '';
+                    document.getElementById('metroRegion').value = '';
+                    document.getElementById('metroContinent').value = '';
+                    airportContainer.innerHTML = '<div class="text-muted">Select a metro code to see available airports</div>';
+                }
+            }
+
+            metroSelect.addEventListener('change', function() {
+                updateModalFromCode(this.value);
+            });
+
+            document.getElementById('newMetroModal').addEventListener('show.bs.modal', function() {
+                if (document.getElementById('editIndex').value === '-1') {
+                    metroSelect.value = '';
+                    document.getElementById('metroName').value = '';
+                    document.getElementById('metroRegion').value = '';
+                    document.getElementById('metroContinent').value = '';
+                    airportContainer.innerHTML = '<div class="text-muted">Select a metro code to see available airports</div>';
+                }
+            });
+
+            // ---------- Search and Filter Functions ----------
+            function applyFilters() {
+                const searchTerm = document.getElementById('metroSearchInput').value.toLowerCase().trim();
+                
+                // Start with master list
+                let results = masterCities;
+                
+                // Apply continent filter
+                if (activeContinent !== 'All') {
+                    results = results.filter(c => c.continent === activeContinent);
+                }
+                
+                // Apply search filter (Metro Code, City Name, Country/Region)
+                if (searchTerm !== '') {
+                    results = results.filter(c => 
+                        c.code.toLowerCase().includes(searchTerm) ||
+                        c.name.toLowerCase().includes(searchTerm) ||
+                        c.region.toLowerCase().includes(searchTerm)
+                    );
+                }
+                
+                filteredCities = results;
+                currentPage = 1; // Reset to first page
+                renderTable();
+            }
+
+            // Continent filter click handlers
+            const filterBadges = document.querySelectorAll('.filter-badge');
+            filterBadges.forEach(badge => {
+                badge.addEventListener('click', function() {
+                    filterBadges.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    activeContinent = this.getAttribute('data-continent');
+                    applyFilters();
+                });
+            });
+
+            // Search input handler
+            document.getElementById('metroSearchInput').addEventListener('input', function() {
+                applyFilters();
+            });
+
+            // ---------- Table Rendering ----------
+            function renderTable() {
+                const start = (currentPage - 1) * rowsPerPage;
+                const end = start + rowsPerPage;
+                const paginatedItems = filteredCities.slice(start, end);
+
+                let html = '';
+                paginatedItems.forEach((city, idx) => {
+                    const airportTags = city.airports.map(ap => 
+                        `<span class="airport-tag">${ap} <i class="fa-regular fa-circle-xmark" title="remove"></i></span>`
+                    ).join(' ') + ` <a href="#" class="add-airport-link"><i class="fa-solid fa-plus"></i> add</a>`;
+                    
+                    // Global index in filteredCities (used for edit/delete/duplicate)
+                    const globalIndex = masterCities.findIndex(c => c.code === city.code && c.name === city.name && c.region === city.region);
+                    
+                    html += `<tr data-index="${globalIndex}" data-city-code="${city.code}">
+                        <td><span class="metro-code-badge">${city.code}</span></td>
+                        <td>${city.name}</td>
+                        <td>${city.region}</td>
+                        <td>${airportTags}</td>
+                        <td class="action-icons">
+                            <span class="action-icon-btn edit" title="edit"><i class="fa-regular fa-pen-to-square"></i></span>
+                            <span class="action-icon-btn delete" title="delete"><i class="fa-regular fa-trash-can"></i></span>
+                            <span class="action-icon-btn duplicate" title="duplicate"><i class="fa-regular fa-copy"></i></span>
+                        </td>
+                    </tr>`;
+                });
+                document.getElementById('metroTableBody').innerHTML = html;
+                
+                attachRowEvents();
+                renderPaginationWithNumbers();
+            }
+
+            function attachRowEvents() {
+                document.querySelectorAll('.action-icon-btn.edit').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        const row = this.closest('tr');
+                        const index = row.getAttribute('data-index');
+                        if (index !== null) editMetro(parseInt(index));
+                    });
+                });
+
+                document.querySelectorAll('.action-icon-btn.delete').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        const row = this.closest('tr');
+                        const index = row.getAttribute('data-index');
+                        if (index !== null) deleteMetro(parseInt(index));
+                    });
+                });
+
+                document.querySelectorAll('.action-icon-btn.duplicate').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        const row = this.closest('tr');
+                        const index = row.getAttribute('data-index');
+                        if (index !== null) duplicateMetro(parseInt(index));
+                    });
+                });
+
+                document.querySelectorAll('.airport-tag i.fa-circle-xmark').forEach(icon => {
+                    icon.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const tag = this.closest('.airport-tag');
+                        if (tag) tag.remove();
+                    });
+                });
+                document.querySelectorAll('.add-airport-link').forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        alert('Demo: opens airport selection');
+                    });
+                });
+            }
+
+            window.editMetro = function(index) {
+                const city = masterCities[index];
+                if (!city) return;
+                
+                document.getElementById('editIndex').value = index;
+                metroSelect.value = city.code;
+                updateModalFromCode(city.code);
+                document.getElementById('modalTitle').innerHTML = '<i class="fa-regular fa-pen-to-square me-2"></i> Edit Metropolitan City';
+                const modal = new bootstrap.Modal(document.getElementById('newMetroModal'));
+                modal.show();
+            };
+
+            window.deleteMetro = function(index) {
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        masterCities.splice(index, 1);
+                        // Re-apply filters to update filteredCities
+                        applyFilters();
+                        Swal.fire('Deleted!', 'Metro city has been deleted.', 'success');
+                    }
+                });
+            };
+
+            window.duplicateMetro = function(index) {
+                Swal.fire({
+                    title: 'Duplicate City?',
+                    text: "Create a copy of this metropolitan city?",
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#2d7a4b',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, duplicate it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        const original = masterCities[index];
+                        const duplicate = { 
+                            ...original, 
+                            code: original.code + ' copy',
+                            name: original.name + ' (Copy)'
+                        };
+                        masterCities.splice(index + 1, 0, duplicate);
+                        // Re-apply filters to update filteredCities
+                        applyFilters();
+                        Swal.fire('Duplicated!', 'A copy has been created.', 'success');
+                    }
+                });
+            };
+
+            document.getElementById('saveMetroBtn').addEventListener('click', function() {
+                const selectedCode = metroSelect.value;
+                const editIndex = parseInt(document.getElementById('editIndex').value);
+                
+                if (!selectedCode) {
+                    alert('Please select a Metro Code.');
+                    return;
+                }
+                
+                const cityData = metroDatabase.find(c => c.code === selectedCode);
+                if (!cityData) return;
+                
+                const checkedAirports = [];
+                document.querySelectorAll('#airportCheckboxGroup input[type=checkbox]:checked').forEach(cb => {
+                    checkedAirports.push(cb.value);
+                });
+                
+                if (checkedAirports.length === 0) {
+                    alert('Select at least one airport.');
+                    return;
+                }
+                
+                const newCity = {
+                    code: selectedCode,
+                    name: cityData.name,
+                    region: cityData.region,
+                    continent: cityData.continent,
+                    airports: checkedAirports
+                };
+                
+                if (editIndex >= 0 && editIndex < masterCities.length) {
+                    masterCities[editIndex] = newCity;
+                } else {
+                    masterCities.push(newCity);
+                }
+                
+                // Re-apply filters to update filteredCities
+                applyFilters();
+                
+                metroSelect.value = '';
+                document.getElementById('metroName').value = '';
+                document.getElementById('metroRegion').value = '';
+                document.getElementById('metroContinent').value = '';
+                airportContainer.innerHTML = '<div class="text-muted">Select a metro code to see available airports</div>';
+                document.getElementById('editIndex').value = '-1';
+                document.getElementById('modalTitle').innerHTML = '<i class="fa-solid fa-city me-2"></i> Create Metropolitan City';
+                
+                const modal = bootstrap.Modal.getInstance(document.getElementById('newMetroModal'));
+                modal.hide();
+            });
+
+            function renderPaginationWithNumbers() {
+                const totalPages = Math.ceil(filteredCities.length / rowsPerPage);
+                const startItem = (currentPage - 1) * rowsPerPage + 1;
+                const endItem = Math.min(currentPage * rowsPerPage, filteredCities.length);
+                const infoEl = document.getElementById('paginationInfo');
+                infoEl.textContent = filteredCities.length > 0 ? `Showing ${startItem}–${endItem} of ${filteredCities.length}` : 'No entries';
+
+                let paginationHtml = '';
+                // First
+                paginationHtml += `<div class="page-item"><span class="page-link" data-page="first" title="First"><i class="fa-solid fa-angles-left"></i></span></div>`;
+                // Prev
+                paginationHtml += `<div class="page-item"><span class="page-link" data-page="prev" title="Previous"><i class="fa-solid fa-chevron-left"></i></span></div>`;
+                
+                // Page numbers (show up to 5 around current)
+                if (totalPages > 0) {
+                    let startPage = Math.max(1, currentPage - 2);
+                    let endPage = Math.min(totalPages, currentPage + 2);
+                    if (currentPage <= 3) endPage = Math.min(5, totalPages);
+                    if (currentPage > totalPages - 3) startPage = Math.max(1, totalPages - 4);
+                    
+                    for (let i = startPage; i <= endPage; i++) {
+                        paginationHtml += `<div class="page-item"><span class="page-link ${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</span></div>`;
+                    }
+                }
+                
+                // Next
+                paginationHtml += `<div class="page-item"><span class="page-link" data-page="next" title="Next"><i class="fa-solid fa-chevron-right"></i></span></div>`;
+                // Last
+                paginationHtml += `<div class="page-item"><span class="page-link" data-page="last" title="Last"><i class="fa-solid fa-angles-right"></i></span></div>`;
+                
+                document.getElementById('paginationControls').innerHTML = paginationHtml;
+                
+                document.querySelectorAll('.pagination-metro .page-link').forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        const page = this.getAttribute('data-page');
+                        if (page === 'first') currentPage = 1;
+                        else if (page === 'last') currentPage = totalPages;
+                        else if (page === 'prev') currentPage = Math.max(1, currentPage - 1);
+                        else if (page === 'next') currentPage = Math.min(totalPages, currentPage + 1);
+                        else currentPage = parseInt(page);
+                        
+                        renderTable();
+                    });
+                });
+            }
+
+            // ---------- ACTIVITY LOG MODAL (al-* timeline design) ----------
+            const activityLogBtn = document.getElementById('activityLogBtn');
+
+            // Stored logs + filter/search state
+            let metroActivityLogs = [];
+            let metroAlActiveFilter = 'all';
+            let metroAlSearchQuery = '';
+            let metroAlControlsWired = false;
+
+            function generateActivityLogs() {
+                const actions = ['created', 'updated', 'deleted', 'duplicated'];
+                const users = ['john.doe@example.com', 'admin@usbangla.com', 'ops.manager', 'system'];
+                const cities = masterCities.slice(0, 15).map(c => c.name);
+                const logs = [];
+                for (let i = 0; i < 20; i++) {
+                    const randomCity = cities[Math.floor(Math.random() * cities.length)] || 'London';
+                    const randomAction = actions[Math.floor(Math.random() * actions.length)];
+                    const randomUser = users[Math.floor(Math.random() * users.length)];
+                    const date = new Date(Date.now() - Math.floor(Math.random() * 30) * 86400000);
+                    const timeStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+                    const icon = randomAction === 'created' ? 'fa-plus-circle' : (randomAction === 'updated' ? 'fa-pen-to-square' : (randomAction === 'deleted' ? 'fa-trash-can' : 'fa-copy'));
+                    logs.push({ action: randomAction, city: randomCity, user: randomUser, time: timeStr, icon });
+                }
+                return logs.sort((a,b) => new Date(b.time) - new Date(a.time));
+            }
+
+            // Map Metropolitan City action -> visual category
+            function metroAlGetCategory(action) {
+                switch ((action || '').toLowerCase()) {
+                    case 'created':    return 'added';
+                    case 'duplicated': return 'added';
+                    case 'updated':    return 'edited';
+                    case 'deleted':    return 'deleted';
+                    default:           return 'edited';
+                }
+            }
+            const metroAlIcons  = { added:'fa-plus-circle', edited:'fa-pen', deleted:'fa-trash', export:'fa-download' };
+
+            function metroAlUpdateStats() {
+                const counts = { added:0, edited:0, deleted:0, export:0 };
+                metroActivityLogs.forEach(log => { const c = metroAlGetCategory(log.action); if (counts[c] !== undefined) counts[c]++; });
+                const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+                setTxt('metroAlStatAdded',   counts.added);
+                setTxt('metroAlStatEdited',  counts.edited);
+                setTxt('metroAlStatDeleted', counts.deleted);
+                setTxt('metroAlStatExport',  counts.export); // no export action -> stays 0
+            }
+
+            function metroAlRenderTimeline() {
+                const timeline  = document.getElementById('metroAlTimeline');
+                const countText = document.getElementById('metroAlCount');
+                if (!timeline) return;
+
+                const q = metroAlSearchQuery.toLowerCase();
+                const filtered = metroActivityLogs.filter(log => {
+                    const cat = metroAlGetCategory(log.action);
+                    const matchFilter = metroAlActiveFilter === 'all' || cat === metroAlActiveFilter;
+                    const matchSearch = !q
+                        || (log.city   && log.city.toLowerCase().includes(q))
+                        || (log.user   && log.user.toLowerCase().includes(q))
+                        || (log.action && log.action.toLowerCase().includes(q))
+                        || (log.time   && log.time.toLowerCase().includes(q));
+                    return matchFilter && matchSearch;
+                }).slice(0, 10); // show only the 10 most recent matching logs (>= 8)
+
+                if (countText) countText.textContent = `${filtered.length} entr${filtered.length === 1 ? 'y' : 'ies'}`;
+
+                if (filtered.length === 0) {
+                    timeline.innerHTML = `<div class="al-empty"><i class="fas fa-inbox"></i><p>No log entries found</p></div>`;
+                    return;
+                }
+
+                timeline.innerHTML = filtered.map((log, i) => {
+                    const cat   = metroAlGetCategory(log.action);
+                    const icon  = metroAlIcons[cat] || 'fa-circle';
+                    const label = (log.action || '').toUpperCase() || cat.toUpperCase();
+                    return `
+                    <div class="al-entry" style="animation-delay:${i * 0.04}s">
+                        <div class="al-entry-icon ${cat}"><i class="fas ${icon}"></i></div>
+                        <div class="al-entry-body">
+                            <div class="al-entry-top">
+                                <span class="al-badge ${cat}">${label}</span>
+                                <span style="font-size:13px;font-weight:600;color:#1e293b;">${log.city || ''}</span>
+                            </div>
+                            <div class="al-entry-detail">${log.city || ''} was ${log.action || ''} by <strong>${log.user || ''}</strong></div>
+                            <div class="al-entry-meta">
+                                <span class="al-meta-item"><i class="fas fa-user"></i>${log.user || ''}</span>
+                                <span class="al-meta-item"><i class="fas fa-clock"></i>${log.time || ''}</span>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            function metroAlExportCsv() {
+                const esc = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+                let csv = 'Time,Action,City,User\n';
+                metroActivityLogs.forEach(log => {
+                    csv += [esc(log.time), esc(log.action), esc(log.city), esc(log.user)].join(',') + '\n';
+                });
+                const blob = new Blob([csv], { type: 'text/csv' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.setAttribute('hidden', '');
+                a.setAttribute('href', url);
+                a.setAttribute('download', 'metropolitan-city-activity-logs.csv');
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+            }
+
+            // Generate fresh logs, wire controls once, reset state, then render
+            function renderActivityLogs() {
+                metroActivityLogs = generateActivityLogs();
+                metroAlActiveFilter = 'all';
+                metroAlSearchQuery  = '';
+
+                const modal = document.getElementById('activityLogModal');
+                if (!modal) return;
+
+                // Reset filter tabs visual state
+                modal.querySelectorAll('.al-filter-tab').forEach(b => {
+                    b.className = 'al-filter-tab';
+                    if (b.dataset.filter === 'all') b.classList.add('f-all');
+                });
+
+                const search = document.getElementById('metroAlSearch');
+                if (search) search.value = '';
+
+                if (!metroAlControlsWired) {
+                    if (search) {
+                        search.oninput = () => { metroAlSearchQuery = search.value; metroAlRenderTimeline(); };
+                    }
+                    modal.querySelectorAll('.al-filter-tab').forEach(btn => {
+                        btn.onclick = () => {
+                            metroAlActiveFilter = btn.dataset.filter;
+                            modal.querySelectorAll('.al-filter-tab').forEach(b => b.className = 'al-filter-tab');
+                            const cls = metroAlActiveFilter === 'all'     ? 'f-all'
+                                      : metroAlActiveFilter === 'added'    ? 'f-added'
+                                      : metroAlActiveFilter === 'edited'   ? 'f-edited'
+                                      : metroAlActiveFilter === 'deleted'  ? 'f-deleted' : 'f-all';
+                            btn.classList.add(cls);
+                            metroAlRenderTimeline();
+                        };
+                    });
+                    const expBtn = document.getElementById('metroAlExport');
+                    if (expBtn) expBtn.onclick = metroAlExportCsv;
+                    metroAlControlsWired = true;
+                }
+
+                metroAlUpdateStats();
+                metroAlRenderTimeline();
+            }
+
+            activityLogBtn.addEventListener('click', function() {
+                renderActivityLogs();
+                const activityModal = new bootstrap.Modal(document.getElementById('activityLogModal'));
+                activityModal.show();
+            });
+
+            // Initial render
+            applyFilters(); // This will render the table with all data
+        });
+    </script>
+
+    <!-- COLOR CUSTOMIZER TOGGLE -->
+    <button class="color-customizer-toggle" id="customizerToggleBtn" title="Customize Theme">
+        <i class="fa-solid fa-palette"></i>
+        THEME
+    </button>
+
+    <!-- COLOR CUSTOMIZER PANEL -->
+    <div class="color-customizer-panel" id="customizerPanel">
+        <div class="customizer-header">
+            <h6><i class="fa-solid fa-palette"></i> Color Customizer</h6>
+            <button class="customizer-close" id="customizerClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="customizer-body">
+            <!-- Presets -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Theme Presets</div>
+                <div class="preset-swatches" id="presetSwatches">
+                    <div class="preset-swatch active" data-preset="navy" style="background:#00275e" title="Navy Blue (Default)"></div>
+                    <div class="preset-swatch" data-preset="teal" style="background:#0d6e6e" title="Teal"></div>
+                    <div class="preset-swatch" data-preset="slate" style="background:#1e293b" title="Dark Slate"></div>
+                    <div class="preset-swatch" data-preset="emerald" style="background:#065f46" title="Emerald"></div>
+                    <div class="preset-swatch" data-preset="crimson" style="background:#7f1d1d" title="Crimson"></div>
+                    <div class="preset-swatch" data-preset="purple" style="background:#4c1d95" title="Purple"></div>
+                    <div class="preset-swatch" data-preset="indigo" style="background:#312e81" title="Indigo"></div>
+                    <div class="preset-swatch" data-preset="orange" style="background:#7c2d12" title="Burnt Orange"></div>
+                    <div class="preset-swatch" data-preset="rose" style="background:#9f1239" title="Rose"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Sidebar</div>
+                <div class="color-row">
+                    <label>Sidebar Background</label>
+                    <input type="color" id="cc-sidebar-bg" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Header Highlight</label>
+                    <input type="color" id="cc-header-highlight" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Hover Border</label>
+                    <input type="color" id="cc-hover-border" value="#d32f2f">
+                </div>
+            </div>
+
+            <!-- Primary Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Primary Brand</div>
+                <div class="color-row">
+                    <label>Primary Color</label>
+                    <input type="color" id="cc-primary" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Primary Light</label>
+                    <input type="color" id="cc-primary-light" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Table Header</label>
+                    <input type="color" id="cc-table-header" value="#00275e">
+                </div>
+            </div>
+
+            <!-- Status Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Status Colors</div>
+                <div class="color-row">
+                    <label>Success</label>
+                    <input type="color" id="cc-success" value="#10b981">
+                </div>
+                <div class="color-row">
+                    <label>Warning</label>
+                    <input type="color" id="cc-warning" value="#f59e0b">
+                </div>
+                <div class="color-row">
+                    <label>Danger</label>
+                    <input type="color" id="cc-danger" value="#ef4444">
+                </div>
+            </div>
+
+            <!-- Page Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Page & Content</div>
+                <div class="color-row">
+                    <label>Page Background</label>
+                    <input type="color" id="cc-bg-body" value="#f4f7fa">
+                </div>
+                <div class="color-row">
+                    <label>Day Box Selected</label>
+                    <input type="color" id="cc-day-selected" value="#00275e">
+                </div>
+            </div>
+        </div>
+        <div class="customizer-footer">
+            <button class="customizer-btn reset" id="customizerReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <button class="customizer-btn apply" id="customizerApply"><i class="fa-solid fa-check"></i> Apply & Save</button>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        const COLOR_PREFS_KEY = 'colorPreferences';
+
+        const presetThemes = {
+            navy:    { sidebar: '#00275e', headerHL: '#1A3C7A', primary: '#00275e', primaryLight: '#1A3C7A', hoverBorder: '#d32f2f', tableHeader: '#00275e', daySelected: '#00275e' },
+            teal:    { sidebar: '#0d4d4d', headerHL: '#0d6e6e', primary: '#0d6e6e', primaryLight: '#0d9488', hoverBorder: '#f59e0b', tableHeader: '#0d4d4d', daySelected: '#0d6e6e' },
+            slate:   { sidebar: '#0f172a', headerHL: '#1e293b', primary: '#1e293b', primaryLight: '#334155', hoverBorder: '#3b82f6', tableHeader: '#0f172a', daySelected: '#1e293b' },
+            emerald: { sidebar: '#052e16', headerHL: '#065f46', primary: '#065f46', primaryLight: '#047857', hoverBorder: '#f59e0b', tableHeader: '#052e16', daySelected: '#065f46' },
+            crimson: { sidebar: '#450a0a', headerHL: '#7f1d1d', primary: '#7f1d1d', primaryLight: '#991b1b', hoverBorder: '#f59e0b', tableHeader: '#450a0a', daySelected: '#7f1d1d' },
+            purple:  { sidebar: '#2e1065', headerHL: '#4c1d95', primary: '#4c1d95', primaryLight: '#5b21b6', hoverBorder: '#f59e0b', tableHeader: '#2e1065', daySelected: '#4c1d95' },
+            indigo:  { sidebar: '#1e1b4b', headerHL: '#312e81', primary: '#312e81', primaryLight: '#3730a3', hoverBorder: '#f59e0b', tableHeader: '#1e1b4b', daySelected: '#312e81' },
+            orange:  { sidebar: '#431407', headerHL: '#7c2d12', primary: '#7c2d12', primaryLight: '#9a3412', hoverBorder: '#3b82f6', tableHeader: '#431407', daySelected: '#7c2d12' },
+            rose:     { sidebar: '#4c0519', headerHL: '#9f1239', primary: '#9f1239', primaryLight: '#be123c', hoverBorder: '#f59e0b', tableHeader: '#4c0519', daySelected: '#9f1239' }
+        };
+
+        function applyCSSVars(prefs) {
+            const root = document.documentElement;
+            if (prefs.sidebar)      root.style.setProperty('--sidebar-bg', prefs.sidebar);
+            if (prefs.headerHL)     root.style.setProperty('--header-highlight-bg', prefs.headerHL);
+            if (prefs.primary)      root.style.setProperty('--primary', prefs.primary);
+            if (prefs.primaryLight) root.style.setProperty('--primary-light', prefs.primaryLight);
+            if (prefs.hoverBorder)  root.style.setProperty('--hover-border', prefs.hoverBorder);
+            if (prefs.success)      root.style.setProperty('--success', prefs.success);
+            if (prefs.warning)      root.style.setProperty('--warning', prefs.warning);
+            if (prefs.danger)       root.style.setProperty('--danger', prefs.danger);
+            if (prefs.bgBody)       root.style.setProperty('--bg-body', prefs.bgBody);
+            if (prefs.daySelected)  root.style.setProperty('--day-box-selected', prefs.daySelected);
+            // Update table header gradient via CSS variable workaround
+            if (prefs.tableHeader) {
+                document.querySelectorAll('.table-custom thead th').forEach(th => {
+                    th.style.background = `linear-gradient(180deg, ${prefs.tableHeader} 0%, ${prefs.primary || prefs.tableHeader} 100%)`;
+                });
+            }
+        }
+
+        function syncInputsToPrefs(prefs) {
+            if (prefs.sidebar)      document.getElementById('cc-sidebar-bg').value = prefs.sidebar;
+            if (prefs.headerHL)     document.getElementById('cc-header-highlight').value = prefs.headerHL;
+            if (prefs.hoverBorder)  document.getElementById('cc-hover-border').value = prefs.hoverBorder;
+            if (prefs.primary)      document.getElementById('cc-primary').value = prefs.primary;
+            if (prefs.primaryLight) document.getElementById('cc-primary-light').value = prefs.primaryLight;
+            if (prefs.tableHeader)  document.getElementById('cc-table-header').value = prefs.tableHeader;
+            if (prefs.success)      document.getElementById('cc-success').value = prefs.success;
+            if (prefs.warning)      document.getElementById('cc-warning').value = prefs.warning;
+            if (prefs.danger)       document.getElementById('cc-danger').value = prefs.danger;
+            if (prefs.bgBody)       document.getElementById('cc-bg-body').value = prefs.bgBody;
+            if (prefs.daySelected)  document.getElementById('cc-day-selected').value = prefs.daySelected;
+        }
+
+        function getInputPrefs() {
+            return {
+                sidebar:      document.getElementById('cc-sidebar-bg').value,
+                headerHL:     document.getElementById('cc-header-highlight').value,
+                hoverBorder:  document.getElementById('cc-hover-border').value,
+                primary:      document.getElementById('cc-primary').value,
+                primaryLight: document.getElementById('cc-primary-light').value,
+                tableHeader:  document.getElementById('cc-table-header').value,
+                success:      document.getElementById('cc-success').value,
+                warning:      document.getElementById('cc-warning').value,
+                danger:       document.getElementById('cc-danger').value,
+                bgBody:       document.getElementById('cc-bg-body').value,
+                daySelected:  document.getElementById('cc-day-selected').value,
+            };
+        }
+
+        // Load saved color prefs
+        try {
+            const saved = localStorage.getItem(COLOR_PREFS_KEY);
+            if (saved) { const p = JSON.parse(saved); applyCSSVars(p); syncInputsToPrefs(p); }
+        } catch(e) {}
+
+        // Make the color customizer toggle draggable anywhere on the page.
+        // Docks (vertical tab) when dropped near the left/right edge, otherwise
+        // becomes a free-floating horizontal button wherever it's placed.
+        (function() {
+            const btn = document.getElementById('customizerToggleBtn');
+            const DRAG_POS_KEY = 'colorCustomizerTogglePos';
+            const EDGE_DOCK_THRESHOLD = 40;
+            let dragging = false, moved = false, startX = 0, startY = 0, startLeft = 0, startTop = 0;
+
+            function clamp(value, max) {
+                if (typeof value !== 'number' || !isFinite(value)) value = 0;
+                if (typeof max !== 'number' || !isFinite(max)) max = 0;
+                return Math.max(0, Math.min(value, max));
+            }
+
+            function isValidPos(pos) {
+                if (!pos || typeof pos !== 'object') return false;
+                if (pos.mode !== 'left' && pos.mode !== 'right' && pos.mode !== 'floating') return false;
+                if (typeof pos.top !== 'number' || !isFinite(pos.top)) return false;
+                if (pos.mode === 'floating' && (typeof pos.left !== 'number' || !isFinite(pos.left))) return false;
+                return true;
+            }
+
+            function applyPosition(pos) {
+                btn.classList.remove('docked-left', 'floating');
+                btn.style.transform = 'none';
+                const top = clamp(pos.top, window.innerHeight - btn.offsetHeight);
+                if (pos.mode === 'left') {
+                    btn.style.left = '0px';
+                    btn.style.right = 'auto';
+                    btn.style.top = top + 'px';
+                    btn.classList.add('docked-left');
+                } else if (pos.mode === 'right') {
+                    btn.style.right = '0px';
+                    btn.style.left = 'auto';
+                    btn.style.top = top + 'px';
+                } else {
+                    const left = clamp(pos.left, window.innerWidth - btn.offsetWidth);
+                    btn.style.left = left + 'px';
+                    btn.style.right = 'auto';
+                    btn.style.top = top + 'px';
+                    btn.classList.add('floating');
+                }
+            }
+
+            try {
+                const raw = localStorage.getItem(DRAG_POS_KEY);
+                if (raw) {
+                    const saved = JSON.parse(raw);
+                    if (isValidPos(saved)) {
+                        applyPosition(saved);
+                    } else {
+                        localStorage.removeItem(DRAG_POS_KEY);
+                    }
+                }
+            } catch (e) {
+                try { localStorage.removeItem(DRAG_POS_KEY); } catch (e2) {}
+            }
+
+            btn.addEventListener('mousedown', function(e) {
+                dragging = true;
+                moved = false;
+                const rect = btn.getBoundingClientRect();
+                startX = e.clientX;
+                startY = e.clientY;
+                startLeft = rect.left;
+                startTop = rect.top;
+                // Switch to free left/top positioning while dragging
+                btn.style.left = startLeft + 'px';
+                btn.style.right = 'auto';
+                btn.style.top = startTop + 'px';
+                btn.style.transform = 'none';
+                btn.style.transition = 'none';
+                btn.style.cursor = 'grabbing';
+                document.body.style.userSelect = 'none';
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', function(e) {
+                if (!dragging) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+                const newLeft = clamp(startLeft + dx, window.innerWidth - btn.offsetWidth);
+                const newTop = clamp(startTop + dy, window.innerHeight - btn.offsetHeight);
+                btn.style.left = newLeft + 'px';
+                btn.style.top = newTop + 'px';
+                // Live preview of the mode it will snap to on drop
+                if (newLeft <= EDGE_DOCK_THRESHOLD) {
+                    btn.classList.add('docked-left');
+                    btn.classList.remove('floating');
+                } else if (window.innerWidth - (newLeft + btn.offsetWidth) <= EDGE_DOCK_THRESHOLD) {
+                    btn.classList.remove('docked-left', 'floating');
+                } else {
+                    btn.classList.add('floating');
+                    btn.classList.remove('docked-left');
+                }
+            });
+
+            document.addEventListener('mouseup', function() {
+                if (!dragging) return;
+                dragging = false;
+                btn.style.transition = '';
+                btn.style.cursor = 'grab';
+                document.body.style.userSelect = '';
+                if (moved) {
+                    const rect = btn.getBoundingClientRect();
+                    let pos;
+                    if (rect.left <= EDGE_DOCK_THRESHOLD) {
+                        pos = { mode: 'left', top: rect.top };
+                    } else if (window.innerWidth - rect.right <= EDGE_DOCK_THRESHOLD) {
+                        pos = { mode: 'right', top: rect.top };
+                    } else {
+                        pos = { mode: 'floating', top: rect.top, left: rect.left };
+                    }
+                    applyPosition(pos);
+                    try { localStorage.setItem(DRAG_POS_KEY, JSON.stringify(pos)); } catch (e) {}
+                }
+            });
+
+            btn.addEventListener('click', function(e) {
+                if (moved) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    moved = false;
+                }
+            }, true);
+        })();
+
+        document.getElementById('customizerToggleBtn').addEventListener('click', () => {
+            document.getElementById('customizerPanel').classList.toggle('open');
+        });
+        document.getElementById('customizerClose').addEventListener('click', () => {
+            document.getElementById('customizerPanel').classList.remove('open');
+        });
+
+        // Preset swatches
+        document.querySelectorAll('.preset-swatch').forEach(swatch => {
+            swatch.addEventListener('click', function() {
+                document.querySelectorAll('.preset-swatch').forEach(s => s.classList.remove('active'));
+                this.classList.add('active');
+                const theme = presetThemes[this.dataset.preset];
+                if (theme) { applyCSSVars(theme); syncInputsToPrefs(theme); }
+            });
+        });
+
+        // Live preview on color input change
+        document.querySelectorAll('.customizer-body input[type="color"]').forEach(inp => {
+            inp.addEventListener('input', () => applyCSSVars(getInputPrefs()));
+        });
+
+        // Apply & Save
+        document.getElementById('customizerApply').addEventListener('click', () => {
+            const prefs = getInputPrefs();
+            applyCSSVars(prefs);
+            localStorage.setItem(COLOR_PREFS_KEY, JSON.stringify(prefs));
+            document.getElementById('customizerPanel').classList.remove('open');
+        });
+
+        // Reset
+        document.getElementById('customizerReset').addEventListener('click', () => {
+            localStorage.removeItem(COLOR_PREFS_KEY);
+            const defaults = presetThemes.navy;
+            applyCSSVars({ ...defaults, success: '#10b981', warning: '#f59e0b', danger: '#ef4444', bgBody: '#f4f7fa', daySelected: '#00275e' });
+            syncInputsToPrefs({ ...defaults, success: '#10b981', warning: '#f59e0b', danger: '#ef4444', bgBody: '#f4f7fa', daySelected: '#00275e' });
+            document.querySelectorAll('.preset-swatch').forEach(s => s.classList.remove('active'));
+            document.querySelector('[data-preset="navy"]').classList.add('active');
+        });
+    })();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+/* The slide in/out of CurrencyConversionRestrictions.html's message box (the prototype injects these keyframes at run time). */
+@keyframes dzCcrSlideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes dzCcrSlideOut {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}

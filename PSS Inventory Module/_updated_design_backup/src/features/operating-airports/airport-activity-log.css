@@ -1,0 +1,78 @@
+/* Activity-log timeline modal shared by Operating Airports, DCS Airports, City Pairs and Metropolitan City (ported from the "Updated" prototype). */
+.pal-root { font-family: 'Inter', sans-serif; }
+.pal-root .pal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); display: flex; align-items: center; justify-content: center; z-index: 1100; padding: 16px; animation: palFade 0.2s ease; }
+@keyframes palFade { from { opacity: 0; } to { opacity: 1; } }
+.pal-root .pal-modal { background: #fff; width: 100%; max-width: 880px; padding: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 28px 64px rgba(0, 0, 0, 0.22); max-height: 90vh; overflow-y: auto; }
+.pal-root .pal-filter-tab.f-view { background: #f3e8ff; color: #7c3aed; border-color: #d8b4fe; }
+.pal-root .pal-entry-icon.view { background: #f3e8ff; color: #7c3aed; }
+.pal-root .pal-badge.view { background: #f3e8ff; color: #7c3aed; }
+.pal-root .pal-entry-meta { flex-wrap: wrap; }
+.pal-root .pal-diff-old { color: #dc2626; }
+.pal-root .pal-diff-new { color: #16a34a; font-weight: 600; }
+.pal-root .pal-diff-arrow { font-size: 10px; color: #94a3b8; }
+.pal-root .pal-entry-title { font-size: 13px; font-weight: 600; color: #1e293b; }
+.pal-root .pal-export-btn:disabled { opacity: 0.5; cursor: default; }
+/* Generated from the "PSS Inventory Module Updated" stylesheet (operating-airports.css lines 1359-1421), scoped under .pal-root. */
+        .pal-root .pal-header{background:linear-gradient(135deg,#00275e 0%,#1a3c7a 55%,#0d4fa8 100%);padding:24px 28px 20px;position:relative;overflow:hidden}
+        .pal-root .pal-header::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;background:rgba(255,255,255,0.05);border-radius:50%;pointer-events:none;z-index:0}
+        .pal-root .pal-header::after{content:'';position:absolute;bottom:-70px;right:100px;width:240px;height:240px;background:rgba(255,255,255,0.04);border-radius:50%;pointer-events:none;z-index:0}
+        .pal-root .pal-header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;position:relative;z-index:2}
+        .pal-root .pal-header-left{display:flex;align-items:center;gap:14px}
+        .pal-root .pal-header-icon{width:46px;height:46px;background:rgba(255,255,255,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;backdrop-filter:blur(6px);flex-shrink:0}
+        .pal-root .pal-header-text h2{font-size:20px;font-weight:700;color:#fff;margin:0 0 2px}
+        .pal-root .pal-header-text p{font-size:13px;color:rgba(255,255,255,0.6);margin:0}
+        .pal-root .pal-close-btn{background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.22);color:#fff;width:36px;height:36px;border-radius:9px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:background 0.2s;flex-shrink:0;position:relative;z-index:10}
+        .pal-root .pal-close-btn:hover{background:rgba(255,255,255,0.26)}
+        .pal-root .pal-stats-bar{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:2}
+        .pal-root .pal-stat{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.16);border-radius:10px;padding:8px 16px;display:flex;align-items:center;gap:8px;backdrop-filter:blur(4px)}
+        .pal-root .pal-stat-icon{font-size:13px}
+        .pal-root .pal-stat-icon.added{color:#6ee7b7}
+        .pal-root .pal-stat-icon.edited{color:#93c5fd}
+        .pal-root .pal-stat-icon.deleted{color:#fca5a5}
+        .pal-root .pal-stat-icon.export{color:#fde68a}
+        .pal-root .pal-stat-label{font-size:12px;color:rgba(255,255,255,0.6)}
+        .pal-root .pal-stat-count{font-size:15px;font-weight:700;color:#fff}
+        .pal-root .pal-toolbar{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid #e2e8f0;background:#f8fafc;gap:12px;flex-wrap:wrap}
+        .pal-root .pal-filter-tabs{display:flex;gap:6px;flex-wrap:wrap}
+        .pal-root .pal-filter-tab{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;border:1.5px solid #e2e8f0;cursor:pointer;transition:all 0.18s;background:#fff;color:#64748b}
+        .pal-root .pal-filter-tab:hover{background:#f1f5f9;border-color:#cbd5e1}
+        .pal-root .pal-filter-tab.f-all{background:#00275e;color:#fff;border-color:#00275e}
+        .pal-root .pal-filter-tab.f-added{background:#d1fae5;color:#065f46;border-color:#6ee7b7}
+        .pal-root .pal-filter-tab.f-edited{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+        .pal-root .pal-filter-tab.f-deleted{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+        .pal-root .pal-filter-tab.f-export{background:#fef3c7;color:#92400e;border-color:#fde68a}
+        .pal-root .pal-search-box{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #e2e8f0;border-radius:8px;padding:7px 12px;transition:border-color 0.2s}
+        .pal-root .pal-search-box:focus-within{border-color:#00275e}
+        .pal-root .pal-search-box i{color:#94a3b8;font-size:13px}
+        .pal-root .pal-search-box input{border:none;outline:none;background:transparent;font-size:13px;color:#334155;width:155px}
+        .pal-root .pal-body{max-height:380px;overflow-y:auto}
+        .pal-root .pal-body::-webkit-scrollbar{width:5px}
+        .pal-root .pal-body::-webkit-scrollbar-track{background:#f1f5f9}
+        .pal-root .pal-body::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:10px}
+        .pal-root .pal-timeline{padding:14px 22px;display:flex;flex-direction:column;gap:9px}
+        @keyframes alEntryIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+        .pal-root .pal-entry{display:flex;align-items:flex-start;gap:14px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:13px 15px;transition:box-shadow 0.18s,border-color 0.18s;animation:alEntryIn 0.28s ease both}
+        .pal-root .pal-entry:hover{box-shadow:0 4px 16px rgba(0,0,0,0.07);border-color:#cbd5e1}
+        .pal-root .pal-entry-icon{width:36px;height:36px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px}
+        .pal-root .pal-entry-icon.added{background:#d1fae5;color:#059669}
+        .pal-root .pal-entry-icon.edited{background:#dbeafe;color:#2563eb}
+        .pal-root .pal-entry-icon.deleted{background:#fee2e2;color:#dc2626}
+        .pal-root .pal-entry-icon.export{background:#fef3c7;color:#d97706}
+        .pal-root .pal-entry-body{flex:1;min-width:0}
+        .pal-root .pal-entry-top{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
+        .pal-root .pal-badge{padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:0.4px;flex-shrink:0}
+        .pal-root .pal-badge.added{background:#d1fae5;color:#065f46}
+        .pal-root .pal-badge.edited{background:#dbeafe;color:#1e40af}
+        .pal-root .pal-badge.deleted{background:#fee2e2;color:#991b1b}
+        .pal-root .pal-badge.export{background:#fef3c7;color:#92400e}
+        .pal-root .pal-entry-detail{font-size:12px;color:#64748b;line-height:1.55}
+        .pal-root .pal-entry-meta{display:flex;align-items:center;gap:14px;margin-top:6px}
+        .pal-root .pal-meta-item{display:flex;align-items:center;gap:5px;font-size:11px;color:#94a3b8}
+        .pal-root .pal-meta-item i{font-size:10px}
+        .pal-root .pal-empty{text-align:center;padding:48px 24px;color:#94a3b8}
+        .pal-root .pal-empty i{font-size:36px;margin-bottom:12px;display:block;color:#cbd5e1}
+        .pal-root .pal-empty p{font-size:14px;margin:0}
+        .pal-root .pal-footer{display:flex;align-items:center;justify-content:space-between;padding:13px 22px;border-top:1px solid #e2e8f0;background:#f8fafc}
+        .pal-root .pal-count-text{font-size:12px;color:#94a3b8}
+        .pal-root .pal-export-btn{display:flex;align-items:center;gap:7px;padding:7px 16px;background:#00275e;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;transition:background 0.2s}
+        .pal-root .pal-export-btn:hover{background:#1a3c7a}

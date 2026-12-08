@@ -1,0 +1,2697 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passenger Types - US-Bangla Airlines PSS</title>
+    <link rel="stylesheet" href="https://cdn.webix.com/edge/webix.css" type="text/css"> 
+    <script src="https://cdn.webix.com/edge/webix.js" type="text/javascript"></script>
+    <link rel="stylesheet" href="https://cdn.materialdesignicons.com/5.4.55/css/materialdesignicons.min.css">
+    
+    <style>
+        /* --- (all styles unchanged, kept as original) --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; overflow-x: hidden; background-color: var(--bg-page); }
+        #app_container { width: 100%; min-height: 100vh; background-color: var(--bg-page); display: flex; flex-direction: column; }
+        
+        .main_header { background: var(--bg-card); border-bottom: 1px solid var(--border); height: 55px; display: flex; align-items: center; padding: 0 20px; position: fixed; top: 0; left: 0; right: 0; z-index: 1000; flex-shrink: 0; }
+        .logo { color: var(--primary-mid); font-weight: 700; font-size: 16px; width: 150px; }
+        .nav_spacer { flex: 1; }
+        .nav_button { background: transparent; border: none; color: var(--primary-mid); padding: 8px 12px; margin: 0 2px; border-radius: 4px; cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+        .nav_button:hover { background: var(--primary-light); color: var(--primary-mid); }
+        .nav_button.active { background: var(--primary-light); color: var(--primary-mid); font-weight: 600; border-bottom: 2px solid var(--accent); }
+        .nav_icon { margin-right: 5px; font-size: 16px; color: var(--primary-mid); }
+        .header_icon { font-size: 20px; color: var(--primary-mid); margin-left: 15px; cursor: pointer; }
+        
+        .main_sidebar { position: fixed; top: 55px; left: 0; bottom: 0; width: 260px; background: linear-gradient(180deg, var(--primary-mid) 0%, var(--primary) 100%); border-right: 1px solid var(--primary); z-index: 999; overflow-y: auto; transition: all 0.3s ease; display: flex; flex-direction: column; }
+        .main_sidebar.collapsed { width: 60px; }
+        @media (max-width: 768px) {
+            .main_sidebar { width: 260px; transform: translateX(-100%); }
+            .main_sidebar.mobile-open { transform: translateX(0); }
+            .main_sidebar.collapsed { width: 60px; transform: translateX(-100%); }
+            .main_sidebar.collapsed.mobile-open { transform: translateX(0); }
+        }
+        
+        .sidebar_header { padding: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); color: var(--bg-card); font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; display: flex; align-items: center; justify-content: space-between; height: 55px; }
+        .sidebar_toggle_header { background: transparent; border: none; color: var(--bg-card); cursor: pointer; font-size: 20px; padding: 5px; border-radius: 4px; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex-shrink: 0; }
+        .sidebar_toggle_header:hover { background: rgba(255, 255, 255, 0.1); }
+        .sidebar_header_text { flex: 1; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 10px; }
+        .main_sidebar.collapsed .sidebar_header { padding: 15px; justify-content: center; }
+        .main_sidebar.collapsed .sidebar_header_text { display: none; }
+        .sidebar_menu { padding: 10px 0; flex: 1; overflow-y: auto; }
+        
+        .menu_item { padding: 12px 15px; color: var(--bg-card); cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 12px; border-left: 3px solid transparent; position: relative; transition: all 0.3s ease; }
+        .main_sidebar.collapsed .menu_item { padding: 16px 0; justify-content: center; }
+        .menu_item:hover { background: rgba(255,255,255,0.12); color: var(--bg-card); }
+        .menu_item.active { background: var(--accent); color: var(--bg-card); border-left: 3px solid var(--accent); font-weight: 600; }
+        .menu_item.active .menu_icon { color: var(--bg-card); }
+        .menu_item.active .menu_expand_icon { color: var(--bg-card); }
+        .menu_item.active:hover { background: var(--accent); }
+        .menu_item.expanded { background: rgba(255,255,255,0.08); }
+        .menu_item.expanded .menu_expand_icon { transform: rotate(90deg); }
+        .menu_item_text { flex: 1; white-space: nowrap; overflow: hidden; }
+        .main_sidebar.collapsed .menu_item_text { display: none; }
+        .menu_icon { font-size: 18px; min-width: 24px; text-align: center; color: rgba(255, 255, 255, 0.8); }
+        .main_sidebar.collapsed .menu_icon { font-size: 20px; margin: 0; min-width: auto; }
+        .menu_expand_icon { font-size: 16px; transition: transform 0.3s ease; color: rgba(255, 255, 255, 0.6); }
+        .main_sidebar.collapsed .menu_expand_icon { display: none; }
+        
+        .submenu { display: none; background: rgba(0, 0, 0, 0.1); padding: 0 0 0 30px; animation: fadeIn 0.3s ease; }
+        .submenu.expanded { display: block; }
+        .main_sidebar.collapsed .submenu { display: none !important; }
+        .submenu_item { padding: 8px 15px; color: rgba(255, 255, 255, 0.8); cursor: pointer; font-size: 12px; text-decoration: none; display: block; white-space: nowrap; transition: all 0.3s ease; border-left: 2px solid transparent; margin-left: -2px; }
+        .submenu_item:hover { background: rgba(255,255,255,0.12); color: var(--bg-card); }
+        .submenu_item.active { background: var(--accent); color: var(--bg-card); font-weight: 600; border-left: 2px solid var(--accent); }
+        .submenu_item.active:hover { background: var(--accent); }
+        
+        .main_content { margin-left: 260px; margin-top: 55px; padding: 20px; min-height: calc(100vh - 55px); background: var(--bg-page); overflow-y: auto; transition: margin-left 0.3s ease; flex: 1; }
+        .main_content.collapsed { margin-left: 60px; }
+        @media (max-width: 768px) {
+            .main_content { margin-left: 0; padding: 15px; }
+            .main_content.collapsed { margin-left: 0; }
+        }
+        .mobile-overlay { display: none; position: fixed; top: 55px; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 998; }
+        .mobile-overlay.active { display: block; }
+        
+        .page_header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; }
+        .page_title { color: var(--primary-mid); font-weight: 700; font-size: 20px; margin: 0; }
+        .header_actions { display: flex; gap: 10px; }
+        .create_button { background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%); color: white; border: none; padding: 8px 16px; border-radius: 4px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 13px; transition: all 0.3s ease; }
+        .create_button:hover { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); transform: translateY(-1px); }
+        .export_button { background: transparent; color: var(--primary-mid); border: 1px solid var(--primary-mid); padding: 8px 16px; border-radius: 4px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 13px; transition: all 0.3s ease; }
+        .export_button:hover { background: var(--primary-mid); color: white; transform: translateY(-1px); }
+        
+        .search_card { background: var(--bg-card); border-radius: 6px; border: 1px solid var(--border); padding: 15px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .search_row { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+        .search_group { flex: 1; min-width: 180px; }
+        .form_label { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; display: block; margin-bottom: 5px; letter-spacing: 0.5px; }
+        .form_input, .form_select { width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; background-color: white; transition: all 0.3s ease; color: var(--text-secondary); }
+        .form_input:focus, .form_select:focus { outline: none; border-color: var(--primary-mid); box-shadow: 0 0 0 2px rgba(26, 82, 118, 0.1); }
+        .search_button { background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%); color: white; border: none; padding: 8px 16px; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 6px; transition: all 0.3s ease; }
+        .search_button:hover { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); transform: translateY(-1px); }
+        .clear_button { background: transparent; color: var(--text-muted); border: 1px solid var(--border); padding: 8px 16px; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 6px; transition: all 0.3s ease; }
+        .clear_button:hover { background: var(--bg-page); border-color: var(--border-strong); }
+        
+        .passenger_card { background: var(--bg-card); border-radius: 6px; border: 1px solid var(--border); overflow: hidden; margin-bottom: 20px; display: flex; flex-direction: column; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); }
+        .passenger_card_header { padding: 12px 15px; border-bottom: 1px solid var(--border); background: var(--bg-page); display: flex; justify-content: space-between; align-items: center; }
+        .passenger_card_title { color: var(--primary-mid); font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+        .table_container { flex: 1; overflow-x: auto; position: relative; }
+        .data_table { width: 100%; border-collapse: collapse; table-layout: auto; min-width: 800px; }
+        .table_header { background: var(--bg-page); position: sticky; top: 0; z-index: 10; }
+        .table_header th { padding: 10px 8px; text-align: left; color: var(--text-muted); font-weight: 600; font-size: 11px; text-transform: uppercase; white-space: nowrap; letter-spacing: 0.5px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+        .table_body tr { transition: all 0.2s ease; border-bottom: 1px solid var(--bg-surface); }
+        .table_body tr:hover { background-color: var(--bg-page); }
+        .table_body td { padding: 8px; color: var(--text-secondary); font-size: 12px; white-space: nowrap; font-weight: 500; vertical-align: middle; overflow: hidden; text-overflow: ellipsis; height: 45px; }
+        
+        .col_serial { width: 40px; text-align: center; color: var(--text-muted); font-weight: 600; font-size: 11px; padding-left: 15px !important; }
+        .col_language { width: 80px; }
+        .col_description { width: 120px; }
+        .col_type { width: 100px; }
+        .col_iata { width: 70px; font-weight: 700; color: var(--primary-mid); font-size: 12px; }
+        .col_designation { width: 120px; }
+        .col_status { width: 80px; text-align: center; }
+        .col_modified { width: 130px; color: var(--text-muted); font-size: 11px; }
+        .col_by { width: 120px; color: var(--text-secondary); }
+        .col_actions { width: 120px; text-align: center; padding-left: 0 !important; padding-right: 0 !important; }
+        .table_header .col_status, .table_header .col_actions { text-align: center; padding-left: 0 !important; padding-right: 0 !important; }
+        
+        .action_link { color: var(--primary-mid); cursor: pointer; font-weight: 600; font-size: 11px; text-decoration: none; padding: 4px 8px; border-radius: 3px; background: rgba(26, 82, 118, 0.1); transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 4px; }
+        .action_link:hover { background: rgba(26, 82, 118, 0.2); text-decoration: none; }
+        .edit_link { color: #8B8000; cursor: pointer; font-weight: 600; font-size: 11px; text-decoration: none; padding: 4px 8px; border-radius: 3px; background: rgba(139, 128, 0, 0.1); transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 4px; }
+        .edit_link:hover { background: rgba(139, 128, 0, 0.2); text-decoration: none; color: #6B5F00; }
+        .delete_link { color: #dc2626; cursor: pointer; font-weight: 600; font-size: 11px; text-decoration: none; padding: 4px 8px; border-radius: 3px; background: rgba(220, 38, 38, 0.1); transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 4px; }
+        .delete_link:hover { background: rgba(220, 38, 38, 0.2); text-decoration: none; color: #b91c1c; }
+        
+        .status_active { color: #16a34a; font-weight: 600; background: rgba(22, 163, 74, 0.1); padding: 3px 8px; border-radius: 10px; font-size: 10px; display: inline-block; cursor: pointer; transition: all 0.3s ease; }
+        .status_active:hover { background: rgba(22, 163, 74, 0.2); }
+        .status_inactive { color: #dc2626; font-weight: 600; background: rgba(220, 38, 38, 0.1); padding: 3px 8px; border-radius: 10px; font-size: 10px; display: inline-block; cursor: pointer; transition: all 0.3s ease; }
+        .status_inactive:hover { background: rgba(220, 38, 38, 0.2); }
+        
+        .pagination { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; border-top: 1px solid var(--border); background: var(--bg-page); }
+        .pagination_info { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+        .pagination_controls { display: flex; gap: 5px; align-items: center; }
+        .pagination_button { background: white; border: 1px solid var(--border); color: var(--text-muted); padding: 4px 8px; border-radius: 3px; cursor: pointer; font-size: 11px; font-weight: 600; transition: all 0.3s ease; display: flex; align-items: center; gap: 3px; }
+        .pagination_button:hover:not(:disabled) { background: var(--primary-mid); color: white; border-color: var(--primary-mid); }
+        .pagination_button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .pagination_numbers { display: flex; gap: 3px; }
+        .page_number { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; background: white; border: 1px solid var(--border); border-radius: 3px; cursor: pointer; font-size: 11px; font-weight: 600; color: var(--text-muted); transition: all 0.3s ease; }
+        .page_number:hover { background: var(--bg-page); border-color: var(--border-strong); }
+        .page_number.active { background: var(--primary-mid); color: white; border-color: var(--primary-mid); }
+        .page_number.active:hover { background: var(--primary); border-color: var(--primary); }
+        .rows_per_page { display: flex; align-items: center; gap: 6px; margin-left: 10px; }
+        .rows_select { padding: 3px 6px; border: 1px solid var(--border); border-radius: 3px; font-size: 11px; font-weight: 600; color: var(--text-muted); background: white; }
+        .no_data_message { text-align: center; padding: 30px 15px; color: var(--text-muted); font-size: 13px; font-weight: 500; }
+        .results_count { font-size: 11px; color: var(--text-muted); font-weight: 600; background: rgba(26, 82, 118, 0.1); padding: 3px 8px; border-radius: 10px; }
+        
+        .main_sidebar.collapsed .menu_item::after { content: attr(data-title); position: absolute; left: 100%; top: 50%; transform: translateY(-50%); background: var(--primary-mid); color: white; padding: 5px 8px; border-radius: 3px; font-size: 10px; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity 0.3s ease; z-index: 1001; pointer-events: none; margin-left: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+        .main_sidebar.collapsed .menu_item:hover::after { opacity: 1; visibility: visible; }
+        .main_sidebar { overflow-x: hidden; }
+        .sidebar_menu { overflow-x: hidden; }
+        
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.5); z-index: 1100; align-items: center; justify-content: center; }
+        .modal-overlay.active { display: flex; }
+        .modal-content { background: white; border-radius: 8px; width: 90%; max-width: 700px; max-height: 85vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); }
+        .modal-header { padding: 15px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: var(--bg-page); }
+        .modal-title { color: var(--primary-mid); font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+        .modal-close { background: transparent; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; padding: 4px; border-radius: 4px; transition: all 0.3s ease; }
+        .modal-close:hover { background: var(--bg-surface); color: #dc2626; }
+        .modal-body { padding: 20px; }
+        .modal-footer { padding: 15px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; background: var(--bg-page); }
+        
+        .form-section { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid var(--border); }
+        .section-title { font-size: 14px; color: var(--primary-mid); font-weight: 600; margin-bottom: 15px; padding-bottom: 5px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 15px; }
+        .form-group { display: flex; flex-direction: column; gap: 5px; }
+        .form-label { font-size: 12px; color: var(--text-muted); font-weight: 600; display: flex; align-items: center; gap: 4px; }
+        .form-label.required::after { content: " *"; color: #dc2626; }
+        .form-control { padding: 8px 12px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; width: 100%; }
+        .form-control:focus { outline: none; border-color: var(--primary-mid); box-shadow: 0 0 0 2px rgba(26, 82, 118, 0.1); }
+        .checkbox-group { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+        .checkbox-group input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+        .checkbox-group label { font-size: 13px; color: var(--text-secondary); font-weight: 500; cursor: pointer; }
+        .inline-fields { display: flex; gap: 15px; align-items: flex-end; }
+        .inline-fields .form-group { flex: 1; }
+        .field-with-checkbox { display: flex; align-items: center; gap: 10px; }
+        .field-with-checkbox .form-control { flex: 1; }
+        .field-with-checkbox .checkbox-group { margin-bottom: 0; }
+        
+        .modal-button { background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%); color: white; border: none; padding: 8px 16px; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 6px; transition: all 0.3s ease; }
+        .modal-button:hover { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); }
+        .modal-button.secondary { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+        .modal-button.secondary:hover { background: var(--bg-page); }
+        .modal-button.delete { background: #dc2626; color: white; border: none; }
+        .modal-button.delete:hover { background: #b91c1c; }
+        .field-hint { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+        .required-indicator { color: #dc2626; margin-left: 2px; }
+        
+        .toast { position: fixed; top: 80px; right: 20px; background: white; border-radius: 6px; padding: 12px 16px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); display: flex; align-items: center; gap: 10px; z-index: 1200; transform: translateX(120%); transition: transform 0.3s ease; max-width: 350px; }
+        .toast.show { transform: translateX(0); }
+        .toast.success { border-left: 4px solid #16a34a; }
+        .toast.error { border-left: 4px solid #dc2626; }
+        .toast.warning { border-left: 4px solid #eab308; }
+        .toast-icon { font-size: 18px; }
+        .toast.success .toast-icon { color: #16a34a; }
+        .toast.error .toast-icon { color: #dc2626; }
+        .toast.warning .toast-icon { color: #eab308; }
+        .toast-content { flex: 1; }
+        .toast-title { font-weight: 600; font-size: 13px; color: var(--primary-mid); margin-bottom: 2px; }
+        .toast-message { font-size: 12px; color: var(--text-muted); }
+        .toast-close { background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px; padding: 2px; border-radius: 3px; }
+        .toast-close:hover { color: var(--text-muted); background: var(--bg-surface); }
+        
+        .confirmation-dialog { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.5); z-index: 1200; align-items: center; justify-content: center; }
+        .confirmation-dialog.active { display: flex; }
+        .confirmation-content { background: white; border-radius: 8px; width: 90%; max-width: 400px; padding: 0; overflow: hidden; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); }
+        .confirmation-header { padding: 20px; background: var(--bg-page); border-bottom: 1px solid var(--border); }
+        .confirmation-title { color: var(--primary-mid); font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 10px; }
+        .confirmation-body { padding: 20px; color: var(--text-secondary); font-size: 14px; }
+        .confirmation-footer { padding: 15px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; background: var(--bg-page); }
+        
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .inline-fields { flex-direction: column; gap: 10px; }
+            .modal-content { width: 95%; max-height: 90vh; }
+        }
+    
+        /* index.css theme variables */
+:root, :root[data-theme='indigo'] {
+  --primary:       #312e81;      /* Deep Indigo */
+  --primary-mid:   #4338ca;      /* Indigo 700  */
+  --primary-bright:#6366f1;      /* Indigo 500  */
+  --primary-dark:  #1e1b4b;      /* Indigo 950  */
+  --primary-light: #eef2ff;      /* Indigo 50   */
+  --primary-glow:  rgba(99,102,241,0.18);
+
+  --accent:        #7c3aed;      /* Violet 600  */
+  --accent-light:  #ede9fe;      /* Violet 100  */
+  --accent-bright: #8b5cf6;      /* Violet 500  */
+
+  --cyan:          #0891b2;      /* Cyan 600    */
+  --cyan-light:    #ecfeff;
+
+  --success:       #059669;
+  --warning:       #d97706;
+  --danger:        #dc2626;
+
+  --bg-page:       #f5f5ff;      /* Very faint indigo tint */
+  --bg-card:       #ffffff;
+  --bg-surface:    #fafaff;
+
+  --text-main:     #1e1b4b;
+  --text-secondary:#4b5563;
+  --text-muted:    #9ca3af;
+
+  --border:        #e0e7ff;      /* Indigo 100  */
+  --border-strong: #c7d2fe;      /* Indigo 200  */
+
+  --radius:        12px;
+  --radius-sm:     6px;
+  --radius-lg:     16px;
+  --radius-xl:     20px;
+
+  --shadow-xs:  0 1px 2px 0 rgba(30,27,75,0.06);
+  --shadow-sm:  0 2px 6px -1px rgba(30,27,75,0.08), 0 1px 3px -1px rgba(30,27,75,0.05);
+  --shadow:     0 6px 20px -4px rgba(30,27,75,0.12), 0 2px 8px -2px rgba(30,27,75,0.08);
+  --shadow-lg:  0 16px 40px -8px rgba(30,27,75,0.18), 0 6px 16px -4px rgba(30,27,75,0.10);
+  --shadow-xl:  0 24px 60px -12px rgba(30,27,75,0.25), 0 10px 24px -6px rgba(30,27,75,0.14);
+  --shadow-glow:0 0 0 3px var(--primary-glow);
+
+  /* ─── Typography ──────────────────────────────── */
+  /* Font families */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-sans:    'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* Type scale */
+  --text-2xs:  0.625rem;   /* 10px */
+  --text-xs:   0.6875rem;  /* 11px */
+  --text-sm:   0.8125rem;  /* 13px */
+  --text-base: 0.875rem;   /* 14px */
+  --text-md:   0.9375rem;  /* 15px */
+  --text-lg:   1.0625rem;  /* 17px */
+  --text-xl:   1.25rem;    /* 20px */
+  --text-2xl:  1.5rem;     /* 24px */
+  --text-3xl:  1.875rem;   /* 30px */
+  --text-4xl:  2.25rem;    /* 36px */
+  --text-5xl:  3rem;       /* 48px */
+
+  /* Line heights */
+  --leading-tight:  1.2;
+  --leading-snug:   1.35;
+  --leading-normal: 1.55;
+  --leading-relaxed:1.7;
+
+  /* Letter spacing */
+  --tracking-tighter: -0.03em;
+  --tracking-tight:   -0.015em;
+  --tracking-normal:   0;
+  --tracking-wide:     0.03em;
+  --tracking-wider:    0.06em;
+  --tracking-widest:   0.12em;
+
+  /* Weights */
+  --weight-light:     300;
+  --weight-normal:    400;
+  --weight-medium:    500;
+  --weight-semibold:  600;
+  --weight-bold:      700;
+  --weight-extrabold: 800;
+  --weight-black:     900;
+
+  --ambient-1:  rgba(99, 102, 241, 0.12);
+  --ambient-2:  rgba(124, 58, 237, 0.09);
+  --ambient-3:  rgba(8, 145, 178, 0.08);
+
+  /* Header gradient */
+  --header-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);
+  --sidebar-gradient: linear-gradient(180deg, #1e1b4b 0%, #312e81 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(135deg, #312e81 0%, #4338ca 100%);
+  --card-stat-1: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+  --card-stat-2: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  --card-stat-3: linear-gradient(135deg, #059669 0%, #065f46 100%);
+  --card-stat-4: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+  --card-action-active: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+  --card-action-bg: #f5f5ff;
+  --card-action-border: #e0e7ff;
+
+  --header-height: 48px;
+  --drawer-width: 220px;
+}
+
+/* ============================================
+   SAPPHIRE OCEAN — Alternate theme
+   ============================================ */
+:root[data-theme='ocean'] {
+  --primary:       #0c4a6e;
+  --primary-mid:   #0369a1;
+  --primary-bright:#0ea5e9;
+  --primary-dark:  #082f49;
+  --primary-light: #f0f9ff;
+  --primary-glow:  rgba(14,165,233,0.18);
+  --accent:        #0891b2;
+  --accent-light:  #cffafe;
+  --bg-page:       #f0f9ff;
+  --bg-card:       #ffffff;
+  --text-main:     #0c4a6e;
+  --text-secondary:#334155;
+  --border:        #bae6fd;
+  --border-strong: #7dd3fc;
+  --ambient-1: rgba(14, 165, 233, 0.12);
+  --ambient-2: rgba(8, 145, 178, 0.09);
+  --ambient-3: rgba(12, 74, 110, 0.07);
+  --header-gradient: linear-gradient(135deg, #082f49 0%, #0c4a6e 50%, #0369a1 100%);
+  --sidebar-gradient: linear-gradient(180deg, #082f49 0%, #0c4a6e 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%);
+  --card-stat-1: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  --card-stat-2: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+  --card-stat-3: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+  --card-stat-4: linear-gradient(135deg, #075985 0%, #0c4a6e 100%);
+  --card-action-active: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  --card-action-bg: #f0f9ff;
+  --card-action-border: #bae6fd;
+}
+
+/* ============================================
+   SKY HIGH — New theme from Figma design
+   ============================================ */
+:root[data-theme='sky'] {
+  --primary:       #0c4a6e;      /* Sky 900 */
+  --primary-mid:   #0369a1;      /* Sky 800 */
+  --primary-bright:#0284c7;      /* Sky 700 */
+  --primary-dark:  #075985;      /* Blue 800 */
+  --primary-light: #f0f9ff;      /* Sky 50 */
+  --primary-glow:  rgba(2, 132, 199, 0.18);
+  
+  --accent:        #38bdf8;      /* Sky 400 */
+  --accent-light:  #e0f2fe;      /* Sky 100 */
+  --accent-bright: #06b6d4;      /* Cyan 500 */
+  
+  --bg-page:       #f8fafc;      /* Slate 50 */
+  --bg-card:       #ffffff;
+  --bg-surface:    #f1f5f9;      /* Slate 100 */
+  
+  --text-main:     #0c4a6e;      /* Sky 900 */
+  --text-secondary:#334155;      /* Slate 700 */
+  --text-muted:    #64748b;      /* Slate 500 */
+  
+  --border:        #e2e8f0;      /* Slate 200 */
+  --border-strong: #cbd5e1;      /* Slate 300 */
+  
+  --ambient-1: rgba(2, 132, 199, 0.12);
+  --ambient-2: rgba(56, 189, 248, 0.09);
+  --ambient-3: rgba(12, 74, 110, 0.07);
+  
+  --header-gradient: linear-gradient(90deg, #0a3652 0%, #0C4A6E 50%, #0284C7 100%);
+  --sidebar-gradient: linear-gradient(180deg, #0a3652 0%, #0C4A6E 50%, #0369A1 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #0369A1 0%, #0284C7 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #0369A1 0%, #0EA5E9 100%);
+  --card-stat-2: linear-gradient(135deg, #0891B2 0%, #06B6D4 100%);
+  --card-stat-3: linear-gradient(135deg, #0369A1 0%, #38BDF8 100%);
+  --card-stat-4: linear-gradient(135deg, #0C4A6E 0%, #075985 100%);
+  --card-action-active: linear-gradient(180deg, #0369A1, #0EA5E9);
+  --card-action-bg: #f0f9ff;
+  --card-action-border: #bae6fd;
+  
+}
+
+.bg-fixed-sky {
+  background: #f0f9ff;
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(199,98%,48%,0.15) 0, transparent 50%), 
+    radial-gradient(at 50% 0%, hsla(187,92%,45%,0.05) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, hsla(199,98%,48%,0.15) 0, transparent 50%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.header-wave-container {
+  position: relative;
+  overflow: hidden;
+  background: var(--dash-header);
+}
+
+.header-wave-container::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: var(--dash-header-wave);
+  background-size: cover;
+  background-position: center bottom;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.header-wave-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f8fafc' fill-opacity='1' d='M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,149.3C672,149,768,203,864,218.7C960,235,1056,213,1152,186.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* ============================================
+   EMERALD EXECUTIVE — Alternate theme
+   ============================================ */
+:root[data-theme='emerald'] {
+  --primary:       #064e3b;
+  --primary-mid:   #065f46;
+  --primary-bright:#10b981;
+  --primary-dark:  #022c22;
+  --primary-light: #ecfdf5;
+  --primary-glow:  rgba(16,185,129,0.18);
+  --accent:        #0891b2;
+  --accent-light:  #cffafe;
+  --bg-page:       #f0fdf4;
+  --bg-card:       #ffffff;
+  --text-main:     #064e3b;
+  --text-secondary:#374151;
+  --border:        #a7f3d0;
+  --border-strong: #6ee7b7;
+  --ambient-1: rgba(16, 185, 129, 0.12);
+  --ambient-2: rgba(6, 78, 59, 0.09);
+  --ambient-3: rgba(8, 145, 178, 0.07);
+  --header-gradient: linear-gradient(135deg, #022c22 0%, #064e3b 50%, #065f46 100%);
+  --sidebar-gradient: linear-gradient(180deg, #022c22 0%, #064e3b 100%);
+}
+
+/* ============================================
+   LUSH FOREST — From new design
+   ============================================ */
+:root[data-theme='forest'] {
+  --primary:       #064e3b;
+  --primary-mid:   #047857;
+  --primary-bright:#10b981;
+  --primary-dark:  #022c22;
+  --primary-light: #ecfdf5;
+  --primary-glow:  rgba(16,185,129,0.18);
+  --accent:        #34d399;
+  --accent-light:  #d1fae5;
+  --accent-bright: #14b8a6;
+  --bg-page:       #f0fdf4;
+  --bg-card:       #ffffff;
+  --bg-surface:    #f2fbf6;
+  --text-main:     #064e3b;
+  --text-secondary:#374151;
+  --text-muted:    #6b7280;
+  --border:        #a7f3d0;
+  --border-strong: #6ee7b7;
+  --ambient-1: rgba(16, 185, 129, 0.12);
+  --ambient-2: rgba(52, 211, 153, 0.09);
+  --ambient-3: rgba(6, 78, 59, 0.07);
+  --header-gradient: linear-gradient(90deg, #022c22 0%, #064e3b 50%, #047857 100%);
+  --sidebar-gradient: linear-gradient(180deg, #022c22 0%, #064e3b 50%, #047857 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #047857 0%, #10b981 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #047857 0%, #10b981 100%);
+  --card-stat-2: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  --card-stat-3: linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%);
+  --card-stat-4: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
+  --card-action-active: linear-gradient(180deg, #047857, #10b981);
+  --card-action-bg: #ecfdf5;
+  --card-action-border: #a7f3d0;
+  
+}
+
+/* ============================================
+   MONOCHROME — Black, White, and Gray
+   ============================================ */
+:root[data-theme='mono'] {
+  --primary:       #111827;      /* Gray 900 */
+  --primary-mid:   #374151;      /* Gray 700 */
+  --primary-bright:#6b7280;      /* Gray 500 */
+  --primary-dark:  #030712;      /* Gray 950 */
+  --primary-light: #f3f4f6;      /* Gray 100 */
+  --primary-glow:  rgba(0, 0, 0, 0.15);
+  
+  --accent:        #4b5563;      /* Gray 600 */
+  --accent-light:  #e5e7eb;      /* Gray 200 */
+  --accent-bright: #9ca3af;      /* Gray 400 */
+  
+  --bg-page:       #f9fafb;      /* Gray 50 */
+  --bg-card:       #ffffff;
+  --bg-surface:    #f3f4f6;      /* Gray 100 */
+  
+  --text-main:     #111827;      /* Gray 900 */
+  --text-secondary:#4b5563;      /* Gray 600 */
+  --text-muted:    #9ca3af;      /* Gray 400 */
+  
+  --border:        #e5e7eb;      /* Gray 200 */
+  --border-strong: #d1d5db;      /* Gray 300 */
+  
+  --ambient-1: rgba(0, 0, 0, 0.08);
+  --ambient-2: rgba(75, 85, 99, 0.06);
+  --ambient-3: rgba(156, 163, 175, 0.04);
+  
+  --header-gradient: linear-gradient(90deg, #030712 0%, #111827 50%, #374151 100%);
+  --sidebar-gradient: linear-gradient(180deg, #030712 0%, #111827 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #111827 0%, #4b5563 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #111827 0%, #4b5563 100%);
+  --card-stat-2: linear-gradient(135deg, #374151 0%, #6b7280 100%);
+  --card-stat-3: linear-gradient(135deg, #4b5563 0%, #9ca3af 100%);
+  --card-stat-4: linear-gradient(135deg, #030712 0%, #111827 100%);
+  --card-action-active: linear-gradient(180deg, #111827, #4b5563);
+  --card-action-bg: #f9fafb;
+--card-action-bg: #f9fafb;
+  --card-action-border: #e5e7eb;
+  
+}
+
+/* ============================================
+   AMETHYST — White and Purple
+   ============================================ */
+:root[data-theme='amethyst'] {
+  --primary:       #ffffff;      /* White */
+  --primary-mid:   #f5f3ff;      /* Violet 50 */
+  --primary-bright:#ede9fe;      /* Violet 100 */
+  --primary-dark:  #ddd6fe;      /* Violet 200 */
+  --primary-light: #ffffff;      /* White */
+  --primary-glow:  rgba(124, 58, 237, 0.15);
+  
+  --accent:        #7c3aed;      /* Violet 600 */
+  --accent-light:  #f5f3ff;      /* Violet 50 */
+  --accent-bright: #8b5cf6;      /* Violet 500 */
+  
+  --bg-page:       #ffffff;      
+  --bg-card:       #ffffff;      
+  --bg-surface:    #f5f3ff;      /* Violet 50 */
+  
+  --text-main:     #4c1d95;      /* Violet 900 */
+  --text-secondary:#5b21b6;      /* Violet 800 */
+  --text-muted:    #6d28d9;      /* Violet 700 */
+  
+  --border:        #ede9fe;      /* Violet 100 */
+  --border-strong: #c4b5fd;      /* Violet 300 */
+  
+  --ambient-1: rgba(124, 58, 237, 0.10); 
+  --ambient-2: rgba(109, 40, 217, 0.08); 
+  --ambient-3: rgba(139, 92, 246, 0.06); 
+  
+  --header-gradient: linear-gradient(90deg, #ffffff 0%, #f5f3ff 50%, #ede9fe 100%);
+  --sidebar-gradient: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+
+  /* Dashboard Specifics - Rich Violet Content */
+  --dash-header: linear-gradient(90deg, #6d28d9 0%, #8b5cf6 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%);
+  --card-stat-2: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%);
+  --card-stat-3: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  --card-stat-4: linear-gradient(135deg, #5b21b6 0%, #6d28d9 100%);
+  --card-action-active: linear-gradient(180deg, #8b5cf6, #a78bfa);
+  --card-action-bg: #f5f3ff;
+  --card-action-border: #c4b5fd;
+  
+}
+
+/* ============================================
+   SUNRISE — White with Yellow Undertones
+   ============================================ */
+:root[data-theme='sunrise'] {
+  --primary:       #ffffff;      /* White */
+  --primary-mid:   #fefce8;      /* Yellow 50 */
+  --primary-bright:#fef9c3;      /* Yellow 100 */
+  --primary-dark:  #fde047;      /* Yellow 300 */
+  --primary-light: #ffffff;      /* White */
+  --primary-glow:  rgba(250, 204, 21, 0.2);
+  
+  --accent:        #eab308;      /* Yellow 500 */
+  --accent-light:  #fefce8;      /* Yellow 50 */
+  --accent-bright: #ca8a04;      /* Yellow 600 */
+  
+  --bg-page:       #ffffff;      
+  --bg-card:       #ffffff;      
+  --bg-surface:    #fefce8;      /* Yellow 50 */
+  
+  --text-main:     #422006;      /* Amber 950 */
+  --text-secondary:#713f12;      /* Amber 900 */
+  --text-muted:    #a16207;      /* Yellow 700 */
+  
+  --border:        #fef08a;      /* Yellow 200 */
+  --border-strong: #fde047;      /* Yellow 300 */
+  
+  --ambient-1: rgba(234, 179, 8, 0.08);  /* Yellow */
+  --ambient-2: rgba(250, 204, 21, 0.06); 
+  --ambient-3: rgba(253, 224, 71, 0.04); 
+  
+  --header-gradient: linear-gradient(90deg, #ffffff 0%, #fefce8 50%, #fef9c3 100%);
+  --sidebar-gradient: linear-gradient(180deg, #ffffff 0%, #fefce8 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #ffffff 0%, #fefce8 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #ffffff 0%, #fefce8 100%);
+  --card-stat-2: linear-gradient(135deg, #fefce8 0%, #fef9c3 100%);
+  --card-stat-3: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%);
+  --card-stat-4: linear-gradient(135deg, #ffffff 0%, #fef9c3 100%);
+  --card-action-active: linear-gradient(180deg, #fef9c3, #fde047);
+  --card-action-bg: #fefce8;
+  --card-action-border: #fef08a;
+  
+}
+
+/* OVERRIDES FOR HARDCODED TEXT-WHITE IN SIDEBAR & HEADER FOR LIGHT THEMES */
+:root[data-theme='sunrise'] .header-dark,
+:root[data-theme='amethyst'] .header-dark,
+:root[data-theme='sunrise'] .sidebar-dark,
+:root[data-theme='amethyst'] .sidebar-dark {
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white,
+:root[data-theme='amethyst'] .header-dark .text-white,
+:root[data-theme='sunrise'] .sidebar-dark .text-white,
+:root[data-theme='amethyst'] .sidebar-dark .text-white {
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .text-white,
+:root[data-theme='sunrise'] .card .text-white,
+:root[data-theme='sunrise'] .card-header-dark .text-white {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/90,
+:root[data-theme='amethyst'] .header-dark .text-white\/90 {
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .text-white\/90 {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/70,
+:root[data-theme='amethyst'] .header-dark .text-white\/70 {
+  color: var(--text-secondary) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .text-white\/70,
+:root[data-theme='sunrise'] .card .text-white\/70 {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/60,
+:root[data-theme='amethyst'] .header-dark .text-white\/60,
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/60,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/60 {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/50,
+:root[data-theme='amethyst'] .header-dark .text-white\/50,
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/50,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/50 {
+  color: var(--text-muted) !important;
+}
+:root[data-theme='sunrise'] .card .text-white\/50 {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/40,
+:root[data-theme='amethyst'] .header-dark .text-white\/40,
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/40,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/40 {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/30,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/30 {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .bg-white\/10,
+:root[data-theme='amethyst'] .header-dark .bg-white\/10,
+:root[data-theme='sunrise'] .sidebar-dark .bg-white\/10,
+:root[data-theme='amethyst'] .sidebar-dark .bg-white\/10,
+:root[data-theme='sunrise'] .sidebar-dark .bg-white\/5,
+:root[data-theme='amethyst'] .sidebar-dark .bg-white\/5,
+:root[data-theme='sunrise'] .header-dark .bg-white\/15,
+:root[data-theme='amethyst'] .header-dark .bg-white\/15,
+:root[data-theme='sunrise'] .sidebar-dark .bg-white\/15,
+:root[data-theme='amethyst'] .sidebar-dark .bg-white\/15 {
+  background-color: var(--primary-dark) !important;
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .card .bg-white\/20,
+:root[data-theme='sunrise'] .header-wave-container .bg-white\/20 {
+  background-color: var(--primary-dark) !important;
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .border-white\/10,
+:root[data-theme='amethyst'] .sidebar-dark .border-white\/10,
+:root[data-theme='sunrise'] .header-dark .border-white\/15,
+:root[data-theme='amethyst'] .header-dark .border-white\/15 {
+  border-color: var(--border-strong) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .border-white\/30,
+:root[data-theme='sunrise'] .card .border-white\/10 {
+  border-color: var(--border-strong) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .fill-white,
+:root[data-theme='amethyst'] .header-dark .fill-white {
+  fill: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .nav-item,
+:root[data-theme='amethyst'] .sidebar-dark .nav-item {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .nav-item:hover,
+:root[data-theme='amethyst'] .sidebar-dark .nav-item:hover,
+:root[data-theme='sunrise'] .sidebar-dark .nav-item.active,
+:root[data-theme='amethyst'] .sidebar-dark .nav-item.active {
+  color: var(--text-main) !important;
+  background-color: var(--primary-glow) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .nav-active-bar,
+:root[data-theme='amethyst'] .header-dark .nav-active-bar {
+  background-color: var(--accent) !important;
+}
+
+/* Quick Action Button Overrides for Light Themes */
+:root[data-theme='sunrise'] .quick-action-btn .icon-box,
+:root[data-theme='amethyst'] .quick-action-btn .icon-box {
+  background: var(--primary-dark) !important;
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .quick-action-btn:hover,
+:root[data-theme='amethyst'] .quick-action-btn:hover {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .quick-action-btn:hover .sub-text,
+:root[data-theme='amethyst'] .quick-action-btn:hover .sub-text {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .quick-action-btn:hover .icon-box,
+:root[data-theme='amethyst'] .quick-action-btn:hover .icon-box {
+  background: rgba(255, 255, 255, 0.4) !important;
+  color: var(--text-main) !important;
+}
+
+/* ============================================
+   BURGUNDY — Midnight
+   ============================================ */
+:root[data-theme='midnight'] {
+  --primary:       #831843;      /* Pink 900 */
+  --primary-mid:   #9d174d;      /* Pink 800 */
+  --primary-bright:#be185d;      /* Pink 700 */
+  --primary-dark:  #500724;      /* Pink 950 */
+  --primary-light: #fdf2f8;      /* Pink 50 */
+  --primary-glow:  rgba(190, 24, 93, 0.18);
+  
+  --accent:        #db2777;      /* Pink 600 */
+  --accent-light:  #fce7f3;      /* Pink 100 */
+  --accent-bright: #e11d48;      /* Rose 600 */
+  
+  --bg-page:       #fff1f2;      /* Rose 50 */
+  --bg-card:       #ffffff;
+  --bg-surface:    #ffe4e6;      /* Rose 100 */
+  
+  --text-main:     #4c0519;      /* Rose 950 */
+  --text-secondary:#881337;      /* Rose 900 */
+  --text-muted:    #9f1239;      /* Rose 800 */
+  
+  --border:        #fecdd3;      /* Rose 200 */
+  --border-strong: #fda4af;      /* Rose 300 */
+  
+  --ambient-1: rgba(190, 24, 93, 0.12);
+  --ambient-2: rgba(225, 29, 72, 0.09);
+  --ambient-3: rgba(157, 23, 77, 0.07);
+  
+  --header-gradient: linear-gradient(90deg, #500724 0%, #831843 50%, #9d174d 100%);
+  --sidebar-gradient: linear-gradient(180deg, #500724 0%, #831843 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #831843 0%, #be185d 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #831843 0%, #be185d 100%);
+  --card-stat-2: linear-gradient(135deg, #9d174d 0%, #db2777 100%);
+  --card-stat-3: linear-gradient(135deg, #be185d 0%, #e11d48 100%);
+  --card-stat-4: linear-gradient(135deg, #500724 0%, #831843 100%);
+  --card-action-active: linear-gradient(180deg, #831843, #be185d);
+  --card-action-bg: #fff1f2;
+  --card-action-border: #fecdd3;
+  
+}
+
+        /* ══════════════════════════════════════════════════════════
+           THEME OVERRIDES — wires every element to CSS variables
+           ══════════════════════════════════════════════════════════ */
+
+        /* Page background */
+        html, body, #app_container {
+            background-color: var(--bg-page) !important;
+        }
+
+        /* ── TOP HEADER ── */
+        .main_header {
+            background: var(--header-gradient) !important;
+            border-bottom: 1px solid rgba(0,0,0,0.10) !important;
+        }
+        .logo, .nav_button, .nav_icon, .header_icon {
+            color: rgba(255,255,255,0.92) !important;
+        }
+        .nav_button { background: transparent !important; }
+        .nav_button:hover {
+            background: rgba(255,255,255,0.12) !important;
+            color: #ffffff !important;
+        }
+        .nav_button.active {
+            background: rgba(255,255,255,0.15) !important;
+            color: #ffffff !important;
+            border-bottom: 2px solid var(--accent) !important;
+            border-radius: 0 !important;
+            font-weight: 600 !important;
+        }
+
+        /* ── SIDEBAR ── */
+        .main_sidebar {
+            background: var(--sidebar-gradient) !important;
+            border-right: 1px solid rgba(0,0,0,0.12) !important;
+        }
+        .sidebar_header, .sidebar_header_text {
+            color: #ffffff !important;
+            border-bottom-color: rgba(255,255,255,0.12) !important;
+        }
+        .sidebar_toggle_header { color: rgba(255,255,255,0.7) !important; }
+        .menu_item, .menu_item_text, .submenu_item,
+        .menu_icon, .menu_expand_icon {
+            color: rgba(255,255,255,0.82) !important;
+        }
+        .menu_item:hover, .submenu_item:hover {
+            background: rgba(255,255,255,0.12) !important;
+            color: #ffffff !important;
+        }
+        .menu_item.active, .submenu_item.active {
+            background: rgba(255,255,255,0.20) !important;
+            color: #ffffff !important;
+            border-left-color: var(--accent) !important;
+        }
+        .menu_item.active .menu_icon,
+        .menu_item.active .menu_item_text,
+        .menu_item.active .menu_expand_icon { color: #ffffff !important; }
+        .menu_item.expanded { background: rgba(255,255,255,0.06) !important; }
+        .main_sidebar.collapsed .menu_item::after {
+            background: var(--primary) !important;
+        }
+        .sidebar_section_title {
+            color: rgba(255,255,255,0.50) !important;
+        }
+
+        /* ── CARDS & CONTENT ── */
+        .card, .form_card, .search_card, .rules_card,
+        .table_card, .fare_card, .content_card, .panel {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+        }
+        .card-body, .card_body, .form_body { background: var(--bg-card) !important; }
+
+        /* ── DARK SECTION HEADER BARS ── */
+        .card-header, .card_header {
+            background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%) !important;
+            border-bottom-color: var(--primary) !important;
+        }
+        .card-title, .card_title { color: #ffffff !important; }
+
+        /* ── PAGE HEADER ── */
+        .page_header {
+            background: var(--bg-card) !important;
+            border-bottom-color: var(--border) !important;
+        }
+        .page_title, .page_header h1, .page_header h2 {
+            color: var(--primary-mid) !important;
+        }
+        .page_subtitle, .breadcrumb, .meta_info { color: var(--text-muted) !important; }
+
+        /* ── FORM SECTIONS ── */
+        .form_section, .form-section {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+        }
+        .form_section_title, .section_title, .section-title,
+        .compact_section_title, .search_section_title {
+            color: var(--primary-mid) !important;
+            border-bottom-color: var(--border) !important;
+        }
+        .section_title .mdi { color: var(--primary-mid) !important; }
+        .section_subtitle, .form_section_title { color: var(--text-secondary) !important; }
+        .section_label { color: var(--text-secondary) !important; }
+
+        /* ── TABLE ── */
+        table thead th, .sector_table th, .table_header {
+            background: var(--bg-surface) !important;
+            color: var(--text-secondary) !important;
+            border-color: var(--border-strong) !important;
+        }
+        table tbody td, .sector_table td {
+            color: var(--text-main) !important;
+            border-bottom-color: var(--border) !important;
+        }
+        table tbody tr:nth-child(even) { background: var(--bg-surface) !important; }
+        table tbody tr:hover { background: var(--primary-light) !important; }
+
+        /* ── INPUTS ── */
+        input, select, textarea {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+            color: var(--text-main) !important;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary-mid) !important;
+            box-shadow: 0 0 0 3px var(--primary-glow) !important;
+            outline: none !important;
+        }
+        label { color: var(--text-secondary) !important; }
+        input[type="checkbox"] { accent-color: var(--primary-mid) !important; }
+
+        /* ── BUTTONS ── */
+        .save_button, .btn_primary, .primary_btn {
+            background: var(--primary-mid) !important;
+            border-color: var(--primary-mid) !important;
+            color: #ffffff !important;
+        }
+        .save_button:hover { background: var(--primary) !important; }
+        .back_button, .secondary_button {
+            background: var(--bg-card) !important;
+            color: var(--text-secondary) !important;
+            border-color: var(--border-strong) !important;
+        }
+        .back_button:hover { background: var(--bg-surface) !important; }
+
+        /* ── INFO BOXES ── */
+        .info_box, .notice, .alert_info, [class*="info_notice"] {
+            background: var(--primary-light) !important;
+            border-left-color: var(--primary-bright) !important;
+            color: var(--primary) !important;
+        }
+
+        /* ── DROPDOWNS / MULTI-SELECT ── */
+        .multi_select_dropdown, .dropdown_menu, .select_dropdown {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+        }
+        .multi_select_item { border-bottom-color: var(--border) !important; color: var(--text-secondary) !important; }
+        .multi_select_label { color: var(--text-secondary) !important; }
+        .multi_select_item:hover { background: var(--primary-light) !important; }
+
+        /* ── MODAL ── */
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%) !important;
+            color: #ffffff !important;
+        }
+        .modal-body, .modal-content { background: var(--bg-card) !important; }
+
+        /* ── TABS ── */
+        .tab_item.active, .nav_tab.active {
+            color: var(--primary-mid) !important;
+            border-bottom-color: var(--primary-mid) !important;
+        }
+
+        /* ══════════════════════════════════════════════════════
+           SUNRISE — amber dark header/sidebar (CSS vars are white)
+           ══════════════════════════════════════════════════════ */
+        :root[data-theme='sunrise'] .main_header {
+            background: linear-gradient(90deg, #78350f 0%, #92400e 50%, #b45309 100%) !important;
+        }
+        :root[data-theme='sunrise'] .main_sidebar {
+            background: linear-gradient(180deg, #78350f 0%, #92400e 100%) !important;
+        }
+        :root[data-theme='sunrise'] .card-header,
+        :root[data-theme='sunrise'] .card_header {
+            background: linear-gradient(135deg, #92400e 0%, #b45309 100%) !important;
+        }
+        :root[data-theme='sunrise'] .save_button { background: #92400e !important; }
+        :root[data-theme='sunrise'] .save_button:hover { background: #78350f !important; }
+        :root[data-theme='sunrise'] .section_title,
+        :root[data-theme='sunrise'] .section_title .mdi,
+        :root[data-theme='sunrise'] .compact_section_title,
+        :root[data-theme='sunrise'] .page_title { color: #92400e !important; }
+        :root[data-theme='sunrise'] .form_section_title { color: #92400e !important; }
+        :root[data-theme='sunrise'] input:focus,
+        :root[data-theme='sunrise'] select:focus { border-color: #92400e !important; box-shadow: 0 0 0 3px rgba(146,64,14,0.15) !important; }
+
+        /* ══════════════════════════════════════════════════════
+           AMETHYST — violet dark header/sidebar (CSS vars are white)
+           ══════════════════════════════════════════════════════ */
+        :root[data-theme='amethyst'] .main_header {
+            background: linear-gradient(90deg, #3b0764 0%, #581c87 50%, #6d28d9 100%) !important;
+        }
+        :root[data-theme='amethyst'] .main_sidebar {
+            background: linear-gradient(180deg, #3b0764 0%, #581c87 100%) !important;
+        }
+        :root[data-theme='amethyst'] .card-header,
+        :root[data-theme='amethyst'] .card_header {
+            background: linear-gradient(135deg, #581c87 0%, #6d28d9 100%) !important;
+        }
+        :root[data-theme='amethyst'] .save_button { background: #581c87 !important; }
+        :root[data-theme='amethyst'] .save_button:hover { background: #3b0764 !important; }
+        :root[data-theme='amethyst'] .section_title,
+        :root[data-theme='amethyst'] .section_title .mdi,
+        :root[data-theme='amethyst'] .compact_section_title,
+        :root[data-theme='amethyst'] .page_title { color: #581c87 !important; }
+        :root[data-theme='amethyst'] .form_section_title { color: #581c87 !important; }
+
+        /* ── Theme Picker FAB ── */
+        .theme-fab { position:fixed; bottom:24px; right:24px; z-index:99999; display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+        .theme-picker-panel { display:none; align-items:center; gap:8px; background:rgba(15,15,15,0.82); backdrop-filter:blur(14px); border-radius:50px; padding:8px 12px; box-shadow:0 8px 32px rgba(0,0,0,0.35); }
+        .theme-picker-panel.open { display:flex; }
+        .tp-circle { width:28px; height:28px; border-radius:50%; cursor:pointer; flex-shrink:0; border:2.5px solid transparent; transition:transform 0.15s,border-color 0.15s; }
+        .tp-circle:hover { transform:scale(1.18); }
+        .tp-circle.active { border-color:#fff; box-shadow:0 0 0 2px rgba(255,255,255,0.35); }
+        .tp-x { width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,0.15); border:none; cursor:pointer; color:#fff; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:background 0.15s; }
+        .tp-x:hover { background:rgba(255,255,255,0.28); }
+        .tp-fab { width:40px; height:40px; border-radius:50%; background:var(--primary-mid,#1a5276); border:2px solid rgba(255,255,255,0.25); cursor:pointer; color:#fff; font-size:17px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,0.28); transition:transform 0.2s; }
+        .tp-fab:hover { transform:scale(1.08); }
+
+        </style>
+</head>
+<body>
+    <div id="app_container">
+        <div class="main_header">
+            <div class="logo">US-BANGLA PSS</div>
+            <div class="nav_spacer"></div>
+            <button class="nav_button"><span class="mdi mdi-briefcase-outline nav_icon"></span>Inventory</button>
+            <button class="nav_button active"><span class="mdi mdi-tag-outline nav_icon"></span>Pricing</button>
+            <button class="nav_button"><span class="mdi mdi-chart-line nav_icon"></span>Sales</button>
+            <button class="nav_button"><span class="mdi mdi-monitor nav_icon"></span>DCS</button>
+            <button class="nav_button"><span class="mdi mdi-account-group-outline nav_icon"></span>FFP</button>
+            <button class="nav_button"><span class="mdi mdi-file-outline nav_icon"></span>Reports</button>
+            <button class="nav_button"><span class="mdi mdi-cog-outline nav_icon"></span>Administration</button>
+            <div class="nav_spacer"></div>
+            <span class="mdi mdi-bell-outline header_icon"></span>
+            <span class="mdi mdi-account-circle-outline header_icon"></span>
+        </div>
+        
+        <!-- Mobile overlay for closing sidebar -->
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+        
+        <div class="main_sidebar" id="main_sidebar">
+            <div class="sidebar_header">
+                <div class="sidebar_header_text">
+                    <span>PRICING MODULE</span>
+                </div>
+                <button class="sidebar_toggle_header" id="sidebar_toggle_header" title="Toggle Sidebar">
+                    <span class="mdi mdi-menu" id="sidebar_toggle_icon"></span>
+                </button>
+            </div>
+            <div class="sidebar_menu">
+                <!-- Classes Management (renamed items) -->
+                <div class="menu_item" id="menu_classes">
+                    <span class="mdi mdi-seat-recline-extra menu_icon"></span>
+                    <span class="menu_item_text">Classes Management</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu" id="submenu_classes">
+                    <a href="ListOfRules.html" class="submenu_item">List of Rules</a>
+                    <a href="RulesManagement.html" class="submenu_item">Create Rules</a>  <!-- renamed -->
+                    <a href="FareClassList.html" class="submenu_item">List of Fare Class</a> <!-- renamed -->
+                    <a href="CreateNewFareClass.html" class="submenu_item">Create New Fare Class</a>
+                    <a href="TimeLimitManagement.html" class="submenu_item">Time Limit Management</a>
+                    <a href="WebClasses.html" class="submenu_item">Web Classes</a>
+                </div>
+                
+                <!-- Fares Management (updated list) -->
+                <div class="menu_item" id="menu_fares">
+                    <span class="mdi mdi-tag-multiple-outline menu_icon"></span>
+                    <span class="menu_item_text">Fares Management</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu" id="submenu_fares">
+                    <a href="FareClassList.html" class="submenu_item">Fare Class List</a>
+                    <a href="ViewFares.html" class="submenu_item">View Fares</a>
+                    <a href="FaresExport.html" class="submenu_item">Export Fares</a>
+                    <a href="FaresGlobalModification.html" class="submenu_item">Fares Global Modification</a>
+                    <a href="FaresCheck.html" class="submenu_item">Fares Check</a>
+                </div>
+                
+                <!-- Taxes & Penalties (unchanged) -->
+                <div class="menu_item" id="menu_taxes">
+                    <span class="mdi mdi-file-percent-outline menu_icon"></span>
+                    <span class="menu_item_text">Taxes & Penalties</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu" id="submenu_taxes">
+                    <a href="TaxesSetup.html" class="submenu_item">Taxes Setup</a>
+                    <a href="TaxesGlobalModification.html" class="submenu_item">Taxes Global Modification</a>
+                    <a href="ExemptionOfTaxesOnFarebasis.html" class="submenu_item">Exemption of Taxes on Fareclass</a>
+                    <a href="TaxesSimulation.html" class="submenu_item">Taxes Simulation</a>
+                    <a href="PenaltySetup.html" class="submenu_item">Penalty Setup</a>
+                    <a href="PenaltyWaiverSetup.html" class="submenu_item">Penalty Waiver Setup</a>
+                    <a href="PenaltyCopy.html" class="submenu_item">Copy Penalty from Fare Class</a>
+                </div>
+                
+                <!-- Other Settings (unchanged) -->
+                <div class="menu_item expanded active" id="menu_others">
+                    <span class="mdi mdi-cog-transfer-outline menu_icon"></span>
+                    <span class="menu_item_text">Other Settings</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu expanded" id="submenu_others">
+                    <a href="ExchangeRate.html" class="submenu_item">Exchange Rate</a>
+                    <a href="CurrencyConversionRestrictions.html" class="submenu_item">Currency Conversion Restrictions</a>
+                    <a href="PassengerTypes.html" class="submenu_item active">Passenger Types</a>
+                    <a href="GenerateATPCO.html" class="submenu_item">Generate ATPCO</a>
+                    <a href="ATPCOExport.html" class="submenu_item">ATPCO Export</a>
+                    <a href="OtherServices.html" class="submenu_item">Other Services</a>
+                    <a href="Ancillaries.html" class="submenu_item">Ancillaries</a>
+                    <a href="TourCode.html" class="submenu_item">Tour Code</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main_content" id="main_content">
+            <!-- Page Header -->
+            <div class="page_header">
+                <h1 class="page_title">Passenger Types Management</h1>
+                <div class="header_actions">
+                    <button class="export_button" id="export_button">
+                        <span class="mdi mdi-download"></span>
+                        Export
+                    </button>
+                    <button class="create_button" id="create_new_passenger">
+                        <span class="mdi mdi-plus-circle"></span>
+                        New Passenger Type
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Simple Search Card with minimal parameters -->
+            <div class="search_card">
+                <div class="search_row">
+                    <div class="search_group" style="flex: 2;">
+                        <label class="form_label">Search</label>
+                        <input type="text" class="form_input" id="search_value" placeholder="Search by IATA code, designation, or description...">
+                    </div>
+                    <div class="search_group">
+                        <label class="form_label">Language</label>
+                        <select class="form_select" id="language_select">
+                            <option value="">All Languages</option>
+                            <option value="English">English</option>
+                            <option value="Bengali">Bengali</option>
+                            <option value="Arabic">Arabic</option>
+                        </select>
+                    </div>
+                    <div class="search_group">
+                        <label class="form_label">Type</label>
+                        <select class="form_select" id="type_filter">
+                            <option value="">All Types</option>
+                            <option value="Passenger">Passenger</option>
+                            <option value="Infant">Infant</option>
+                            <option value="Child">Child</option>
+                            <option value="Student">Student</option>
+                            <option value="Senior">Senior Citizen</option>
+                            <option value="Military">Military</option>
+                            <option value="Corporate">Corporate</option>
+                        </select>
+                    </div>
+                    <div class="search_group">
+                        <label class="form_label">Status</label>
+                        <select class="form_select" id="status_filter">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="search_row">
+                    <div class="search_group" style="display: flex; gap: 8px; align-items: center;">
+                        <button class="search_button" id="search_button">
+                            <span class="mdi mdi-magnify"></span>
+                            Search
+                        </button>
+                        <button class="clear_button" id="clear_button">
+                            <span class="mdi mdi-refresh"></span>
+                            Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Passenger Types Table Card -->
+            <div class="passenger_card" id="passenger_table_card">
+                <div class="passenger_card_header">
+                    <div class="passenger_card_title" id="table_title">Passenger Types</div>
+                    <div class="rows_per_page">
+                        <span>Rows:</span>
+                        <select class="rows_select" id="rows_per_page">
+                            <option value="10">10</option>
+                            <option value="25" selected>25</option>
+                            <option value="50">50</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="table_container">
+                    <table class="data_table">
+                        <thead class="table_header">
+                            <tr>
+                                <th class="col_serial">#</th>
+                                <th class="col_language">Language</th>
+                                <th class="col_description">Description</th>
+                                <th class="col_type">Type</th>
+                                <th class="col_iata">IATA Code</th>
+                                <th class="col_designation">Designation</th>
+                                <th class="col_status">Status</th>
+                                <th class="col_actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="table_body" id="passenger_table_body">
+                            <!-- Table rows will be inserted here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="pagination" id="pagination_container">
+                    <div class="pagination_info" id="pagination_info"></div>
+                    <div class="pagination_controls">
+                        <button class="pagination_button" id="prev_page">
+                            <span class="mdi mdi-chevron-left"></span>
+                            Prev
+                        </button>
+                        <div class="pagination_numbers" id="page_numbers"></div>
+                        <button class="pagination_button" id="next_page">
+                            Next
+                            <span class="mdi mdi-chevron-right"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Passenger Type Modal -->
+    <div class="modal-overlay" id="passengerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="modal_title">
+                    <span class="mdi mdi-plus-circle"></span>
+                    New Passenger Type
+                </div>
+                <button class="modal-close" id="closePassengerModal">
+                    <span class="mdi mdi-close"></span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="passengerForm">
+                    <!-- Basic Information Section -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <span class="mdi mdi-information"></span>
+                            Basic Information
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">ID</label>
+                                <input type="text" class="form-control" id="passengerId" value="-1" readonly>
+                                <div class="field-hint">Auto-generated ID</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Company</label>
+                                <input type="text" class="form-control" id="company" value="US Bangla" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label required">Language<span class="required-indicator">*</span></label>
+                                <select class="form-control" id="language" required>
+                                    <option value="English">English</option>
+                                    <option value="Bengali">Bengali</option>
+                                    <option value="Arabic">Arabic</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label required">IATA Code<span class="required-indicator">*</span></label>
+                                <input type="text" class="form-control" id="iataCode" required maxlength="3" placeholder="e.g., ADT">
+                                <div class="field-hint">3-letter IATA code (e.g., ADT, CHD, INF)</div>
+                            </div>
+                            <div class="form-group" style="grid-column: span 2;">
+                                <label class="form-label required">Designation<span class="required-indicator">*</span></label>
+                                <input type="text" class="form-control" id="designation" required placeholder="e.g., Adult, Child, Infant">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Passenger Details Section -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <span class="mdi mdi-account"></span>
+                            Passenger Details
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label required">Passenger Type<span class="required-indicator">*</span></label>
+                                <select class="form-control" id="passengerType" required>
+                                    <option value="Passenger">Passenger</option>
+                                    <option value="Infant">Infant</option>
+                                    <option value="Child">Child</option>
+                                    <option value="Student">Student</option>
+                                    <option value="Senior">Senior Citizen</option>
+                                    <option value="Military">Military</option>
+                                    <option value="Corporate">Corporate</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Number of tickets</label>
+                                <input type="number" class="form-control" id="ticketCount" value="1" min="1" max="10">
+                                <div class="field-hint">Default: 1</div>
+                            </div>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="displayFrontOffice">
+                            <label for="displayFrontOffice">Display in the engine front office</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="displayBackOffice">
+                            <label for="displayBackOffice">Display by default in the back office engine</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="displayExtranet">
+                            <label for="displayExtranet">Display in the Extranet booking engine</label>
+                        </div>
+                    </div>
+                    
+                    <!-- Title & Export Section -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <span class="mdi mdi-tag"></span>
+                            Title & Export
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Title</label>
+                                <select class="form-control" id="title">
+                                    <option value="Mr.">Mr.</option>
+                                    <option value="Ms.">Ms.</option>
+                                    <option value="Mrs.">Mrs.</option>
+                                    <option value="Dr.">Dr.</option>
+                                    <option value="Prof.">Prof.</option>
+                                    <option value="">None</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Export to ATPCO</label>
+                                <div class="checkbox-group" style="margin-top: 8px;">
+                                    <input type="checkbox" id="exportATPCO" checked>
+                                    <label for="exportATPCO">Export to ATPCO</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Age & Birth Date Section -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <span class="mdi mdi-cake"></span>
+                            Age & Birth Date
+                        </div>
+                        <div class="inline-fields">
+                            <div class="form-group">
+                                <label class="form-label">Min. age</label>
+                                <input type="number" class="form-control" id="minAge" min="0" max="120" placeholder="0">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Max. age</label>
+                                <input type="number" class="form-control" id="maxAge" min="0" max="120" placeholder="120">
+                            </div>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="birthDateRequired">
+                            <label for="birthDateRequired">Birth date required</label>
+                        </div>
+                    </div>
+                    
+                    <!-- Fare Basis Settings Section -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <span class="mdi mdi-cash"></span>
+                            Fare Basis Settings
+                        </div>
+                        <div class="field-with-checkbox">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="includeFareBasis" checked>
+                                <label for="includeFareBasis">Include by default on the fare basis</label>
+                            </div>
+                            <input type="number" class="form-control" id="pricePercentage" value="100" min="0" max="1000" step="0.01" style="width: 100px;">
+                            <span>% of base price</span>
+                        </div>
+                        <div class="form-group" style="margin-top: 15px;">
+                            <label class="form-label">Number of seats occupied</label>
+                            <input type="number" class="form-control" id="seatsOccupied" value="1" min="0" max="10">
+                            <div class="field-hint">Set to 0 for infants who don't occupy a seat</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Reporting Section -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <span class="mdi mdi-chart-bar"></span>
+                            Reporting
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Regroupment code for the weight breakdown report</label>
+                                <select class="form-control" id="reportCode">
+                                    <option value="AD">AD - Adult</option>
+                                    <option value="CH">CH - Child</option>
+                                    <option value="INF">INF - Infant</option>
+                                    <option value="STU">STU - Student</option>
+                                    <option value="SNR">SNR - Senior</option>
+                                    <option value="MIL">MIL - Military</option>
+                                    <option value="COR">COR - Corporate</option>
+                                </select>
+                                <div class="field-hint">Used in weight and balance reports (AD,CH,INF)</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Special Services Section -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <span class="mdi mdi-bell"></span>
+                            Special Services
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Special service related to this passenger type</label>
+                            <select class="form-control" id="ssrCode">
+                                <option value="">-- SSR code --</option>
+                                <option value="WCHR">WCHR - Wheelchair Required</option>
+                                <option value="WCHS">WCHS - Wheelchair to/from Steps</option>
+                                <option value="WCHC">WCHC - Wheelchair to/from Cabin Seat</option>
+                                <option value="MEDA">MEDA - Medical Assistance</option>
+                                <option value="CHML">CHML - Child Meal</option>
+                                <option value="VGML">VGML - Vegetarian Meal</option>
+                                <option value="BLND">BLND - Bland Meal</option>
+                                <option value="KSML">KSML - Kosher Meal</option>
+                                <option value="MOML">MOML - Muslim Meal</option>
+                            </select>
+                            <div class="field-hint">Special Service Request (SSR) code</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Note Section -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <span class="mdi mdi-note"></span>
+                            Note
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" id="note" rows="3" placeholder="Add any additional notes or comments..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Mileage & Eligibility Section -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <span class="mdi mdi-road"></span>
+                            Mileage & Eligibility
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Mileage accrual rate</label>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <input type="number" class="form-control" id="mileageRate" value="100" min="0" max="1000" step="0.01">
+                                    <span>%</span>
+                                </div>
+                                <div class="field-hint">Percentage of miles earned for this passenger type</div>
+                            </div>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="webCheckin">
+                            <label for="webCheckin">Eligible for web checkin</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="gdsEligible">
+                            <label for="gdsEligible">GDS Eligible</label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-button secondary" id="add_another">
+                    <span class="mdi mdi-plus"></span>
+                    Add Another
+                </button>
+                <button class="modal-button" id="save_passenger">
+                    <span class="mdi mdi-content-save"></span>
+                    Save
+                </button>
+                <button class="modal-button secondary" id="new_passenger">
+                    <span class="mdi mdi-file"></span>
+                    New
+                </button>
+                <button class="modal-button secondary" id="history_button" style="display: none;">
+                    <span class="mdi mdi-history"></span>
+                    History
+                </button>
+                <button class="modal-button delete" id="delete_button" style="display: none;">
+                    <span class="mdi mdi-delete"></span>
+                    Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon" id="toastIcon"></span>
+        <div class="toast-content">
+            <div class="toast-title" id="toastTitle"></div>
+            <div class="toast-message" id="toastMessage"></div>
+        </div>
+        <button class="toast-close" id="closeToast">
+            <span class="mdi mdi-close"></span>
+        </button>
+    </div>
+
+    <!-- Confirmation Dialog -->
+    <div class="confirmation-dialog" id="confirmationDialog">
+        <div class="confirmation-content">
+            <div class="confirmation-header">
+                <div class="confirmation-title" id="confirmationTitle">
+                    <span class="mdi mdi-alert"></span>
+                    Confirm Action
+                </div>
+            </div>
+            <div class="confirmation-body" id="confirmationMessage">
+                Are you sure you want to perform this action?
+            </div>
+            <div class="confirmation-footer">
+                <button class="modal-button secondary" id="cancelConfirmation">
+                    Cancel
+                </button>
+                <button class="modal-button" id="confirmActionBtn">
+                    Confirm
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Passenger types data (unchanged)
+        let passengerTypes = [
+            { 
+                id: 1,
+                language: "English", 
+                description: "Adult", 
+                passengerType: "Passenger", 
+                iataCode: "ADT", 
+                designation: "Adult", 
+                status: "active",
+                title: "Mr.",
+                ticketCount: 1,
+                displayFrontOffice: true,
+                displayBackOffice: true,
+                displayExtranet: true,
+                exportATPCO: true,
+                minAge: 12,
+                maxAge: 120,
+                birthDateRequired: false,
+                includeFareBasis: true,
+                pricePercentage: 100,
+                seatsOccupied: 1,
+                reportCode: "AD",
+                ssrCode: "",
+                mileageRate: 100,
+                webCheckin: true,
+                gdsEligible: true,
+                note: "Standard adult passenger",
+                lastModified: "15/01/2024 10:30",
+                modifiedBy: "Admin"
+            },
+            { 
+                id: 2,
+                language: "English", 
+                description: "Child", 
+                passengerType: "Child", 
+                iataCode: "CHD", 
+                designation: "Child", 
+                status: "active",
+                title: "",
+                ticketCount: 1,
+                displayFrontOffice: true,
+                displayBackOffice: true,
+                displayExtranet: true,
+                exportATPCO: true,
+                minAge: 2,
+                maxAge: 11,
+                birthDateRequired: true,
+                includeFareBasis: true,
+                pricePercentage: 75,
+                seatsOccupied: 1,
+                reportCode: "CH",
+                ssrCode: "CHML",
+                mileageRate: 75,
+                webCheckin: false,
+                gdsEligible: true,
+                note: "Child passenger (2-11 years)",
+                lastModified: "15/01/2024 10:30",
+                modifiedBy: "Admin"
+            },
+            { 
+                id: 3,
+                language: "English", 
+                description: "Infant", 
+                passengerType: "Infant", 
+                iataCode: "INF", 
+                designation: "Infant", 
+                status: "active",
+                title: "",
+                ticketCount: 1,
+                displayFrontOffice: true,
+                displayBackOffice: true,
+                displayExtranet: true,
+                exportATPCO: true,
+                minAge: 0,
+                maxAge: 1,
+                birthDateRequired: true,
+                includeFareBasis: true,
+                pricePercentage: 10,
+                seatsOccupied: 0,
+                reportCode: "INF",
+                ssrCode: "CHML",
+                mileageRate: 0,
+                webCheckin: false,
+                gdsEligible: false,
+                note: "Infant (under 2 years)",
+                lastModified: "15/01/2024 10:30",
+                modifiedBy: "Admin"
+            },
+            { 
+                id: 4,
+                language: "English", 
+                description: "Student", 
+                passengerType: "Student", 
+                iataCode: "STU", 
+                designation: "Student", 
+                status: "active",
+                title: "Mr.",
+                ticketCount: 1,
+                displayFrontOffice: true,
+                displayBackOffice: true,
+                displayExtranet: true,
+                exportATPCO: true,
+                minAge: 12,
+                maxAge: 25,
+                birthDateRequired: true,
+                includeFareBasis: true,
+                pricePercentage: 85,
+                seatsOccupied: 1,
+                reportCode: "STU",
+                ssrCode: "",
+                mileageRate: 100,
+                webCheckin: true,
+                gdsEligible: true,
+                note: "Student discount fare",
+                lastModified: "20/01/2024 14:15",
+                modifiedBy: "Admin"
+            },
+            { 
+                id: 5,
+                language: "English", 
+                description: "Senior Citizen", 
+                passengerType: "Senior", 
+                iataCode: "SNR", 
+                designation: "Senior Citizen", 
+                status: "active",
+                title: "Mr.",
+                ticketCount: 1,
+                displayFrontOffice: true,
+                displayBackOffice: true,
+                displayExtranet: true,
+                exportATPCO: true,
+                minAge: 60,
+                maxAge: 120,
+                birthDateRequired: true,
+                includeFareBasis: true,
+                pricePercentage: 90,
+                seatsOccupied: 1,
+                reportCode: "SNR",
+                ssrCode: "",
+                mileageRate: 100,
+                webCheckin: true,
+                gdsEligible: true,
+                note: "Senior citizen discount",
+                lastModified: "25/01/2024 09:45",
+                modifiedBy: "Admin"
+            },
+            { 
+                id: 6,
+                language: "English", 
+                description: "Military", 
+                passengerType: "Military", 
+                iataCode: "MIL", 
+                designation: "Military", 
+                status: "inactive",
+                title: "",
+                ticketCount: 1,
+                displayFrontOffice: false,
+                displayBackOffice: true,
+                displayExtranet: false,
+                exportATPCO: false,
+                minAge: 18,
+                maxAge: 60,
+                birthDateRequired: false,
+                includeFareBasis: true,
+                pricePercentage: 80,
+                seatsOccupied: 1,
+                reportCode: "MIL",
+                ssrCode: "",
+                mileageRate: 100,
+                webCheckin: true,
+                gdsEligible: false,
+                note: "Military personnel",
+                lastModified: "10/01/2024 16:20",
+                modifiedBy: "Admin"
+            },
+            { 
+                id: 7,
+                language: "Bengali", 
+                description: "প্রাপ্তবয়স্ক", 
+                passengerType: "Passenger", 
+                iataCode: "ADT", 
+                designation: "Adult", 
+                status: "active",
+                title: "Mr.",
+                ticketCount: 1,
+                displayFrontOffice: true,
+                displayBackOffice: true,
+                displayExtranet: true,
+                exportATPCO: true,
+                minAge: 12,
+                maxAge: 120,
+                birthDateRequired: false,
+                includeFareBasis: true,
+                pricePercentage: 100,
+                seatsOccupied: 1,
+                reportCode: "AD",
+                ssrCode: "",
+                mileageRate: 100,
+                webCheckin: true,
+                gdsEligible: true,
+                note: "বাংলা ভাষায় প্রাপ্তবয়স্ক যাত্রী",
+                lastModified: "01/02/2024 11:00",
+                modifiedBy: "Admin"
+            },
+            { 
+                id: 8,
+                language: "Bengali", 
+                description: "শিশু", 
+                passengerType: "Child", 
+                iataCode: "CHD", 
+                designation: "Child", 
+                status: "active",
+                title: "",
+                ticketCount: 1,
+                displayFrontOffice: true,
+                displayBackOffice: true,
+                displayExtranet: true,
+                exportATPCO: true,
+                minAge: 2,
+                maxAge: 11,
+                birthDateRequired: true,
+                includeFareBasis: true,
+                pricePercentage: 75,
+                seatsOccupied: 1,
+                reportCode: "CH",
+                ssrCode: "CHML",
+                mileageRate: 75,
+                webCheckin: false,
+                gdsEligible: true,
+                note: "বাংলা ভাষায় শিশু যাত্রী",
+                lastModified: "01/02/2024 11:00",
+                modifiedBy: "Admin"
+            }
+        ];
+
+        // Pagination state (unchanged)
+        let filteredPassengers = [...passengerTypes];
+        let currentPage = 1;
+        let rowsPerPage = 25;
+        let totalPages = 1;
+        let currentEditId = null;
+        let pendingAction = null;
+        let pendingActionData = null;
+
+        function renderPassengerTypes() {
+            const tbody = document.getElementById('passenger_table_body');
+            tbody.innerHTML = '';
+            
+            // Calculate pagination
+            const startIndex = (currentPage - 1) * rowsPerPage;
+            const endIndex = startIndex + rowsPerPage;
+            const paginatedPassengers = filteredPassengers.slice(startIndex, endIndex);
+            totalPages = Math.ceil(filteredPassengers.length / rowsPerPage);
+            
+            // Update pagination info
+            document.getElementById('pagination_info').textContent = 
+                `Showing ${startIndex + 1} to ${Math.min(endIndex, filteredPassengers.length)} of ${filteredPassengers.length} entries`;
+            
+            if (paginatedPassengers.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td colspan="8" class="no_data_message">
+                        <span class="mdi mdi-account-group" style="font-size: 24px; margin-bottom: 8px; display: block; color: #94a3b8;"></span>
+                        No passenger types found.
+                    </td>
+                `;
+                tbody.appendChild(row);
+                
+                // Hide pagination if no data
+                document.getElementById('pagination_container').style.display = 'none';
+                return;
+            } else {
+                document.getElementById('pagination_container').style.display = 'flex';
+            }
+            
+            paginatedPassengers.forEach((passenger, index) => {
+                const row = document.createElement('tr');
+                const serialNo = startIndex + index + 1;
+                
+                // Status indicator with clickable toggle
+                const statusBadge = passenger.status === 'active' 
+                    ? `<span class="status_active">Active</span>`
+                    : `<span class="status_inactive">Inactive</span>`;
+                
+                row.innerHTML = `
+                    <td class="col_serial">${serialNo}</td>
+                    <td class="col_language">${passenger.language}</td>
+                    <td class="col_description">${passenger.description}</td>
+                    <td class="col_type">${passenger.passengerType}</td>
+                    <td class="col_iata">
+                        <div style="font-weight: 800;">${passenger.iataCode}</div>
+                    </td>
+                    <td class="col_designation">${passenger.designation}</td>
+                    <td class="col_status">${statusBadge}</td>
+                    <td class="col_actions">
+                        <a href="#" class="edit_link edit-passenger" data-id="${passenger.id}" title="Edit Passenger Type">
+                            <span class="mdi mdi-pencil"></span>
+                            Edit
+                        </a>
+                        <a href="#" class="delete_link delete-passenger" data-id="${passenger.id}" title="Delete Passenger Type">
+                            <span class="mdi mdi-delete"></span>
+                            Delete
+                        </a>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            // Render pagination controls
+            renderPaginationControls();
+            
+            // Add event listeners
+            addTableEventListeners();
+        }
+
+        function addTableEventListeners() {
+            // Edit passenger links
+            document.querySelectorAll('.edit-passenger').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const id = parseInt(this.getAttribute('data-id'));
+                    showEditModal(id);
+                });
+            });
+            
+            // Delete passenger links
+            document.querySelectorAll('.delete-passenger').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const id = parseInt(this.getAttribute('data-id'));
+                    confirmDelete(id);
+                });
+            });
+            
+            // Status toggle
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('status_active') || e.target.classList.contains('status_inactive')) {
+                    const row = e.target.closest('tr');
+                    const id = parseInt(row.querySelector('.edit-passenger').getAttribute('data-id'));
+                    toggleStatus(id);
+                }
+            });
+        }
+
+        function renderPaginationControls() {
+            const pageNumbersContainer = document.getElementById('page_numbers');
+            pageNumbersContainer.innerHTML = '';
+            
+            // Calculate page range to show
+            let startPage = Math.max(1, currentPage - 2);
+            let endPage = Math.min(totalPages, currentPage + 2);
+            
+            // Adjust if we're near the start
+            if (currentPage <= 3) {
+                endPage = Math.min(5, totalPages);
+            }
+            
+            // Adjust if we're near the end
+            if (currentPage >= totalPages - 2) {
+                startPage = Math.max(1, totalPages - 4);
+            }
+            
+            // Create page number buttons
+            for (let i = startPage; i <= endPage; i++) {
+                const pageButton = document.createElement('div');
+                pageButton.className = 'page_number';
+                if (i === currentPage) {
+                    pageButton.classList.add('active');
+                }
+                pageButton.textContent = i;
+                pageButton.addEventListener('click', () => {
+                    currentPage = i;
+                    renderPassengerTypes();
+                });
+                pageNumbersContainer.appendChild(pageButton);
+            }
+            
+            // Update button states
+            document.getElementById('prev_page').disabled = currentPage === 1;
+            document.getElementById('next_page').disabled = currentPage === totalPages;
+            
+            // Add event listeners to pagination buttons
+            document.getElementById('prev_page').onclick = () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderPassengerTypes();
+                }
+            };
+            
+            document.getElementById('next_page').onclick = () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderPassengerTypes();
+                }
+            };
+        }
+
+        function searchPassengerTypes() {
+            const searchValue = document.getElementById('search_value').value.toLowerCase();
+            const languageFilter = document.getElementById('language_select').value;
+            const typeFilter = document.getElementById('type_filter').value;
+            const statusFilter = document.getElementById('status_filter').value;
+            
+            // Reset to first page
+            currentPage = 1;
+            
+            // Apply filters
+            filteredPassengers = passengerTypes.filter(passenger => {
+                let match = true;
+                
+                // Filter by language
+                if (languageFilter && passenger.language !== languageFilter) {
+                    match = false;
+                }
+                
+                // Filter by type
+                if (typeFilter && passenger.passengerType !== typeFilter) {
+                    match = false;
+                }
+                
+                // Filter by status
+                if (statusFilter && passenger.status !== statusFilter) {
+                    match = false;
+                }
+                
+                // Filter by search value
+                if (searchValue) {
+                    if (!passenger.iataCode.toLowerCase().includes(searchValue) &&
+                        !passenger.designation.toLowerCase().includes(searchValue) &&
+                        !passenger.description.toLowerCase().includes(searchValue) &&
+                        !passenger.passengerType.toLowerCase().includes(searchValue)) {
+                        match = false;
+                    }
+                }
+                
+                return match;
+            });
+            
+            renderPassengerTypes();
+            showToast('Search Results', `${filteredPassengers.length} passenger types found`, 'success');
+        }
+
+        function clearSearch() {
+            // Reset search parameters
+            document.getElementById('search_value').value = '';
+            document.getElementById('language_select').value = '';
+            document.getElementById('type_filter').value = '';
+            document.getElementById('status_filter').value = '';
+            
+            // Reset to first page
+            currentPage = 1;
+            
+            // Reset filtered passengers
+            filteredPassengers = [...passengerTypes];
+            
+            renderPassengerTypes();
+            showToast('Filters Cleared', 'All filters have been cleared', 'success');
+        }
+
+        function toggleStatus(id) {
+            const passenger = passengerTypes.find(p => p.id === id);
+            if (!passenger) return;
+            
+            const newStatus = passenger.status === 'active' ? 'inactive' : 'active';
+            
+            pendingAction = 'toggleStatus';
+            pendingActionData = { id, newStatus };
+            
+            document.getElementById('confirmationTitle').innerHTML = `
+                <span class="mdi mdi-alert-circle"></span>
+                Change Status
+            `;
+            document.getElementById('confirmationMessage').textContent = 
+                `Are you sure you want to change the status of "${passenger.designation}" (${passenger.iataCode}) from ${passenger.status} to ${newStatus}?`;
+            
+            document.getElementById('confirmActionBtn').innerHTML = `
+                <span class="mdi mdi-check"></span>
+                Confirm
+            `;
+            
+            document.getElementById('confirmationDialog').classList.add('active');
+        }
+
+        function showAddModal() {
+            currentEditId = null;
+            document.getElementById('modal_title').innerHTML = `
+                <span class="mdi mdi-plus-circle"></span>
+                New Passenger Type
+            `;
+            
+            // Reset form
+            document.getElementById('passengerForm').reset();
+            document.getElementById('passengerId').value = '-1';
+            document.getElementById('company').value = 'US Bangla';
+            document.getElementById('language').value = 'English';
+            document.getElementById('passengerType').value = 'Passenger';
+            document.getElementById('title').value = 'Mr.';
+            document.getElementById('ticketCount').value = '1';
+            document.getElementById('displayFrontOffice').checked = false;
+            document.getElementById('displayBackOffice').checked = false;
+            document.getElementById('displayExtranet').checked = false;
+            document.getElementById('exportATPCO').checked = true;
+            document.getElementById('minAge').value = '';
+            document.getElementById('maxAge').value = '';
+            document.getElementById('birthDateRequired').checked = false;
+            document.getElementById('includeFareBasis').checked = true;
+            document.getElementById('pricePercentage').value = '100';
+            document.getElementById('seatsOccupied').value = '1';
+            document.getElementById('reportCode').value = 'AD';
+            document.getElementById('ssrCode').value = '';
+            document.getElementById('mileageRate').value = '100';
+            document.getElementById('webCheckin').checked = false;
+            document.getElementById('gdsEligible').checked = false;
+            document.getElementById('note').value = '';
+            
+            // Show/hide buttons
+            document.getElementById('history_button').style.display = 'none';
+            document.getElementById('delete_button').style.display = 'none';
+            
+            document.getElementById('passengerModal').classList.add('active');
+        }
+
+        function showEditModal(id) {
+            const passenger = passengerTypes.find(p => p.id === id);
+            if (!passenger) return;
+            
+            currentEditId = id;
+            document.getElementById('modal_title').innerHTML = `
+                <span class="mdi mdi-pencil"></span>
+                Edit Passenger Type
+            `;
+            
+            // Populate form
+            document.getElementById('passengerId').value = passenger.id;
+            document.getElementById('company').value = 'US Bangla';
+            document.getElementById('language').value = passenger.language;
+            document.getElementById('iataCode').value = passenger.iataCode;
+            document.getElementById('designation').value = passenger.designation;
+            document.getElementById('passengerType').value = passenger.passengerType;
+            document.getElementById('title').value = passenger.title || 'Mr.';
+            document.getElementById('ticketCount').value = passenger.ticketCount || 1;
+            document.getElementById('displayFrontOffice').checked = passenger.displayFrontOffice || false;
+            document.getElementById('displayBackOffice').checked = passenger.displayBackOffice || false;
+            document.getElementById('displayExtranet').checked = passenger.displayExtranet || false;
+            document.getElementById('exportATPCO').checked = passenger.exportATPCO !== false;
+            document.getElementById('minAge').value = passenger.minAge || '';
+            document.getElementById('maxAge').value = passenger.maxAge || '';
+            document.getElementById('birthDateRequired').checked = passenger.birthDateRequired || false;
+            document.getElementById('includeFareBasis').checked = passenger.includeFareBasis !== false;
+            document.getElementById('pricePercentage').value = passenger.pricePercentage || 100;
+            document.getElementById('seatsOccupied').value = passenger.seatsOccupied || 1;
+            document.getElementById('reportCode').value = passenger.reportCode || 'AD';
+            document.getElementById('ssrCode').value = passenger.ssrCode || '';
+            document.getElementById('mileageRate').value = passenger.mileageRate || 100;
+            document.getElementById('webCheckin').checked = passenger.webCheckin || false;
+            document.getElementById('gdsEligible').checked = passenger.gdsEligible || false;
+            document.getElementById('note').value = passenger.note || '';
+            
+            // Show/hide buttons
+            document.getElementById('history_button').style.display = 'flex';
+            document.getElementById('delete_button').style.display = 'flex';
+            
+            document.getElementById('passengerModal').classList.add('active');
+        }
+
+        function validateForm() {
+            const iataCode = document.getElementById('iataCode').value.trim();
+            const designation = document.getElementById('designation').value.trim();
+            const language = document.getElementById('language').value;
+            const passengerType = document.getElementById('passengerType').value;
+            
+            if (!iataCode || iataCode.length !== 3) {
+                showToast('Validation Error', 'IATA Code must be exactly 3 characters', 'error');
+                return false;
+            }
+            
+            if (!designation) {
+                showToast('Validation Error', 'Designation is required', 'error');
+                return false;
+            }
+            
+            if (!language) {
+                showToast('Validation Error', 'Language is required', 'error');
+                return false;
+            }
+            
+            if (!passengerType) {
+                showToast('Validation Error', 'Passenger Type is required', 'error');
+                return false;
+            }
+            
+            // Check for duplicate IATA code (only for new records)
+            if (!currentEditId) {
+                const existing = passengerTypes.find(p => p.iataCode === iataCode && p.language === language);
+                if (existing) {
+                    showToast('Validation Error', `IATA Code "${iataCode}" already exists for ${language} language`, 'error');
+                    return false;
+                }
+            }
+            
+            return true;
+        }
+
+        function savePassengerType() {
+            if (!validateForm()) {
+                return;
+            }
+            
+            // Get form values
+            const iataCode = document.getElementById('iataCode').value.trim().toUpperCase();
+            const designation = document.getElementById('designation').value.trim();
+            const language = document.getElementById('language').value;
+            const passengerType = document.getElementById('passengerType').value;
+            const title = document.getElementById('title').value;
+            const ticketCount = parseInt(document.getElementById('ticketCount').value) || 1;
+            const displayFrontOffice = document.getElementById('displayFrontOffice').checked;
+            const displayBackOffice = document.getElementById('displayBackOffice').checked;
+            const displayExtranet = document.getElementById('displayExtranet').checked;
+            const exportATPCO = document.getElementById('exportATPCO').checked;
+            const minAge = document.getElementById('minAge').value ? parseInt(document.getElementById('minAge').value) : null;
+            const maxAge = document.getElementById('maxAge').value ? parseInt(document.getElementById('maxAge').value) : null;
+            const birthDateRequired = document.getElementById('birthDateRequired').checked;
+            const includeFareBasis = document.getElementById('includeFareBasis').checked;
+            const pricePercentage = parseFloat(document.getElementById('pricePercentage').value) || 100;
+            const seatsOccupied = parseInt(document.getElementById('seatsOccupied').value) || 1;
+            const reportCode = document.getElementById('reportCode').value;
+            const ssrCode = document.getElementById('ssrCode').value;
+            const mileageRate = parseFloat(document.getElementById('mileageRate').value) || 100;
+            const webCheckin = document.getElementById('webCheckin').checked;
+            const gdsEligible = document.getElementById('gdsEligible').checked;
+            const note = document.getElementById('note').value;
+            
+            const now = new Date();
+            const formattedDate = now.toLocaleDateString('en-GB') + ' ' + now.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'});
+            
+            if (currentEditId) {
+                // Update existing passenger type
+                const index = passengerTypes.findIndex(p => p.id === currentEditId);
+                if (index !== -1) {
+                    passengerTypes[index] = {
+                        ...passengerTypes[index],
+                        language,
+                        description: designation,
+                        passengerType,
+                        iataCode,
+                        designation,
+                        title,
+                        ticketCount,
+                        displayFrontOffice,
+                        displayBackOffice,
+                        displayExtranet,
+                        exportATPCO,
+                        minAge,
+                        maxAge,
+                        birthDateRequired,
+                        includeFareBasis,
+                        pricePercentage,
+                        seatsOccupied,
+                        reportCode,
+                        ssrCode,
+                        mileageRate,
+                        webCheckin,
+                        gdsEligible,
+                        note,
+                        lastModified: formattedDate,
+                        modifiedBy: "Current User"
+                    };
+                    showToast('Success', 'Passenger type updated successfully!', 'success');
+                }
+            } else {
+                // Create new passenger type
+                const newId = passengerTypes.length > 0 ? Math.max(...passengerTypes.map(p => p.id)) + 1 : 1;
+                passengerTypes.push({
+                    id: newId,
+                    language,
+                    description: designation,
+                    passengerType,
+                    iataCode,
+                    designation,
+                    status: 'active',
+                    title,
+                    ticketCount,
+                    displayFrontOffice,
+                    displayBackOffice,
+                    displayExtranet,
+                    exportATPCO,
+                    minAge,
+                    maxAge,
+                    birthDateRequired,
+                    includeFareBasis,
+                    pricePercentage,
+                    seatsOccupied,
+                    reportCode,
+                    ssrCode,
+                    mileageRate,
+                    webCheckin,
+                    gdsEligible,
+                    note,
+                    lastModified: formattedDate,
+                    modifiedBy: "Current User"
+                });
+                showToast('Success', 'Passenger type created successfully!', 'success');
+            }
+            
+            // Re-render table
+            filteredPassengers = [...passengerTypes];
+            renderPassengerTypes();
+            closePassengerModal();
+        }
+
+        function addAnother() {
+            savePassengerType();
+            if (validateForm()) {
+                // Reset form for new entry but keep modal open
+                currentEditId = null;
+                document.getElementById('modal_title').innerHTML = `
+                    <span class="mdi mdi-plus-circle"></span>
+                    New Passenger Type
+                `;
+                
+                // Reset form but keep company
+                document.getElementById('passengerForm').reset();
+                document.getElementById('passengerId').value = '-1';
+                document.getElementById('company').value = 'US Bangla';
+                document.getElementById('language').value = 'English';
+                document.getElementById('passengerType').value = 'Passenger';
+                document.getElementById('title').value = 'Mr.';
+                document.getElementById('ticketCount').value = '1';
+                document.getElementById('displayFrontOffice').checked = false;
+                document.getElementById('displayBackOffice').checked = false;
+                document.getElementById('displayExtranet').checked = false;
+                document.getElementById('exportATPCO').checked = true;
+                document.getElementById('includeFareBasis').checked = true;
+                document.getElementById('pricePercentage').value = '100';
+                document.getElementById('seatsOccupied').value = '1';
+                document.getElementById('reportCode').value = 'AD';
+                document.getElementById('mileageRate').value = '100';
+                
+                // Hide edit-specific buttons
+                document.getElementById('history_button').style.display = 'none';
+                document.getElementById('delete_button').style.display = 'none';
+            }
+        }
+
+        function newPassengerType() {
+            showAddModal();
+        }
+
+        function viewHistory() {
+            const passenger = passengerTypes.find(p => p.id === currentEditId);
+            if (passenger) {
+                showToast('History', `Created/Modified: ${passenger.lastModified} by ${passenger.modifiedBy}`, 'warning');
+            }
+        }
+
+        function confirmDelete(id) {
+            const passenger = passengerTypes.find(p => p.id === id);
+            if (!passenger) return;
+            
+            pendingAction = 'delete';
+            pendingActionData = { id };
+            
+            document.getElementById('confirmationTitle').innerHTML = `
+                <span class="mdi mdi-delete-alert"></span>
+                Delete Passenger Type
+            `;
+            document.getElementById('confirmationMessage').textContent = 
+                `Are you sure you want to delete passenger type "${passenger.designation}" (${passenger.iataCode})? This action cannot be undone.`;
+            
+            document.getElementById('confirmActionBtn').innerHTML = `
+                <span class="mdi mdi-delete"></span>
+                Delete
+            `;
+            
+            document.getElementById('confirmationDialog').classList.add('active');
+        }
+
+        function deletePassengerType() {
+            if (currentEditId) {
+                confirmDelete(currentEditId);
+            }
+        }
+
+        function executePendingAction() {
+            if (!pendingAction || !pendingActionData) return;
+            
+            if (pendingAction === 'delete') {
+                deletePassenger(pendingActionData.id);
+            } else if (pendingAction === 'toggleStatus') {
+                togglePassengerStatus(pendingActionData.id, pendingActionData.newStatus);
+            }
+            
+            pendingAction = null;
+            pendingActionData = null;
+            document.getElementById('confirmationDialog').classList.remove('active');
+        }
+
+        function deletePassenger(id) {
+            const passenger = passengerTypes.find(p => p.id === id);
+            if (!passenger) return;
+            
+            passengerTypes = passengerTypes.filter(p => p.id !== id);
+            filteredPassengers = filteredPassengers.filter(p => p.id !== id);
+            
+            // Re-render table
+            renderPassengerTypes();
+            closePassengerModal();
+            showToast('Deleted', `Passenger type "${passenger.designation}" deleted successfully`, 'success');
+        }
+
+        function togglePassengerStatus(id, newStatus) {
+            const passenger = passengerTypes.find(p => p.id === id);
+            if (passenger) {
+                passenger.status = newStatus;
+                passenger.lastModified = new Date().toLocaleDateString('en-GB') + ' ' + new Date().toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'});
+                passenger.modifiedBy = "Current User";
+                
+                // Re-render table
+                renderPassengerTypes();
+                showToast('Status Updated', `Passenger type "${passenger.designation}" is now ${newStatus}`, 'success');
+            }
+        }
+
+        function exportData() {
+            // Create CSV content
+            let csvContent = "ID,Language,Description,Type,IATA Code,Designation,Status,Last Modified,Modified By\n";
+            
+            filteredPassengers.forEach(passenger => {
+                csvContent += `"${passenger.id}","${passenger.language}","${passenger.description}","${passenger.passengerType}","${passenger.iataCode}","${passenger.designation}","${passenger.status}","${passenger.lastModified}","${passenger.modifiedBy}"\n`;
+            });
+            
+            // Create download link
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `passenger_types_${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showToast('Export Successful', 'Data exported successfully as CSV file', 'success');
+        }
+
+        function closePassengerModal() {
+            document.getElementById('passengerModal').classList.remove('active');
+        }
+
+        function cancelConfirmation() {
+            document.getElementById('confirmationDialog').classList.remove('active');
+            pendingAction = null;
+            pendingActionData = null;
+        }
+
+        function showToast(title, message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            // Set icon based on type
+            let icon = 'mdi-information';
+            if (type === 'success') icon = 'mdi-check-circle';
+            if (type === 'error') icon = 'mdi-alert-circle';
+            if (type === 'warning') icon = 'mdi-alert';
+            
+            toastIcon.className = `toast-icon mdi ${icon}`;
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+            
+            // Set type class
+            toast.className = 'toast';
+            toast.classList.add(type);
+            
+            // Show toast
+            toast.classList.add('show');
+            
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                hideToast();
+            }, 5000);
+        }
+
+        function hideToast() {
+            document.getElementById('toast').classList.remove('show');
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initial render with all passenger types
+            renderPassengerTypes();
+            
+            // Set up sidebar and navigation
+            const sidebar = document.getElementById('main_sidebar');
+            const content = document.getElementById('main_content');
+            const toggleBtn = document.getElementById('sidebar_toggle_header');
+            const toggleIcon = document.getElementById('sidebar_toggle_icon');
+            const mobileOverlay = document.getElementById('mobileOverlay');
+            const isMobile = window.innerWidth <= 768;
+            
+            // Add data-title attributes for tooltips
+            document.querySelectorAll('.menu_item').forEach(menuItem => {
+                const menuText = menuItem.querySelector('.menu_item_text');
+                if (menuText) {
+                    menuItem.setAttribute('data-title', menuText.textContent);
+                }
+            });
+            
+            // Menu state management
+            const menuState = {
+                'menu_classes': false,
+                'menu_fares': false,
+                'menu_taxes': false,
+                'menu_others': true
+            };
+            
+            // Menu functionality
+            function toggleMenu(menuId) {
+                const menuItem = document.getElementById(menuId);
+                const submenu = document.getElementById(`submenu_${menuId.split('_')[1]}`);
+                
+                if (!menuItem || !submenu) return;
+                
+                if (menuState[menuId]) {
+                    menuItem.classList.remove('expanded');
+                    submenu.classList.remove('expanded');
+                    menuState[menuId] = false;
+                } else {
+                    // Close all other menus
+                    Object.keys(menuState).forEach(key => {
+                        if (key !== menuId && menuState[key]) {
+                            document.getElementById(key).classList.remove('expanded');
+                            document.getElementById(`submenu_${key.split('_')[1]}`).classList.remove('expanded');
+                            menuState[key] = false;
+                        }
+                    });
+                    
+                    menuItem.classList.add('expanded');
+                    submenu.classList.add('expanded');
+                    menuState[menuId] = true;
+                }
+            }
+            
+            // Set up menu click handlers
+            document.querySelectorAll('.menu_item').forEach(menuItem => {
+                const menuId = menuItem.id;
+                menuItem.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    toggleMenu(menuId);
+                });
+            });
+            
+            // Initialize sidebar state
+            if (isMobile) {
+                sidebar.classList.add('collapsed');
+                content.classList.add('collapsed');
+            } else {
+                sidebar.classList.remove('collapsed');
+                content.classList.remove('collapsed');
+            }
+            
+            // Toggle sidebar
+            function toggleSidebar() {
+                if (isMobile) {
+                    sidebar.classList.toggle('mobile-open');
+                    mobileOverlay.classList.toggle('active');
+                    
+                    if (sidebar.classList.contains('mobile-open')) {
+                        toggleIcon.classList.remove('mdi-menu');
+                        toggleIcon.classList.add('mdi-close');
+                    } else {
+                        toggleIcon.classList.remove('mdi-close');
+                        toggleIcon.classList.add('mdi-menu');
+                    }
+                } else {
+                    sidebar.classList.toggle('collapsed');
+                    content.classList.toggle('collapsed');
+                    
+                    if (sidebar.classList.contains('collapsed')) {
+                        toggleIcon.classList.remove('mdi-menu');
+                        toggleIcon.classList.add('mdi-chevron-right');
+                    } else {
+                        toggleIcon.classList.remove('mdi-chevron-right');
+                        toggleIcon.classList.add('mdi-menu');
+                    }
+                }
+            }
+            
+            // Event listeners
+            toggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleSidebar();
+            });
+            
+            mobileOverlay.addEventListener('click', () => {
+                if (isMobile) {
+                    sidebar.classList.remove('mobile-open');
+                    mobileOverlay.classList.remove('active');
+                    toggleIcon.classList.remove('mdi-close');
+                    toggleIcon.classList.add('mdi-menu');
+                }
+            });
+            
+            // Search and filter functionality
+            document.getElementById('search_button').addEventListener('click', searchPassengerTypes);
+            document.getElementById('clear_button').addEventListener('click', clearSearch);
+            document.getElementById('create_new_passenger').addEventListener('click', showAddModal);
+            document.getElementById('export_button').addEventListener('click', exportData);
+            
+            // Enter key support for search
+            document.getElementById('search_value').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchPassengerTypes();
+                }
+            });
+            
+            // Rows per page change
+            document.getElementById('rows_per_page').addEventListener('change', function() {
+                rowsPerPage = parseInt(this.value);
+                currentPage = 1;
+                renderPassengerTypes();
+            });
+            
+            // Modal functionality
+            document.getElementById('closePassengerModal').addEventListener('click', closePassengerModal);
+            document.getElementById('save_passenger').addEventListener('click', savePassengerType);
+            document.getElementById('add_another').addEventListener('click', addAnother);
+            document.getElementById('new_passenger').addEventListener('click', newPassengerType);
+            document.getElementById('history_button').addEventListener('click', viewHistory);
+            document.getElementById('delete_button').addEventListener('click', deletePassengerType);
+            
+            document.getElementById('closeToast').addEventListener('click', hideToast);
+            
+            document.getElementById('cancelConfirmation').addEventListener('click', cancelConfirmation);
+            document.getElementById('confirmActionBtn').addEventListener('click', executePendingAction);
+            
+            // Close modals when clicking outside
+            document.querySelectorAll('.modal-overlay').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        if (this.id === 'passengerModal') closePassengerModal();
+                        if (this.id === 'confirmationDialog') cancelConfirmation();
+                    }
+                });
+            });
+            
+            // Enter key in form
+            document.getElementById('passengerForm').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    savePassengerType();
+                }
+            });
+            
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                const newIsMobile = window.innerWidth <= 768;
+                if (isMobile !== newIsMobile) {
+                    window.location.reload();
+                }
+            });
+            
+            // IATA code auto-uppercase
+            document.getElementById('iataCode').addEventListener('input', function() {
+                this.value = this.value.toUpperCase();
+            });
+        });
+    </script>
+        <div class="theme-fab">
+            <div class="theme-picker-panel" id="tpPanel">
+                <div class="tp-circle" data-theme="mono" style="background:#111827" title="Mono" onclick="pssSet('mono')"></div>
+                <div class="tp-circle" data-theme="midnight" style="background:#831843" title="Midnight" onclick="pssSet('midnight')"></div>
+                <div class="tp-circle" data-theme="indigo" style="background:#312e81" title="Indigo" onclick="pssSet('indigo')"></div>
+                <div class="tp-circle" data-theme="ocean" style="background:#0c4a6e" title="Ocean" onclick="pssSet('ocean')"></div>
+                <div class="tp-circle" data-theme="emerald" style="background:#064e3b" title="Emerald" onclick="pssSet('emerald')"></div>
+                <div class="tp-circle" data-theme="forest" style="background:#10b981" title="Forest" onclick="pssSet('forest')"></div>
+                <div class="tp-circle" data-theme="sky" style="background:#0284c7" title="Sky" onclick="pssSet('sky')"></div>
+                <div class="tp-circle" data-theme="amethyst" style="background:#7c3aed" title="Amethyst" onclick="pssSet('amethyst')"></div>
+                <div class="tp-circle" data-theme="sunrise" style="background:#eab308" title="Sunrise" onclick="pssSet('sunrise')"></div>
+                <button class="tp-x" onclick="document.getElementById('tpPanel').classList.remove('open')">&#x2715;</button>
+            </div>
+            <button class="tp-fab" onclick="document.getElementById('tpPanel').classList.toggle('open')" title="Theme">
+                <span class="mdi mdi-palette-outline"></span>
+            </button>
+        </div>
+    <script>
+        (function(){
+            var t = localStorage.getItem('pss_theme') || 'sky';
+            document.documentElement.setAttribute('data-theme', t);
+            document.addEventListener('DOMContentLoaded', function(){
+                document.querySelectorAll('.tp-circle').forEach(function(el){
+                    el.classList.toggle('active', el.getAttribute('data-theme') === t);
+                });
+            });
+        })();
+        function pssSet(name){
+            document.documentElement.setAttribute('data-theme', name);
+            localStorage.setItem('pss_theme', name);
+            document.querySelectorAll('.tp-circle').forEach(function(el){
+                el.classList.toggle('active', el.getAttribute('data-theme') === name);
+            });
+            document.getElementById('tpPanel').classList.remove('open');
+        }
+    </script>
+</body>
+</html>

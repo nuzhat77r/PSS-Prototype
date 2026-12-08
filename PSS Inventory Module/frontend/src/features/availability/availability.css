@@ -1,0 +1,36 @@
+.avail-table .flight-row { cursor: pointer; }
+.avail-table .flight-row[aria-expanded='true'] td { background: #f0f9ff; }
+.expand-btn { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--gray-300); border-radius: 4px; background: #fff; color: var(--gray-600); font-size: 0.7rem; cursor: pointer; }
+.avail-table thead .expand-btn { background: transparent; border-color: rgba(255, 255, 255, 0.5); color: #fff; }
+.rbd-detail > td { background: var(--gray-50); padding-top: 4px !important; padding-bottom: 10px !important; }
+.rbd-inner { background: #fff; border: 1px solid var(--gray-200); border-radius: 6px; }
+.navs { font-size: 0.78rem; color: var(--primary); letter-spacing: 0.3px; white-space: nowrap; }
+/* The inner RBD table must not inherit the outer table's sticky dark header. */
+.avail-table .rbd-inner thead th { position: static; background: var(--gray-50); color: var(--gray-600); font-size: 0.7rem; border-bottom: 1px solid var(--gray-200); padding: 6px 8px; }
+.avail-table .rbd-inner td { border-top: 1px solid var(--gray-100); padding: 5px 8px; }
+.avail-table .flight-row .route-cell { display: flex; margin-top: 2px; }
+.avail-table .rbd-inner th.text-end { text-align: right; }
+.av-fn-split { display: flex; gap: 6px; }
+.av-fn-split input:first-child { width: 56px; text-align: center; flex: none; }
+.av-offer { width: 84px; text-align: right; padding: 3px 6px; }
+.av-offer.changed { border-color: var(--primary); background: #eef6ff; }
+.av-offer.bad { border-color: #b91c1c; background: #fef2f2; }
+.av-offer.flash { background: #dcfce7; }
+.av-sum { width: 100%; font-size: 0.85rem; }
+.av-sum th, .av-sum td { white-space: nowrap; padding: 4px 8px; border-bottom: 1px solid var(--gray-100); text-align: left; }
+.av-sum small { display: block; color: var(--gray-500); }
+.av-sum .up { color: #15803d; font-weight: 700; }
+.av-sum .dn { color: #b91c1c; font-weight: 700; }
+.avail-table { table-layout: fixed; min-width: 934px; }
+.rbd-wrap { overflow-x: auto; }
+.avail-table .rbd-inner { table-layout: auto; width: 100%; }
+.avail-table .rbd-inner th, .avail-table .rbd-inner td { text-align: left; vertical-align: middle; padding: 0 8px; height: 38px; white-space: nowrap; }
+.avail-table .rbd-inner th { height: 30px; font-size: 0.66rem; letter-spacing: 0.2px; }
+.avail-table .rbd-inner td:nth-child(10) { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+.avail-table .rbd-inner { font-size: 0.8rem; }
+.avail-table .rbd-inner th.c, .avail-table .rbd-inner td.c { text-align: center; width: 1%; }
+.avail-table .rbd-inner th:nth-child(2), .avail-table .rbd-inner th:nth-child(10) { width: auto; }
+.avail-table .rbd-inner .av-offer { display: block; margin: 0 auto; width: 72px; }
+.avail-table .flight-row td { vertical-align: middle; }
+.avail-table .rbd-inner .w1 { width: 1%; }
+.avail-table .rbd-inner .av-offer { text-align: center; }

@@ -1,0 +1,29 @@
+.cp-airport { white-space: nowrap; }
+.cp-airport strong { color: var(--primary); }
+.cp-filter-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+
+.cp-level-head { display: inline-flex; align-items: center; gap: 6px; }
+.cp-info-icon { display: inline-flex; align-items: center; justify-content: center; color: var(--gray-500); cursor: help; font-size: 0.85rem; }
+.cp-info-icon:hover, .cp-info-icon:focus { color: var(--primary); outline: none; }
+
+/* Content of the level tooltip (positioned by the shared Tooltip component). */
+.cp-level-tip-title { margin-bottom: 8px; font-weight: 700; }
+.cp-level-tip-title i { margin-right: 6px; }
+.cp-level-row { display: flex; align-items: center; gap: 10px; padding: 4px 0; font-size: 0.82rem; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.cp-level-badge { flex: 0 0 64px; padding: 2px 6px; border-radius: 4px; color: #fff; font-size: 0.75rem; font-weight: 700; text-align: center; }
+.cp-level-badge.lvl-1 { background: #16a34a; }
+.cp-level-badge.lvl-2 { background: #0d6efd; }
+.cp-level-badge.lvl-3 { background: #0891b2; }
+.cp-level-badge.lvl-4 { background: #f59e0b; }
+.cp-level-badge.lvl-5 { background: #dc2626; }
+
+/* Keep every column (incl. Actions) visible without horizontal scrolling at ~1200px. */
+@media (max-width: 1500px) {
+  .cp-table .table-app { font-size: 0.8rem; }
+  .cp-table .table-app thead th { padding: 8px 6px; letter-spacing: 0; font-size: 0.66rem; }
+  .cp-table .table-app tbody td { padding: 6px; }
+  .cp-table .table-app thead th { white-space: normal; line-height: 1.2; }
+  .cp-table .table-app thead th:last-child, .cp-table .table-app tbody td:last-child { width: 84px !important; }
+  .cp-table .cp-airport { white-space: normal; }
+  .cp-table .market-chip { font-size: 0.68rem; padding: 2px 6px; }
+}

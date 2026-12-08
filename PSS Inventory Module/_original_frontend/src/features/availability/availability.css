@@ -1,0 +1,13 @@
+.avail-table .flight-row { cursor: pointer; }
+.avail-table .flight-row[aria-expanded='true'] td { background: #f0f9ff; }
+.expand-btn { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--gray-300); border-radius: 4px; background: #fff; color: var(--gray-600); font-size: 0.7rem; cursor: pointer; }
+.avail-table thead .expand-btn { background: transparent; border-color: rgba(255, 255, 255, 0.5); color: #fff; }
+.rbd-detail > td { background: var(--gray-50); padding-top: 4px !important; padding-bottom: 10px !important; }
+.rbd-inner { background: #fff; border: 1px solid var(--gray-200); border-radius: 6px; }
+.rbd-inner tr.closed td { color: var(--gray-400); }
+.navs { font-size: 0.78rem; color: var(--primary); letter-spacing: 0.3px; white-space: nowrap; }
+/* The inner RBD table must not inherit the outer table's sticky dark header. */
+.avail-table .rbd-inner thead th { position: static; background: var(--gray-50); color: var(--gray-600); font-size: 0.7rem; border-bottom: 1px solid var(--gray-200); padding: 6px 8px; }
+.avail-table .rbd-inner td { border-top: 1px solid var(--gray-100); padding: 5px 8px; }
+.avail-table .flight-row .route-cell { display: flex; margin-top: 2px; }
+.avail-table .rbd-inner th.text-end { text-align: right; }

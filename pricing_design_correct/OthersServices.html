@@ -1,0 +1,2566 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Other Services - US-Bangla Airlines PSS</title>
+    <link rel="stylesheet" href="https://cdn.webix.com/edge/webix.css" type="text/css"> 
+    <script src="https://cdn.webix.com/edge/webix.js" type="text/javascript"></script>
+    <link rel="stylesheet" href="https://cdn.materialdesignicons.com/5.4.55/css/materialdesignicons.min.css">
+    
+    <style>
+        /* --- (styles unchanged, kept as original) --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; overflow-x: hidden; background-color: var(--bg-page); }
+        #app_container { width: 100%; min-height: 100vh; background-color: var(--bg-page); display: flex; flex-direction: column; }
+        
+        .main_header { background: var(--bg-card); border-bottom: 1px solid var(--border); height: 55px; display: flex; align-items: center; padding: 0 20px; position: fixed; top: 0; left: 0; right: 0; z-index: 1000; flex-shrink: 0; }
+        .logo { color: var(--primary-mid); font-weight: 700; font-size: 16px; width: 150px; }
+        .nav_spacer { flex: 1; }
+        .nav_button { background: transparent; border: none; color: var(--primary-mid); padding: 8px 12px; margin: 0 2px; border-radius: 4px; cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+        .nav_button:hover { background: var(--primary-light); color: var(--primary-mid); }
+        .nav_button.active { background: var(--primary-light); color: var(--primary-mid); font-weight: 600; border-bottom: 2px solid var(--accent); }
+        .nav_icon { margin-right: 5px; font-size: 16px; color: var(--primary-mid); }
+        .header_icon { font-size: 20px; color: var(--primary-mid); margin-left: 15px; cursor: pointer; }
+        
+        .main_sidebar { position: fixed; top: 55px; left: 0; bottom: 0; width: 260px; background: linear-gradient(180deg, var(--primary-mid) 0%, var(--primary) 100%); border-right: 1px solid var(--primary); z-index: 999; overflow-y: auto; transition: all 0.3s ease; display: flex; flex-direction: column; }
+        .main_sidebar.collapsed { width: 60px; }
+        @media (max-width: 768px) {
+            .main_sidebar { width: 260px; transform: translateX(-100%); }
+            .main_sidebar.mobile-open { transform: translateX(0); }
+            .main_sidebar.collapsed { width: 60px; transform: translateX(-100%); }
+            .main_sidebar.collapsed.mobile-open { transform: translateX(0); }
+        }
+        
+        .sidebar_header { padding: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); color: var(--bg-card); font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; display: flex; align-items: center; justify-content: space-between; height: 55px; }
+        .sidebar_toggle_header { background: transparent; border: none; color: var(--bg-card); cursor: pointer; font-size: 20px; padding: 5px; border-radius: 4px; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex-shrink: 0; }
+        .sidebar_toggle_header:hover { background: rgba(255, 255, 255, 0.1); }
+        .sidebar_header_text { flex: 1; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 10px; }
+        .main_sidebar.collapsed .sidebar_header { padding: 15px; justify-content: center; }
+        .main_sidebar.collapsed .sidebar_header_text { display: none; }
+        .sidebar_menu { padding: 10px 0; flex: 1; overflow-y: auto; }
+        
+        .menu_item { padding: 12px 15px; color: var(--bg-card); cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 12px; border-left: 3px solid transparent; position: relative; transition: all 0.3s ease; }
+        .main_sidebar.collapsed .menu_item { padding: 16px 0; justify-content: center; }
+        .menu_item:hover { background: rgba(255,255,255,0.12); color: var(--bg-card); }
+        .menu_item.active { background: var(--accent); color: var(--bg-card); border-left: 3px solid var(--accent); font-weight: 600; }
+        .menu_item.active .menu_icon { color: var(--bg-card); }
+        .menu_item.active .menu_expand_icon { color: var(--bg-card); }
+        .menu_item.active:hover { background: var(--accent); }
+        .menu_item.expanded { background: rgba(255,255,255,0.08); }
+        .menu_item.expanded .menu_expand_icon { transform: rotate(90deg); }
+        .menu_item_text { flex: 1; white-space: nowrap; overflow: hidden; }
+        .main_sidebar.collapsed .menu_item_text { display: none; }
+        .menu_icon { font-size: 18px; min-width: 24px; text-align: center; color: rgba(255, 255, 255, 0.8); }
+        .main_sidebar.collapsed .menu_icon { font-size: 20px; margin: 0; min-width: auto; }
+        .menu_expand_icon { font-size: 16px; transition: transform 0.3s ease; color: rgba(255, 255, 255, 0.6); }
+        .main_sidebar.collapsed .menu_expand_icon { display: none; }
+        
+        .submenu { display: none; background: rgba(0, 0, 0, 0.1); padding: 0 0 0 30px; animation: fadeIn 0.3s ease; }
+        .submenu.expanded { display: block; }
+        .main_sidebar.collapsed .submenu { display: none !important; }
+        .submenu_item { padding: 8px 15px; color: rgba(255, 255, 255, 0.8); cursor: pointer; font-size: 12px; text-decoration: none; display: block; white-space: nowrap; transition: all 0.3s ease; border-left: 2px solid transparent; margin-left: -2px; }
+        .submenu_item:hover { background: rgba(255,255,255,0.12); color: var(--bg-card); }
+        .submenu_item.active { background: var(--accent); color: var(--bg-card); font-weight: 600; border-left: 2px solid var(--accent); }
+        .submenu_item.active:hover { background: var(--accent); }
+        
+        .main_content { margin-left: 260px; margin-top: 55px; padding: 20px; min-height: calc(100vh - 55px); background: var(--bg-page); overflow-y: auto; transition: margin-left 0.3s ease; flex: 1; }
+        .main_content.collapsed { margin-left: 60px; }
+        @media (max-width: 768px) {
+            .main_content { margin-left: 0; padding: 15px; }
+            .main_content.collapsed { margin-left: 0; }
+        }
+        .mobile-overlay { display: none; position: fixed; top: 55px; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 998; }
+        .mobile-overlay.active { display: block; }
+        
+        .page_header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; }
+        .page_title { color: var(--primary-mid); font-weight: 700; font-size: 20px; margin: 0; }
+        .page_settings { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; margin-bottom: 15px; padding: 15px; background: white; border-radius: 6px; border: 1px solid var(--border); }
+        .setting_item { display: flex; align-items: center; gap: 8px; }
+        .setting_label { font-size: 12px; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+        .setting_select { padding: 6px 10px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; background: white; min-width: 120px; }
+        .header_actions { display: flex; gap: 10px; align-items: center; }
+        .new_service_button { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: white; border: none; padding: 8px 16px; border-radius: 4px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 13px; transition: all 0.3s ease; }
+        .new_service_button:hover { background: linear-gradient(135deg, #15803d 0%, #166534 100%); transform: translateY(-1px); }
+        .export_button { background: transparent; color: var(--primary-mid); border: 1px solid var(--primary-mid); padding: 8px 16px; border-radius: 4px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 13px; transition: all 0.3s ease; }
+        .export_button:hover { background: var(--primary-mid); color: white; transform: translateY(-1px); }
+        
+        .search_card { background: var(--bg-card); border-radius: 6px; border: 1px solid var(--border); padding: 15px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .search_header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .search_title { color: var(--primary-mid); font-weight: 700; font-size: 14px; }
+        .search_row { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+        .search_group { flex: 1; min-width: 180px; }
+        .form_label { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; display: block; margin-bottom: 5px; letter-spacing: 0.5px; }
+        .form_input, .form_select { width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; background-color: white; transition: all 0.3s ease; color: var(--text-secondary); }
+        .form_input:focus, .form_select:focus { outline: none; border-color: var(--primary-mid); box-shadow: 0 0 0 2px rgba(26, 82, 118, 0.1); }
+        .search_button { background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%); color: white; border: none; padding: 8px 16px; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 6px; transition: all 0.3s ease; }
+        .search_button:hover { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); transform: translateY(-1px); }
+        .clear_button { background: transparent; color: var(--text-muted); border: 1px solid var(--border); padding: 8px 16px; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 6px; transition: all 0.3s ease; }
+        .clear_button:hover { background: var(--bg-page); border-color: var(--border-strong); }
+        
+        .services_card { background: var(--bg-card); border-radius: 6px; border: 1px solid var(--border); overflow: hidden; margin-bottom: 20px; display: flex; flex-direction: column; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); }
+        .services_card_header { padding: 12px 15px; border-bottom: 1px solid var(--border); background: var(--bg-page); display: flex; justify-content: space-between; align-items: center; }
+        .services_card_title { color: var(--primary-mid); font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+        .table_container { flex: 1; overflow-x: auto; position: relative; }
+        .data_table { width: 100%; border-collapse: collapse; table-layout: auto; min-width: 1200px; }
+        .table_header { background: var(--bg-page); position: sticky; top: 0; z-index: 10; }
+        .table_header th { padding: 10px 8px; text-align: left; color: var(--text-muted); font-weight: 600; font-size: 11px; text-transform: uppercase; white-space: nowrap; letter-spacing: 0.5px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+        .table_body tr { transition: all 0.2s ease; border-bottom: 1px solid var(--bg-surface); }
+        .table_body tr:hover { background-color: var(--bg-page); }
+        .table_body td { padding: 8px; color: var(--text-secondary); font-size: 12px; white-space: nowrap; font-weight: 500; vertical-align: middle; overflow: hidden; text-overflow: ellipsis; height: 45px; }
+        .col_name { width: 200px; font-weight: 600; color: var(--primary-mid); font-size: 12px; }
+        .col_position { width: 100px; text-align: center; }
+        .col_type { width: 150px; text-align: center; }
+        .col_channel { width: 150px; text-align: center; }
+        .col_linked_ssr { width: 150px; text-align: center; }
+        .col_exchangeable { width: 100px; text-align: center; }
+        .col_refundable { width: 100px; text-align: center; }
+        .col_base_fare { width: 100px; text-align: center; }
+        .col_taxes { width: 100px; text-align: center; }
+        .col_fare_incl_tax { width: 120px; text-align: center; }
+        .col_history { width: 80px; text-align: center; padding-left: 0 !important; padding-right: 0 !important; }
+        .col_actions { width: 100px; text-align: center; padding-left: 0 !important; padding-right: 0 !important; }
+        .table_header .col_position, .table_header .col_type, .table_header .col_channel, .table_header .col_linked_ssr, .table_header .col_exchangeable, .table_header .col_refundable, .table_header .col_base_fare, .table_header .col_taxes, .table_header .col_fare_incl_tax, .table_header .col_history, .table_header .col_actions { text-align: center; padding-left: 0 !important; padding-right: 0 !important; }
+        
+        .action_link { color: var(--primary-mid); cursor: pointer; font-weight: 600; font-size: 11px; text-decoration: none; padding: 4px 8px; border-radius: 3px; background: rgba(26, 82, 118, 0.1); transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 4px; }
+        .action_link:hover { background: rgba(26, 82, 118, 0.2); text-decoration: none; }
+        .view_link { color: var(--primary-mid); cursor: pointer; font-weight: 600; font-size: 11px; text-decoration: none; padding: 4px 8px; border-radius: 3px; background: rgba(26, 82, 118, 0.1); transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 4px; }
+        .view_link:hover { background: rgba(26, 82, 118, 0.2); text-decoration: none; color: var(--primary); }
+        .edit_link { color: #16a34a; cursor: pointer; font-weight: 600; font-size: 11px; text-decoration: none; padding: 4px 8px; border-radius: 3px; background: rgba(22, 163, 74, 0.1); transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 4px; }
+        .edit_link:hover { background: rgba(22, 163, 74, 0.2); text-decoration: none; color: #15803d; }
+        .delete_link { color: #dc2626; cursor: pointer; font-weight: 600; font-size: 11px; text-decoration: none; padding: 4px 8px; border-radius: 3px; background: rgba(220, 38, 38, 0.1); transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 4px; }
+        .delete_link:hover { background: rgba(220, 38, 38, 0.2); text-decoration: none; color: #b91c1c; }
+        
+        .empty_indicator { color: var(--text-muted); font-style: italic; font-size: 11px; font-weight: 500; }
+        .status_active { color: #16a34a; font-weight: 600; background: rgba(22, 163, 74, 0.1); padding: 3px 8px; border-radius: 10px; font-size: 10px; display: inline-block; cursor: pointer; transition: all 0.3s ease; }
+        .status_active:hover { background: rgba(22, 163, 74, 0.2); }
+        .status_inactive { color: #dc2626; font-weight: 600; background: rgba(220, 38, 38, 0.1); padding: 3px 8px; border-radius: 10px; font-size: 10px; display: inline-block; cursor: pointer; transition: all 0.3s ease; }
+        .status_inactive:hover { background: rgba(220, 38, 38, 0.2); }
+        .position_standard { color: var(--primary-mid); font-weight: 600; background: rgba(26, 82, 118, 0.1); padding: 3px 8px; border-radius: 10px; font-size: 10px; display: inline-block; }
+        .type_fo_bo_extranet { color: #7c3aed; font-weight: 600; background: rgba(124, 58, 237, 0.1); padding: 3px 8px; border-radius: 10px; font-size: 10px; display: inline-block; }
+        .yes_indicator { color: #16a34a; font-weight: 600; background: rgba(22, 163, 74, 0.1); padding: 3px 8px; border-radius: 10px; font-size: 10px; display: inline-block; }
+        .no_indicator { color: #dc2626; font-weight: 600; background: rgba(220, 38, 38, 0.1); padding: 3px 8px; border-radius: 10px; font-size: 10px; display: inline-block; }
+        
+        .pagination { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; border-top: 1px solid var(--border); background: var(--bg-page); }
+        .pagination_info { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+        .pagination_controls { display: flex; gap: 5px; align-items: center; }
+        .pagination_button { background: white; border: 1px solid var(--border); color: var(--text-muted); padding: 4px 8px; border-radius: 3px; cursor: pointer; font-size: 11px; font-weight: 600; transition: all 0.3s ease; display: flex; align-items: center; gap: 3px; }
+        .pagination_button:hover:not(:disabled) { background: var(--primary-mid); color: white; border-color: var(--primary-mid); }
+        .pagination_button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .pagination_numbers { display: flex; gap: 3px; }
+        .page_number { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; background: white; border: 1px solid var(--border); border-radius: 3px; cursor: pointer; font-size: 11px; font-weight: 600; color: var(--text-muted); transition: all 0.3s ease; }
+        .page_number:hover { background: var(--bg-page); border-color: var(--border-strong); }
+        .page_number.active { background: var(--primary-mid); color: white; border-color: var(--primary-mid); }
+        .page_number.active:hover { background: var(--primary); border-color: var(--primary); }
+        .rows_per_page { display: flex; align-items: center; gap: 6px; margin-left: 10px; }
+        .rows_select { padding: 3px 6px; border: 1px solid var(--border); border-radius: 3px; font-size: 11px; font-weight: 600; color: var(--text-muted); background: white; }
+        .no_data_message { text-align: center; padding: 30px 15px; color: var(--text-muted); font-size: 13px; font-weight: 500; }
+        .results_count { font-size: 11px; color: var(--text-muted); font-weight: 600; background: rgba(26, 82, 118, 0.1); padding: 3px 8px; border-radius: 10px; }
+        
+        .main_sidebar.collapsed .menu_item::after { content: attr(data-title); position: absolute; left: 100%; top: 50%; transform: translateY(-50%); background: var(--primary-mid); color: white; padding: 5px 8px; border-radius: 3px; font-size: 10px; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity 0.3s ease; z-index: 1001; pointer-events: none; margin-left: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+        .main_sidebar.collapsed .menu_item:hover::after { opacity: 1; visibility: visible; }
+        .main_sidebar { overflow-x: hidden; }
+        .sidebar_menu { overflow-x: hidden; }
+        
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.5); z-index: 1100; align-items: center; justify-content: center; }
+        .modal-overlay.active { display: flex; }
+        .modal-content { background: white; border-radius: 8px; width: 90%; max-width: 700px; max-height: 80vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); }
+        .modal-header { padding: 15px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: var(--bg-page); }
+        .modal-title { color: var(--primary-mid); font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+        .modal-close { background: transparent; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; padding: 4px; border-radius: 4px; transition: all 0.3s ease; }
+        .modal-close:hover { background: var(--bg-surface); color: #dc2626; }
+        .modal-body { padding: 20px; }
+        .modal-footer { padding: 15px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; background: var(--bg-page); }
+        .modal-form { display: flex; flex-direction: column; gap: 15px; }
+        .form-group { display: flex; flex-direction: column; gap: 5px; }
+        .modal-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+        .modal-input, .modal-select { padding: 8px 12px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; background: white; }
+        .modal-input:focus, .modal-select:focus { outline: none; border-color: var(--primary-mid); box-shadow: 0 0 0 2px rgba(26, 82, 118, 0.1); }
+        .modal-button { background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%); color: white; border: none; padding: 8px 16px; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 13px; transition: all 0.3s ease; }
+        .modal-button:hover { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); }
+        .modal-button.green { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); }
+        .modal-button.green:hover { background: linear-gradient(135deg, #15803d 0%, #166534 100%); }
+        .modal-button.secondary { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+        .modal-button.secondary:hover { background: var(--bg-page); }
+        .form-row { display: flex; gap: 15px; }
+        .form-row .form-group { flex: 1; }
+        .checkbox-group { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 5px; }
+        .checkbox-item { display: flex; align-items: center; gap: 6px; }
+        .checkbox-item input[type="checkbox"] { margin: 0; }
+        .checkbox-label { font-size: 13px; color: var(--text-secondary); }
+        .view-details { max-width: 700px; }
+        .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 10px; }
+        .detail-item { display: flex; flex-direction: column; gap: 5px; }
+        .detail-label { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+        .detail-value { font-size: 14px; color: var(--text-secondary); font-weight: 500; padding: 8px; background: var(--bg-page); border-radius: 4px; border: 1px solid var(--border); }
+        .detail-value.badge { display: inline-block; width: fit-content; }
+    
+        /* index.css theme variables */
+:root, :root[data-theme='indigo'] {
+  --primary:       #312e81;      /* Deep Indigo */
+  --primary-mid:   #4338ca;      /* Indigo 700  */
+  --primary-bright:#6366f1;      /* Indigo 500  */
+  --primary-dark:  #1e1b4b;      /* Indigo 950  */
+  --primary-light: #eef2ff;      /* Indigo 50   */
+  --primary-glow:  rgba(99,102,241,0.18);
+
+  --accent:        #7c3aed;      /* Violet 600  */
+  --accent-light:  #ede9fe;      /* Violet 100  */
+  --accent-bright: #8b5cf6;      /* Violet 500  */
+
+  --cyan:          #0891b2;      /* Cyan 600    */
+  --cyan-light:    #ecfeff;
+
+  --success:       #059669;
+  --warning:       #d97706;
+  --danger:        #dc2626;
+
+  --bg-page:       #f5f5ff;      /* Very faint indigo tint */
+  --bg-card:       #ffffff;
+  --bg-surface:    #fafaff;
+
+  --text-main:     #1e1b4b;
+  --text-secondary:#4b5563;
+  --text-muted:    #9ca3af;
+
+  --border:        #e0e7ff;      /* Indigo 100  */
+  --border-strong: #c7d2fe;      /* Indigo 200  */
+
+  --radius:        12px;
+  --radius-sm:     6px;
+  --radius-lg:     16px;
+  --radius-xl:     20px;
+
+  --shadow-xs:  0 1px 2px 0 rgba(30,27,75,0.06);
+  --shadow-sm:  0 2px 6px -1px rgba(30,27,75,0.08), 0 1px 3px -1px rgba(30,27,75,0.05);
+  --shadow:     0 6px 20px -4px rgba(30,27,75,0.12), 0 2px 8px -2px rgba(30,27,75,0.08);
+  --shadow-lg:  0 16px 40px -8px rgba(30,27,75,0.18), 0 6px 16px -4px rgba(30,27,75,0.10);
+  --shadow-xl:  0 24px 60px -12px rgba(30,27,75,0.25), 0 10px 24px -6px rgba(30,27,75,0.14);
+  --shadow-glow:0 0 0 3px var(--primary-glow);
+
+  /* ─── Typography ──────────────────────────────── */
+  /* Font families */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-sans:    'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* Type scale */
+  --text-2xs:  0.625rem;   /* 10px */
+  --text-xs:   0.6875rem;  /* 11px */
+  --text-sm:   0.8125rem;  /* 13px */
+  --text-base: 0.875rem;   /* 14px */
+  --text-md:   0.9375rem;  /* 15px */
+  --text-lg:   1.0625rem;  /* 17px */
+  --text-xl:   1.25rem;    /* 20px */
+  --text-2xl:  1.5rem;     /* 24px */
+  --text-3xl:  1.875rem;   /* 30px */
+  --text-4xl:  2.25rem;    /* 36px */
+  --text-5xl:  3rem;       /* 48px */
+
+  /* Line heights */
+  --leading-tight:  1.2;
+  --leading-snug:   1.35;
+  --leading-normal: 1.55;
+  --leading-relaxed:1.7;
+
+  /* Letter spacing */
+  --tracking-tighter: -0.03em;
+  --tracking-tight:   -0.015em;
+  --tracking-normal:   0;
+  --tracking-wide:     0.03em;
+  --tracking-wider:    0.06em;
+  --tracking-widest:   0.12em;
+
+  /* Weights */
+  --weight-light:     300;
+  --weight-normal:    400;
+  --weight-medium:    500;
+  --weight-semibold:  600;
+  --weight-bold:      700;
+  --weight-extrabold: 800;
+  --weight-black:     900;
+
+  --ambient-1:  rgba(99, 102, 241, 0.12);
+  --ambient-2:  rgba(124, 58, 237, 0.09);
+  --ambient-3:  rgba(8, 145, 178, 0.08);
+
+  /* Header gradient */
+  --header-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);
+  --sidebar-gradient: linear-gradient(180deg, #1e1b4b 0%, #312e81 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(135deg, #312e81 0%, #4338ca 100%);
+  --card-stat-1: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+  --card-stat-2: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  --card-stat-3: linear-gradient(135deg, #059669 0%, #065f46 100%);
+  --card-stat-4: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+  --card-action-active: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+  --card-action-bg: #f5f5ff;
+  --card-action-border: #e0e7ff;
+
+  --header-height: 48px;
+  --drawer-width: 220px;
+}
+
+/* ============================================
+   SAPPHIRE OCEAN — Alternate theme
+   ============================================ */
+:root[data-theme='ocean'] {
+  --primary:       #0c4a6e;
+  --primary-mid:   #0369a1;
+  --primary-bright:#0ea5e9;
+  --primary-dark:  #082f49;
+  --primary-light: #f0f9ff;
+  --primary-glow:  rgba(14,165,233,0.18);
+  --accent:        #0891b2;
+  --accent-light:  #cffafe;
+  --bg-page:       #f0f9ff;
+  --bg-card:       #ffffff;
+  --text-main:     #0c4a6e;
+  --text-secondary:#334155;
+  --border:        #bae6fd;
+  --border-strong: #7dd3fc;
+  --ambient-1: rgba(14, 165, 233, 0.12);
+  --ambient-2: rgba(8, 145, 178, 0.09);
+  --ambient-3: rgba(12, 74, 110, 0.07);
+  --header-gradient: linear-gradient(135deg, #082f49 0%, #0c4a6e 50%, #0369a1 100%);
+  --sidebar-gradient: linear-gradient(180deg, #082f49 0%, #0c4a6e 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%);
+  --card-stat-1: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  --card-stat-2: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+  --card-stat-3: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+  --card-stat-4: linear-gradient(135deg, #075985 0%, #0c4a6e 100%);
+  --card-action-active: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  --card-action-bg: #f0f9ff;
+  --card-action-border: #bae6fd;
+}
+
+/* ============================================
+   SKY HIGH — New theme from Figma design
+   ============================================ */
+:root[data-theme='sky'] {
+  --primary:       #0c4a6e;      /* Sky 900 */
+  --primary-mid:   #0369a1;      /* Sky 800 */
+  --primary-bright:#0284c7;      /* Sky 700 */
+  --primary-dark:  #075985;      /* Blue 800 */
+  --primary-light: #f0f9ff;      /* Sky 50 */
+  --primary-glow:  rgba(2, 132, 199, 0.18);
+  
+  --accent:        #38bdf8;      /* Sky 400 */
+  --accent-light:  #e0f2fe;      /* Sky 100 */
+  --accent-bright: #06b6d4;      /* Cyan 500 */
+  
+  --bg-page:       #f8fafc;      /* Slate 50 */
+  --bg-card:       #ffffff;
+  --bg-surface:    #f1f5f9;      /* Slate 100 */
+  
+  --text-main:     #0c4a6e;      /* Sky 900 */
+  --text-secondary:#334155;      /* Slate 700 */
+  --text-muted:    #64748b;      /* Slate 500 */
+  
+  --border:        #e2e8f0;      /* Slate 200 */
+  --border-strong: #cbd5e1;      /* Slate 300 */
+  
+  --ambient-1: rgba(2, 132, 199, 0.12);
+  --ambient-2: rgba(56, 189, 248, 0.09);
+  --ambient-3: rgba(12, 74, 110, 0.07);
+  
+  --header-gradient: linear-gradient(90deg, #0a3652 0%, #0C4A6E 50%, #0284C7 100%);
+  --sidebar-gradient: linear-gradient(180deg, #0a3652 0%, #0C4A6E 50%, #0369A1 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #0369A1 0%, #0284C7 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #0369A1 0%, #0EA5E9 100%);
+  --card-stat-2: linear-gradient(135deg, #0891B2 0%, #06B6D4 100%);
+  --card-stat-3: linear-gradient(135deg, #0369A1 0%, #38BDF8 100%);
+  --card-stat-4: linear-gradient(135deg, #0C4A6E 0%, #075985 100%);
+  --card-action-active: linear-gradient(180deg, #0369A1, #0EA5E9);
+  --card-action-bg: #f0f9ff;
+  --card-action-border: #bae6fd;
+  
+}
+
+.bg-fixed-sky {
+  background: #f0f9ff;
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(199,98%,48%,0.15) 0, transparent 50%), 
+    radial-gradient(at 50% 0%, hsla(187,92%,45%,0.05) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, hsla(199,98%,48%,0.15) 0, transparent 50%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.header-wave-container {
+  position: relative;
+  overflow: hidden;
+  background: var(--dash-header);
+}
+
+.header-wave-container::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: var(--dash-header-wave);
+  background-size: cover;
+  background-position: center bottom;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.header-wave-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f8fafc' fill-opacity='1' d='M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,149.3C672,149,768,203,864,218.7C960,235,1056,213,1152,186.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* ============================================
+   EMERALD EXECUTIVE — Alternate theme
+   ============================================ */
+:root[data-theme='emerald'] {
+  --primary:       #064e3b;
+  --primary-mid:   #065f46;
+  --primary-bright:#10b981;
+  --primary-dark:  #022c22;
+  --primary-light: #ecfdf5;
+  --primary-glow:  rgba(16,185,129,0.18);
+  --accent:        #0891b2;
+  --accent-light:  #cffafe;
+  --bg-page:       #f0fdf4;
+  --bg-card:       #ffffff;
+  --text-main:     #064e3b;
+  --text-secondary:#374151;
+  --border:        #a7f3d0;
+  --border-strong: #6ee7b7;
+  --ambient-1: rgba(16, 185, 129, 0.12);
+  --ambient-2: rgba(6, 78, 59, 0.09);
+  --ambient-3: rgba(8, 145, 178, 0.07);
+  --header-gradient: linear-gradient(135deg, #022c22 0%, #064e3b 50%, #065f46 100%);
+  --sidebar-gradient: linear-gradient(180deg, #022c22 0%, #064e3b 100%);
+}
+
+/* ============================================
+   LUSH FOREST — From new design
+   ============================================ */
+:root[data-theme='forest'] {
+  --primary:       #064e3b;
+  --primary-mid:   #047857;
+  --primary-bright:#10b981;
+  --primary-dark:  #022c22;
+  --primary-light: #ecfdf5;
+  --primary-glow:  rgba(16,185,129,0.18);
+  --accent:        #34d399;
+  --accent-light:  #d1fae5;
+  --accent-bright: #14b8a6;
+  --bg-page:       #f0fdf4;
+  --bg-card:       #ffffff;
+  --bg-surface:    #f2fbf6;
+  --text-main:     #064e3b;
+  --text-secondary:#374151;
+  --text-muted:    #6b7280;
+  --border:        #a7f3d0;
+  --border-strong: #6ee7b7;
+  --ambient-1: rgba(16, 185, 129, 0.12);
+  --ambient-2: rgba(52, 211, 153, 0.09);
+  --ambient-3: rgba(6, 78, 59, 0.07);
+  --header-gradient: linear-gradient(90deg, #022c22 0%, #064e3b 50%, #047857 100%);
+  --sidebar-gradient: linear-gradient(180deg, #022c22 0%, #064e3b 50%, #047857 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #047857 0%, #10b981 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #047857 0%, #10b981 100%);
+  --card-stat-2: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  --card-stat-3: linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%);
+  --card-stat-4: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
+  --card-action-active: linear-gradient(180deg, #047857, #10b981);
+  --card-action-bg: #ecfdf5;
+  --card-action-border: #a7f3d0;
+  
+}
+
+/* ============================================
+   MONOCHROME — Black, White, and Gray
+   ============================================ */
+:root[data-theme='mono'] {
+  --primary:       #111827;      /* Gray 900 */
+  --primary-mid:   #374151;      /* Gray 700 */
+  --primary-bright:#6b7280;      /* Gray 500 */
+  --primary-dark:  #030712;      /* Gray 950 */
+  --primary-light: #f3f4f6;      /* Gray 100 */
+  --primary-glow:  rgba(0, 0, 0, 0.15);
+  
+  --accent:        #4b5563;      /* Gray 600 */
+  --accent-light:  #e5e7eb;      /* Gray 200 */
+  --accent-bright: #9ca3af;      /* Gray 400 */
+  
+  --bg-page:       #f9fafb;      /* Gray 50 */
+  --bg-card:       #ffffff;
+  --bg-surface:    #f3f4f6;      /* Gray 100 */
+  
+  --text-main:     #111827;      /* Gray 900 */
+  --text-secondary:#4b5563;      /* Gray 600 */
+  --text-muted:    #9ca3af;      /* Gray 400 */
+  
+  --border:        #e5e7eb;      /* Gray 200 */
+  --border-strong: #d1d5db;      /* Gray 300 */
+  
+  --ambient-1: rgba(0, 0, 0, 0.08);
+  --ambient-2: rgba(75, 85, 99, 0.06);
+  --ambient-3: rgba(156, 163, 175, 0.04);
+  
+  --header-gradient: linear-gradient(90deg, #030712 0%, #111827 50%, #374151 100%);
+  --sidebar-gradient: linear-gradient(180deg, #030712 0%, #111827 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #111827 0%, #4b5563 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #111827 0%, #4b5563 100%);
+  --card-stat-2: linear-gradient(135deg, #374151 0%, #6b7280 100%);
+  --card-stat-3: linear-gradient(135deg, #4b5563 0%, #9ca3af 100%);
+  --card-stat-4: linear-gradient(135deg, #030712 0%, #111827 100%);
+  --card-action-active: linear-gradient(180deg, #111827, #4b5563);
+  --card-action-bg: #f9fafb;
+--card-action-bg: #f9fafb;
+  --card-action-border: #e5e7eb;
+  
+}
+
+/* ============================================
+   AMETHYST — White and Purple
+   ============================================ */
+:root[data-theme='amethyst'] {
+  --primary:       #ffffff;      /* White */
+  --primary-mid:   #f5f3ff;      /* Violet 50 */
+  --primary-bright:#ede9fe;      /* Violet 100 */
+  --primary-dark:  #ddd6fe;      /* Violet 200 */
+  --primary-light: #ffffff;      /* White */
+  --primary-glow:  rgba(124, 58, 237, 0.15);
+  
+  --accent:        #7c3aed;      /* Violet 600 */
+  --accent-light:  #f5f3ff;      /* Violet 50 */
+  --accent-bright: #8b5cf6;      /* Violet 500 */
+  
+  --bg-page:       #ffffff;      
+  --bg-card:       #ffffff;      
+  --bg-surface:    #f5f3ff;      /* Violet 50 */
+  
+  --text-main:     #4c1d95;      /* Violet 900 */
+  --text-secondary:#5b21b6;      /* Violet 800 */
+  --text-muted:    #6d28d9;      /* Violet 700 */
+  
+  --border:        #ede9fe;      /* Violet 100 */
+  --border-strong: #c4b5fd;      /* Violet 300 */
+  
+  --ambient-1: rgba(124, 58, 237, 0.10); 
+  --ambient-2: rgba(109, 40, 217, 0.08); 
+  --ambient-3: rgba(139, 92, 246, 0.06); 
+  
+  --header-gradient: linear-gradient(90deg, #ffffff 0%, #f5f3ff 50%, #ede9fe 100%);
+  --sidebar-gradient: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+
+  /* Dashboard Specifics - Rich Violet Content */
+  --dash-header: linear-gradient(90deg, #6d28d9 0%, #8b5cf6 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%);
+  --card-stat-2: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%);
+  --card-stat-3: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  --card-stat-4: linear-gradient(135deg, #5b21b6 0%, #6d28d9 100%);
+  --card-action-active: linear-gradient(180deg, #8b5cf6, #a78bfa);
+  --card-action-bg: #f5f3ff;
+  --card-action-border: #c4b5fd;
+  
+}
+
+/* ============================================
+   SUNRISE — White with Yellow Undertones
+   ============================================ */
+:root[data-theme='sunrise'] {
+  --primary:       #ffffff;      /* White */
+  --primary-mid:   #fefce8;      /* Yellow 50 */
+  --primary-bright:#fef9c3;      /* Yellow 100 */
+  --primary-dark:  #fde047;      /* Yellow 300 */
+  --primary-light: #ffffff;      /* White */
+  --primary-glow:  rgba(250, 204, 21, 0.2);
+  
+  --accent:        #eab308;      /* Yellow 500 */
+  --accent-light:  #fefce8;      /* Yellow 50 */
+  --accent-bright: #ca8a04;      /* Yellow 600 */
+  
+  --bg-page:       #ffffff;      
+  --bg-card:       #ffffff;      
+  --bg-surface:    #fefce8;      /* Yellow 50 */
+  
+  --text-main:     #422006;      /* Amber 950 */
+  --text-secondary:#713f12;      /* Amber 900 */
+  --text-muted:    #a16207;      /* Yellow 700 */
+  
+  --border:        #fef08a;      /* Yellow 200 */
+  --border-strong: #fde047;      /* Yellow 300 */
+  
+  --ambient-1: rgba(234, 179, 8, 0.08);  /* Yellow */
+  --ambient-2: rgba(250, 204, 21, 0.06); 
+  --ambient-3: rgba(253, 224, 71, 0.04); 
+  
+  --header-gradient: linear-gradient(90deg, #ffffff 0%, #fefce8 50%, #fef9c3 100%);
+  --sidebar-gradient: linear-gradient(180deg, #ffffff 0%, #fefce8 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #ffffff 0%, #fefce8 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #ffffff 0%, #fefce8 100%);
+  --card-stat-2: linear-gradient(135deg, #fefce8 0%, #fef9c3 100%);
+  --card-stat-3: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%);
+  --card-stat-4: linear-gradient(135deg, #ffffff 0%, #fef9c3 100%);
+  --card-action-active: linear-gradient(180deg, #fef9c3, #fde047);
+  --card-action-bg: #fefce8;
+  --card-action-border: #fef08a;
+  
+}
+
+/* OVERRIDES FOR HARDCODED TEXT-WHITE IN SIDEBAR & HEADER FOR LIGHT THEMES */
+:root[data-theme='sunrise'] .header-dark,
+:root[data-theme='amethyst'] .header-dark,
+:root[data-theme='sunrise'] .sidebar-dark,
+:root[data-theme='amethyst'] .sidebar-dark {
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white,
+:root[data-theme='amethyst'] .header-dark .text-white,
+:root[data-theme='sunrise'] .sidebar-dark .text-white,
+:root[data-theme='amethyst'] .sidebar-dark .text-white {
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .text-white,
+:root[data-theme='sunrise'] .card .text-white,
+:root[data-theme='sunrise'] .card-header-dark .text-white {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/90,
+:root[data-theme='amethyst'] .header-dark .text-white\/90 {
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .text-white\/90 {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/70,
+:root[data-theme='amethyst'] .header-dark .text-white\/70 {
+  color: var(--text-secondary) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .text-white\/70,
+:root[data-theme='sunrise'] .card .text-white\/70 {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/60,
+:root[data-theme='amethyst'] .header-dark .text-white\/60,
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/60,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/60 {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/50,
+:root[data-theme='amethyst'] .header-dark .text-white\/50,
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/50,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/50 {
+  color: var(--text-muted) !important;
+}
+:root[data-theme='sunrise'] .card .text-white\/50 {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/40,
+:root[data-theme='amethyst'] .header-dark .text-white\/40,
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/40,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/40 {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/30,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/30 {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .bg-white\/10,
+:root[data-theme='amethyst'] .header-dark .bg-white\/10,
+:root[data-theme='sunrise'] .sidebar-dark .bg-white\/10,
+:root[data-theme='amethyst'] .sidebar-dark .bg-white\/10,
+:root[data-theme='sunrise'] .sidebar-dark .bg-white\/5,
+:root[data-theme='amethyst'] .sidebar-dark .bg-white\/5,
+:root[data-theme='sunrise'] .header-dark .bg-white\/15,
+:root[data-theme='amethyst'] .header-dark .bg-white\/15,
+:root[data-theme='sunrise'] .sidebar-dark .bg-white\/15,
+:root[data-theme='amethyst'] .sidebar-dark .bg-white\/15 {
+  background-color: var(--primary-dark) !important;
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .card .bg-white\/20,
+:root[data-theme='sunrise'] .header-wave-container .bg-white\/20 {
+  background-color: var(--primary-dark) !important;
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .border-white\/10,
+:root[data-theme='amethyst'] .sidebar-dark .border-white\/10,
+:root[data-theme='sunrise'] .header-dark .border-white\/15,
+:root[data-theme='amethyst'] .header-dark .border-white\/15 {
+  border-color: var(--border-strong) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .border-white\/30,
+:root[data-theme='sunrise'] .card .border-white\/10 {
+  border-color: var(--border-strong) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .fill-white,
+:root[data-theme='amethyst'] .header-dark .fill-white {
+  fill: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .nav-item,
+:root[data-theme='amethyst'] .sidebar-dark .nav-item {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .nav-item:hover,
+:root[data-theme='amethyst'] .sidebar-dark .nav-item:hover,
+:root[data-theme='sunrise'] .sidebar-dark .nav-item.active,
+:root[data-theme='amethyst'] .sidebar-dark .nav-item.active {
+  color: var(--text-main) !important;
+  background-color: var(--primary-glow) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .nav-active-bar,
+:root[data-theme='amethyst'] .header-dark .nav-active-bar {
+  background-color: var(--accent) !important;
+}
+
+/* Quick Action Button Overrides for Light Themes */
+:root[data-theme='sunrise'] .quick-action-btn .icon-box,
+:root[data-theme='amethyst'] .quick-action-btn .icon-box {
+  background: var(--primary-dark) !important;
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .quick-action-btn:hover,
+:root[data-theme='amethyst'] .quick-action-btn:hover {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .quick-action-btn:hover .sub-text,
+:root[data-theme='amethyst'] .quick-action-btn:hover .sub-text {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .quick-action-btn:hover .icon-box,
+:root[data-theme='amethyst'] .quick-action-btn:hover .icon-box {
+  background: rgba(255, 255, 255, 0.4) !important;
+  color: var(--text-main) !important;
+}
+
+/* ============================================
+   BURGUNDY — Midnight
+   ============================================ */
+:root[data-theme='midnight'] {
+  --primary:       #831843;      /* Pink 900 */
+  --primary-mid:   #9d174d;      /* Pink 800 */
+  --primary-bright:#be185d;      /* Pink 700 */
+  --primary-dark:  #500724;      /* Pink 950 */
+  --primary-light: #fdf2f8;      /* Pink 50 */
+  --primary-glow:  rgba(190, 24, 93, 0.18);
+  
+  --accent:        #db2777;      /* Pink 600 */
+  --accent-light:  #fce7f3;      /* Pink 100 */
+  --accent-bright: #e11d48;      /* Rose 600 */
+  
+  --bg-page:       #fff1f2;      /* Rose 50 */
+  --bg-card:       #ffffff;
+  --bg-surface:    #ffe4e6;      /* Rose 100 */
+  
+  --text-main:     #4c0519;      /* Rose 950 */
+  --text-secondary:#881337;      /* Rose 900 */
+  --text-muted:    #9f1239;      /* Rose 800 */
+  
+  --border:        #fecdd3;      /* Rose 200 */
+  --border-strong: #fda4af;      /* Rose 300 */
+  
+  --ambient-1: rgba(190, 24, 93, 0.12);
+  --ambient-2: rgba(225, 29, 72, 0.09);
+  --ambient-3: rgba(157, 23, 77, 0.07);
+  
+  --header-gradient: linear-gradient(90deg, #500724 0%, #831843 50%, #9d174d 100%);
+  --sidebar-gradient: linear-gradient(180deg, #500724 0%, #831843 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #831843 0%, #be185d 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #831843 0%, #be185d 100%);
+  --card-stat-2: linear-gradient(135deg, #9d174d 0%, #db2777 100%);
+  --card-stat-3: linear-gradient(135deg, #be185d 0%, #e11d48 100%);
+  --card-stat-4: linear-gradient(135deg, #500724 0%, #831843 100%);
+  --card-action-active: linear-gradient(180deg, #831843, #be185d);
+  --card-action-bg: #fff1f2;
+  --card-action-border: #fecdd3;
+  
+}
+
+        /* ══════════════════════════════════════════════════════════
+           THEME OVERRIDES — wires every element to CSS variables
+           ══════════════════════════════════════════════════════════ */
+
+        /* Page background */
+        html, body, #app_container {
+            background-color: var(--bg-page) !important;
+        }
+
+        /* ── TOP HEADER ── */
+        .main_header {
+            background: var(--header-gradient) !important;
+            border-bottom: 1px solid rgba(0,0,0,0.10) !important;
+        }
+        .logo, .nav_button, .nav_icon, .header_icon {
+            color: rgba(255,255,255,0.92) !important;
+        }
+        .nav_button { background: transparent !important; }
+        .nav_button:hover {
+            background: rgba(255,255,255,0.12) !important;
+            color: #ffffff !important;
+        }
+        .nav_button.active {
+            background: rgba(255,255,255,0.15) !important;
+            color: #ffffff !important;
+            border-bottom: 2px solid var(--accent) !important;
+            border-radius: 0 !important;
+            font-weight: 600 !important;
+        }
+
+        /* ── SIDEBAR ── */
+        .main_sidebar {
+            background: var(--sidebar-gradient) !important;
+            border-right: 1px solid rgba(0,0,0,0.12) !important;
+        }
+        .sidebar_header, .sidebar_header_text {
+            color: #ffffff !important;
+            border-bottom-color: rgba(255,255,255,0.12) !important;
+        }
+        .sidebar_toggle_header { color: rgba(255,255,255,0.7) !important; }
+        .menu_item, .menu_item_text, .submenu_item,
+        .menu_icon, .menu_expand_icon {
+            color: rgba(255,255,255,0.82) !important;
+        }
+        .menu_item:hover, .submenu_item:hover {
+            background: rgba(255,255,255,0.12) !important;
+            color: #ffffff !important;
+        }
+        .menu_item.active, .submenu_item.active {
+            background: rgba(255,255,255,0.20) !important;
+            color: #ffffff !important;
+            border-left-color: var(--accent) !important;
+        }
+        .menu_item.active .menu_icon,
+        .menu_item.active .menu_item_text,
+        .menu_item.active .menu_expand_icon { color: #ffffff !important; }
+        .menu_item.expanded { background: rgba(255,255,255,0.06) !important; }
+        .main_sidebar.collapsed .menu_item::after {
+            background: var(--primary) !important;
+        }
+        .sidebar_section_title {
+            color: rgba(255,255,255,0.50) !important;
+        }
+
+        /* ── CARDS & CONTENT ── */
+        .card, .form_card, .search_card, .rules_card,
+        .table_card, .fare_card, .content_card, .panel {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+        }
+        .card-body, .card_body, .form_body { background: var(--bg-card) !important; }
+
+        /* ── DARK SECTION HEADER BARS ── */
+        .card-header, .card_header {
+            background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%) !important;
+            border-bottom-color: var(--primary) !important;
+        }
+        .card-title, .card_title { color: #ffffff !important; }
+
+        /* ── PAGE HEADER ── */
+        .page_header {
+            background: var(--bg-card) !important;
+            border-bottom-color: var(--border) !important;
+        }
+        .page_title, .page_header h1, .page_header h2 {
+            color: var(--primary-mid) !important;
+        }
+        .page_subtitle, .breadcrumb, .meta_info { color: var(--text-muted) !important; }
+
+        /* ── FORM SECTIONS ── */
+        .form_section, .form-section {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+        }
+        .form_section_title, .section_title, .section-title,
+        .compact_section_title, .search_section_title {
+            color: var(--primary-mid) !important;
+            border-bottom-color: var(--border) !important;
+        }
+        .section_title .mdi { color: var(--primary-mid) !important; }
+        .section_subtitle, .form_section_title { color: var(--text-secondary) !important; }
+        .section_label { color: var(--text-secondary) !important; }
+
+        /* ── TABLE ── */
+        table thead th, .sector_table th, .table_header {
+            background: var(--bg-surface) !important;
+            color: var(--text-secondary) !important;
+            border-color: var(--border-strong) !important;
+        }
+        table tbody td, .sector_table td {
+            color: var(--text-main) !important;
+            border-bottom-color: var(--border) !important;
+        }
+        table tbody tr:nth-child(even) { background: var(--bg-surface) !important; }
+        table tbody tr:hover { background: var(--primary-light) !important; }
+
+        /* ── INPUTS ── */
+        input, select, textarea {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+            color: var(--text-main) !important;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary-mid) !important;
+            box-shadow: 0 0 0 3px var(--primary-glow) !important;
+            outline: none !important;
+        }
+        label { color: var(--text-secondary) !important; }
+        input[type="checkbox"] { accent-color: var(--primary-mid) !important; }
+
+        /* ── BUTTONS ── */
+        .save_button, .btn_primary, .primary_btn {
+            background: var(--primary-mid) !important;
+            border-color: var(--primary-mid) !important;
+            color: #ffffff !important;
+        }
+        .save_button:hover { background: var(--primary) !important; }
+        .back_button, .secondary_button {
+            background: var(--bg-card) !important;
+            color: var(--text-secondary) !important;
+            border-color: var(--border-strong) !important;
+        }
+        .back_button:hover { background: var(--bg-surface) !important; }
+
+        /* ── INFO BOXES ── */
+        .info_box, .notice, .alert_info, [class*="info_notice"] {
+            background: var(--primary-light) !important;
+            border-left-color: var(--primary-bright) !important;
+            color: var(--primary) !important;
+        }
+
+        /* ── DROPDOWNS / MULTI-SELECT ── */
+        .multi_select_dropdown, .dropdown_menu, .select_dropdown {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+        }
+        .multi_select_item { border-bottom-color: var(--border) !important; color: var(--text-secondary) !important; }
+        .multi_select_label { color: var(--text-secondary) !important; }
+        .multi_select_item:hover { background: var(--primary-light) !important; }
+
+        /* ── MODAL ── */
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%) !important;
+            color: #ffffff !important;
+        }
+        .modal-body, .modal-content { background: var(--bg-card) !important; }
+
+        /* ── TABS ── */
+        .tab_item.active, .nav_tab.active {
+            color: var(--primary-mid) !important;
+            border-bottom-color: var(--primary-mid) !important;
+        }
+
+        /* ══════════════════════════════════════════════════════
+           SUNRISE — amber dark header/sidebar (CSS vars are white)
+           ══════════════════════════════════════════════════════ */
+        :root[data-theme='sunrise'] .main_header {
+            background: linear-gradient(90deg, #78350f 0%, #92400e 50%, #b45309 100%) !important;
+        }
+        :root[data-theme='sunrise'] .main_sidebar {
+            background: linear-gradient(180deg, #78350f 0%, #92400e 100%) !important;
+        }
+        :root[data-theme='sunrise'] .card-header,
+        :root[data-theme='sunrise'] .card_header {
+            background: linear-gradient(135deg, #92400e 0%, #b45309 100%) !important;
+        }
+        :root[data-theme='sunrise'] .save_button { background: #92400e !important; }
+        :root[data-theme='sunrise'] .save_button:hover { background: #78350f !important; }
+        :root[data-theme='sunrise'] .section_title,
+        :root[data-theme='sunrise'] .section_title .mdi,
+        :root[data-theme='sunrise'] .compact_section_title,
+        :root[data-theme='sunrise'] .page_title { color: #92400e !important; }
+        :root[data-theme='sunrise'] .form_section_title { color: #92400e !important; }
+        :root[data-theme='sunrise'] input:focus,
+        :root[data-theme='sunrise'] select:focus { border-color: #92400e !important; box-shadow: 0 0 0 3px rgba(146,64,14,0.15) !important; }
+
+        /* ══════════════════════════════════════════════════════
+           AMETHYST — violet dark header/sidebar (CSS vars are white)
+           ══════════════════════════════════════════════════════ */
+        :root[data-theme='amethyst'] .main_header {
+            background: linear-gradient(90deg, #3b0764 0%, #581c87 50%, #6d28d9 100%) !important;
+        }
+        :root[data-theme='amethyst'] .main_sidebar {
+            background: linear-gradient(180deg, #3b0764 0%, #581c87 100%) !important;
+        }
+        :root[data-theme='amethyst'] .card-header,
+        :root[data-theme='amethyst'] .card_header {
+            background: linear-gradient(135deg, #581c87 0%, #6d28d9 100%) !important;
+        }
+        :root[data-theme='amethyst'] .save_button { background: #581c87 !important; }
+        :root[data-theme='amethyst'] .save_button:hover { background: #3b0764 !important; }
+        :root[data-theme='amethyst'] .section_title,
+        :root[data-theme='amethyst'] .section_title .mdi,
+        :root[data-theme='amethyst'] .compact_section_title,
+        :root[data-theme='amethyst'] .page_title { color: #581c87 !important; }
+        :root[data-theme='amethyst'] .form_section_title { color: #581c87 !important; }
+
+        /* ── Theme Picker FAB ── */
+        .theme-fab { position:fixed; bottom:24px; right:24px; z-index:99999; display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+        .theme-picker-panel { display:none; align-items:center; gap:8px; background:rgba(15,15,15,0.82); backdrop-filter:blur(14px); border-radius:50px; padding:8px 12px; box-shadow:0 8px 32px rgba(0,0,0,0.35); }
+        .theme-picker-panel.open { display:flex; }
+        .tp-circle { width:28px; height:28px; border-radius:50%; cursor:pointer; flex-shrink:0; border:2.5px solid transparent; transition:transform 0.15s,border-color 0.15s; }
+        .tp-circle:hover { transform:scale(1.18); }
+        .tp-circle.active { border-color:#fff; box-shadow:0 0 0 2px rgba(255,255,255,0.35); }
+        .tp-x { width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,0.15); border:none; cursor:pointer; color:#fff; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:background 0.15s; }
+        .tp-x:hover { background:rgba(255,255,255,0.28); }
+        .tp-fab { width:40px; height:40px; border-radius:50%; background:var(--primary-mid,#1a5276); border:2px solid rgba(255,255,255,0.25); cursor:pointer; color:#fff; font-size:17px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,0.28); transition:transform 0.2s; }
+        .tp-fab:hover { transform:scale(1.08); }
+
+        </style>
+</head>
+<body>
+    <div id="app_container">
+        <div class="main_header">
+            <div class="logo">US-BANGLA PSS</div>
+            <div class="nav_spacer"></div>
+            <button class="nav_button"><span class="mdi mdi-briefcase-outline nav_icon"></span>Inventory</button>
+            <button class="nav_button active"><span class="mdi mdi-tag-outline nav_icon"></span>Pricing</button>
+            <button class="nav_button"><span class="mdi mdi-chart-line nav_icon"></span>Sales</button>
+            <button class="nav_button"><span class="mdi mdi-monitor nav_icon"></span>DCS</button>
+            <button class="nav_button"><span class="mdi mdi-account-group-outline nav_icon"></span>FFP</button>
+            <button class="nav_button"><span class="mdi mdi-file-outline nav_icon"></span>Reports</button>
+            <button class="nav_button"><span class="mdi mdi-cog-outline nav_icon"></span>Administration</button>
+            <div class="nav_spacer"></div>
+            <span class="mdi mdi-bell-outline header_icon"></span>
+            <span class="mdi mdi-account-circle-outline header_icon"></span>
+        </div>
+        
+        <!-- Mobile overlay for closing sidebar -->
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+        
+        <div class="main_sidebar" id="main_sidebar">
+            <div class="sidebar_header">
+                <div class="sidebar_header_text">
+                    <span>PRICING MODULE</span>
+                </div>
+                <button class="sidebar_toggle_header" id="sidebar_toggle_header" title="Toggle Sidebar">
+                    <span class="mdi mdi-menu" id="sidebar_toggle_icon"></span>
+                </button>
+            </div>
+            <div class="sidebar_menu">
+                <!-- Classes Management (renamed items) -->
+                <div class="menu_item" id="menu_classes">
+                    <span class="mdi mdi-seat-recline-extra menu_icon"></span>
+                    <span class="menu_item_text">Classes Management</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu" id="submenu_classes">
+                    <a href="ListOfRules.html" class="submenu_item">List of Rules</a>
+                    <a href="RulesManagement.html" class="submenu_item">Create Rules</a>  <!-- renamed -->
+                    <a href="FareClassList.html" class="submenu_item">List of Fare Class</a> <!-- renamed -->
+                    <a href="CreateNewFareClass.html" class="submenu_item">Create New Fare Class</a>
+                    <a href="TimeLimitManagement.html" class="submenu_item">Time Limit Management</a>
+                    <a href="WebClasses.html" class="submenu_item">Web Classes</a>
+                </div>
+                
+                <!-- Fares Management (updated list) -->
+                <div class="menu_item" id="menu_fares">
+                    <span class="mdi mdi-tag-multiple-outline menu_icon"></span>
+                    <span class="menu_item_text">Fares Management</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu" id="submenu_fares">
+                    <a href="FareClassList.html" class="submenu_item">Fare Class List</a>
+                    <a href="ViewFares.html" class="submenu_item">View Fares</a>
+                    <a href="FaresExport.html" class="submenu_item">Export Fares</a>
+                    <a href="FaresGlobalModification.html" class="submenu_item">Fares Global Modification</a>
+                    <a href="FaresCheck.html" class="submenu_item">Fares Check</a>
+                </div>
+                
+                <!-- Taxes & Penalties (unchanged) -->
+                <div class="menu_item" id="menu_taxes">
+                    <span class="mdi mdi-file-percent-outline menu_icon"></span>
+                    <span class="menu_item_text">Taxes & Penalties</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu" id="submenu_taxes">
+                    <a href="TaxesSetup.html" class="submenu_item">Taxes Setup</a>
+                    <a href="TaxesGlobalModification.html" class="submenu_item">Taxes Global Modification</a>
+                    <a href="ExemptionOfTaxesOnFarebasis.html" class="submenu_item">Exemption of Taxes on Fareclass</a>
+                    <a href="TaxesSimulation.html" class="submenu_item">Taxes Simulation</a>
+                    <a href="PenaltySetup.html" class="submenu_item">Penalty Setup</a>
+                    <a href="PenaltyWaiverSetup.html" class="submenu_item">Penalty Waiver Setup</a>
+                    <a href="PenaltyCopy.html" class="submenu_item">Copy Penalty from Fare Class</a>
+                </div>
+                
+                <!-- Other Settings (keep as before) -->
+                <div class="menu_item expanded active" id="menu_others">
+                    <span class="mdi mdi-cog-transfer-outline menu_icon"></span>
+                    <span class="menu_item_text">Other Settings</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu expanded" id="submenu_others">
+                    <a href="ExchangeRate.html" class="submenu_item">Exchange Rate</a>
+                    <a href="CurrencyConversionRestrictions.html" class="submenu_item">Currency Conversion Restrictions</a>
+                    <a href="PassengerTypes.html" class="submenu_item">Passenger Types</a>
+                    <a href="GenerateATPCO.html" class="submenu_item">Generate ATPCO</a>
+                    <a href="ATPCOExport.html" class="submenu_item">ATPCO Export</a>
+                    <a href="OtherServices.html" class="submenu_item active">Other Services</a>
+                    <a href="Ancillaries.html" class="submenu_item">Ancillaries</a>
+                    <a href="TourCode.html" class="submenu_item">Tour Code</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main_content" id="main_content">
+            <!-- Page Header -->
+            <div class="page_header">
+                <h1 class="page_title">Services</h1>
+                <div class="header_actions">
+                    <button class="export_button" id="export_button">
+                        <span class="mdi mdi-download"></span>
+                        Export
+                    </button>
+                    <button class="new_service_button" id="create_new_service">
+                        <span class="mdi mdi-plus"></span>
+                        New Service
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Language and Channel Settings -->
+            <div class="page_settings">
+                <div class="setting_item">
+                    <span class="setting_label">Language</span>
+                    <select class="setting_select" id="language_select">
+                        <option value="english" selected>English</option>
+                        <option value="french">French</option>
+                        <option value="spanish">Spanish</option>
+                        <option value="arabic">Arabic</option>
+                    </select>
+                </div>
+                <div class="setting_item">
+                    <span class="setting_label">Channel</span>
+                    <select class="setting_select" id="channel_select">
+                        <option value="all" selected>All</option>
+                        <option value="fo">FO</option>
+                        <option value="bo">BO</option>
+                        <option value="extranet">Extranet</option>
+                    </select>
+                </div>
+                <div class="setting_item">
+                    <span class="setting_label">Unit of service</span>
+                    <select class="setting_select" id="unit_select">
+                        <option value="service_unit" selected>Service unit</option>
+                        <option value="percentage">Percentage</option>
+                        <option value="fixed_amount">Fixed Amount</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Search Card -->
+            <div class="search_card">
+                <div class="search_header">
+                    <div class="search_title">Designation</div>
+                </div>
+                <div class="search_row">
+                    <div class="search_group" style="flex: 2;">
+                        <label class="form_label">Search</label>
+                        <input type="text" class="form_input" id="search_value" placeholder="containing">
+                    </div>
+                    <div class="search_group">
+                        <label class="form_label">Position</label>
+                        <select class="form_select" id="position_filter">
+                            <option value="">All Positions</option>
+                            <option value="standard">Standard</option>
+                            <option value="custom">Custom</option>
+                        </select>
+                    </div>
+                    <div class="search_group">
+                        <label class="form_label">Type</label>
+                        <select class="form_select" id="type_filter">
+                            <option value="">All Types</option>
+                            <option value="fo_bo_extranet">FO/BO/Extranet</option>
+                            <option value="fo">FO</option>
+                            <option value="bo">BO</option>
+                            <option value="extranet">Extranet</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="search_row">
+                    <div class="search_group" style="display: flex; gap: 8px; align-items: center;">
+                        <button class="search_button" id="search_button">
+                            <span class="mdi mdi-magnify"></span>
+                            Search
+                        </button>
+                        <button class="clear_button" id="clear_button">
+                            <span class="mdi mdi-refresh"></span>
+                            Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Services Table Card -->
+            <div class="services_card" id="services_table_card">
+                <div class="services_card_header">
+                    <div class="services_card_title" id="table_title">Services List</div>
+                    <div class="rows_per_page">
+                        <span>Rows:</span>
+                        <select class="rows_select" id="rows_per_page">
+                            <option value="10">10</option>
+                            <option value="25" selected>25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="table_container">
+                    <table class="data_table">
+                        <thead class="table_header">
+                            <tr>
+                                <th class="col_name">Name</th>
+                                <th class="col_position">Position</th>
+                                <th class="col_type">Type</th>
+                                <th class="col_channel">Channel</th>
+                                <th class="col_linked_ssr">Linked SSR</th>
+                                <th class="col_exchangeable">Exchangeable</th>
+                                <th class="col_refundable">Refundable</th>
+                                <th class="col_base_fare">Base fare</th>
+                                <th class="col_taxes">Taxes</th>
+                                <th class="col_fare_incl_tax">Fare incl. Tax</th>
+                                <th class="col_history">History</th>
+                                <th class="col_actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="table_body" id="services_table_body">
+                            <!-- Table rows will be inserted here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="pagination" id="pagination_container">
+                    <div class="pagination_info" id="pagination_info"></div>
+                    <div class="pagination_controls">
+                        <button class="pagination_button" id="prev_page">
+                            <span class="mdi mdi-chevron-left"></span>
+                            Prev
+                        </button>
+                        <div class="pagination_numbers" id="page_numbers"></div>
+                        <button class="pagination_button" id="next_page">
+                            Next
+                            <span class="mdi mdi-chevron-right"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Service Modal -->
+    <div class="modal-overlay" id="addServiceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span class="mdi mdi-plus"></span>
+                    New Service
+                </div>
+                <button class="modal-close" id="closeAddModal">
+                    <span class="mdi mdi-close"></span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="modal-form" id="addServiceForm">
+                    <div class="form-group">
+                        <label class="modal-label">Service Name *</label>
+                        <input type="text" class="modal-input" id="serviceName" placeholder="Enter service name" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="modal-label">Position *</label>
+                            <select class="modal-select" id="servicePosition" required>
+                                <option value="standard" selected>Standard</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="modal-label">Type *</label>
+                            <select class="modal-select" id="serviceType" required>
+                                <option value="fo_bo_extranet" selected>FO/BO/Extranet</option>
+                                <option value="fo">FO</option>
+                                <option value="bo">BO</option>
+                                <option value="extranet">Extranet</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="modal-label">Channel</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="channelFO" value="fo" checked>
+                                <label class="checkbox-label" for="channelFO">FO</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="channelBO" value="bo" checked>
+                                <label class="checkbox-label" for="channelBO">BO</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="channelExtranet" value="extranet" checked>
+                                <label class="checkbox-label" for="channelExtranet">Extranet</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="modal-label">Linked SSR</label>
+                            <input type="text" class="modal-input" id="serviceLinkedSSR" placeholder="Optional">
+                        </div>
+                        <div class="form-group">
+                            <label class="modal-label">Unit of Service</label>
+                            <select class="modal-select" id="serviceUnit">
+                                <option value="service_unit" selected>Service unit</option>
+                                <option value="percentage">Percentage</option>
+                                <option value="fixed_amount">Fixed Amount</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="modal-label">Exchangeable</label>
+                            <select class="modal-select" id="serviceExchangeable">
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="modal-label">Refundable</label>
+                            <select class="modal-select" id="serviceRefundable">
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="modal-label">Base Fare</label>
+                            <input type="number" class="modal-input" id="serviceBaseFare" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label class="modal-label">Taxes</label>
+                            <input type="number" class="modal-input" id="serviceTaxes" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label class="modal-label">Fare incl. Tax</label>
+                            <input type="number" class="modal-input" id="serviceFareInclTax" placeholder="0.00" step="0.01">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-button secondary" id="cancelAddService">Cancel</button>
+                <button class="modal-button green" id="saveService">
+                    <span class="mdi mdi-content-save"></span>
+                    Save Service
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Service Modal -->
+    <div class="modal-overlay" id="editServiceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span class="mdi mdi-pencil"></span>
+                    Edit Service
+                </div>
+                <button class="modal-close" id="closeEditModal">
+                    <span class="mdi mdi-close"></span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="modal-form" id="editServiceForm">
+                    <div class="form-group">
+                        <label class="modal-label">Service Name *</label>
+                        <input type="text" class="modal-input" id="editServiceName" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="modal-label">Position *</label>
+                            <select class="modal-select" id="editServicePosition" required>
+                                <option value="standard">Standard</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="modal-label">Type *</label>
+                            <select class="modal-select" id="editServiceType" required>
+                                <option value="fo_bo_extranet">FO/BO/Extranet</option>
+                                <option value="fo">FO</option>
+                                <option value="bo">BO</option>
+                                <option value="extranet">Extranet</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="modal-label">Channel</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="editChannelFO" value="fo">
+                                <label class="checkbox-label" for="editChannelFO">FO</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="editChannelBO" value="bo">
+                                <label class="checkbox-label" for="editChannelBO">BO</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="editChannelExtranet" value="extranet">
+                                <label class="checkbox-label" for="editChannelExtranet">Extranet</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="modal-label">Linked SSR</label>
+                            <input type="text" class="modal-input" id="editServiceLinkedSSR">
+                        </div>
+                        <div class="form-group">
+                            <label class="modal-label">Unit of Service</label>
+                            <select class="modal-select" id="editServiceUnit">
+                                <option value="service_unit">Service unit</option>
+                                <option value="percentage">Percentage</option>
+                                <option value="fixed_amount">Fixed Amount</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="modal-label">Exchangeable</label>
+                            <select class="modal-select" id="editServiceExchangeable">
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="modal-label">Refundable</label>
+                            <select class="modal-select" id="editServiceRefundable">
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="modal-label">Base Fare</label>
+                            <input type="number" class="modal-input" id="editServiceBaseFare" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label class="modal-label">Taxes</label>
+                            <input type="number" class="modal-input" id="editServiceTaxes" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label class="modal-label">Fare incl. Tax</label>
+                            <input type="number" class="modal-input" id="editServiceFareInclTax" placeholder="0.00" step="0.01">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-button secondary" id="cancelEditService">Cancel</button>
+                <button class="modal-button green" id="updateService">
+                    <span class="mdi mdi-content-save"></span>
+                    Update Service
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Details Modal -->
+    <div class="modal-overlay view-details" id="viewDetailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span class="mdi mdi-eye"></span>
+                    Service Details
+                </div>
+                <button class="modal-close" id="closeViewModal">
+                    <span class="mdi mdi-close"></span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <div class="detail-label">Service Name</div>
+                        <div class="detail-value" id="viewServiceName"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Position</div>
+                        <div class="detail-value badge" id="viewPosition"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Type</div>
+                        <div class="detail-value badge" id="viewType"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Channel</div>
+                        <div class="detail-value" id="viewChannel"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Linked SSR</div>
+                        <div class="detail-value" id="viewLinkedSSR"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Unit of Service</div>
+                        <div class="detail-value" id="viewUnit"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Exchangeable</div>
+                        <div class="detail-value badge" id="viewExchangeable"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Refundable</div>
+                        <div class="detail-value badge" id="viewRefundable"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Base Fare</div>
+                        <div class="detail-value" id="viewBaseFare"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Taxes</div>
+                        <div class="detail-value" id="viewTaxes"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Fare incl. Tax</div>
+                        <div class="detail-value" id="viewFareInclTax"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-button" id="closeViewDetails">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Modal -->
+    <div class="modal-overlay view-details" id="historyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span class="mdi mdi-history"></span>
+                    Service History
+                </div>
+                <button class="modal-close" id="closeHistoryModal">
+                    <span class="mdi mdi-close"></span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="historyContent">
+                    <!-- History content will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-button" id="closeHistory">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Services data from the provided image (unchanged)
+        let services = [
+            { 
+                id: 1, 
+                name: "Ticket payment", 
+                position: "standard", 
+                type: "fo_bo_extranet", 
+                channel: ["FO", "BO", "Extranet"],
+                linkedSSR: "", 
+                exchangeable: "yes", 
+                refundable: "yes", 
+                baseFare: "", 
+                taxes: "", 
+                fareInclTax: "",
+                unit: "service_unit",
+                history: [
+                    { date: "2024-01-15 10:30", action: "Created", user: "Admin User" },
+                    { date: "2024-01-20 14:45", action: "Updated", user: "Manager User" }
+                ]
+            },
+            { 
+                id: 2, 
+                name: "Penalty", 
+                position: "standard", 
+                type: "fo_bo_extranet", 
+                channel: ["FO", "BO", "Extranet"],
+                linkedSSR: "", 
+                exchangeable: "no", 
+                refundable: "no", 
+                baseFare: "", 
+                taxes: "", 
+                fareInclTax: "",
+                unit: "service_unit",
+                history: [
+                    { date: "2024-01-10 09:15", action: "Created", user: "Admin User" }
+                ]
+            },
+            { 
+                id: 3, 
+                name: "Refund", 
+                position: "standard", 
+                type: "fo_bo_extranet", 
+                channel: ["FO", "BO", "Extranet"],
+                linkedSSR: "", 
+                exchangeable: "no", 
+                refundable: "yes", 
+                baseFare: "", 
+                taxes: "", 
+                fareInclTax: "",
+                unit: "service_unit",
+                history: [
+                    { date: "2024-01-12 11:20", action: "Created", user: "Admin User" },
+                    { date: "2024-01-18 16:30", action: "Updated", user: "Supervisor User" }
+                ]
+            },
+            { 
+                id: 4, 
+                name: "Exchanged", 
+                position: "standard", 
+                type: "fo_bo_extranet", 
+                channel: ["FO", "BO", "Extranet"],
+                linkedSSR: "", 
+                exchangeable: "yes", 
+                refundable: "no", 
+                baseFare: "", 
+                taxes: "", 
+                fareInclTax: "",
+                unit: "service_unit",
+                history: [
+                    { date: "2024-01-14 13:45", action: "Created", user: "Admin User" }
+                ]
+            },
+            { 
+                id: 5, 
+                name: "Commission", 
+                position: "standard", 
+                type: "fo_bo_extranet", 
+                channel: ["FO", "BO", "Extranet"],
+                linkedSSR: "", 
+                exchangeable: "yes", 
+                refundable: "yes", 
+                baseFare: "", 
+                taxes: "", 
+                fareInclTax: "",
+                unit: "percentage",
+                history: [
+                    { date: "2024-01-16 15:10", action: "Created", user: "Admin User" }
+                ]
+            },
+            { 
+                id: 6, 
+                name: "Discount", 
+                position: "standard", 
+                type: "fo_bo_extranet", 
+                channel: ["FO", "BO", "Extranet"],
+                linkedSSR: "", 
+                exchangeable: "no", 
+                refundable: "no", 
+                baseFare: "", 
+                taxes: "", 
+                fareInclTax: "",
+                unit: "percentage",
+                history: [
+                    { date: "2024-01-11 10:05", action: "Created", user: "Admin User" },
+                    { date: "2024-01-19 14:20", action: "Updated", user: "Manager User" }
+                ]
+            },
+            { 
+                id: 7, 
+                name: "Membership card", 
+                position: "standard", 
+                type: "fo_bo_extranet", 
+                channel: ["FO", "BO", "Extranet"],
+                linkedSSR: "", 
+                exchangeable: "yes", 
+                refundable: "yes", 
+                baseFare: "25.00", 
+                taxes: "2.50", 
+                fareInclTax: "27.50",
+                unit: "fixed_amount",
+                history: [
+                    { date: "2024-01-13 12:30", action: "Created", user: "Admin User" }
+                ]
+            },
+            { 
+                id: 8, 
+                name: "Cancel operation", 
+                position: "standard", 
+                type: "fo_bo_extranet", 
+                channel: ["FO", "BO", "Extranet"],
+                linkedSSR: "", 
+                exchangeable: "no", 
+                refundable: "no", 
+                baseFare: "10.00", 
+                taxes: "1.00", 
+                fareInclTax: "11.00",
+                unit: "fixed_amount",
+                history: [
+                    { date: "2024-01-17 09:45", action: "Created", user: "Admin User" },
+                    { date: "2024-01-21 11:15", action: "Updated", user: "Supervisor User" }
+                ]
+            },
+            { 
+                id: 9, 
+                name: "Baggage fee", 
+                position: "custom", 
+                type: "fo_bo_extranet", 
+                channel: ["FO", "BO"],
+                linkedSSR: "BAGGAGE", 
+                exchangeable: "yes", 
+                refundable: "yes", 
+                baseFare: "50.00", 
+                taxes: "5.00", 
+                fareInclTax: "55.00",
+                unit: "fixed_amount",
+                history: [
+                    { date: "2024-01-22 14:00", action: "Created", user: "Admin User" }
+                ]
+            },
+            { 
+                id: 10, 
+                name: "Seat selection", 
+                position: "custom", 
+                type: "fo", 
+                channel: ["FO"],
+                linkedSSR: "SEAT", 
+                exchangeable: "no", 
+                refundable: "yes", 
+                baseFare: "15.00", 
+                taxes: "1.50", 
+                fareInclTax: "16.50",
+                unit: "fixed_amount",
+                history: [
+                    { date: "2024-01-23 16:20", action: "Created", user: "Admin User" }
+                ]
+            }
+        ];
+
+        // Pagination state (unchanged)
+        let filteredServices = [...services];
+        let currentPage = 1;
+        let rowsPerPage = 25;
+        let totalPages = 1;
+        let currentEditId = null;
+        let currentHistoryId = null;
+
+        function renderServices() {
+            const tbody = document.getElementById('services_table_body');
+            tbody.innerHTML = '';
+            
+            // Calculate pagination
+            const startIndex = (currentPage - 1) * rowsPerPage;
+            const endIndex = startIndex + rowsPerPage;
+            const paginatedServices = filteredServices.slice(startIndex, endIndex);
+            totalPages = Math.ceil(filteredServices.length / rowsPerPage);
+            
+            // Update pagination info
+            document.getElementById('pagination_info').textContent = 
+                `Showing ${startIndex + 1} to ${Math.min(endIndex, filteredServices.length)} of ${filteredServices.length} entries`;
+            
+            if (paginatedServices.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td colspan="12" class="no_data_message">
+                        <span class="mdi mdi-database-search" style="font-size: 24px; margin-bottom: 8px; display: block; color: #94a3b8;"></span>
+                        No services found.
+                    </td>
+                `;
+                tbody.appendChild(row);
+                
+                // Hide pagination if no data
+                document.getElementById('pagination_container').style.display = 'none';
+                return;
+            } else {
+                document.getElementById('pagination_container').style.display = 'flex';
+            }
+            
+            paginatedServices.forEach((service, index) => {
+                const row = document.createElement('tr');
+                const serialNo = startIndex + index + 1;
+                
+                // Position indicator
+                const positionBadge = service.position === 'standard' 
+                    ? `<span class="position_standard">Standard</span>`
+                    : `<span class="type_custom">Custom</span>`;
+                
+                // Type indicator
+                const typeBadge = `<span class="type_fo_bo_extranet">${service.type === 'fo_bo_extranet' ? 'FO/BO/Extranet' : service.type.toUpperCase()}</span>`;
+                
+                // Channel display
+                const channelText = service.channel.join(', ');
+                
+                // Exchangeable indicator
+                const exchangeableBadge = service.exchangeable === 'yes' 
+                    ? `<span class="yes_indicator">Yes</span>`
+                    : `<span class="no_indicator">No</span>`;
+                
+                // Refundable indicator
+                const refundableBadge = service.refundable === 'yes' 
+                    ? `<span class="yes_indicator">Yes</span>`
+                    : `<span class="no_indicator">No</span>`;
+                
+                // Base fare display
+                const baseFareText = service.baseFare ? `$${service.baseFare}` : `<span class="empty_indicator">-</span>`;
+                
+                // Taxes display
+                const taxesText = service.taxes ? `$${service.taxes}` : `<span class="empty_indicator">-</span>`;
+                
+                // Fare incl. tax display
+                const fareInclTaxText = service.fareInclTax ? `$${service.fareInclTax}` : `<span class="empty_indicator">-</span>`;
+                
+                // History count
+                const historyCount = service.history ? service.history.length : 0;
+                
+                row.innerHTML = `
+                    <td class="col_name">
+                        <div style="font-weight: 600;">${service.name}</div>
+                    </td>
+                    <td class="col_position">${positionBadge}</td>
+                    <td class="col_type">${typeBadge}</td>
+                    <td class="col_channel">${channelText}</td>
+                    <td class="col_linked_ssr">${service.linkedSSR || '<span class="empty_indicator">-</span>'}</td>
+                    <td class="col_exchangeable">${exchangeableBadge}</td>
+                    <td class="col_refundable">${refundableBadge}</td>
+                    <td class="col_base_fare">${baseFareText}</td>
+                    <td class="col_taxes">${taxesText}</td>
+                    <td class="col_fare_incl_tax">${fareInclTaxText}</td>
+                    <td class="col_history">
+                        <a href="#" class="action_link view-history" data-id="${service.id}">
+                            <span class="mdi mdi-history"></span>
+                            View (${historyCount})
+                        </a>
+                    </td>
+                    <td class="col_actions">
+                        <a href="#" class="view_link view-service" data-id="${service.id}" title="View Details">
+                            <span class="mdi mdi-eye"></span>
+                            View
+                        </a>
+                        <a href="#" class="edit_link edit-service" data-id="${service.id}" title="Edit Service">
+                            <span class="mdi mdi-pencil"></span>
+                            Edit
+                        </a>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            // Render pagination controls
+            renderPaginationControls();
+            
+            // Add event listeners
+            addTableEventListeners();
+        }
+
+        function addTableEventListeners() {
+            // View service details links
+            document.querySelectorAll('.view-service').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const id = parseInt(this.getAttribute('data-id'));
+                    showViewDetails(id);
+                });
+            });
+            
+            // View history links
+            document.querySelectorAll('.view-history').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const id = parseInt(this.getAttribute('data-id'));
+                    showHistory(id);
+                });
+            });
+            
+            // Edit service links
+            document.querySelectorAll('.edit-service').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const id = parseInt(this.getAttribute('data-id'));
+                    showEditModal(id);
+                });
+            });
+        }
+
+        function renderPaginationControls() {
+            const pageNumbersContainer = document.getElementById('page_numbers');
+            pageNumbersContainer.innerHTML = '';
+            
+            // Calculate page range to show
+            let startPage = Math.max(1, currentPage - 2);
+            let endPage = Math.min(totalPages, currentPage + 2);
+            
+            // Adjust if we're near the start
+            if (currentPage <= 3) {
+                endPage = Math.min(5, totalPages);
+            }
+            
+            // Adjust if we're near the end
+            if (currentPage >= totalPages - 2) {
+                startPage = Math.max(1, totalPages - 4);
+            }
+            
+            // Create page number buttons
+            for (let i = startPage; i <= endPage; i++) {
+                const pageButton = document.createElement('div');
+                pageButton.className = 'page_number';
+                if (i === currentPage) {
+                    pageButton.classList.add('active');
+                }
+                pageButton.textContent = i;
+                pageButton.addEventListener('click', () => {
+                    currentPage = i;
+                    renderServices();
+                });
+                pageNumbersContainer.appendChild(pageButton);
+            }
+            
+            // Update button states
+            document.getElementById('prev_page').disabled = currentPage === 1;
+            document.getElementById('next_page').disabled = currentPage === totalPages;
+            
+            // Add event listeners to pagination buttons
+            document.getElementById('prev_page').onclick = () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderServices();
+                }
+            };
+            
+            document.getElementById('next_page').onclick = () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderServices();
+                }
+            };
+        }
+
+        function searchServices() {
+            const searchValue = document.getElementById('search_value').value.toLowerCase();
+            const positionFilter = document.getElementById('position_filter').value;
+            const typeFilter = document.getElementById('type_filter').value;
+            
+            // Reset to first page
+            currentPage = 1;
+            
+            // Apply filters
+            filteredServices = services.filter(service => {
+                let match = true;
+                
+                // Filter by position
+                if (positionFilter && service.position !== positionFilter) {
+                    match = false;
+                }
+                
+                // Filter by type
+                if (typeFilter && service.type !== typeFilter) {
+                    match = false;
+                }
+                
+                // Filter by search value
+                if (searchValue) {
+                    if (!service.name.toLowerCase().includes(searchValue)) {
+                        match = false;
+                    }
+                }
+                
+                return match;
+            });
+            
+            renderServices();
+        }
+
+        function clearSearch() {
+            // Reset search parameters
+            document.getElementById('search_value').value = '';
+            document.getElementById('position_filter').value = '';
+            document.getElementById('type_filter').value = '';
+            
+            // Reset to first page
+            currentPage = 1;
+            
+            // Reset filtered services
+            filteredServices = [...services];
+            
+            renderServices();
+        }
+
+        function showViewDetails(id) {
+            const service = services.find(s => s.id === id);
+            if (!service) return;
+            
+            document.getElementById('viewServiceName').textContent = service.name;
+            
+            // Position badge
+            const positionBadge = service.position === 'standard' 
+                ? `<span class="position_standard">Standard</span>`
+                : `<span class="type_custom">Custom</span>`;
+            document.getElementById('viewPosition').innerHTML = positionBadge;
+            
+            // Type badge
+            const typeBadge = `<span class="type_fo_bo_extranet">${service.type === 'fo_bo_extranet' ? 'FO/BO/Extranet' : service.type.toUpperCase()}</span>`;
+            document.getElementById('viewType').innerHTML = typeBadge;
+            
+            // Channel
+            document.getElementById('viewChannel').textContent = service.channel.join(', ');
+            
+            // Linked SSR
+            document.getElementById('viewLinkedSSR').textContent = service.linkedSSR || '-';
+            
+            // Unit of service
+            const unitText = service.unit === 'service_unit' ? 'Service unit' : 
+                            service.unit === 'percentage' ? 'Percentage' : 'Fixed Amount';
+            document.getElementById('viewUnit').textContent = unitText;
+            
+            // Exchangeable badge
+            const exchangeableBadge = service.exchangeable === 'yes' 
+                ? `<span class="yes_indicator">Yes</span>`
+                : `<span class="no_indicator">No</span>`;
+            document.getElementById('viewExchangeable').innerHTML = exchangeableBadge;
+            
+            // Refundable badge
+            const refundableBadge = service.refundable === 'yes' 
+                ? `<span class="yes_indicator">Yes</span>`
+                : `<span class="no_indicator">No</span>`;
+            document.getElementById('viewRefundable').innerHTML = refundableBadge;
+            
+            // Base fare
+            document.getElementById('viewBaseFare').textContent = service.baseFare ? `$${service.baseFare}` : '-';
+            
+            // Taxes
+            document.getElementById('viewTaxes').textContent = service.taxes ? `$${service.taxes}` : '-';
+            
+            // Fare incl. tax
+            document.getElementById('viewFareInclTax').textContent = service.fareInclTax ? `$${service.fareInclTax}` : '-';
+            
+            document.getElementById('viewDetailsModal').classList.add('active');
+        }
+
+        function showHistory(id) {
+            const service = services.find(s => s.id === id);
+            if (!service) return;
+            
+            currentHistoryId = id;
+            const historyContent = document.getElementById('historyContent');
+            
+            if (!service.history || service.history.length === 0) {
+                historyContent.innerHTML = `
+                    <div style="text-align: center; padding: 20px; color: #64748b;">
+                        No history available for this service.
+                    </div>
+                `;
+            } else {
+                let html = `
+                    <div style="font-size: 12px; color: #64748b; margin-bottom: 10px;">
+                        Showing ${service.history.length} history entries
+                    </div>
+                    <div style="background: #f8fafc; border-radius: 6px; overflow: hidden;">
+                `;
+                
+                service.history.forEach((record, index) => {
+                    html += `
+                        <div style="padding: 12px 15px; border-bottom: ${index < service.history.length - 1 ? '1px solid #e2e8f0' : 'none'};">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <div style="font-weight: 600; color: #1a5276;">${record.action}</div>
+                                <div style="color: #64748b; font-size: 11px;">${record.date}</div>
+                            </div>
+                            <div style="color: #475569; font-size: 12px;">
+                                By: ${record.user}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += `</div>`;
+                historyContent.innerHTML = html;
+            }
+            
+            document.getElementById('historyModal').classList.add('active');
+        }
+
+        function showEditModal(id) {
+            const service = services.find(s => s.id === id);
+            if (!service) return;
+            
+            currentEditId = id;
+            document.getElementById('editServiceName').value = service.name;
+            document.getElementById('editServicePosition').value = service.position;
+            document.getElementById('editServiceType').value = service.type;
+            
+            // Set channel checkboxes
+            document.getElementById('editChannelFO').checked = service.channel.includes('FO');
+            document.getElementById('editChannelBO').checked = service.channel.includes('BO');
+            document.getElementById('editChannelExtranet').checked = service.channel.includes('Extranet');
+            
+            document.getElementById('editServiceLinkedSSR').value = service.linkedSSR || '';
+            document.getElementById('editServiceUnit').value = service.unit;
+            document.getElementById('editServiceExchangeable').value = service.exchangeable;
+            document.getElementById('editServiceRefundable').value = service.refundable;
+            document.getElementById('editServiceBaseFare').value = service.baseFare || '';
+            document.getElementById('editServiceTaxes').value = service.taxes || '';
+            document.getElementById('editServiceFareInclTax').value = service.fareInclTax || '';
+            
+            document.getElementById('editServiceModal').classList.add('active');
+        }
+
+        function updateService() {
+            const name = document.getElementById('editServiceName').value.trim();
+            const position = document.getElementById('editServicePosition').value;
+            const type = document.getElementById('editServiceType').value;
+            
+            // Get selected channels
+            const channels = [];
+            if (document.getElementById('editChannelFO').checked) channels.push('FO');
+            if (document.getElementById('editChannelBO').checked) channels.push('BO');
+            if (document.getElementById('editChannelExtranet').checked) channels.push('Extranet');
+            
+            const linkedSSR = document.getElementById('editServiceLinkedSSR').value.trim();
+            const unit = document.getElementById('editServiceUnit').value;
+            const exchangeable = document.getElementById('editServiceExchangeable').value;
+            const refundable = document.getElementById('editServiceRefundable').value;
+            const baseFare = document.getElementById('editServiceBaseFare').value;
+            const taxes = document.getElementById('editServiceTaxes').value;
+            const fareInclTax = document.getElementById('editServiceFareInclTax').value;
+            
+            if (!name) {
+                alert('Please enter a service name.');
+                return;
+            }
+            
+            if (channels.length === 0) {
+                alert('Please select at least one channel.');
+                return;
+            }
+            
+            const service = services.find(s => s.id === currentEditId);
+            if (!service) return;
+            
+            // Update service
+            const oldName = service.name;
+            service.name = name;
+            service.position = position;
+            service.type = type;
+            service.channel = channels;
+            service.linkedSSR = linkedSSR;
+            service.unit = unit;
+            service.exchangeable = exchangeable;
+            service.refundable = refundable;
+            service.baseFare = baseFare;
+            service.taxes = taxes;
+            service.fareInclTax = fareInclTax;
+            
+            // Add to history
+            service.history.unshift({
+                date: new Date().toLocaleString('en-GB'),
+                action: "Updated",
+                user: "Current User"
+            });
+            
+            // Re-render table
+            searchServices();
+            closeEditModal();
+            alert(`Service "${oldName}" has been updated.`);
+        }
+
+        function showAddModal() {
+            document.getElementById('addServiceModal').classList.add('active');
+            document.getElementById('addServiceForm').reset();
+            
+            // Set default channel checkboxes
+            document.getElementById('channelFO').checked = true;
+            document.getElementById('channelBO').checked = true;
+            document.getElementById('channelExtranet').checked = true;
+        }
+
+        function addNewService() {
+            const name = document.getElementById('serviceName').value.trim();
+            const position = document.getElementById('servicePosition').value;
+            const type = document.getElementById('serviceType').value;
+            
+            // Get selected channels
+            const channels = [];
+            if (document.getElementById('channelFO').checked) channels.push('FO');
+            if (document.getElementById('channelBO').checked) channels.push('BO');
+            if (document.getElementById('channelExtranet').checked) channels.push('Extranet');
+            
+            const linkedSSR = document.getElementById('serviceLinkedSSR').value.trim();
+            const unit = document.getElementById('serviceUnit').value;
+            const exchangeable = document.getElementById('serviceExchangeable').value;
+            const refundable = document.getElementById('serviceRefundable').value;
+            const baseFare = document.getElementById('serviceBaseFare').value;
+            const taxes = document.getElementById('serviceTaxes').value;
+            const fareInclTax = document.getElementById('serviceFareInclTax').value;
+            
+            if (!name) {
+                alert('Please enter a service name.');
+                return;
+            }
+            
+            if (channels.length === 0) {
+                alert('Please select at least one channel.');
+                return;
+            }
+            
+            // Check if service name already exists
+            if (services.some(s => s.name.toLowerCase() === name.toLowerCase())) {
+                alert(`Service name "${name}" already exists.`);
+                return;
+            }
+            
+            const newService = {
+                id: services.length > 0 ? Math.max(...services.map(s => s.id)) + 1 : 1,
+                name: name,
+                position: position,
+                type: type,
+                channel: channels,
+                linkedSSR: linkedSSR,
+                exchangeable: exchangeable,
+                refundable: refundable,
+                baseFare: baseFare,
+                taxes: taxes,
+                fareInclTax: fareInclTax,
+                unit: unit,
+                history: [{
+                    date: new Date().toLocaleString('en-GB'),
+                    action: "Created",
+                    user: "Current User"
+                }]
+            };
+            
+            services.push(newService);
+            filteredServices.push(newService);
+            
+            // Reset to first page and re-render
+            currentPage = 1;
+            renderServices();
+            closeAddModal();
+            alert(`Service "${name}" has been added successfully.`);
+        }
+
+        function exportData() {
+            // Create CSV content
+            let csvContent = "Name,Position,Type,Channel,Linked SSR,Exchangeable,Refundable,Base Fare,Taxes,Fare incl. Tax,Unit\n";
+            
+            filteredServices.forEach(service => {
+                const channelText = service.channel.join(';');
+                const baseFare = service.baseFare ? `$${service.baseFare}` : '';
+                const taxes = service.taxes ? `$${service.taxes}` : '';
+                const fareInclTax = service.fareInclTax ? `$${service.fareInclTax}` : '';
+                const unitText = service.unit === 'service_unit' ? 'Service unit' : 
+                                service.unit === 'percentage' ? 'Percentage' : 'Fixed Amount';
+                
+                csvContent += `"${service.name}","${service.position}","${service.type}","${channelText}","${service.linkedSSR || ''}","${service.exchangeable}","${service.refundable}","${baseFare}","${taxes}","${fareInclTax}","${unitText}"\n`;
+            });
+            
+            // Create download link
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `services_${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            alert('Data exported successfully as CSV file.');
+        }
+
+        function closeAddModal() {
+            document.getElementById('addServiceModal').classList.remove('active');
+        }
+
+        function closeEditModal() {
+            document.getElementById('editServiceModal').classList.remove('active');
+            currentEditId = null;
+        }
+
+        function closeViewDetailsModal() {
+            document.getElementById('viewDetailsModal').classList.remove('active');
+        }
+
+        function closeHistoryModal() {
+            document.getElementById('historyModal').classList.remove('active');
+            currentHistoryId = null;
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initial render with all services
+            renderServices();
+            
+            // Set up sidebar and navigation
+            const sidebar = document.getElementById('main_sidebar');
+            const content = document.getElementById('main_content');
+            const toggleBtn = document.getElementById('sidebar_toggle_header');
+            const toggleIcon = document.getElementById('sidebar_toggle_icon');
+            const mobileOverlay = document.getElementById('mobileOverlay');
+            const isMobile = window.innerWidth <= 768;
+            
+            // Add data-title attributes for tooltips
+            document.querySelectorAll('.menu_item').forEach(menuItem => {
+                const menuText = menuItem.querySelector('.menu_item_text');
+                if (menuText) {
+                    menuItem.setAttribute('data-title', menuText.textContent);
+                }
+            });
+            
+            // Menu state management (updated for new items)
+            const menuState = {
+                'menu_classes': false,
+                'menu_fares': false,
+                'menu_taxes': false,
+                'menu_others': true
+            };
+            
+            // Menu functionality
+            function toggleMenu(menuId) {
+                const menuItem = document.getElementById(menuId);
+                const submenu = document.getElementById(`submenu_${menuId.split('_')[1]}`);
+                
+                if (!menuItem || !submenu) return;
+                
+                if (menuState[menuId]) {
+                    menuItem.classList.remove('expanded');
+                    submenu.classList.remove('expanded');
+                    menuState[menuId] = false;
+                } else {
+                    // Close all other menus
+                    Object.keys(menuState).forEach(key => {
+                        if (key !== menuId && menuState[key]) {
+                            document.getElementById(key).classList.remove('expanded');
+                            document.getElementById(`submenu_${key.split('_')[1]}`).classList.remove('expanded');
+                            menuState[key] = false;
+                        }
+                    });
+                    
+                    menuItem.classList.add('expanded');
+                    submenu.classList.add('expanded');
+                    menuState[menuId] = true;
+                }
+            }
+            
+            // Set up menu click handlers
+            document.querySelectorAll('.menu_item').forEach(menuItem => {
+                const menuId = menuItem.id;
+                menuItem.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    toggleMenu(menuId);
+                });
+            });
+            
+            // Initialize sidebar state
+            if (isMobile) {
+                sidebar.classList.add('collapsed');
+                content.classList.add('collapsed');
+            } else {
+                sidebar.classList.remove('collapsed');
+                content.classList.remove('collapsed');
+            }
+            
+            // Toggle sidebar
+            function toggleSidebar() {
+                if (isMobile) {
+                    sidebar.classList.toggle('mobile-open');
+                    mobileOverlay.classList.toggle('active');
+                    
+                    if (sidebar.classList.contains('mobile-open')) {
+                        toggleIcon.classList.remove('mdi-menu');
+                        toggleIcon.classList.add('mdi-close');
+                    } else {
+                        toggleIcon.classList.remove('mdi-close');
+                        toggleIcon.classList.add('mdi-menu');
+                    }
+                } else {
+                    sidebar.classList.toggle('collapsed');
+                    content.classList.toggle('collapsed');
+                    
+                    if (sidebar.classList.contains('collapsed')) {
+                        toggleIcon.classList.remove('mdi-menu');
+                        toggleIcon.classList.add('mdi-chevron-right');
+                    } else {
+                        toggleIcon.classList.remove('mdi-chevron-right');
+                        toggleIcon.classList.add('mdi-menu');
+                    }
+                }
+            }
+            
+            // Event listeners
+            toggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleSidebar();
+            });
+            
+            mobileOverlay.addEventListener('click', () => {
+                if (isMobile) {
+                    sidebar.classList.remove('mobile-open');
+                    mobileOverlay.classList.remove('active');
+                    toggleIcon.classList.remove('mdi-close');
+                    toggleIcon.classList.add('mdi-menu');
+                }
+            });
+            
+            // Search and filter functionality
+            document.getElementById('search_button').addEventListener('click', searchServices);
+            document.getElementById('clear_button').addEventListener('click', clearSearch);
+            document.getElementById('create_new_service').addEventListener('click', showAddModal);
+            document.getElementById('export_button').addEventListener('click', exportData);
+            
+            // Enter key support for search
+            document.getElementById('search_value').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchServices();
+                }
+            });
+            
+            // Rows per page change
+            document.getElementById('rows_per_page').addEventListener('change', function() {
+                rowsPerPage = parseInt(this.value);
+                currentPage = 1;
+                renderServices();
+            });
+            
+            // Language and channel settings changes
+            document.getElementById('language_select').addEventListener('change', function() {
+                // In a real app, this would change the language
+                console.log('Language changed to:', this.value);
+            });
+            
+            document.getElementById('channel_select').addEventListener('change', function() {
+                // In a real app, this would filter by channel
+                console.log('Channel changed to:', this.value);
+            });
+            
+            document.getElementById('unit_select').addEventListener('change', function() {
+                // In a real app, this would change the unit display
+                console.log('Unit changed to:', this.value);
+            });
+            
+            // Modal functionality
+            document.getElementById('closeAddModal').addEventListener('click', closeAddModal);
+            document.getElementById('cancelAddService').addEventListener('click', closeAddModal);
+            document.getElementById('saveService').addEventListener('click', addNewService);
+            
+            document.getElementById('closeEditModal').addEventListener('click', closeEditModal);
+            document.getElementById('cancelEditService').addEventListener('click', closeEditModal);
+            document.getElementById('updateService').addEventListener('click', updateService);
+            
+            document.getElementById('closeViewModal').addEventListener('click', closeViewDetailsModal);
+            document.getElementById('closeViewDetails').addEventListener('click', closeViewDetailsModal);
+            
+            document.getElementById('closeHistoryModal').addEventListener('click', closeHistoryModal);
+            document.getElementById('closeHistory').addEventListener('click', closeHistoryModal);
+            
+            // Close modals when clicking outside
+            document.querySelectorAll('.modal-overlay').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        if (this.id === 'addServiceModal') closeAddModal();
+                        if (this.id === 'editServiceModal') closeEditModal();
+                        if (this.id === 'viewDetailsModal') closeViewDetailsModal();
+                        if (this.id === 'historyModal') closeHistoryModal();
+                    }
+                });
+            });
+            
+            // Enter key in add form
+            document.getElementById('addServiceForm').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addNewService();
+                }
+            });
+            
+            // Enter key in edit form
+            document.getElementById('editServiceForm').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    updateService();
+                }
+            });
+            
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                const newIsMobile = window.innerWidth <= 768;
+                if (isMobile !== newIsMobile) {
+                    window.location.reload();
+                }
+            });
+        });
+    </script>
+        <div class="theme-fab">
+            <div class="theme-picker-panel" id="tpPanel">
+                <div class="tp-circle" data-theme="mono" style="background:#111827" title="Mono" onclick="pssSet('mono')"></div>
+                <div class="tp-circle" data-theme="midnight" style="background:#831843" title="Midnight" onclick="pssSet('midnight')"></div>
+                <div class="tp-circle" data-theme="indigo" style="background:#312e81" title="Indigo" onclick="pssSet('indigo')"></div>
+                <div class="tp-circle" data-theme="ocean" style="background:#0c4a6e" title="Ocean" onclick="pssSet('ocean')"></div>
+                <div class="tp-circle" data-theme="emerald" style="background:#064e3b" title="Emerald" onclick="pssSet('emerald')"></div>
+                <div class="tp-circle" data-theme="forest" style="background:#10b981" title="Forest" onclick="pssSet('forest')"></div>
+                <div class="tp-circle" data-theme="sky" style="background:#0284c7" title="Sky" onclick="pssSet('sky')"></div>
+                <div class="tp-circle" data-theme="amethyst" style="background:#7c3aed" title="Amethyst" onclick="pssSet('amethyst')"></div>
+                <div class="tp-circle" data-theme="sunrise" style="background:#eab308" title="Sunrise" onclick="pssSet('sunrise')"></div>
+                <button class="tp-x" onclick="document.getElementById('tpPanel').classList.remove('open')">&#x2715;</button>
+            </div>
+            <button class="tp-fab" onclick="document.getElementById('tpPanel').classList.toggle('open')" title="Theme">
+                <span class="mdi mdi-palette-outline"></span>
+            </button>
+        </div>
+    <script>
+        (function(){
+            var t = localStorage.getItem('pss_theme') || 'sky';
+            document.documentElement.setAttribute('data-theme', t);
+            document.addEventListener('DOMContentLoaded', function(){
+                document.querySelectorAll('.tp-circle').forEach(function(el){
+                    el.classList.toggle('active', el.getAttribute('data-theme') === t);
+                });
+            });
+        })();
+        function pssSet(name){
+            document.documentElement.setAttribute('data-theme', name);
+            localStorage.setItem('pss_theme', name);
+            document.querySelectorAll('.tp-circle').forEach(function(el){
+                el.classList.toggle('active', el.getAttribute('data-theme') === name);
+            });
+            document.getElementById('tpPanel').classList.remove('open');
+        }
+    </script>
+</body>
+</html>

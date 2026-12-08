@@ -1,0 +1,20 @@
+/* Activity-log modal shared by Operating Airports, DCS Airports, City Pairs and Metropolitan City. */
+.alog-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.alog-stat { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--gray-200); background: var(--gray-50); font-size: 0.8rem; color: var(--gray-600); }
+.alog-stat b { color: var(--gray-800, var(--gray-700)); }
+.alog-stat.added i { color: #059669; }
+.alog-stat.edited i { color: #2563eb; }
+.alog-stat.deleted i { color: #dc2626; }
+.alog-stat.export i { color: #d97706; }
+
+.alog-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.alog-search { max-width: 220px; }
+.alog-list { max-height: 420px; }
+.alog-count { margin-right: auto; font-size: 0.82rem; color: var(--gray-500); }
+
+.alog-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 4px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.3px; }
+.alog-badge.added { background: rgba(16, 185, 129, 0.15); color: #047857; }
+.alog-badge.edited { background: rgba(59, 130, 246, 0.15); color: #1d4ed8; }
+.alog-badge.deleted { background: rgba(239, 68, 68, 0.15); color: #b91c1c; }
+.alog-badge.export { background: rgba(245, 158, 11, 0.15); color: #b45309; }
+.alog-badge.view { background: rgba(124, 58, 237, 0.12); color: #6d28d9; }

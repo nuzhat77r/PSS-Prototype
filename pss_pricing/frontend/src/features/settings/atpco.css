@@ -1,0 +1,32 @@
+/* GenerateATPCO.html injects these toast styles at run time (showToast), so they are not in the page's scoped CSS. */
+.dz-GenerateATPCO .toast {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  background: white;
+  border-left: 3px solid var(--pss-body-primary, #1a5276);
+  border-radius: 4px;
+  padding: 10px 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 280px;
+  max-width: 350px;
+  z-index: 10000;
+  animation: dzAtpcoSlideIn 0.3s ease;
+  font-size: 12px;
+}
+.dz-GenerateATPCO .toast-success { border-left-color: #10b981; }
+.dz-GenerateATPCO .toast-error { border-left-color: #ef4444; }
+.dz-GenerateATPCO .toast-info { border-left-color: #3b82f6; }
+.dz-GenerateATPCO .toast-content { display: flex; align-items: center; gap: 8px; color: #334155; flex: 1; }
+.dz-GenerateATPCO .toast-content .mdi { font-size: 16px; }
+.dz-GenerateATPCO .toast-success .toast-content .mdi { color: #10b981; }
+.dz-GenerateATPCO .toast-error .toast-content .mdi { color: #ef4444; }
+.dz-GenerateATPCO .toast-info .toast-content .mdi { color: #3b82f6; }
+.dz-GenerateATPCO .toast-close { background: transparent; border: none; color: #94a3b8; cursor: pointer; padding: 4px; margin-left: 8px; font-size: 14px; }
+@keyframes dzAtpcoSlideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}

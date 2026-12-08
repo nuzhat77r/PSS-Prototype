@@ -1,0 +1,996 @@
+/* --- CORE VARIABLES --- */
+        .av-proto {
+            /* Sidebar Colors */
+            --sidebar-bg: #00275e;
+            --header-highlight-bg: #1A3C7A;
+            --hover-bg: rgba(255, 255, 255, 0.1);
+            --hover-border: #d32f2f;
+            --sidebar-width: 260px;
+            --sidebar-collapsed-width: 60px;
+            --text-grey: #b0c4de;
+            
+            /* Page Colors */
+            --bg-body: #f4f7fa;
+            --card-bg: #ffffff;
+            --text-main: #333;
+            --border-color: #e2e8f0;
+            --input-bg: #f8fafc;
+            
+            /* Top Bar Colors */
+            --topbar-bg: #ffffff;
+            --topbar-height: 70px;
+            --topbar-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            --module-hover-bg: #d2e3fc;
+            
+            /* Module Button Colors - Light versions */
+            --module-inventory: #e8f5e9;
+            --module-pricing: #e3f2fd;
+            --module-sales: #fff3e0;
+            --module-postflight: #f3e5f5;
+            --module-reports: #eceff1;
+            --module-admin: #ffebee;
+            
+            /* Module Text Colors */
+            --module-inventory-text: #2e7d32;
+            --module-pricing-text: #1565c0;
+            --module-sales-text: #ef6c00;
+            --module-postflight-text: #7b1fa2;
+            --module-reports-text: #455a64;
+            --module-admin-text: #c62828;
+
+            /* flight alternating colors */
+            --flight-odd-bg: #f9fcff;
+            --flight-even-bg: #eef3f9;
+        }
+
+        .av-proto {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            padding: 0;
+            transition: margin-left 0.3s ease; /* Prevent overall scrolling */
+        }
+
+        /* --- 1. SIDEBAR STYLES --- */
+
+        /* Sub-Module Headers */
+
+        /* Feature Links */
+
+        /* Submenu */
+
+        /* Scrollbar for Sidebar */
+
+        /* --- 2. TOP BAR STYLES --- */
+
+        /* Module Buttons Section */
+
+        /* Hide scrollbar but keep functionality */
+
+        /* Inventory Button */
+
+        /* Pricing Button */
+
+        /* Sales Button */
+
+        /* Post Flight Button */
+
+        /* Reports Button */
+
+        /* Administration Button */
+
+        /* Right Section with Admin Login */
+        
+        /* --- COMPACT SEARCH AND FILTER BAR STYLES --- */
+        .av-proto .search-filter-container {
+            background-color: var(--card-bg);
+            border-radius: 6px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .av-proto .search-filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .av-proto .search-filter-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        
+        .av-proto .search-actions-header {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .av-proto .export-btn-header {
+            padding: 6px 16px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 32px;
+        }
+        
+        .av-proto .export-btn-header:hover {
+            background-color: #218838;
+        }
+        
+        .av-proto .reset-btn-header {
+            padding: 6px 16px;
+            background-color: #f8f9fa;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            height: 32px;
+        }
+        
+        .av-proto .reset-btn-header:hover {
+            background-color: #e9ecef;
+        }
+        
+        .av-proto .search-btn-header {
+            padding: 6px 16px;
+            background-color: #00275e;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            height: 32px;
+        }
+        
+        .av-proto .search-btn-header:hover {
+            background-color: #1A3C7A;
+        }
+        
+        /* Filter Rows with Checkboxes */
+        .av-proto .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+        
+        .av-proto .filter-group {
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .av-proto .filter-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+        
+        .av-proto .filter-control {
+            width: 100%;
+            padding: 6px 8px;
+            font-size: 13px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background-color: var(--input-bg);
+            transition: border-color 0.2s ease;
+            height: 32px;
+            box-sizing: border-box;
+        }
+        
+        .av-proto .filter-control:focus {
+            outline: none;
+            border-color: #00275e;
+        }
+
+
+        /* search anything (sits in the Days of Operation row) */
+                .av-proto .any-search { position: relative; display: flex; align-items: center; height: 38px; background: #fff; border: 1px solid var(--border-color); border-radius: 8px; transition: border-color .2s, box-shadow .2s; }
+        .av-proto .any-search:focus-within { border-color: #00275e; box-shadow: 0 0 0 3px rgba(0, 39, 94, .1); }
+        .av-proto .any-search .any-ic { position: absolute; left: 13px; color: #94a3b8; font-size: 14px; pointer-events: none; }
+        .av-proto .any-search input { flex: 1; min-width: 0; height: 100%; border: none; background: transparent; outline: none; padding: 0 12px 0 38px; font: 500 13px 'Inter', sans-serif; color: #1e293b; }
+        .av-proto .any-search input::placeholder { color: #94a3b8; }
+        .av-proto .any-count { margin-right: 6px; padding: 2px 10px; border-radius: 999px; background: #e6eefb; color: #00275e; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+        .av-proto .any-clear { width: 26px; height: 26px; margin-right: 8px; border: none; border-radius: 50%; background: #eef2f7; color: #64748b; cursor: pointer; font-size: 12px; }
+        .av-proto .any-clear:hover { background: #dc3545; color: #fff; }
+
+        /* dropdown arrow: one consistent chevron, 12px from the right edge, vertically centred */
+        .av-proto select.filter-control {
+            -webkit-appearance: none; -moz-appearance: none; appearance: none;
+            padding: 6px 32px 6px 10px;
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2300275e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 12px 8px;
+        }
+        /* ── Date pickers (flatpickr) ─────────────────────────────── */
+        .av-proto .fp-wrap { position: relative; display: block; }
+        .av-proto .fp-wrap .fp-display { cursor: pointer; padding-right: 34px; background-color: var(--input-bg); }
+        .av-proto .fp-wrap .fp-display:hover { border-color: #94a3b8; }
+        .av-proto .fp-wrap .fp-display:focus, .av-proto .fp-wrap .fp-display.active { border-color: #00275e; box-shadow: 0 0 0 3px rgba(0, 39, 94, .1); }
+        .av-proto .fp-wrap .fp-display::placeholder { color: #94a3b8; }
+        .av-proto .fp-wrap .fp-ic { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); color: #00275e; font-size: 13px; cursor: pointer; }
+
+        .av-proto .flatpickr-calendar { font-family: 'Inter', sans-serif; width: 300px; padding: 6px 10px 10px; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 16px 40px rgba(0, 39, 94, .18), 0 2px 6px rgba(0, 0, 0, .06); }
+        .av-proto .flatpickr-calendar::before, .av-proto .flatpickr-calendar::after { display: none; }
+        .av-proto .flatpickr-months { padding: 6px 0 4px; align-items: center; }
+        .av-proto .flatpickr-months .flatpickr-prev-month, .av-proto .flatpickr-months .flatpickr-next-month { position: static; height: 30px; width: 30px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 8px; color: #00275e; transition: background .15s; }
+        .av-proto .flatpickr-months .flatpickr-prev-month:hover, .av-proto .flatpickr-months .flatpickr-next-month:hover { background: #e6eefb; }
+        .av-proto .flatpickr-months .flatpickr-prev-month i, .av-proto .flatpickr-months .flatpickr-next-month i { font-size: 12px; }
+        .av-proto .flatpickr-current-month { font-size: 14px; font-weight: 700; color: #00275e; padding: 0; height: 30px; display: flex; align-items: center; justify-content: center; gap: 6px; position: static; width: auto; flex: 1; }
+        .av-proto .flatpickr-current-month .flatpickr-monthDropdown-months { font-weight: 700; color: #00275e; border-radius: 6px; padding: 3px 6px; height: auto; }
+        .av-proto .flatpickr-current-month .flatpickr-monthDropdown-months:hover, .av-proto .flatpickr-current-month input.cur-year:hover { background: #e6eefb; }
+        .av-proto .flatpickr-current-month input.cur-year { font-weight: 700; color: #00275e; }
+        .av-proto .numInputWrapper span { display: none; }
+        .av-proto .flatpickr-weekdays { height: 30px; margin-top: 4px; border-bottom: 1px solid #eef2f7; }
+        .av-proto span.flatpickr-weekday { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: .04em; }
+        .av-proto .dayContainer { width: 280px; min-width: 280px; max-width: 280px; padding-top: 4px; }
+        .av-proto .flatpickr-day { max-width: 38px; height: 36px; line-height: 36px; border-radius: 10px; font-size: 13px; font-weight: 500; color: #1e293b; margin: 1px 0; }
+        .av-proto .flatpickr-day:hover, .av-proto .flatpickr-day:focus { background: #e6eefb; border-color: #e6eefb; }
+        .av-proto .flatpickr-day.prevMonthDay, .av-proto .flatpickr-day.nextMonthDay { color: #cbd5e1; }
+        .av-proto .flatpickr-day.flatpickr-disabled, .av-proto .flatpickr-day.flatpickr-disabled:hover { color: #d5dce6; background: transparent; }
+        .av-proto .flatpickr-day.today { border-color: #00275e; font-weight: 700; }
+        .av-proto .flatpickr-day.today:hover { background: #e6eefb; color: #00275e; border-color: #00275e; }
+        .av-proto .flatpickr-day.selected, .av-proto .flatpickr-day.selected:hover { background: linear-gradient(135deg, #00275e, #1A3C7A); border-color: #00275e; color: #fff; font-weight: 700; box-shadow: 0 3px 8px rgba(0, 39, 94, .3); }
+        .av-proto .fp-footer { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid #eef2f7; }
+        .av-proto .fp-footer button { border: none; background: transparent; font: 600 12.5px 'Inter', sans-serif; padding: 5px 12px; border-radius: 6px; cursor: pointer; transition: background .15s; }
+        .av-proto .fp-footer .fp-clear { color: #64748b; }
+        .av-proto .fp-footer .fp-clear:hover { background: #f1f5f9; }
+        .av-proto .fp-footer .fp-today { color: #00275e; background: #e6eefb; }
+        .av-proto .fp-footer .fp-today:hover { background: #d2e3fc; }
+
+        .av-proto select.filter-control:hover { border-color: #94a3b8; }
+        .av-proto select.filter-control:focus { box-shadow: 0 0 0 3px rgba(0, 39, 94, .1); }
+
+        /* ── Days of Operation picker (inline, right of Offer Template) ──── */
+        /* Align this row's items to the bottom so the day chips line up with the selects */
+        .av-proto .dow-filter-row {
+            align-items: flex-end;
+        }
+        /* The box is the last item in its row, so it always reaches the content
+           right edge (aligning with the Only GDS RBD checkbox). Rows 1-2 reserve a
+           250px checkbox column (+40px of gaps) before splitting the rest 4 ways,
+           which widens RBD/Aircraft. The 270px basis reserves that same 290px (minus
+           this row's 20px of gaps) so Nesting Group + Offer Template come out the
+           exact same width as RBD / Aircraft. */
+        .av-proto .dow-group {
+            flex: 1 1 540px;
+        }
+        /* Row 3: Nesting Group + Offer Template line up with the columns above; Days is compact; Search takes the rest */
+        .av-proto .dow-filter-row { align-items: flex-end; }
+        .av-proto .dow-filter-row > .filter-group:not(.dow-group):not(.any-group) { flex: 0 0 max(calc((100% - 40px) / 5), calc((100% - 290px) / 4)); min-width: 0; }
+        /* Days of Operation takes exactly the width of the column above it (the Arrival airport box), so both edges line up */
+        .av-proto .dow-filter-row > .dow-group { flex: 0 0 max(calc((100% - 40px) / 5), calc((100% - 290px) / 4)); min-width: 0; }
+        .av-proto .dow-filter-row > .dow-group .dow-inline { width: 100%; box-sizing: border-box; justify-content: space-between; }
+        .av-proto .dow-filter-row > .dow-group .dow-options { flex: 1 1 auto; min-width: 0; display: flex; }
+        .av-proto .dow-filter-row > .dow-group .dow-chip { flex: 1 1 0; text-align: center; padding: 2px 0 !important; }
+        .av-proto .dow-filter-row > .dow-group .dow-actions { flex: 0 0 auto; }
+        .av-proto .dow-filter-row > .dow-group .dow-count { display: none !important; }   /* "n days selected" text is not shown */
+        /* the search box has exactly the width of the Flight To box above it; Reset / Search sit in the last column */
+        .av-proto .dow-filter-row > .any-group { flex: 0 0 max(calc((100% - 40px) / 5), calc((100% - 290px) / 4)); min-width: 0; }
+        .av-proto .dow-buttons { display: flex; gap: 8px; align-items: flex-end; flex: 1; min-width: 200px; max-width: 250px; }
+        .av-proto .dow-top-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-main); margin-bottom: 4px; }
+        .av-proto .dow-inline { gap: 6px !important; padding: 0 6px !important; flex-wrap: nowrap !important; height: 32px; min-height: 32px !important; border-radius: 4px !important; }
+        .av-proto .dow-options { gap: 3px !important; flex-wrap: nowrap !important; }
+        .av-proto .dow-chip { padding: 2px 6px !important; font-size: 11.5px !important; min-width: 0 !important; }
+        .av-proto .dow-actions { gap: 3px !important; margin-left: 4px; }
+        .av-proto .dow-btn { padding: 3px 8px !important; font-size: 11.5px !important; }
+        .av-proto .any-group .any-search { height: 32px; border-radius: 4px; }
+        .av-proto .any-search input { font-size: 13px; }
+        .av-proto .dow-inline {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            min-height: 32px;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 5px 12px;
+        }
+        .av-proto .dow-inline .dow-label {
+            display: inline-block;
+            margin: 0;
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748b;
+            white-space: nowrap;
+        }
+        .av-proto .dow-options {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+        .av-proto .dow-chip {
+            min-width: 35px;
+            padding: 3px 7px;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: #475569;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            user-select: none;
+            text-align: center;
+            transition: all .15s ease;
+        }
+        .av-proto .dow-chip:hover {
+            border-color: #00275e;
+            color: #00275e;
+            background: #f1f5f9;
+        }
+        .av-proto .dow-chip.active {
+            color: #ffffff;
+            border-color: #00275e;
+            background: #00275e;
+        }
+        /* All / Clear buttons — inside the Days of Operation box, pushed to the right */
+        .av-proto .dow-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            margin-left: auto;
+        }
+        .av-proto .dow-btn {
+            padding: 5px 13px;
+            height: 28px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            background-color: #f8f9fa;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .av-proto .dow-btn:hover { background-color: #e9ecef; }
+        .av-proto .dow-btn-primary {
+            color: #ffffff;
+            background-color: #00275e;
+            border: none;
+        }
+        .av-proto .dow-btn-primary:hover { background-color: #1A3C7A; }
+        .av-proto .dow-count {
+            font-size: 11px;
+            font-weight: 600;
+            color: #1565c0;
+            background: #e8f0fe;
+            border-radius: 12px;
+            padding: 2px 10px;
+        }
+        
+        /* Flight Number with Split Input */
+        .av-proto .flight-number-split {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+        }
+        
+        .av-proto .airline-code {
+            width: 50px;
+            padding: 6px 4px;
+            font-size: 13px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background-color: var(--input-bg);
+            text-align: center;
+            height: 32px;
+            box-sizing: border-box;
+        }
+        
+        .av-proto .flight-number-code {
+            flex: 1;
+            min-width: 80px;
+            padding: 6px 8px;
+            font-size: 13px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background-color: var(--input-bg);
+            height: 32px;
+            box-sizing: border-box;
+        }
+        
+        /* Professional Checkbox Groups in Boxes */
+        .av-proto .checkbox-box {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 4px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            height: 32px;
+            box-sizing: border-box;
+            margin-top: 20px;
+        }
+        
+        /* Added equal width for checkbox boxes — fill the column so the box's right
+           edge lines up with the Days of Operation box / content right edge */
+        .av-proto .checkbox-box-equal {
+            width: 100%;
+            min-width: 200px;
+            max-width: 250px;
+        }
+        
+        .av-proto .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin: 0;
+        }
+        
+        .av-proto .checkbox-group input[type="checkbox"] {
+            margin-right: 8px;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: #00275e;
+        }
+        
+        .av-proto .checkbox-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            margin-bottom: 0;
+            white-space: nowrap;
+        }
+        
+        /* Checkbox container for first row */
+        .av-proto .checkbox-container-row1 {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            min-width: 200px;
+            max-width: 250px;
+        }
+        
+        /* Checkbox container for second row */
+        .av-proto .checkbox-container-row2 {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            min-width: 200px;
+            max-width: 250px;
+        }
+        
+        /* --- UPDATED TABLE STYLES with alternating colors and spacing --- */
+        /* Main container for all flight cards - now a single box */
+        .av-proto .flights-wrapper {
+            background-color: var(--card-bg);
+            border-radius: 6px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+            padding: 8px;  /* Minimal padding around the flight list */
+            border: 1px solid var(--border-color);
+        }
+
+        /* flight row style: distinct background and more spacing */
+        .av-proto .flight-data-container {
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin-bottom: 12px;         /* increased space between rows */
+            border: 1px solid transparent;
+            transition: box-shadow 0.1s;
+        }
+        .av-proto .flight-data-container:last-child {
+            margin-bottom: 0;
+        }
+
+        /* alternating light colors */
+        .av-proto .flight-data-container.flight-odd {
+            background-color: var(--flight-odd-bg);
+        }
+        .av-proto .flight-data-container.flight-even {
+            background-color: var(--flight-even-bg);
+        }
+
+        .av-proto .flight-header-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0; /* Removed margin-bottom completely */
+            padding-bottom: 0; 
+            border-bottom: none; 
+        }
+        
+        .av-proto .flight-number-title {
+            font-size: 18px; /* Reduced further */
+            font-weight: 700;
+            color: #00275e;
+            margin-right: 12px;
+            min-width: 105px;
+        }
+        .av-proto .flight-number-title .e-ticket-badge { color: #1565c0; cursor: help; }
+        /* editable Offer column + Save Changes + confirmation modal */
+        .av-proto .save-btn-header { padding: 6px 16px; background: #00275e; color: #fff; border: none; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 7px; height: 32px; transition: background .2s; }
+        .av-proto .save-btn-header:hover:not(:disabled) { background: #1a3c7a; }
+        .av-proto .save-btn-header:disabled { opacity: .5; cursor: not-allowed; }
+        .av-proto .save-btn-header .sv-n { background: #fff; color: #00275e; border-radius: 999px; padding: 0 7px; font-size: 11.5px; font-weight: 800; line-height: 18px; }
+        .av-proto .offer-input { width: 62px; height: 26px; text-align: center; font: inherit; font-weight: inherit; color: inherit; border: 1px solid transparent; border-radius: 4px; background: transparent; outline: none; transition: border-color .15s, box-shadow .15s, background .15s; }
+        .av-proto .offer-input::-webkit-inner-spin-button, .av-proto .offer-input::-webkit-outer-spin-button { opacity: 1; height: 22px; cursor: pointer; }
+        .av-proto .offer-input:hover { border-color: #cbd5e1; background: #fff; }
+        .av-proto .offer-input:focus { border-color: #00275e; background: #fff; box-shadow: 0 0 0 3px rgba(0, 39, 94, .12); }
+        .av-proto .offer-input { width: 54px; padding: 0 0 0 6px; border: 1px solid #b6c4d6; background: #fff; box-shadow: inset 0 1px 2px rgba(15, 23, 42, .06); cursor: text; }
+        .av-proto .offer-input:hover { border-color: #00275e; background-color: #f8fbff; }
+        .av-proto .offer-col { width: 64px; padding-left: 4px !important; padding-right: 4px !important; }
+        .av-proto .offer-input.changed { background: #e6eefb; border-color: #1558f6; color: #00275e; }
+        .av-proto .offer-input.bad { background: #fff5f5; border-color: #dc3545; color: #b02a37; }
+        .av-proto .offer-input.flash { animation: offFlash 1.6s ease-out; }
+        @keyframes av-proto-offFlash { 0% { background: #c9f1d9; border-color: #1f9d55; } 100% { background: #fff; } }
+        .av-proto .off-modal { position: fixed; inset: 0; z-index: 99990; display: none; align-items: center; justify-content: center; background: rgba(15, 23, 42, .5); backdrop-filter: blur(2px); }
+        .av-proto .off-modal.show { display: flex; }
+        .av-proto .off-box { width: min(720px, 94vw); max-height: 88vh; display: flex; flex-direction: column; background: #fff; border-radius: 14px; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); overflow: hidden; animation: offIn .2s ease-out; font-family: 'Inter', sans-serif; }
+        @keyframes av-proto-offIn { from { transform: translateY(14px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+        .av-proto .off-hd { padding: 16px 22px; background: linear-gradient(135deg, #00275e, #1a3c7a); color: #fff; font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+        .av-proto .off-hd small { display: block; font-size: 12px; font-weight: 500; opacity: .8; margin-top: 2px; }
+        .av-proto .off-body { overflow: auto; padding: 8px 22px 4px; }
+        .av-proto .off-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .av-proto .off-tbl th { text-align: left; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: #64748b; padding: 10px 8px; border-bottom: 2px solid #e2e8f0; }
+        .av-proto .off-tbl td { padding: 10px 8px; border-bottom: 1px solid #eef2f7; color: #1e293b; vertical-align: middle; }
+        .av-proto .off-tbl .fl { font-weight: 800; color: #00275e; } .av-proto .off-tbl .fl small { display: block; font-weight: 500; color: #64748b; }
+        .av-proto .off-tbl .old { color: #64748b; text-decoration: line-through; } .av-proto .off-tbl .new { font-weight: 800; color: #00275e; }
+        .av-proto .off-tbl .dl { font-weight: 800; border-radius: 999px; padding: 2px 9px; font-size: 12px; white-space: nowrap; }
+        .av-proto .off-tbl .dl.up { background: #dcfce7; color: #166534; } .av-proto .off-tbl .dl.dn { background: #fde2e4; color: #b02a37; }
+        .av-proto .off-ask { padding: 12px 22px 0; font-size: 13px; color: #64748b; }
+        .av-proto .off-ft { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 22px 18px; }
+        .av-proto .off-ft button { height: 38px; padding: 0 20px; border-radius: 8px; font: 700 13px 'Inter', sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+        .av-proto .off-ft .no { background: #fff; border: 1.5px solid #cbd5e1; color: #475569; } .av-proto .off-ft .no:hover { background: #f1f5f9; }
+        .av-proto .off-ft .yes { background: #00275e; border: 1.5px solid #00275e; color: #fff; } .av-proto .off-ft .yes:hover { background: #1a3c7a; }
+        .av-proto .off-toast { position: fixed; left: 50%; bottom: 38px; transform: translate(-50%, 24px) scale(.97); z-index: 99995; display: flex; align-items: center; gap: 14px; min-width: 330px; max-width: 92vw; padding: 15px 44px 17px 16px; background: linear-gradient(135deg, #00275e, #1a3c7a); color: #fff; border-radius: 14px; box-shadow: 0 22px 50px rgba(0, 20, 60, .45), 0 0 0 1px rgba(255, 255, 255, .06) inset; font-family: 'Inter', sans-serif; opacity: 0; transition: opacity .3s, transform .35s cubic-bezier(.2, .9, .3, 1.2); pointer-events: none; overflow: hidden; }
+        .av-proto .off-toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); pointer-events: auto; }
+        .av-proto .off-toast .ic { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%; background: #22c55e; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 0 0 6px rgba(34, 197, 94, .22); animation: offPop .45s ease-out; }
+        @keyframes av-proto-offPop { 0% { transform: scale(.4); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+        .av-proto .off-toast .tx b { display: block; font-size: 14.5px; font-weight: 800; letter-spacing: .1px; }
+        .av-proto .off-toast .tx span { display: block; font-size: 12.5px; color: rgba(255, 255, 255, .78); margin-top: 2px; line-height: 1.4; }
+        .av-proto .off-toast .x { position: absolute; top: 9px; right: 9px; width: 24px; height: 24px; border: none; background: none; color: rgba(255, 255, 255, .6); border-radius: 6px; cursor: pointer; }
+        .av-proto .off-toast .x:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+        .av-proto .off-toast .bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: rgba(255, 255, 255, .35); transform-origin: left; animation: offBar 3.8s linear forwards; }
+        @keyframes av-proto-offBar { to { transform: scaleX(0); } }
+        /* pagination + legend */
+        .av-proto .at-pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 10px 6px; }
+        .av-proto .at-nums { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+        .av-proto .at-side { display: flex; gap: 8px; min-width: 112px; }
+        .av-proto .at-side:first-child { justify-content: flex-start; } .av-proto .at-side:last-child { justify-content: flex-end; }
+        .av-proto .at-pg { min-width: 28px; height: 28px; padding: 0 6px; border: 2px solid #00275e; border-radius: 3px; background: #00275e; color: #fff; font: 800 12px 'Inter', sans-serif; cursor: pointer; transition: background .15s, transform .12s; }
+        .av-proto .at-pg:hover { background: #1a3c7a; border-color: #1a3c7a; transform: translateY(-1px); }
+        .av-proto .at-pg.on { background: #fff; color: #00275e; cursor: default; transform: none; }
+        .av-proto .at-nav { width: 46px; height: 30px; border: none; border-radius: 3px; background: #00275e; color: #fff; font-size: 13px; cursor: pointer; transition: background .15s; }
+        .av-proto .at-nav:hover:not(:disabled) { background: #1a3c7a; }
+        .av-proto .at-nav:disabled { background: #a9b6cb; cursor: not-allowed; }
+        .av-proto .at-count { text-align: center; font-size: 12px; color: #64748b; padding: 4px 0 10px; }
+        .av-proto .at-legend { border-top: 1px solid #e2e8f0; padding: 10px 0 18px; text-align: center; font-size: 12px; color: #1e293b; line-height: 1.55; }
+        .av-proto .at-legend b { font-weight: 800; }
+        .av-proto .e-tip { position: fixed; z-index: 100000; padding: 7px 12px; border-radius: 6px; background: #0f172a; color: #fff; font: 600 12px 'Inter', sans-serif; white-space: nowrap; box-shadow: 0 8px 20px rgba(0, 0, 0, .3); opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; pointer-events: none; }
+        .av-proto .e-tip::after { content: ''; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; margin-left: -5px; background: #0f172a; transform: rotate(45deg); }
+        .av-proto .e-tip.show { opacity: 1; transform: none; }
+        
+        .av-proto .flight-route-display {
+            font-size: 14px; /* Reduced */
+            font-weight: 600;
+            color: var(--text-main);
+            margin-right: 20px;
+        }
+        
+        .av-proto .flight-metrics-container {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+            gap: 2px; /* minimal gap */
+            width: 480px;
+            justify-content: space-between;
+        }
+        
+        .av-proto .flight-metric {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 90px; /* slightly narrower */
+            text-align: center;
+        }
+        
+        .av-proto .metric-label {
+            font-size: 10px; /* Reduced */
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 2px; 
+            text-transform: uppercase;
+        }
+        
+        .av-proto .metric-value {
+            font-size: 14px; /* Reduced */
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .av-proto .capacity-value {
+            color: #2e7d32;
+        }
+        
+        .av-proto .confirmed-value {
+            color: #1976d2;
+        }
+        
+        .av-proto .ticketed-value {
+            color: #7b1fa2;
+        }
+        
+        .av-proto .available-value {
+            color: #388e3c;
+        }
+        
+        .av-proto .load-value {
+            color: #f57c00;
+        }
+        
+        /* Child Table Container (Hidden by default) */
+        .av-proto .child-table-container {
+            margin-top: 8px; /* Reduced */
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.3s ease;
+            border-radius: 4px;
+            border: 1px solid transparent;
+        }
+        
+        .av-proto .child-table-container.expanded {
+            max-height: 1000px;
+            border-color: #e2e8f0;
+        }
+        
+        /* Table Container */
+        .av-proto .table-container-main {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px; /* Reduced */
+        }
+        
+        /* First row with 3 main headers */
+        .av-proto .table-main-headers {
+            background-color: #f1f5f9;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .av-proto .main-header-cell {
+            padding: 6px 8px; /* Reduced */
+            text-align: center;
+            font-weight: 600;
+            color: #00275e;
+            border-right: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+        
+        .av-proto .main-header-cell:last-child {
+            border-right: none;
+        }
+        
+        /* Sub-headers row */
+        .av-proto .table-sub-headers {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .av-proto .sub-header-cell {
+            padding: 5px 4px; /* Reduced */
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 11px; /* Reduced */
+            border-right: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+        
+        .av-proto .sub-header-cell:last-child {
+            border-right: none;
+        }
+        
+        /* Table body rows */
+        .av-proto .table-body-cell {
+            padding: 5px 4px; /* Reduced */
+            border-bottom: 1px solid #f1f5f9;
+            border-right: 1px solid #f1f5f9;
+            vertical-align: middle;
+            text-align: center;
+        }
+        
+        .av-proto .table-body-cell:last-child {
+            border-right: none;
+        }
+        
+        /* Align left for RBD/Cabin columns */
+        .av-proto .rbd-cabin-cell {
+            text-align: left;
+        }
+        
+        .av-proto .rbd-col {
+            width: 50px;
+            font-weight: 600;
+        }
+        
+        .av-proto .cabin-col {
+            width: 100px;
+        }
+        
+        /* Center align for numeric columns */
+        .av-proto .numeric-col {
+            width: 70px;
+            font-weight: 600;
+        }
+        
+        .av-proto .confirmed-col {
+            color: #1976d2;
+        }
+        
+        .av-proto .ticketed-col {
+            color: #7b1fa2;
+        }
+        
+        .av-proto .available-col {
+            color: #388e3c;
+        }
+        
+        /* Configuration columns */
+        .av-proto .config-col {
+            width: 90px;
+        }
+        
+        /* NAVS Column with Hover Tooltip - SIMPLIFIED */
+        .av-proto .navs-cell {
+            position: relative;
+            width: 90px;
+            text-align: center;
+            padding: 5px 4px; /* Reduced */
+        }
+        
+        .av-proto .navs-cell span {
+            display: inline-block;
+            margin-right: 4px;
+        }
+        
+        .av-proto .navs-icon {
+            color: #666;
+            font-size: 11px;
+            cursor: help;
+            vertical-align: middle;
+        }
+        
+        .av-proto .navs-cell:hover .navs-tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        .av-proto .navs-tooltip {
+            visibility: hidden;
+            position: absolute;
+            z-index: 100;
+            background-color: #000;
+            color: white;
+            text-align: center;
+            padding: 4px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            white-space: nowrap;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-bottom: 5px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .av-proto .navs-tooltip::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 5px;
+            border-style: solid;
+            border-color: #000 transparent transparent transparent;
+        }
+
+        /* Status Button Tooltip Styles */
+        .av-proto .status-btn-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .av-proto .status-btn {
+            font-size: 10px;
+            border-radius: 4px;
+            padding: 2px 7px;
+            margin-right: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .av-proto .status-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .av-proto .status-btn-tooltip {
+            visibility: hidden;
+            position: absolute;
+            z-index: 1000;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            text-align: center;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-bottom: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .av-proto .status-btn-tooltip::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 6px;
+            border-style: solid;
+            border-color: #2d2d2d transparent transparent transparent;
+        }
+
+        .av-proto .status-btn-container:hover .status-btn-tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 1200px) {
+            .av-proto .filter-group {
+                min-width: 140px;
+            }
+            
+            .av-proto .checkbox-container-row1,
+            .av-proto .checkbox-container-row2 {
+                min-width: 180px;
+            }
+            
+            .av-proto .flight-metrics-container {
+                width: 450px;
+            }
+            
+            .av-proto .flight-metric {
+                width: 85px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .av-proto .filter-row {
+                gap: 8px;
+            }
+            
+            .av-proto .filter-group {
+                min-width: calc(50% - 8px);
+            }
+            
+            .av-proto .checkbox-container-row1,
+            .av-proto .checkbox-container-row2 {
+                min-width: calc(50% - 8px);
+                margin-top: 0;
+            }
+            
+            .av-proto .checkbox-box {
+                margin-top: 0;
+            }
+            
+            .av-proto .flight-header-row {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .av-proto .flight-metrics-container {
+                margin-left: 0;
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .av-proto .table-container-main {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .av-proto .filter-group {
+                min-width: 100%;
+            }
+            
+            .av-proto .checkbox-container-row1,
+            .av-proto .checkbox-container-row2 {
+                min-width: 100%;
+                margin-top: 8px;
+            }
+            
+            .av-proto .search-actions-header {
+                flex-wrap: wrap;
+            }
+            
+            .av-proto .flight-header-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .av-proto .flight-metrics-container {
+                flex-wrap: wrap;
+                gap: 10px;
+                justify-content: flex-start;
+            }
+            
+            .av-proto .flight-metric {
+                min-width: calc(50% - 10px);
+                align-items: flex-start;
+                text-align: left;
+            }
+            
+            .av-proto .sub-header-cell {
+                font-size: 11px;
+                padding: 6px 3px;
+            }
+            
+            .av-proto .table-body-cell {
+                padding: 6px 3px;
+                font-size: 12px;
+            }
+        }
+
+/* ====== COLOR CUSTOMIZER PANEL (SHARED COMPONENT) ====== */
+
+        /* Docked to the left edge — mirror of the default right dock */
+
+        /* Dropped away from an edge — becomes a normal floating pill button */
+
+/* ---- Offer column: compact stepper box ---- */
+.av-proto .offer-box { display: inline-flex; align-items: stretch; height: 28px; border: 1px solid #c3cfdf; border-radius: 6px; background: #fff; overflow: hidden; box-shadow: 0 1px 2px rgba(15, 23, 42, .06); transition: border-color .15s, box-shadow .15s, background .15s; }
+.av-proto .offer-box:hover { border-color: #00275e; }
+.av-proto .offer-box:focus-within { border-color: #00275e; box-shadow: 0 0 0 3px rgba(0, 39, 94, .14); }
+.av-proto .offer-box .offer-input { width: 40px; height: 100%; padding: 0 2px; border: 0; border-radius: 0; background: transparent; box-shadow: none; font-family: inherit; font-size: inherit; font-weight: inherit; color: inherit; -moz-appearance: textfield; appearance: textfield; }
+.av-proto .offer-box .offer-input:hover, .av-proto .offer-box .offer-input:focus { background: transparent; box-shadow: none; border: 0; }
+.av-proto .offer-box .offer-input::-webkit-inner-spin-button, .av-proto .offer-box .offer-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.av-proto .offer-step { display: flex; flex-direction: column; width: 16px; border-left: 1px solid #dbe3ee; background: #f3f6fb; }
+.av-proto .offer-step button { flex: 1; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; color: #5b6b82; font-size: 7px; line-height: 1; cursor: pointer; transition: background .12s, color .12s; }
+.av-proto .offer-step button + button { border-top: 1px solid #dbe3ee; }
+.av-proto .offer-step button:hover { background: #00275e; color: #fff; }
+.av-proto .offer-step button:active { background: #1a3c7a; }
+.av-proto .offer-box:has(.offer-input.changed) { background: #e6eefb; border-color: #1558f6; }
+.av-proto .offer-box:has(.offer-input.changed) .offer-step { background: #d5e3fa; }
+.av-proto .offer-box:has(.offer-input.bad) { background: #fff5f5; border-color: #dc3545; }
+.av-proto .offer-box:has(.offer-input.bad) .offer-input { color: #b02a37; }
+.av-proto .offer-box:has(.offer-input.flash) { animation: offFlash 1.6s ease-out; }
+.av-proto .offer-col { width: 76px; }

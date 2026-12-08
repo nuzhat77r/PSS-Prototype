@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Availabilities Tracking | US-Bangla Inventory</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
+    <link rel="stylesheet" href="css/availabilities-tracking.css">
+</head>
+<body>
+    <nav class="sidebar" id="sidebar">
+        <a href="index.html" class="sidebar-brand-link">
+            <div class="sidebar-brand">
+                <div class="brand-content">
+                    <i class="fa-solid fa-plane-up brand-icon"></i>
+                    <span class="sidebar-brand-text">PSS-Inventory</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+        </a>
+        <div class="sidebar-menu">
+            <!-- Aircraft Manage -->
+            <div class="submodule-header">Aircraft Manage</div>
+            <a href="aircraft-cabins.html" class="feature-link"><i class="fa-solid fa-chair"></i><span>Aircraft Cabins</span></a>
+            <a href="aircraft-types.html" class="feature-link"><i class="fa-solid fa-plane"></i><span>Aircraft Types</span></a>
+            <a href="aircraft-configuration.html" class="feature-link"><i class="fa-solid fa-jet-fighter-up"></i><span>Aircraft Configuration</span></a>
+            <a href="seat-mapping.html" class="feature-link"><i class="fa-solid fa-map"></i><span>Seat Mapping</span></a>
+
+            <!-- Ancillary & SSR Groups (expandable) -->
+            <div class="submenu-container">
+                <div class="feature-link submenu-trigger" id="ancillaryTrigger" aria-expanded="false">
+                    <a class="link-content" href="ancillary-management.html" id="ancillaryTextLink">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Ancillary &amp; SSR Groups</span>
+                    </a>
+                    <span class="toggle-icon" id="expandIconBtn">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </span>
+                </div>
+                <div class="submenu-items" id="ancillarySubmenuItems">
+                    <a href="ancillary-management.html" class="submenu-item">
+                        <i class="fa-solid fa-cube"></i><span>Ancillary Management</span>
+                    </a>
+                    <a href="ssr-management.html" class="submenu-item">
+                        <i class="fa-solid fa-tag"></i><span>SSR Management</span>
+                    </a>
+                </div>
+            </div>
+
+            <a href="rbds-setup.html" class="feature-link"><i class="fa-solid fa-cube"></i><span>RBDs Setup</span></a>
+            <a href="offer-template.html" class="feature-link"><i class="fa-solid fa-file-contract"></i><span>Offer Template</span></a>
+
+            <!-- Airport Manage -->
+            <div class="submodule-header">Airport Manage</div>
+            <a href="operating-airports.html" class="feature-link"><i class="fa-solid fa-building"></i><span>Operating Airports</span></a>
+            <a href="dcs-airports.html" class="feature-link"><i class="fa-solid fa-terminal"></i><span>DCS Airports</span></a>
+            <a href="city-pairs.html" class="feature-link"><i class="fa-solid fa-route"></i><span>City Pairs (Route)</span></a>
+            <a href="metropoliton-city.html" class="feature-link"><i class="fa-solid fa-city"></i><span>Metropoliton City</span></a>
+
+            <!-- Flight Schedule -->
+            <div class="submodule-header">Flight Schedule</div>
+            <a href="flight-schedules.html" class="feature-link"><i class="fa-solid fa-calendar-week"></i><span>Flight Schedules</span></a>
+            <a href="flight-lists.html" class="feature-link"><i class="fas fa-list"></i><span>Flight Lists</span></a>
+            <a href="connecting-flights.html" class="feature-link"><i class="fa-solid fa-link"></i><span>Connecting Flights</span></a>
+            <a href="flight-timetable.html" class="feature-link"><i class="fa-solid fa-calendar-alt"></i><span>Flight Timetable</span></a>
+            <a href="availabilities-tracking.html" class="feature-link active"><i class="fa-solid fa-chart-line"></i><span>Availabilities Tracking</span></a>
+        </div>
+    </nav>
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <!-- Module Buttons -->
+        <div class="module-buttons">
+            <button class="module-btn inventory active">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                Inventory
+            </button>
+            <button class="module-btn pricing">
+                <i class="fa-solid fa-dollar-sign"></i>
+                Pricing
+            </button>
+            <button class="module-btn sales">
+                <i class="fa-solid fa-shopping-cart"></i>
+                Sales
+            </button>
+            <button class="module-btn postflight">
+                <i class="fa-solid fa-plane-arrival"></i>
+                Post Flight Management
+            </button>
+            <button class="module-btn reports">
+                <i class="fa-solid fa-chart-pie"></i>
+                Reports
+            </button>
+            <button class="module-btn administration" id="adminButton">
+                <i class="fa-solid fa-cogs"></i>
+                Administration
+            </button>
+        </div>
+
+        <!-- Right: Admin Login Section -->
+        <div class="topbar-right">
+            <!-- Admin Login Info -->
+            <div class="admin-login">
+                <div class="admin-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div class="admin-info">
+                    <span class="admin-name">Admin User</span>
+                    <span class="admin-status">
+                        <span class="status-dot"></span>
+                        Online
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- Search and Filter Bar -->
+        <div class="search-filter-container">
+            <div class="search-filter-header">
+                <div class="search-filter-title">Availability checking</div>
+                
+                <div class="search-actions-header">
+                    <button class="save-btn-header" id="saveChangesBtn" disabled title="Edit an Offer value to enable saving"><i class="fa-solid fa-floppy-disk"></i> Save Changes <span class="sv-n" id="saveChangesN" style="display:none;">0</span></button>
+                    <button class="export-btn-header">
+                        <i class="fa-solid fa-download"></i>
+                        Export Data
+                    </button>
+                </div>
+            </div>
+            
+            <!-- First Row of Filters with Checkbox -->
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="prbd">RBD</label>
+                    <select id="prbd" class="filter-control">
+                        <option value="">Nothing selected</option>
+                        <option>A - Premium Economy</option>
+                        <option>B - Economy Flex</option>
+                        <option>C - Business</option>
+                        <option>D - Premium</option>
+                        <option>E - Economy Light</option>
+                        <option>F - First Class</option>
+                        <option>G - Economy Light</option>
+                        <option>H - Economy Value</option>
+                        <option>I - Business</option>
+                        <option>J - First Class</option>
+                        <option>K - Economy Flex</option>
+                        <option>L - Economy Value</option>
+                        <option>M - Economy</option>
+                        <option>N - Economy Basic</option>
+                        <option>O - Economy Value</option>
+                        <option>P - Premium Economy</option>
+                        <option>Q - Business</option>
+                        <option>R - Economy Promo</option>
+                        <option>S - Economy</option>
+                        <option>T - Business Promo</option>
+                        <option>U - Economy Promo</option>
+                        <option>V - Economy Flex</option>
+                        <option>W - Economy</option>
+                        <option>X - Economy Promo</option>
+                        <option>Y - Economy</option>
+                        <option>Z - Economy Basic</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="cabin">Cabin</label>
+                    <select id="cabin" class="filter-control">
+                        <option value="">Nothing selected</option>
+                        <option>F - First Class</option>
+                        <option>J - Business Class</option>
+                        <option>Y - Econmoy Class</option>
+                        <option>W - Premium Economy Class</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="departure-airport">Departure airport</label>
+                    <select id="departure-airport" class="filter-control">
+                        <option value="">Nothing selected</option>
+                        <option value="DAC">DAC - Dhaka</option>
+                        <option value="CXB">CXB - Cox's Bazar</option>
+                        <option value="CGP">CGP - Chittagong</option>
+                        <option value="JSR">JSR - Jessore</option>
+                        <option value="ZYL">ZYL - Sylhet</option>
+                        <option value="BZL">BZL - Barisal</option>
+                        <option value="RJH">RJH - Rajshahi</option>
+                        <option value="SPD">SPD - Saidpur</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="flight-from">Flight from</label>
+                    <input type="date" id="flight-from" class="filter-control" value="#">
+                </div>
+                
+                <!-- Checkbox aligned with first row - Now in a box -->
+                <div class="checkbox-container-row1">
+                    <div class="checkbox-box checkbox-box-equal">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="only-flights-open">
+                            <label for="only-flights-open">Only flights open for sale</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Second Row of Filters with Checkbox -->
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="flight-number">Flight number</label>
+                    <div class="flight-number-split">
+                        <input type="text" id="airline-code" class="airline-code" value="BS" maxlength="2">
+                        <input type="text" id="flight-number-code" class="flight-number-code" placeholder="Flight number">
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="aircraft">Aircraft</label>
+                    <select id="aircraft" class="filter-control">
+                        <option>Nothing selected</option>
+                        <option>Airbus A320 -- HS-SXA</option>
+                        <option>Airbus A330-300 -- S2-ALA</option>
+                        <option>Airbus A330-300 -- S2-ALB</option>
+                        <option>Airbus A330-300 -- S2-ALD</option>
+                        <option>ATR 72 - 600 -- S2-AKG</option>
+                        <option>ATR 72 - 600 -- S2-AKH</option>
+                        <option>ATR 72 - 600 -- S2-AKI</option>
+                        <option>ATR 72 - 600 -- S2-AKJ</option>
+                        <option>ATR 72 - 600 -- S2-AKK</option>
+                        <option>ATR 72 - 600 -- S2-AKL</option>
+                        <option>ATR 72 - 600 -- S2-AKM</option>
+                        <option>ATR 72 - 600 -- S2-AKO</option>
+                        <option>ATR 72 - 600 -- S2-AKP</option>
+                        <option>ATR 72 - 600 -- S2-AKQ</option>
+                        <option>Boeing 737-800 -- S2-AJF</option>
+                        <option>Boeing 737-800 -- 9H-SAU</option>
+                        <option>Boeing 737-800 -- S2-AJA</option>
+                        <option>Boeing 737-800 -- S2-AJB</option>
+                        <option>Boeing 737-800 -- S2-AJC</option>
+                        <option>Boeing 737-800 -- S2-AJD</option>
+                        <option>Boeing 737-800 -- S2-AJE</option>
+                        <option>Boeing 737-800 -- S2-AJG</option>
+                        <option>Boeing 737-800 -- S2-AJH</option>
+                        <option>Boeing 737-800 -- UR-SQB</option>
+                        <option>DHC8-Q400 -- S2-AGU</option>
+                        <option>DHC8-Q400 -- S2-AGV</option>
+                        <option>DHC8-Q400 -- S2-AGW</option>
+                        <option>DHC8-Q400 -- S2-AGX</option>
+                        <option>DHC8-Q400 -- S2-AXX</option>
+                        <option>DHC8-Q400 -- S2-CGU</option>
+                        <option>DHC8-Q400 -- S2-XXA</option>
+                        <option>DHC8-Q400 -- S2-YYY</option>
+                        <option>Embraer E190-E2 -- PR-ZGQ</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="arrival-airport">Arrival airport</label>
+                    <select id="arrival-airport" class="filter-control">
+                        <option value="">Nothing selected</option>
+                        <option value="CXB">CXB - Cox's Bazar</option>
+                        <option value="DAC">DAC - Dhaka</option>
+                        <option value="CGP">CGP - Chittagong</option>
+                        <option value="JSR">JSR - Jessore</option>
+                        <option value="ZYL">ZYL - Sylhet</option>
+                        <option value="BZL">BZL - Barisal</option>
+                        <option value="RJH">RJH - Rajshahi</option>
+                        <option value="SPD">SPD - Saidpur</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="flight-to">Flight To</label>
+                    <input type="date" id="flight-to" class="filter-control" value="#">
+                </div>
+                
+                <!-- Checkbox aligned with second row - Now in a box -->
+                <div class="checkbox-container-row2">
+                    <div class="checkbox-box checkbox-box-equal">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="only-gds-prbd">
+                            <label for="only-gds-prbd">Only GDS RBD</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Third Row of Filters: Nesting Group + Offer Template + Days of Operation -->
+            <div class="filter-row dow-filter-row">
+                <div class="filter-group">
+                    <label for="nesting-group">Nesting Group</label>
+                    <select id="nesting-group" class="filter-control">
+                        <option value="">Nothing selected</option>
+                        <!-- Numeric options populated from data by JS -->
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="offer-template">Offer Template</label>
+                    <select id="offer-template" class="filter-control">
+                        <option value="">Nothing selected</option>
+                        <!-- Template names populated from the Offer Templates file by JS -->
+                    </select>
+                </div>
+
+                <!-- Days of Operation — to the right of Offer Template -->
+                <div class="filter-group dow-group">
+                    <label class="dow-top-label">Days of Operation</label>
+                    <div class="dow-inline">
+                        <div class="dow-options" id="dow-options">
+                            <button type="button" class="dow-chip" data-dow="1">Mo</button>
+                            <button type="button" class="dow-chip" data-dow="2">Tu</button>
+                            <button type="button" class="dow-chip" data-dow="3">We</button>
+                            <button type="button" class="dow-chip" data-dow="4">Th</button>
+                            <button type="button" class="dow-chip" data-dow="5">Fr</button>
+                            <button type="button" class="dow-chip" data-dow="6">Sa</button>
+                            <button type="button" class="dow-chip" data-dow="0">Su</button>
+                        </div>
+                        <div class="dow-actions">
+                            <span class="dow-count" id="dow-count" style="display:none;"></span>
+                            <button type="button" class="dow-btn dow-btn-primary" id="dow-all">All</button>
+                            <button type="button" class="dow-btn" id="dow-clear">Clear</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search anything: same row as Days of Operation -->
+                <div class="filter-group any-group">
+                    <label for="any-search">Search</label>
+                    <div class="any-search">
+                        <i class="fa-solid fa-magnifying-glass any-ic"></i>
+                        <input type="text" id="any-search" autocomplete="off" placeholder="Search anything..." title="Search by flight, route, airport, date, status, RBD, cabin, offer template, nesting or NAVS">
+                        <span class="any-count" id="any-count" style="display:none;"></span>
+                        <button type="button" class="any-clear" id="any-clear" title="Clear search" style="display:none;"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+
+                <!-- Reset and Search, right after the search box -->
+                <div class="dow-buttons">
+                    <button class="reset-btn-header">Reset</button>
+                    <button class="search-btn-header">Search</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flights Wrapper: all flights inside one box, rendered by JS -->
+        <div class="flights-wrapper">
+        </div>
+        <!-- End flights-wrapper - content rendered by JS -->
+    </main>
+
+    <!-- COLOR CUSTOMIZER TOGGLE -->
+    <button class="color-customizer-toggle" id="customizerToggleBtn" title="Customize Theme">
+        <i class="fa-solid fa-palette"></i>
+        THEME
+    </button>
+
+    <!-- COLOR CUSTOMIZER PANEL -->
+    <div class="color-customizer-panel" id="customizerPanel">
+        <div class="customizer-header">
+            <h6><i class="fa-solid fa-palette"></i> Color Customizer</h6>
+            <button class="customizer-close" id="customizerClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="customizer-body">
+            <!-- Presets -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Theme Presets</div>
+                <div class="preset-swatches" id="presetSwatches">
+                    <div class="preset-swatch active" data-preset="navy" style="background:#00275e" title="Navy Blue (Default)"></div>
+                    <div class="preset-swatch" data-preset="teal" style="background:#0d6e6e" title="Teal"></div>
+                    <div class="preset-swatch" data-preset="slate" style="background:#1e293b" title="Dark Slate"></div>
+                    <div class="preset-swatch" data-preset="emerald" style="background:#065f46" title="Emerald"></div>
+                    <div class="preset-swatch" data-preset="crimson" style="background:#7f1d1d" title="Crimson"></div>
+                    <div class="preset-swatch" data-preset="purple" style="background:#4c1d95" title="Purple"></div>
+                    <div class="preset-swatch" data-preset="indigo" style="background:#312e81" title="Indigo"></div>
+                    <div class="preset-swatch" data-preset="orange" style="background:#7c2d12" title="Burnt Orange"></div>
+                    <div class="preset-swatch" data-preset="rose" style="background:#9f1239" title="Rose"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Sidebar</div>
+                <div class="color-row">
+                    <label>Sidebar Background</label>
+                    <input type="color" id="cc-sidebar-bg" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Header Highlight</label>
+                    <input type="color" id="cc-header-highlight" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Hover Border</label>
+                    <input type="color" id="cc-hover-border" value="#d32f2f">
+                </div>
+            </div>
+
+            <!-- Primary Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Primary Brand</div>
+                <div class="color-row">
+                    <label>Primary Color</label>
+                    <input type="color" id="cc-primary" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Primary Light</label>
+                    <input type="color" id="cc-primary-light" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Table Header</label>
+                    <input type="color" id="cc-table-header" value="#00275e">
+                </div>
+            </div>
+
+            <!-- Status Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Status Colors</div>
+                <div class="color-row">
+                    <label>Success</label>
+                    <input type="color" id="cc-success" value="#10b981">
+                </div>
+                <div class="color-row">
+                    <label>Warning</label>
+                    <input type="color" id="cc-warning" value="#f59e0b">
+                </div>
+                <div class="color-row">
+                    <label>Danger</label>
+                    <input type="color" id="cc-danger" value="#ef4444">
+                </div>
+            </div>
+
+            <!-- Page Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Page & Content</div>
+                <div class="color-row">
+                    <label>Page Background</label>
+                    <input type="color" id="cc-bg-body" value="#f4f7fa">
+                </div>
+                <div class="color-row">
+                    <label>Day Box Selected</label>
+                    <input type="color" id="cc-day-selected" value="#00275e">
+                </div>
+            </div>
+        </div>
+        <div class="customizer-footer">
+            <button class="customizer-btn reset" id="customizerReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <button class="customizer-btn apply" id="customizerApply"><i class="fa-solid fa-check"></i> Apply & Save</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+    <script src="js/availabilities-tracking.js"></script>
+</body>
+</html>

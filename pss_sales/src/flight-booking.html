@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flight Selection · DAC → CXB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0d0d12;
+    --ink-muted: #6b6b7a;
+    --ink-faint: #b8b8c2;
+    --surface: #f7f7f9;
+    --white: #ffffff;
+    --accent: #1a1a2e;
+    --gold: #c9a84c;
+    --gold-light: #f5e9c8;
+    --green: #1a7a4a;
+    --green-light: #d4f0e4;
+    --border: rgba(0,0,0,0.08);
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 24px rgba(0,0,0,0.10);
+    --shadow-lg: 0 12px 48px rgba(0,0,0,0.14);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  /* ── Page wrapper ── */
+  .page {
+    width: 100%;
+    max-width: 1160px;
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 28px;
+    align-items: start;
+  }
+
+  /* ── Left column ── */
+  .left { display: flex; flex-direction: column; gap: 16px; }
+
+  /* ── Header ── */
+  .header {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .route-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .route-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .arrow-icon {
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+
+  .route-meta {
+    font-size: 13px;
+    color: var(--ink-muted);
+    font-weight: 400;
+    padding-left: 14px;
+    border-left: 1px solid var(--border);
+    margin-left: 4px;
+  }
+
+  .date-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .date-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 8px 18px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: default;
+  }
+
+  .nav-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--ink-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+
+  .header-filters {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .filter-select {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    background: var(--surface);
+    cursor: pointer;
+    appearance: none;
+    padding-right: 24px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b6b7a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+  }
+
+  /* ── Notice ── */
+  .notice {
+    background: linear-gradient(135deg, #fffbf0 0%, #fff8e6 100%);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    animation: fadeUp 0.5s 0.05s ease both;
+  }
+
+  .notice-icon {
+    font-size: 15px;
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .notice-text {
+    font-size: 13px;
+    color: #7a6020;
+    line-height: 1.55;
+  }
+  .notice-text strong { font-weight: 500; }
+
+  /* ── Flight Cards ── */
+  .flights-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .flight-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+    transition: box-shadow 0.25s, border-color 0.25s, transform 0.2s;
+    cursor: pointer;
+    animation: fadeUp 0.5s ease both;
+  }
+  .flight-card:nth-child(1) { animation-delay: 0.1s; }
+  .flight-card:nth-child(2) { animation-delay: 0.18s; }
+  .flight-card:nth-child(3) { animation-delay: 0.26s; }
+
+  .flight-card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+  }
+
+  .flight-card.best {
+    border-color: var(--gold);
+    border-width: 1.5px;
+    box-shadow: 0 2px 16px rgba(201,168,76,0.12);
+  }
+
+  .card-main {
+    padding: 22px 26px;
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 20px;
+  }
+
+  /* Tag */
+  .tag-area { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+
+  .best-tag {
+    background: var(--gold);
+    color: var(--white);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .option-tag {
+    font-size: 11px;
+    color: var(--ink-faint);
+    font-weight: 400;
+    letter-spacing: 0.3px;
+  }
+
+  /* Times */
+  .times {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .time-block { text-align: center; }
+  .time-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .time-date {
+    font-size: 11.5px;
+    color: var(--ink-faint);
+    margin-top: 4px;
+    font-weight: 400;
+  }
+
+  .flight-path {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 120px;
+  }
+
+  .duration-label {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+
+  .path-line {
+    position: relative;
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .path-line::before, .path-line::after {
+    content: '';
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--ink-faint);
+  }
+  .path-line::before { left: 0; }
+  .path-line::after { right: 0; }
+
+  .plane-dot {
+    position: absolute;
+    font-size: 14px;
+    color: var(--ink-muted);
+    transform: rotate(90deg);
+  }
+
+  .stop-label {
+    font-size: 11px;
+    color: var(--ink-faint);
+  }
+  .stop-label.nonstop { color: var(--green); font-weight: 500; }
+
+  /* Badges */
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    max-width: 110px;
+    justify-content: flex-end;
+  }
+
+  .badge {
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: var(--surface);
+    color: var(--ink-muted);
+    border: 1px solid var(--border);
+    letter-spacing: 0.2px;
+  }
+
+  .badge.highlight {
+    background: var(--ink);
+    color: var(--white);
+    border-color: var(--ink);
+  }
+
+  /* Select Button */
+  .select-btn {
+    background: var(--ink);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 22px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.2px;
+  }
+  .select-btn:hover { background: #2d2d3e; transform: scale(1.03); }
+
+  .flight-card.best .select-btn {
+    background: var(--gold);
+  }
+  .flight-card.best .select-btn:hover { background: #b8902e; }
+
+  /* Card Footer */
+  .card-footer {
+    border-top: 1px solid var(--border);
+    padding: 10px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .detail-btn {
+    background: none;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.2s;
+    padding: 2px 0;
+  }
+  .detail-btn:hover { color: var(--ink); }
+
+  .chevron {
+    display: inline-block;
+    font-size: 10px;
+    transition: transform 0.2s;
+  }
+
+  /* ── Right Column ── */
+  .right { display: flex; flex-direction: column; gap: 16px; }
+
+  /* Fare Summary */
+  .fare-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    animation: fadeUp 0.5s 0.15s ease both;
+  }
+
+  .fare-header {
+    background: var(--ink);
+    padding: 18px 22px;
+    color: var(--white);
+  }
+
+  .fare-header-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+
+  .fare-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .fare-body { padding: 20px 22px; display: flex; flex-direction: column; gap: 0; }
+
+  .fare-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .fare-row:last-of-type { border-bottom: none; }
+
+  .fare-row-label {
+    font-size: 13px;
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+
+  .fare-row-label.sub {
+    font-size: 12px;
+    color: var(--ink-faint);
+    padding-left: 10px;
+  }
+
+  .fare-row-value {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .fare-row-value.sub { font-size: 12px; color: var(--ink-muted); font-weight: 400; }
+  .fare-row-value.discount { color: var(--green); font-weight: 500; }
+
+  .fare-total {
+    margin: 8px -22px -20px;
+    padding: 16px 22px;
+    background: var(--surface);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+  }
+
+  .fare-total-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .fare-total-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.3px;
+  }
+
+  /* Conditions card */
+  .conditions-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+    box-shadow: var(--shadow-sm);
+    animation: fadeUp 0.5s 0.2s ease both;
+  }
+  .conditions-card:hover { box-shadow: var(--shadow-md); }
+
+  .cond-label {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .cond-icon { color: var(--ink-faint); font-size: 16px; }
+
+  /* Actions */
+  .actions {
+    display: flex;
+    gap: 10px;
+    animation: fadeUp 0.5s 0.25s ease both;
+  }
+
+  .back-btn {
+    flex: 1;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .back-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+  .continue-btn {
+    flex: 2;
+    background: var(--ink);
+    border: none;
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s;
+    letter-spacing: 0.2px;
+  }
+  .continue-btn:hover { background: #2d2d3e; box-shadow: 0 6px 20px rgba(13,13,18,0.25); }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Expanded detail (hidden by default) ── */
+  .card-detail {
+    display: none;
+    padding: 0 26px 18px;
+    gap: 12px;
+    flex-direction: column;
+  }
+  .card-detail.open { display: flex; }
+
+  .detail-stop {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  .detail-stop::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink-faint);
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- LEFT COLUMN -->
+  <div class="left">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="route-label">
+        <div class="route-text">
+          DAC <span class="arrow-icon">——›</span> CXB
+        </div>
+        <div class="route-meta">3 options available</div>
+      </div>
+      <div class="header-filters">
+        <div class="date-nav">
+          <button class="nav-btn">‹</button>
+          <div class="date-pill">Wed, 15 Jan 2025</div>
+          <button class="nav-btn">›</button>
+        </div>
+        <select class="filter-select">
+          <option>All times</option>
+          <option>Morning</option>
+          <option>Afternoon</option>
+          <option>Evening</option>
+        </select>
+        <select class="filter-select">
+          <option>Departure</option>
+          <option>Arrival</option>
+          <option>Duration</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Notice -->
+    <div class="notice">
+      <span class="notice-icon">⚠</span>
+      <div class="notice-text">
+        <strong>Passport notice:</strong> Ensure your passport is valid for at least 6 months. Visa requirements have been updated for this route.
+      </div>
+    </div>
+
+    <!-- Flight Cards -->
+    <div class="flights-list">
+
+      <!-- Option 1 — Best Deal -->
+      <div class="flight-card best" onclick="toggleDetail(this)">
+        <div class="card-main">
+          <div class="tag-area">
+            <span class="best-tag">Best deal</span>
+            <span class="option-tag">Option 01</span>
+          </div>
+          <div class="times">
+            <div class="time-block">
+              <div class="time-main">07:25</div>
+              <div class="time-date">15 Jan, Wed</div>
+            </div>
+            <div class="flight-path">
+              <span class="duration-label">4h 10m</span>
+              <div class="path-line"><span class="plane-dot">✈</span></div>
+              <span class="stop-label">1 Stop · CGP</span>
+            </div>
+            <div class="time-block">
+              <div class="time-main">11:35</div>
+              <div class="time-date">15 Jan, Wed</div>
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge">L1</span>
+            <span class="badge">M9</span>
+            <span class="badge">L2</span>
+            <span class="badge">M9</span>
+          </div>
+          <button class="select-btn" onclick="event.stopPropagation()">Select</button>
+        </div>
+        <div class="card-footer">
+          <button class="detail-btn">Show details <span class="chevron">▾</span></button>
+        </div>
+        <div class="card-detail">
+          <div class="detail-stop">Departs Hazrat Shahjalal International Airport (DAC) at 07:25</div>
+          <div class="detail-stop">Layover at Shah Amanat International Airport (CGP) — approx. 45 min</div>
+          <div class="detail-stop">Arrives Cox's Bazar Airport (CXB) at 11:35</div>
+        </div>
+      </div>
+
+      <!-- Option 2 -->
+      <div class="flight-card" onclick="toggleDetail(this)">
+        <div class="card-main">
+          <div class="tag-area">
+            <span class="option-tag" style="margin-top:6px">Option 02</span>
+          </div>
+          <div class="times">
+            <div class="time-block">
+              <div class="time-main">12:10</div>
+              <div class="time-date">15 Jan, Wed</div>
+            </div>
+            <div class="flight-path">
+              <span class="duration-label">3h 45m</span>
+              <div class="path-line"><span class="plane-dot">✈</span></div>
+              <span class="stop-label">1 Stop · JSR</span>
+            </div>
+            <div class="time-block">
+              <div class="time-main">15:55</div>
+              <div class="time-date">15 Jan, Wed</div>
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge">L1</span>
+            <span class="badge">M9</span>
+            <span class="badge">L2</span>
+            <span class="badge">M9</span>
+          </div>
+          <button class="select-btn" onclick="event.stopPropagation()">Select</button>
+        </div>
+        <div class="card-footer">
+          <button class="detail-btn">Show details <span class="chevron">▾</span></button>
+        </div>
+        <div class="card-detail">
+          <div class="detail-stop">Departs Hazrat Shahjalal International Airport (DAC) at 12:10</div>
+          <div class="detail-stop">Layover at Jessore Airport (JSR) — approx. 40 min</div>
+          <div class="detail-stop">Arrives Cox's Bazar Airport (CXB) at 15:55</div>
+        </div>
+      </div>
+
+      <!-- Option 3 — Nonstop -->
+      <div class="flight-card" onclick="toggleDetail(this)">
+        <div class="card-main">
+          <div class="tag-area">
+            <span class="option-tag" style="margin-top:6px">Option 03</span>
+          </div>
+          <div class="times">
+            <div class="time-block">
+              <div class="time-main">19:30</div>
+              <div class="time-date">15 Jan, Wed</div>
+            </div>
+            <div class="flight-path">
+              <span class="duration-label">3h 45m</span>
+              <div class="path-line"><span class="plane-dot">✈</span></div>
+              <span class="stop-label nonstop">Non-stop</span>
+            </div>
+            <div class="time-block">
+              <div class="time-main">23:15</div>
+              <div class="time-date">15 Jan, Wed</div>
+            </div>
+          </div>
+          <div class="badges">
+            <span class="badge">Y9</span>
+            <span class="badge">B9</span>
+            <span class="badge highlight">M9</span>
+            <span class="badge">H9</span>
+            <span class="badge">Q9</span>
+            <span class="badge">V9</span>
+            <span class="badge">L9</span>
+            <span class="badge">T9</span>
+          </div>
+          <button class="select-btn" onclick="event.stopPropagation()">Select</button>
+        </div>
+        <div class="card-footer">
+          <button class="detail-btn">Show details <span class="chevron">▾</span></button>
+        </div>
+        <div class="card-detail">
+          <div class="detail-stop">Departs Hazrat Shahjalal International Airport (DAC) at 19:30</div>
+          <div class="detail-stop">Direct flight — no layover</div>
+          <div class="detail-stop">Arrives Cox's Bazar Airport (CXB) at 23:15</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN -->
+  <div class="right">
+
+    <!-- Fare Summary -->
+    <div class="fare-card">
+      <div class="fare-header">
+        <div class="fare-header-label">Fare Summary</div>
+        <div class="fare-title">Mixed RBD · M+M</div>
+      </div>
+      <div class="fare-body">
+        <div class="fare-row">
+          <span class="fare-row-label">Base Fare</span>
+          <span class="fare-row-value">BDT 61,600</span>
+        </div>
+        <div class="fare-row">
+          <span class="fare-row-label sub">Adult (1 × 61,600)</span>
+          <span class="fare-row-value sub">BDT 61,600</span>
+        </div>
+        <div class="fare-row">
+          <span class="fare-row-label">Taxes & Surcharges</span>
+          <span class="fare-row-value">BDT 8,360</span>
+        </div>
+        <div class="fare-row">
+          <span class="fare-row-label sub">Adult Taxes (1 × 8,360)</span>
+          <span class="fare-row-value sub">BDT 8,360</span>
+        </div>
+        <div class="fare-row">
+          <span class="fare-row-label" style="color:var(--green)">Discounts</span>
+          <span class="fare-row-value discount">− BDT 1,870</span>
+        </div>
+        <div class="fare-total">
+          <span class="fare-total-label">Total Amount</span>
+          <span class="fare-total-value">BDT 68,090</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fare Conditions -->
+    <div class="conditions-card">
+      <span class="cond-label">Fare Conditions</span>
+      <span class="cond-icon">›</span>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button class="back-btn">‹ Back</button>
+      <button class="continue-btn">Continue ›</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function toggleDetail(card) {
+    const detail = card.querySelector('.card-detail');
+    const chevron = card.querySelector('.chevron');
+    const isOpen = detail.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.card-detail').forEach(d => d.classList.remove('open'));
+    document.querySelectorAll('.chevron').forEach(c => c.style.transform = '');
+    // Toggle clicked
+    if (!isOpen) {
+      detail.classList.add('open');
+      chevron.style.transform = 'rotate(180deg)';
+    }
+  }
+</script>
+</body>
+</html>

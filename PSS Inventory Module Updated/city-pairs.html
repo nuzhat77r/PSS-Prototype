@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>City Pairs | US-Bangla Inventory</title>
+    <link rel="stylesheet" href="css/city-pairs.css">
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+        <a href="index.html" class="sidebar-brand-link">
+            <div class="sidebar-brand">
+                <div class="brand-content">
+                    <i class="fa-solid fa-plane-up brand-icon"></i>
+                    <span class="sidebar-brand-text">PSS-Inventory</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+        </a>
+        <div class="sidebar-menu">
+            <!-- Aircraft Manage -->
+            <div class="submodule-header">Aircraft Manage</div>
+            <a href="aircraft-cabins.html" class="feature-link"><i class="fa-solid fa-chair"></i><span>Aircraft Cabins</span></a>
+            <a href="aircraft-types.html" class="feature-link"><i class="fa-solid fa-plane"></i><span>Aircraft Types</span></a>
+            <a href="aircraft-configuration.html" class="feature-link"><i class="fa-solid fa-jet-fighter-up"></i><span>Aircraft Configuration</span></a>
+            <a href="seat-mapping.html" class="feature-link"><i class="fa-solid fa-map"></i><span>Seat Mapping</span></a>
+
+            <!-- Ancillary & SSR Groups (expandable) -->
+            <div class="submenu-container">
+                <div class="feature-link submenu-trigger" id="ancillaryTrigger" aria-expanded="false">
+                    <a class="link-content" href="ancillary-management.html" id="ancillaryTextLink">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Ancillary &amp; SSR Groups</span>
+                    </a>
+                    <span class="toggle-icon" id="expandIconBtn">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </span>
+                </div>
+                <div class="submenu-items" id="ancillarySubmenuItems">
+                    <a href="ancillary-management.html" class="submenu-item">
+                        <i class="fa-solid fa-cube"></i><span>Ancillary Management</span>
+                    </a>
+                    <a href="ssr-management.html" class="submenu-item">
+                        <i class="fa-solid fa-tag"></i><span>SSR Management</span>
+                    </a>
+                </div>
+            </div>
+
+            <a href="rbds-setup.html" class="feature-link"><i class="fa-solid fa-cube"></i><span>RBDs Setup</span></a>
+            <a href="offer-template.html" class="feature-link"><i class="fa-solid fa-file-contract"></i><span>Offer Template</span></a>
+
+            <!-- Airport Manage -->
+            <div class="submodule-header">Airport Manage</div>
+            <a href="operating-airports.html" class="feature-link"><i class="fa-solid fa-building"></i><span>Operating Airports</span></a>
+            <a href="dcs-airports.html" class="feature-link"><i class="fa-solid fa-terminal"></i><span>DCS Airports</span></a>
+            <a href="city-pairs.html" class="feature-link active"><i class="fa-solid fa-route"></i><span>City Pairs (Route)</span></a>
+            <a href="metropoliton-city.html" class="feature-link"><i class="fa-solid fa-city"></i><span>Metropoliton City</span></a>
+
+            <!-- Flight Schedule -->
+            <div class="submodule-header">Flight Schedule</div>
+            <a href="flight-schedules.html" class="feature-link"><i class="fa-solid fa-calendar-week"></i><span>Flight Schedules</span></a>
+            <a href="flight-lists.html" class="feature-link"><i class="fas fa-list"></i><span>Flight Lists</span></a>
+            <a href="connecting-flights.html" class="feature-link"><i class="fa-solid fa-link"></i><span>Connecting Flights</span></a>
+            <a href="flight-timetable.html" class="feature-link"><i class="fa-solid fa-calendar-alt"></i><span>Flight Timetable</span></a>
+            <a href="availabilities-tracking.html" class="feature-link"><i class="fa-solid fa-chart-line"></i><span>Availabilities Tracking</span></a>
+        </div>
+    </nav>
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <div class="module-buttons">
+            <button class="module-btn inventory active">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                Inventory
+            </button>
+            <button class="module-btn pricing">
+                <i class="fa-solid fa-dollar-sign"></i>
+                Pricing
+            </button>
+            <button class="module-btn sales">
+                <i class="fa-solid fa-shopping-cart"></i>
+                Sales
+            </button>
+            <button class="module-btn postflight">
+                <i class="fa-solid fa-plane-arrival"></i>
+                Post Flight Management
+            </button>
+            <button class="module-btn reports">
+                <i class="fa-solid fa-chart-pie"></i>
+                Reports
+            </button>
+            <button class="module-btn administration" id="adminButton">
+                <i class="fa-solid fa-cogs"></i>
+                Administration
+            </button>
+        </div>
+
+        <div class="topbar-right">
+            <div class="admin-login">
+                <div class="admin-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div class="admin-info">
+                    <span class="admin-name">Admin User</span>
+                    <span class="admin-status">
+                        <span class="status-dot"></span>
+                        Online
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="page-header">
+            <div class="page-title">
+                City Pairs
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-primary-custom" id="addCityPairBtn">
+                    <i class="fa-solid fa-plus"></i> New City Pair
+                </button>
+                <button class="btn btn-info-custom" id="activityLogsBtn">
+                    <i class="fa-solid fa-history"></i> Activity Logs
+                </button>
+                <button class="btn btn-outline-custom" id="exportBtn">
+                    <i class="fa-solid fa-download"></i> Export Data
+                </button>
+            </div>
+        </div>
+
+        <h6 class="search-title search-title-above"><i class="fa-solid fa-search"></i> Search & Filter</h6>
+        <div class="search-panel">
+            <div class="search-header-row">
+                <div class="search-filters-row">
+                    <div class="filter-group">
+                        <label>Departure Airport</label>
+                        <input type="text" class="form-control-custom" id="departureFilter" placeholder="Search departure">
+                    </div>
+                    <div class="filter-group">
+                        <label>Arrival Airport</label>
+                        <input type="text" class="form-control-custom" id="arrivalFilter" placeholder="Search arrival">
+                    </div>
+                    <div class="filter-group">
+                        <label>Connecting Airport</label>
+                        <input type="text" class="form-control-custom" id="connectingFilter" placeholder="Search connecting">
+                    </div>
+                    <div class="filter-group">
+                        <label>APIS Filter</label>
+                        <select class="form-select-custom" id="apisFilter">
+                            <option value="">Nothing selected</option>
+                            <option value="APIS Oman Inbound">APIS Oman Inbound</option>
+                            <option value="APIS India Inbound">APIS India Inbound</option>
+                            <option value="APIS Thailand Destination">APIS Thailand Destination</option>
+                            <option value="APIS Qatar">APIS Qatar</option>
+                            <option value="APIS China">APIS China</option>
+                            <option value="APIS Singapore Inbound">APIS Singapore Inbound</option>
+                            <option value="APIS UAE">APIS UAE</option>
+                            <option value="APIS Oman Outbound">APIS Oman Outbound</option>
+                            <option value="APIS Singapore Outbound">APIS Singapore Outbound</option>
+                            <option value="APIS Thailand Departure">APIS Thailand Departure</option>
+                            <option value="APIS Document expiration date">APIS Document expiration date</option>
+                            <option value="APIS India Outbound">APIS India Outbound</option>
+                            <option value="APIS Saudi Arabia OutBound">APIS Saudi Arabia OutBound</option>
+                            <option value="APIS Saudi Arabia Inbound">APIS Saudi Arabia Inbound</option>
+                            <option value="APIS Malaysia">APIS Malaysia</option>
+                            <option value="Not Activated">Not Activated</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Level between</label>
+                        <div class="range-inputs">
+                            <input type="number" class="form-control-custom" id="levelMin" placeholder="Min" min="1" max="110">
+                            <span class="range-separator">and</span>
+                            <input type="number" class="form-control-custom" id="levelMax" placeholder="Max" min="1" max="110">
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label>Market</label>
+                        <select class="form-select-custom" id="marketFilter">
+                            <option value="">Nothing Selected</option>
+                            <option value="Domestic">Domestic</option>
+                            <option value="International">International</option>
+                        </select>
+                    </div>
+                    <div class="search-actions">
+                        <button class="search-action-btn" id="clearFiltersBtn">Clear Filters</button>
+                        <button class="search-action-btn active" id="applyFiltersBtn">Apply Filters</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Split View Container - FIXED STRUCTURE -->
+        <div class="split-view-container table-only" id="splitViewContainer">
+            <!-- Table Section -->
+            <div class="table-section">
+                <div class="data-table-card">
+                    <!-- Table header (City Pairs List) REMOVED per request -->
+                    <div class="table-container">
+                        <table class="table table-custom" id="cityPairsTable">
+                            <thead>
+                                <tr>
+                                    <th>Departure Airport</th>
+                                    <th>Connecting Airport</th>
+                                    <th>Arrival Airport</th>
+                                    <th>APIS Activated</th>
+                                    <th>
+                                        <div class="level-header">
+                                            Level
+                                            <span class="info-icon" id="levelInfoIcon" tabindex="0" aria-label="Level range information">
+                                                <i class="fa-solid fa-circle-info"></i>
+                                            </span>
+                                        </div>
+                                    </th>
+                                    <th>Distance (Km)</th>
+                                    <th>Distance (Miles)</th>
+                                    <th>MPM</th>
+                                    <th>TPM</th>
+                                    <th>Market</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                <!-- Data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer">
+                        <div class="entries-info" id="pageInfo">
+                            Showing 0 to 0 of 0 entries
+                        </div>
+                        <div class="pagination-controls">
+                            <button class="pagination-btn" id="firstPage">
+                                <i class="fas fa-angle-double-left"></i>
+                            </button>
+                            <button class="pagination-btn" id="prevPage">
+                                <i class="fas fa-angle-left"></i>
+                            </button>
+                            <div class="pagination-numbers" id="pageNumbers">
+                            </div>
+                            <button class="pagination-btn" id="nextPage">
+                                <i class="fas fa-angle-right"></i>
+                            </button>
+                            <button class="pagination-btn" id="lastPage">
+                                <i class="fas fa-angle-double-right"></i>
+                            </button>
+                            <div>
+                                <span>Go to:</span>
+                                <input type="number" min="1" class="page-input" id="pageInput">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Section -->
+            <div class="form-section" id="formSection">
+                <div class="form-header">
+                    <h3 class="form-title" id="formTitle">Create or modify a city pair</h3>
+                    <div class="form-header-actions">
+                        <button type="button" class="btn btn-outline-custom" id="cancelFormBtn" style="padding: 8px 16px;">Cancel</button>
+                        <button type="button" class="btn btn-primary-custom" id="saveCityPairBtn" style="padding: 8px 16px;">Save Changes</button>
+                    </div>
+                </div>
+                
+                <form id="cityPairForm">
+                    <input type="hidden" id="cityPairId">
+                    
+                    <!-- Row 1: Departure Airport and Terminal -->
+                    <div class="form-row-compact">
+                        <div class="form-field">
+                            <label for="departureAirport">Departure airport *</label>
+                            <select class="form-select" id="departureAirport" required>
+                                <option value="">Nothing selected</option>
+                                <option value="ABW - Abau">ABW - Abau</option>
+                                <option value="ADL - Adelaide">ADL - Adelaide</option>
+                                <option value="AES - Aalesund Vigra">AES - Aalesund Vigra</option>
+                                <option value="AKO - Akron Washington">AKO - Akron Washington</option>
+                                <option value="AUH - Abu Dhabi">AUH - Abu Dhabi</option>
+                                <option value="BKK - Bangkok">BKK - Bangkok</option>
+                                <option value="CAN - Guangzhou">CAN - Guangzhou</option>
+                                <option value="CCU - Kolkata">CCU - Kolkata</option>
+                                <option value="CGP - Chattogram">CGP - Chattogram</option>
+                                <option value="CXB - Cox's Bazar">CXB - Cox's Bazar</option>
+                                <option value="DAC - Dhaka">DAC - Dhaka</option>
+                                <option value="DEL - Delhi">DEL - Delhi</option>
+                                <option value="DXB - Dubai">DXB - Dubai</option>
+                                <option value="FRA - Frankfurt">FRA - Frankfurt</option>
+                                <option value="HKG - Hong Kong">HKG - Hong Kong</option>
+                                <option value="IST - Istanbul">IST - Istanbul</option>
+                                <option value="JFK - New York">JFK - New York</option>
+                                <option value="KUL - Kuala Lumpur">KUL - Kuala Lumpur</option>
+                                <option value="LHR - London">LHR - London</option>
+                                <option value="NRT - Tokyo">NRT - Tokyo</option>
+                                <option value="SIN - Singapore">SIN - Singapore</option>
+                                <option value="SYD - Sydney">SYD - Sydney</option>
+                                <option value="YYZ - Toronto">YYZ - Toronto</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="departureTerminal">Departure terminal</label>
+                            <input type="text" class="form-control" id="departureTerminal" placeholder="Optional">
+                        </div>
+                    </div>
+                    
+                    <!-- Row 2: Arrival Airport and Terminal -->
+                    <div class="form-row-compact">
+                        <div class="form-field">
+                            <label for="arrivalAirport">Arrival airport *</label>
+                            <select class="form-select" id="arrivalAirport" required>
+                                <option value="">Nothing selected</option>
+                                <option value="ABW - Abau">ABW - Abau</option>
+                                <option value="ADL - Adelaide">ADL - Adelaide</option>
+                                <option value="AES - Aalesund Vigra">AES - Aalesund Vigra</option>
+                                <option value="AKO - Akron Washington">AKO - Akron Washington</option>
+                                <option value="AUH - Abu Dhabi">AUH - Abu Dhabi</option>
+                                <option value="BKK - Bangkok">BKK - Bangkok</option>
+                                <option value="CAN - Guangzhou">CAN - Guangzhou</option>
+                                <option value="CCU - Kolkata">CCU - Kolkata</option>
+                                <option value="CGP - Chattogram">CGP - Chattogram</option>
+                                <option value="CXB - Cox's Bazar">CXB - Cox's Bazar</option>
+                                <option value="DAC - Dhaka">DAC - Dhaka</option>
+                                <option value="DEL - Delhi">DEL - Delhi</option>
+                                <option value="DXB - Dubai">DXB - Dubai</option>
+                                <option value="FRA - Frankfurt">FRA - Frankfurt</option>
+                                <option value="HKG - Hong Kong">HKG - Hong Kong</option>
+                                <option value="IST - Istanbul">IST - Istanbul</option>
+                                <option value="JFK - New York">JFK - New York</option>
+                                <option value="KUL - Kuala Lumpur">KUL - Kuala Lumpur</option>
+                                <option value="LHR - London">LHR - London</option>
+                                <option value="NRT - Tokyo">NRT - Tokyo</option>
+                                <option value="SIN - Singapore">SIN - Singapore</option>
+                                <option value="SYD - Sydney">SYD - Sydney</option>
+                                <option value="YYZ - Toronto">YYZ - Toronto</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="arrivalTerminal">Arrival terminal</label>
+                            <input type="text" class="form-control" id="arrivalTerminal" placeholder="Optional">
+                        </div>
+                    </div>
+                    
+                    <!-- Row 3: Connecting Airport and Terminal -->
+                    <div class="form-row-compact">
+                        <div class="form-field">
+                            <label for="connectingAirport">Connecting airport</label>
+                            <select class="form-select" id="connectingAirport">
+                                <option value="">Nothing selected</option>
+                                <option value="ABW - Abau">ABW - Abau</option>
+                                <option value="ADL - Adelaide">ADL - Adelaide</option>
+                                <option value="AES - Aalesund Vigra">AES - Aalesund Vigra</option>
+                                <option value="AKO - Akron Washington">AKO - Akron Washington</option>
+                                <option value="AUH - Abu Dhabi">AUH - Abu Dhabi</option>
+                                <option value="BKK - Bangkok">BKK - Bangkok</option>
+                                <option value="CAN - Guangzhou">CAN - Guangzhou</option>
+                                <option value="CCU - Kolkata">CCU - Kolkata</option>
+                                <option value="CGP - Chattogram">CGP - Chattogram</option>
+                                <option value="CXB - Cox's Bazar">CXB - Cox's Bazar</option>
+                                <option value="DAC - Dhaka">DAC - Dhaka</option>
+                                <option value="DEL - Delhi">DEL - Delhi</option>
+                                <option value="DXB - Dubai">DXB - Dubai</option>
+                                <option value="FRA - Frankfurt">FRA - Frankfurt</option>
+                                <option value="HKG - Hong Kong">HKG - Hong Kong</option>
+                                <option value="IST - Istanbul">IST - Istanbul</option>
+                                <option value="JFK - New York">JFK - New York</option>
+                                <option value="KUL - Kuala Lumpur">KUL - Kuala Lumpur</option>
+                                <option value="LHR - London">LHR - London</option>
+                                <option value="NRT - Tokyo">NRT - Tokyo</option>
+                                <option value="SIN - Singapore">SIN - Singapore</option>
+                                <option value="SYD - Sydney">SYD - Sydney</option>
+                                <option value="YYZ - Toronto">YYZ - Toronto</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="connectingTerminal">Connecting terminal</label>
+                            <input type="text" class="form-control" id="connectingTerminal" placeholder="Optional">
+                        </div>
+                    </div>
+                    
+                    <!-- Row 4: Check-in Area and Level -->
+                    <div class="form-row-compact">
+                        <div class="form-field">
+                            <label for="checkinArea">Check-in area</label>
+                            <select class="form-select" id="checkinArea">
+                                <option value="">Nothing selected</option>
+                                <option value="Area A">Area A</option>
+                                <option value="Area B">Area B</option>
+                                <option value="Area C">Area C</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="level">Level</label>
+                            <input type="number" class="form-control" id="level" placeholder="Enter level (1-110)" min="1" max="110" value="1">
+                        </div>
+                    </div>
+                    
+                    <!-- Row 5: Distance (Km) and Distance (Miles) -->
+                    <div class="form-row-compact">
+                        <div class="form-field">
+                            <label for="distanceKm">Distance (Km) *</label>
+                            <input type="number" class="form-control" id="distanceKm" placeholder="Enter distance in kilometers" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="distanceMiles">Distance (Miles)</label>
+                            <input type="number" class="form-control" id="distanceMiles" placeholder="Auto-calculated" step="0.01" min="0" readonly>
+                        </div>
+                    </div>
+                    
+                    <!-- Row 6: MPM and TPM -->
+                    <div class="form-row-compact">
+                        <div class="form-field">
+                            <label for="mpm">MPM</label>
+                            <input type="number" class="form-control" id="mpm" placeholder="Enter MPM" step="0.01" min="0">
+                        </div>
+                        <div class="form-field">
+                            <label for="tpm">TPM</label>
+                            <input type="number" class="form-control" id="tpm" placeholder="Enter TPM" step="0.01" min="0">
+                        </div>
+                    </div>
+                    
+                    <!-- Row 7: Market and APIS Activated -->
+                    <div class="form-row-compact">
+                        <div class="form-field">
+                            <label for="market">Market *</label>
+                            <select class="form-select" id="market" required>
+                                <option value="">Select Market</option>
+                                <option value="Domestic">Domestic</option>
+                                <option value="International">International</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="apisActivated">APIS Activated *</label>
+                            <select class="form-select" id="apisActivated" required>
+                                <option value="Not Activated">Not Activated</option>
+                                <option value="APIS Oman Inbound">APIS Oman Inbound</option>
+                                <option value="APIS India Inbound">APIS India Inbound</option>
+                                <option value="APIS Thailand Destination">APIS Thailand Destination</option>
+                                <option value="APIS Qatar">APIS Qatar</option>
+                                <option value="APIS China">APIS China</option>
+                                <option value="APIS Singapore Inbound">APIS Singapore Inbound</option>
+                                <option value="APIS UAE">APIS UAE</option>
+                                <option value="APIS Oman Outbound">APIS Oman Outbound</option>
+                                <option value="APIS Singapore Outbound">APIS Singapore Outbound</option>
+                                <option value="APIS Thailand Departure">APIS Thailand Departure</option>
+                                <option value="APIS Document expiration date">APIS Document expiration date</option>
+                                <option value="APIS India Outbound">APIS India Outbound</option>
+                                <option value="APIS Saudi Arabia OutBound">APIS Saudi Arabia OutBound</option>
+                                <option value="APIS Saudi Arabia Inbound">APIS Saudi Arabia Inbound</option>
+                                <option value="APIS Malaysia">APIS Malaysia</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- FFP Miles Field - SIMPLE ROW WITHOUT SPECIAL BOX -->
+                    <div class="ffp-miles-row">
+                        <div class="ffp-miles-label">
+                            FFP Miles
+                        </div>
+                        <div class="ffp-miles-input">
+                            <input type="number" class="form-control" id="ffpMiles" placeholder="Enter FFP Miles" step="1" min="0" value="0" required>
+                        </div>
+                    </div>
+                    
+                    <!-- ID Card Options - SAME ROW -->
+                    <div class="checkbox-group">
+                        <div class="id-card-row">
+                            <div class="checkbox-group-title">
+                                <i class="fa-solid fa-id-card"></i>
+                                ID Card Options
+                            </div>
+                            <div class="id-card-options">
+                                <div class="id-card-checkbox">
+                                    <input type="checkbox" id="idCardMandatory" name="idCardMandatory">
+                                    <label for="idCardMandatory">ID card mandatory</label>
+                                </div>
+                                <div class="id-card-dropdown">
+                                    <label for="displayedIdCard">Displayed ID card:</label>
+                                    <select id="displayedIdCard" name="displayedIdCard">
+                                        <option value="All">All</option>
+                                        <option value="Passport">Passport</option>
+                                        <option value="Driver License">Driver License</option>
+                                        <option value="National ID">National ID</option>
+                                        <option value="Visa">Visa</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Passenger Information - BOTH IN SAME ROW WITH TITLE -->
+                    <div class="checkbox-group">
+                        <div class="passenger-info-group">
+                            <div class="checkbox-group-title">
+                                <i class="fa-solid fa-user"></i>
+                                Passenger Information
+                            </div>
+                            <div class="passenger-options">
+                                <div class="passenger-checkbox">
+                                    <input type="checkbox" id="dobMandatory" name="dobMandatory">
+                                    <label for="dobMandatory">Passenger date of birth mandatory</label>
+                                </div>
+                                <div class="passenger-checkbox">
+                                    <input type="checkbox" id="nationalityMandatory" name="nationalityMandatory">
+                                    <label for="nationalityMandatory">Nationality mandatory</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Interline Options -->
+                    <div class="checkbox-group">
+                        <div class="interline-group">
+                            <div class="checkbox-group-title">
+                                <i class="fa-solid fa-link"></i>
+                                Interline Options
+                            </div>
+                            <div class="interline-checkbox">
+                                <input type="checkbox" id="legUsedForInterline" name="legUsedForInterline">
+                                <label for="legUsedForInterline">Leg used for Interline (SSIM Import)</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Display Comment -->
+                    <div class="checkbox-group">
+                        <div class="display-comment-group">
+                            <div class="checkbox-group-title">
+                                <i class="fa-solid fa-eye"></i>
+                                Display Comment
+                            </div>
+                            <div class="display-comment-options">
+                                <div class="display-comment-checkbox">
+                                    <input type="checkbox" id="displaySearchCriteria" name="displaySearchCriteria" checked>
+                                    <label for="displaySearchCriteria">Search criteria</label>
+                                </div>
+                                <div class="display-comment-checkbox">
+                                    <input type="checkbox" id="displaySearchResults" name="displaySearchResults" checked>
+                                    <label for="displaySearchResults">Search results</label>
+                                </div>
+                                <div class="display-comment-checkbox">
+                                    <input type="checkbox" id="displayETicket" name="displayETicket" checked>
+                                    <label for="displayETicket">e-Ticket</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Language & Message -->
+                    <div class="checkbox-group">
+                        <div class="checkbox-group-title">
+                            <i class="fa-solid fa-language"></i>
+                            Language & Message
+                        </div>
+                        <div class="language-group">
+                            <div class="language-field">
+                                <label for="language">Language:</label>
+                                <select id="language" name="language">
+                                    <option value="English">English</option>
+                                    <option value="Spanish">Spanish</option>
+                                    <option value="French">French</option>
+                                    <option value="Portuguese">Portuguese</option>
+                                </select>
+                            </div>
+                            <div class="message-field">
+                                <label for="message">Message:</label>
+                                <textarea id="message" name="message" placeholder="Enter message" class="form-control"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Created Info Message -->
+                    <div class="created-info">
+                        <i class="fa-solid fa-info-circle"></i>
+                        <span id="createdInfoText">Created on the 09/12/2025 by devadmin /devadmin</span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Level Range Tooltip (positioned via JS so it escapes the scrollable table) -->
+    <div class="info-tooltip" id="levelInfoTooltip" role="tooltip">
+        <div class="info-tooltip-title"><i class="fa-solid fa-layer-group"></i> Sales Visibility by Level</div>
+        <div class="info-tooltip-body">
+            <div class="level-range-row"><span class="level-range-badge lvl-1">1–50</span><span class="level-range-desc">Posted for sale on the <strong>public website</strong></span></div>
+            <div class="level-range-row"><span class="level-range-badge lvl-2">51–85</span><span class="level-range-desc">Posted for sale on <strong>back office &amp; extranet</strong> sites</span></div>
+            <div class="level-range-row"><span class="level-range-badge lvl-3">86–99</span><span class="level-range-desc">Posted for sale on the <strong>back office</strong> site only</span></div>
+            <div class="level-range-row"><span class="level-range-badge lvl-4">100–149</span><span class="level-range-desc"><strong>Not posted</strong> for sale</span></div>
+            <div class="level-range-row"><span class="level-range-badge lvl-5">150+</span><span class="level-range-desc"><strong>Hidden</strong> from Sales, Pricing &amp; Report Center</span></div>
+        </div>
+    </div>
+
+    <!-- Activity Logs Modal - ENHANCED -->
+    <div class="modal fade" id="activityLogsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <!-- Header -->
+                    <div class="al-header">
+                        <div class="al-header-top">
+                            <div class="al-header-left">
+                                <div class="al-header-icon"><i class="fas fa-history"></i></div>
+                                <div class="al-header-text">
+                                    <h2>Activity Logs</h2>
+                                    <p>Track all city pair changes</p>
+                                </div>
+                            </div>
+                            <button type="button" class="al-close-btn" data-bs-dismiss="modal"><i class="fas fa-times" style="pointer-events:none;"></i></button>
+                        </div>
+                        <div class="al-stats-bar">
+                            <div class="al-stat"><i class="fas fa-plus-circle al-stat-icon added"></i><span class="al-stat-label">Added</span><span class="al-stat-count" id="clpStatAdded">0</span></div>
+                            <div class="al-stat"><i class="fas fa-edit al-stat-icon edited"></i><span class="al-stat-label">Edited</span><span class="al-stat-count" id="clpStatEdited">0</span></div>
+                            <div class="al-stat"><i class="fas fa-trash al-stat-icon deleted"></i><span class="al-stat-label">Deleted</span><span class="al-stat-count" id="clpStatDeleted">0</span></div>
+                            <div class="al-stat"><i class="fas fa-download al-stat-icon export"></i><span class="al-stat-label">Exports</span><span class="al-stat-count" id="clpStatExport">0</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Toolbar -->
+                    <div class="al-toolbar">
+                        <div class="al-filter-tabs" id="clpAlFilterTabs">
+                            <button type="button" class="al-filter-tab f-all" data-filter="all">All</button>
+                            <button type="button" class="al-filter-tab"       data-filter="added">Added</button>
+                            <button type="button" class="al-filter-tab"       data-filter="edited">Edited</button>
+                            <button type="button" class="al-filter-tab"       data-filter="deleted">Deleted</button>
+                        </div>
+                        <div class="al-search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="clpAlSearch" placeholder="Search logs…">
+                        </div>
+                    </div>
+
+                    <!-- Timeline -->
+                    <div class="al-body">
+                        <div class="al-timeline" id="clpAlTimeline"></div>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="al-footer">
+                        <span class="al-count-text" id="clpAlCount">0 entries</span>
+                        <button type="button" class="al-export-btn" id="clpAlExport"><i class="fas fa-download"></i> Export Log</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirm Delete</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to delete this city pair? This action cannot be undone.</p>
+                    <p><strong>City Pair:</strong> <span id="deleteCityPairName"></span></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    
+    
+
+    <!-- Level info tooltip positioning -->
+    
+
+    <!-- COLOR CUSTOMIZER TOGGLE -->
+    <button class="color-customizer-toggle" id="customizerToggleBtn" title="Customize Theme">
+        <i class="fa-solid fa-palette"></i>
+        THEME
+    </button>
+
+    <!-- COLOR CUSTOMIZER PANEL -->
+    <div class="color-customizer-panel" id="customizerPanel">
+        <div class="customizer-header">
+            <h6><i class="fa-solid fa-palette"></i> Color Customizer</h6>
+            <button class="customizer-close" id="customizerClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="customizer-body">
+            <!-- Presets -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Theme Presets</div>
+                <div class="preset-swatches" id="presetSwatches">
+                    <div class="preset-swatch active" data-preset="navy" style="background:#00275e" title="Navy Blue (Default)"></div>
+                    <div class="preset-swatch" data-preset="teal" style="background:#0d6e6e" title="Teal"></div>
+                    <div class="preset-swatch" data-preset="slate" style="background:#1e293b" title="Dark Slate"></div>
+                    <div class="preset-swatch" data-preset="emerald" style="background:#065f46" title="Emerald"></div>
+                    <div class="preset-swatch" data-preset="crimson" style="background:#7f1d1d" title="Crimson"></div>
+                    <div class="preset-swatch" data-preset="purple" style="background:#4c1d95" title="Purple"></div>
+                    <div class="preset-swatch" data-preset="indigo" style="background:#312e81" title="Indigo"></div>
+                    <div class="preset-swatch" data-preset="orange" style="background:#7c2d12" title="Burnt Orange"></div>
+                    <div class="preset-swatch" data-preset="rose" style="background:#9f1239" title="Rose"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Sidebar</div>
+                <div class="color-row">
+                    <label>Sidebar Background</label>
+                    <input type="color" id="cc-sidebar-bg" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Header Highlight</label>
+                    <input type="color" id="cc-header-highlight" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Hover Border</label>
+                    <input type="color" id="cc-hover-border" value="#d32f2f">
+                </div>
+            </div>
+
+            <!-- Primary Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Primary Brand</div>
+                <div class="color-row">
+                    <label>Primary Color</label>
+                    <input type="color" id="cc-primary" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Primary Light</label>
+                    <input type="color" id="cc-primary-light" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Table Header</label>
+                    <input type="color" id="cc-table-header" value="#00275e">
+                </div>
+            </div>
+
+            <!-- Status Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Status Colors</div>
+                <div class="color-row">
+                    <label>Success</label>
+                    <input type="color" id="cc-success" value="#10b981">
+                </div>
+                <div class="color-row">
+                    <label>Warning</label>
+                    <input type="color" id="cc-warning" value="#f59e0b">
+                </div>
+                <div class="color-row">
+                    <label>Danger</label>
+                    <input type="color" id="cc-danger" value="#ef4444">
+                </div>
+            </div>
+
+            <!-- Page Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Page & Content</div>
+                <div class="color-row">
+                    <label>Page Background</label>
+                    <input type="color" id="cc-bg-body" value="#f4f7fa">
+                </div>
+                <div class="color-row">
+                    <label>Day Box Selected</label>
+                    <input type="color" id="cc-day-selected" value="#00275e">
+                </div>
+            </div>
+        </div>
+        <div class="customizer-footer">
+            <button class="customizer-btn reset" id="customizerReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <button class="customizer-btn apply" id="customizerApply"><i class="fa-solid fa-check"></i> Apply & Save</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/city-pairs.js"></script>
+</body>
+</html>

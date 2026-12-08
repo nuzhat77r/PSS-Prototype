@@ -1,0 +1,211 @@
+[
+ {
+  "channel": "gds",
+  "fromMinutes": 43200,
+  "toMinutes": 21600,
+  "beforeFlightMinutes": 1440,
+  "afterBookingMinutes": 1440,
+  "creator": "Faisal Ahmed (757)",
+  "created": "2022-08-25T07:08:00Z",
+  "modifier": "Faisal Ahmed (757)",
+  "modified": "2022-08-25T07:08:00Z"
+ },
+ {
+  "channel": "gds",
+  "fromMinutes": 21600,
+  "toMinutes": 10080,
+  "beforeFlightMinutes": 480,
+  "afterBookingMinutes": 480,
+  "creator": "Faisal Ahmed (757)",
+  "created": "2022-08-25T07:08:00Z",
+  "modifier": "Faisal Ahmed (757)",
+  "modified": "2022-08-25T07:08:00Z"
+ },
+ {
+  "channel": "gds",
+  "fromMinutes": 10080,
+  "toMinutes": 2880,
+  "beforeFlightMinutes": 240,
+  "afterBookingMinutes": 240,
+  "creator": "Faisal Ahmed (757)",
+  "created": "2022-08-25T07:08:00Z",
+  "modifier": "Faisal Ahmed (757)",
+  "modified": "2022-08-25T07:08:00Z"
+ },
+ {
+  "channel": "gds",
+  "fromMinutes": 2880,
+  "toMinutes": 1440,
+  "beforeFlightMinutes": 120,
+  "afterBookingMinutes": 120,
+  "creator": "Faisal Ahmed (757)",
+  "created": "2022-08-25T07:08:00Z",
+  "modifier": "Faisal Ahmed (757)",
+  "modified": "2022-08-25T07:08:00Z"
+ },
+ {
+  "channel": "gds",
+  "fromMinutes": 1440,
+  "toMinutes": 0,
+  "beforeFlightMinutes": 0,
+  "afterBookingMinutes": 0,
+  "creator": "Faisal Ahmed (757)",
+  "created": "2022-08-25T07:08:00Z",
+  "modifier": "Faisal Ahmed (757)",
+  "modified": "2022-08-25T07:08:00Z"
+ },
+ {
+  "channel": "gds",
+  "fromMinutes": 1440000,
+  "toMinutes": 43200,
+  "beforeFlightMinutes": 2880,
+  "afterBookingMinutes": 2880,
+  "creator": "Faisal Ahmed (757)",
+  "created": "2022-08-25T07:08:00Z",
+  "modifier": "Faisal Ahmed (757)",
+  "modified": "2022-08-25T07:08:00Z"
+ },
+ {
+  "channel": "frontOffice",
+  "fromMinutes": 10080,
+  "toMinutes": 2880,
+  "beforeFlightMinutes": 30,
+  "afterBookingMinutes": 30,
+  "creator": "Faisal Ahmed (757)",
+  "created": "2022-08-25T07:08:00Z",
+  "modifier": "Faisal Ahmed (757)",
+  "modified": "2022-08-25T07:08:00Z"
+ },
+ {
+  "channel": "frontOffice",
+  "fromMinutes": 2880,
+  "toMinutes": 0,
+  "beforeFlightMinutes": 0,
+  "afterBookingMinutes": 0,
+  "creator": "Faisal Ahmed (757)",
+  "created": "2022-08-25T07:08:00Z",
+  "modifier": "Faisal Ahmed (757)",
+  "modified": "2022-08-25T07:08:00Z"
+ },
+ {
+  "channel": "frontOffice",
+  "fromMinutes": 1440000,
+  "toMinutes": 10080,
+  "beforeFlightMinutes": 60,
+  "afterBookingMinutes": 60,
+  "creator": "Faisal Ahmed (757)",
+  "created": "2022-08-25T07:08:00Z",
+  "modifier": "Faisal Ahmed (757)",
+  "modified": "2022-08-25T07:08:00Z"
+ },
+ {
+  "channel": "backOffice",
+  "fromMinutes": 43200,
+  "toMinutes": 21600,
+  "beforeFlightMinutes": 1440,
+  "afterBookingMinutes": 1440,
+  "creator": "Faisal Ahmed (757)",
+  "created": "2022-08-25T07:07:00Z",
+  "modifier": "Faisal Ahmed (757)",
+  "modified": "2022-08-25T07:07:00Z"
+ },
+ {
+  "channel": "backOffice",
+  "fromMinutes": 21600,
+  "toMinutes": 10080,
+  "beforeFlightMinutes": 480,
+  "afterBookingMinutes": 480,
+  "creator": "Faisal Ahmed (757)",
+  "created": "2022-08-25T07:07:00Z",
+  "modifier": "Faisal Ahmed (757)",
+  "modified": "2022-08-25T07:07:00Z"
+ },
+ {
+  "channel": "backOffice",
+  "fromMinutes": 10080,
+  "toMinutes": 2880,
+  "beforeFlightMinutes": 240,
+  "afterBookingMinutes": 240,
+  "creator": "Faisal Ahmed (757)",
+  "created": "2022-08-25T07:07:00Z",
+  "modifier": "Faisal Ahmed (757)",
+  "modified": "2022-08-25T07:07:00Z"
+ },
+ {
+  "channel": "backOffice",
+  "fromMinutes": 2880,
+  "toMinutes": 1440,
+  "beforeFlightMinutes": 120,
+  "afterBookingMinutes": 120,
+  "creator": "Faisal Ahmed (757)",
+  "created": "2022-08-25T07:07:00Z",
+  "modifier": "Faisal Ahmed (757)",
+  "modified": "2022-08-25T07:07:00Z"
+ },
+ {
+  "channel": "backOffice",
+  "fromMinutes": 1440,
+  "toMinutes": 0,
+  "beforeFlightMinutes": 0,
+  "afterBookingMinutes": 0,
+  "creator": "Faisal Ahmed (757)",
+  "created": "2022-08-25T07:07:00Z",
+  "modifier": "Faisal Ahmed (757)",
+  "modified": "2022-08-25T07:07:00Z"
+ },
+ {
+  "channel": "backOffice",
+  "fromMinutes": 1440000,
+  "toMinutes": 43200,
+  "beforeFlightMinutes": 2880,
+  "afterBookingMinutes": 2880,
+  "creator": "Faisal Ahmed (757)",
+  "created": "2022-08-25T07:07:00Z",
+  "modifier": "Faisal Ahmed (757)",
+  "modified": "2022-08-25T07:07:00Z"
+ },
+ {
+  "channel": "extranetAgency",
+  "fromMinutes": 43200,
+  "toMinutes": 21600,
+  "beforeFlightMinutes": 1440,
+  "afterBookingMinutes": 1440,
+  "creator": "Faisal Ahmed (757)",
+  "created": "2022-08-25T07:07:00Z",
+  "modifier": "Faisal Ahmed (757)",
+  "modified": "2022-08-25T07:07:00Z"
+ },
+ {
+  "channel": "extranetAgency",
+  "fromMinutes": 21600,
+  "toMinutes": 10080,
+  "beforeFlightMinutes": 480,
+  "afterBookingMinutes": 480,
+  "creator": "Faisal Ahmed (757)",
+  "created": "2022-08-25T07:07:00Z",
+  "modifier": "Faisal Ahmed (757)",
+  "modified": "2022-08-25T07:07:00Z"
+ },
+ {
+  "channel": "extranetAgency",
+  "fromMinutes": 10080,
+  "toMinutes": 2880,
+  "beforeFlightMinutes": 240,
+  "afterBookingMinutes": 240,
+  "creator": "Faisal Ahmed (757)",
+  "created": "2022-08-25T07:07:00Z",
+  "modifier": "Faisal Ahmed (757)",
+  "modified": "2022-08-25T07:07:00Z"
+ },
+ {
+  "channel": "extranetAgency",
+  "fromMinutes": 2880,
+  "toMinutes": 1440,
+  "beforeFlightMinutes": 120,
+  "afterBookingMinutes": 120,
+  "creator": "Faisal Ahmed (757)",
+  "created": "2022-08-25T07:07:00Z",
+  "modifier": "Faisal Ahmed (757)",
+  "modified": "2022-08-25T07:07:00Z"
+ }
+]

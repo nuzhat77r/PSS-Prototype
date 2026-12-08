@@ -1,0 +1,262 @@
+[
+ {
+  "code": "A",
+  "name": "A - Premium Economy",
+  "level": 8,
+  "broadcastToGds": true,
+  "status": "active",
+  "ffpClass": "NO_FFP",
+  "maxAvailability": null,
+  "combinability": "FULLY_COMBINABLE"
+ },
+ {
+  "code": "B",
+  "name": "B - Economy Flex",
+  "level": 10,
+  "broadcastToGds": false,
+  "status": "active",
+  "ffpClass": "NO_FFP",
+  "maxAvailability": null,
+  "combinability": "PARTIALLY_COMBINABLE"
+ },
+ {
+  "code": "C",
+  "name": "C - Business Saver",
+  "level": 3,
+  "broadcastToGds": false,
+  "status": "inactive",
+  "ffpClass": "FFP_ONLY",
+  "maxAvailability": null,
+  "combinability": "NOT_COMBINABLE"
+ },
+ {
+  "code": "D",
+  "name": "D - Business Saver",
+  "level": 4,
+  "broadcastToGds": true,
+  "status": "active",
+  "ffpClass": "NO_FFP",
+  "maxAvailability": null,
+  "combinability": "FULLY_COMBINABLE"
+ },
+ {
+  "code": "E",
+  "name": "E - Economy Light",
+  "level": 22,
+  "broadcastToGds": false,
+  "status": "active",
+  "ffpClass": "NO_FFP",
+  "maxAvailability": null,
+  "combinability": "PARTIALLY_COMBINABLE"
+ },
+ {
+  "code": "F",
+  "name": "F - First Class",
+  "level": 1,
+  "broadcastToGds": false,
+  "status": "inactive",
+  "ffpClass": "FFP_ONLY",
+  "maxAvailability": null,
+  "combinability": "NOT_COMBINABLE"
+ },
+ {
+  "code": "G",
+  "name": "G - Economy Light",
+  "level": 24,
+  "broadcastToGds": true,
+  "status": "active",
+  "ffpClass": "NO_FFP",
+  "maxAvailability": null,
+  "combinability": "FULLY_COMBINABLE"
+ },
+ {
+  "code": "H",
+  "name": "H - Economy Value",
+  "level": 11,
+  "broadcastToGds": true,
+  "status": "active",
+  "ffpClass": "NO_FFP",
+  "maxAvailability": null,
+  "combinability": "PARTIALLY_COMBINABLE"
+ },
+ {
+  "code": "I",
+  "name": "I - Econmoy Light",
+  "level": 20,
+  "broadcastToGds": false,
+  "status": "inactive",
+  "ffpClass": "FFP_ONLY",
+  "maxAvailability": null,
+  "combinability": "NOT_COMBINABLE"
+ },
+ {
+  "code": "J",
+  "name": "J - Business flex",
+  "level": 2,
+  "broadcastToGds": false,
+  "status": "active",
+  "ffpClass": "NO_FFP",
+  "maxAvailability": null,
+  "combinability": "FULLY_COMBINABLE"
+ },
+ {
+  "code": "K",
+  "name": "K - Economy Light",
+  "level": 21,
+  "broadcastToGds": true,
+  "status": "active",
+  "ffpClass": "NO_FFP",
+  "maxAvailability": null,
+  "combinability": "PARTIALLY_COMBINABLE"
+ },
+ {
+  "code": "L",
+  "name": "L - Economy ID Class",
+  "level": 25,
+  "broadcastToGds": true,
+  "status": "active",
+  "ffpClass": "NO_FFP",
+  "maxAvailability": null,
+  "combinability": "FULLY_COMBINABLE"
+ },
+ {
+  "code": "M",
+  "name": "M - Economy Value",
+  "level": 12,
+  "broadcastToGds": false,
+  "status": "active",
+  "ffpClass": "FFP_ONLY",
+  "maxAvailability": null,
+  "combinability": "NOT_COMBINABLE"
+ },
+ {
+  "code": "N",
+  "name": "N - Economy Saver",
+  "level": 15,
+  "broadcastToGds": true,
+  "status": "active",
+  "ffpClass": "NO_FFP",
+  "maxAvailability": null,
+  "combinability": "PARTIALLY_COMBINABLE"
+ },
+ {
+  "code": "O",
+  "name": "O - Economy Saver",
+  "level": 19,
+  "broadcastToGds": true,
+  "status": "active",
+  "ffpClass": "NO_FFP",
+  "maxAvailability": null,
+  "combinability": "FULLY_COMBINABLE"
+ },
+ {
+  "code": "P",
+  "name": "P - Business FFP Class",
+  "level": 6,
+  "broadcastToGds": true,
+  "status": "active",
+  "ffpClass": "FFP_ONLY",
+  "maxAvailability": null,
+  "combinability": "NOT_COMBINABLE"
+ },
+ {
+  "code": "Q",
+  "name": "Q - Economy FFP Class",
+  "level": 26,
+  "broadcastToGds": false,
+  "status": "active",
+  "ffpClass": "FFP_ONLY",
+  "maxAvailability": null,
+  "combinability": "FULLY_COMBINABLE"
+ },
+ {
+  "code": "R",
+  "name": "R - Economy Value",
+  "level": 13,
+  "broadcastToGds": true,
+  "status": "active",
+  "ffpClass": "NO_FFP",
+  "maxAvailability": null,
+  "combinability": "PARTIALLY_COMBINABLE"
+ },
+ {
+  "code": "S",
+  "name": "S - Economy Light",
+  "level": 23,
+  "broadcastToGds": false,
+  "status": "inactive",
+  "ffpClass": "FFP_ONLY",
+  "maxAvailability": null,
+  "combinability": "NOT_COMBINABLE"
+ },
+ {
+  "code": "T",
+  "name": "T - Economy Saver",
+  "level": 18,
+  "broadcastToGds": true,
+  "status": "active",
+  "ffpClass": "NO_FFP",
+  "maxAvailability": null,
+  "combinability": "FULLY_COMBINABLE"
+ },
+ {
+  "code": "U",
+  "name": "U - Economy Value",
+  "level": 14,
+  "broadcastToGds": false,
+  "status": "inactive",
+  "ffpClass": "FFP_ONLY",
+  "maxAvailability": null,
+  "combinability": "NOT_COMBINABLE"
+ },
+ {
+  "code": "V",
+  "name": "V - Economy Saver",
+  "level": 16,
+  "broadcastToGds": false,
+  "status": "active",
+  "ffpClass": "NO_FFP",
+  "maxAvailability": null,
+  "combinability": "PARTIALLY_COMBINABLE"
+ },
+ {
+  "code": "W",
+  "name": "W - Premium Economy",
+  "level": 7,
+  "broadcastToGds": true,
+  "status": "active",
+  "ffpClass": "NO_FFP",
+  "maxAvailability": null,
+  "combinability": "FULLY_COMBINABLE"
+ },
+ {
+  "code": "X",
+  "name": "X - Economy Saver",
+  "level": 17,
+  "broadcastToGds": true,
+  "status": "active",
+  "ffpClass": "NO_FFP",
+  "maxAvailability": null,
+  "combinability": "PARTIALLY_COMBINABLE"
+ },
+ {
+  "code": "Y",
+  "name": "Y- Economy Flex",
+  "level": 9,
+  "broadcastToGds": false,
+  "status": "inactive",
+  "ffpClass": "FFP_ONLY",
+  "maxAvailability": null,
+  "combinability": "NOT_COMBINABLE"
+ },
+ {
+  "code": "Z",
+  "name": "Z- Business Saver",
+  "level": 5,
+  "broadcastToGds": true,
+  "status": "active",
+  "ffpClass": "NO_FFP",
+  "maxAvailability": null,
+  "combinability": "FULLY_COMBINABLE"
+ }
+]

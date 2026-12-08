@@ -1,0 +1,15 @@
+.tt-status { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; margin-bottom: 16px; border-radius: 10px; border: 1px solid; font-size: 0.9rem; }
+.tt-status > i { margin-top: 3px; }
+.tt-status.ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+.tt-status.stale { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+.tt-status.none { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+
+.tt-section { margin-bottom: 24px; }
+.tt-section-title { font-size: 1rem; font-weight: 700; color: var(--primary); margin: 0 0 10px; }
+.tt-section-title span { font-weight: 500; font-size: 0.8rem; color: var(--gray-500); margin-left: 6px; }
+.tt-routes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 14px; }
+.tt-route { overflow: hidden; }
+.tt-route > header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--border-color); background: var(--gray-50); }
+.tt-table { margin: 0; }
+.tt-table td { vertical-align: top; }
+.tt-plus { color: #b45309; font-weight: 700; margin-left: 2px; }

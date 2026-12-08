@@ -1,0 +1,19 @@
+/* Styles the rules prototypes add at runtime (not in their <style> blocks): ListOfRules showNotification() inline styles
+   and CreateRules' injected #pos-tag-styles. Scoped like src/design/css. */
+@keyframes rules_slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+.dz-ListOfRules .rules_list_note {position: fixed; top: 80px; right: 20px; padding: 12px 20px; border-radius: 6px; font-size: 12px; font-weight: 500;
+  z-index: 1002; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); animation: rules_slideIn 0.3s ease; display: flex; align-items: center; gap: 8px;}
+
+.dz-CreateRules .pos-tag-field {position: relative}
+.dz-CreateRules .pos-tag-box {display: flex; flex-wrap: wrap; gap: 5px; align-items: center; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 8px; background: #fff; min-height: 42px; cursor: text; transition: border-color .15s}
+.dz-CreateRules .pos-tag-box:focus-within {border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, .1)}
+.dz-CreateRules .pos-tag {display: inline-flex; align-items: center; gap: 4px; background: #dbeafe; color: #1d4ed8; border-radius: 4px; padding: 2px 8px; font-size: 12px; font-weight: 600; white-space: nowrap}
+.dz-CreateRules .pos-tag-remove {background: none; border: none; color: #1d4ed8; cursor: pointer; padding: 0; line-height: 1; font-size: 15px; display: flex; align-items: center}
+.dz-CreateRules .pos-tag-remove:hover {color: #ef4444}
+.dz-CreateRules .pos-tag-input {border: none; outline: none; flex: 1; min-width: 120px; font-size: 13px; color: #334155; background: transparent; padding: 2px 4px}
+.dz-CreateRules .pos-dropdown {display: none; position: absolute; left: 0; right: 0; top: calc(100% + 2px); background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, .12); z-index: 9999; max-height: 200px; overflow-y: auto}
+.dz-CreateRules .pos-dropdown-item {padding: 9px 14px; font-size: 13px; color: #334155; cursor: pointer; border-bottom: 1px solid #f1f5f9}
+.dz-CreateRules .pos-dropdown-item:last-child {border-bottom: none}
+.dz-CreateRules .pos-dropdown-item:hover, .dz-CreateRules .pos-dropdown-item.hi {background: #eff6ff; color: #1d4ed8}
+.dz-CreateRules .pos-dropdown-item strong {color: #2563eb}

@@ -1,0 +1,7 @@
+fastapi==0.141.1
+uvicorn[standard]==0.54.0
+pydantic-settings==2.15.0
+# Server-to-server calls to the Inventory API
+httpx==0.28.1
+# IANA time zones on Windows (zoneinfo)
+tzdata==2026.4

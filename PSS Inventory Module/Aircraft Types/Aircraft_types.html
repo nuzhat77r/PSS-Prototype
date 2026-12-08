@@ -1,0 +1,2380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aircraft Types | US-Bangla Inventory</title>
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>:root{--sidebar-bg:#00275e;--header-highlight-bg:#1A3C7A;--hover-bg:rgba(255,255,255,0.1);--hover-border:#d32f2f;--sidebar-width:260px;--sidebar-collapsed-width:60px;--text-grey:#b0c4de;--bg-body:#f4f7fa;--card-bg:#ffffff;--text-main:#333;--border-color:#e2e8f0;--input-bg:#f8fafc;--topbar-bg:#ffffff;--topbar-height:70px;--topbar-shadow:0 2px 10px rgba(0,0,0,0.08);--module-hover-bg:#d2e3fc;--module-inventory:#e8f5e9;--module-pricing:#e3f2fd;--module-sales:#fff3e0;--module-postflight:#f3e5f5;--module-reports:#eceff1;--module-admin:#ffebee;--module-inventory-text:#2e7d32;--module-pricing-text:#1565c0;--module-sales-text:#ef6c00;--module-postflight-text:#7b1fa2;--module-reports-text:#455a64;--module-admin-text:#c62828}body{font-family:'Inter',sans-serif;background-color:var(--bg-body);margin:0;padding:0;display:flex;min-height:100vh;transition:margin-left 0.3s ease;overflow:hidden}.sidebar{width:var(--sidebar-width);height:100vh;background-color:var(--sidebar-bg);color:#ffffff;position:fixed;left:0;top:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;box-shadow:4px 0 15px rgba(0,0,0,0.15);z-index:1000;transition:width 0.3s ease,transform 0.3s ease}.sidebar.collapsed{width:var(--sidebar-collapsed-width)}.sidebar.collapsed .sidebar-brand-text{display:none}.sidebar.collapsed .feature-link span,.sidebar.collapsed .submodule-header,.sidebar.collapsed .submenu-item span,.sidebar.collapsed .toggle-icon{display:none}.sidebar.collapsed .submenu-items{display:none !important}.sidebar.collapsed .feature-link{padding:10px;justify-content:center;border-left:3px solid transparent}.sidebar.collapsed .feature-link i{margin-right:0;font-size:15px}.sidebar.collapsed .feature-link:hover{padding-left:10px}.sidebar-brand-link{text-decoration:none;color:inherit}.sidebar-brand{padding:14px 16px;background-color:rgba(0,0,0,0.2);border-bottom:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}.brand-content{display:flex;align-items:center;gap:10px;flex:1;min-width:0}.brand-icon{font-size:20px;color:#ffffff;flex-shrink:0}.sidebar-brand-text{font-size:20px;font-weight:700;letter-spacing:-0.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#ffffff;line-height:1.2}.sidebar-toggle{background:transparent;border:none;color:white;font-size:20px;cursor:pointer;padding:7px;border-radius:4px;transition:background-color 0.2s ease;display:flex;align-items:center;justify-content:center;width:34px;height:34px;flex-shrink:0}.sidebar-toggle:hover{background-color:rgba(255,255,255,0.1)}.sidebar-menu{padding-bottom:20px;flex-grow:1;display:flex;flex-direction:column}.submodule-header{background-color:var(--header-highlight-bg);color:#fff;padding:8px 16px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-top:10px;margin-bottom:2px;box-shadow:0 2px 4px rgba(0,0,0,0.1);transition:all 0.3s ease;white-space:nowrap;overflow:hidden}.submodule-header:first-of-type{margin-top:0}.feature-link{display:flex;align-items:center;padding:10px 12px 10px 22px;color:var(--text-grey);text-decoration:none;font-size:13.8px;font-weight:500;transition:all 0.2s ease;border-left:3px solid transparent;white-space:nowrap;overflow:hidden}.feature-link i{width:17px;font-size:13.8px;opacity:0.7;transition:0.2s;margin-right:9px;flex-shrink:0}.feature-link:hover{background-color:var(--hover-bg);color:#ffffff;padding-left:24px;border-left-color:var(--hover-border)}.feature-link:hover i{opacity:1;color:#ffffff}.feature-link.active{background-color:var(--hover-bg);color:white;border-left-color:var(--hover-border);font-weight:600}.feature-link.active i{opacity:1;color:#ffffff}.submenu-trigger{justify-content:space-between;cursor:default}.submenu-trigger .link-content{display:flex;align-items:center;flex:1;color:inherit;text-decoration:none;cursor:pointer}.submenu-trigger .link-content:hover{color:#fff}.toggle-icon{font-size:13px;width:24px;display:flex;align-items:center;justify-content:center;padding:4px;border-radius:4px;cursor:pointer;transition:transform 0.2s,background 0.2s;flex-shrink:0}.toggle-icon:hover{background:rgba(255,255,255,0.15)}.sidebar .toggle-icon i{margin-right:0;pointer-events:none;width:auto;font-size:13px;opacity:1;color:#fff}.submenu-trigger[aria-expanded="true"] .toggle-icon{transform:rotate(90deg)}.submenu-items{padding-left:28px;margin:0;max-height:0;overflow:hidden;transition:max-height 0.3s ease-out}.submenu-items.expanded{max-height:200px}.submenu-item{display:flex;align-items:center;padding:7px 10px;color:var(--text-grey);text-decoration:none;font-size:13px;font-weight:500;border-left:3px solid transparent;white-space:nowrap;overflow:hidden;cursor:pointer;transition:background 0.2s,color 0.2s,padding-left 0.2s,border-color 0.2s}.submenu-item i{width:14px;font-size:11px;margin-right:8px;opacity:0.6}.submenu-item:hover{background:var(--hover-bg);color:#fff;border-left-color:var(--hover-border);padding-left:14px}.sidebar::-webkit-scrollbar{width:5px}.sidebar::-webkit-scrollbar-track{background:transparent}.sidebar::-webkit-scrollbar-thumb{background:#3e5c9a;border-radius:4px}.sidebar::-webkit-scrollbar-thumb:hover{background:#5a7ec4}.top-bar{position:fixed;left:var(--sidebar-width);right:0;top:0;height:var(--topbar-height);background-color:var(--topbar-bg);box-shadow:var(--topbar-shadow);display:flex;align-items:center;justify-content:space-between;padding:0 25px;z-index:999;transition:left 0.3s ease}.sidebar.collapsed+.top-bar{left:var(--sidebar-collapsed-width)}.main-content{margin-left:var(--sidebar-width);margin-top:var(--topbar-height);flex-grow:1;padding:15px 20px;background-color:var(--bg-body);transition:margin-left 0.3s ease;min-height:calc(100vh - var(--topbar-height));display:flex;flex-direction:column;overflow:hidden}.sidebar.collapsed+.top-bar+.main-content{margin-left:var(--sidebar-collapsed-width)}.module-buttons{display:flex;align-items:center;gap:12px;overflow-x:auto;padding:10px 0;flex-grow:1;max-width:calc(100% - 200px)}.module-buttons::-webkit-scrollbar{height:4px}.module-buttons::-webkit-scrollbar-track{background:#f1f1f1;border-radius:2px}.module-buttons::-webkit-scrollbar-thumb{background:#c1c1c1;border-radius:2px}.module-buttons::-webkit-scrollbar-thumb:hover{background:#a8a8a8}.module-btn{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:0 20px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid rgba(0,0,0,0.08);white-space:nowrap;transition:all 0.3s ease;cursor:pointer;min-width:160px;height:48px;text-align:left}.module-btn:hover{transform:translateY(-3px);box-shadow:0 6px 12px rgba(0,0,0,0.1)}.module-btn i{font-size:16px;width:24px;text-align:center}.module-btn.inventory{background-color:var(--module-inventory);color:var(--module-inventory-text);border-left:4px solid var(--module-inventory-text)}.module-btn.pricing{background-color:var(--module-pricing);color:var(--module-pricing-text);border-left:4px solid var(--module-pricing-text)}.module-btn.sales{background-color:var(--module-sales);color:var(--module-sales-text);border-left:4px solid var(--module-sales-text)}.module-btn.postflight{background-color:var(--module-postflight);color:var(--module-postflight-text);border-left:4px solid var(--module-postflight-text)}.module-btn.reports{background-color:var(--module-reports);color:var(--module-reports-text);border-left:4px solid var(--module-reports-text)}.module-btn.administration{background-color:var(--module-admin);color:var(--module-admin-text);border-left:4px solid var(--module-admin-text)}.module-btn.inventory.active{background-color:#c8e6c9;font-weight:700}.module-btn.pricing.active{background-color:#bbdefb;font-weight:700}.module-btn.sales.active{background-color:#ffe0b2;font-weight:700}.module-btn.postflight.active{background-color:#e1bee7;font-weight:700}.module-btn.reports.active{background-color:#cfd8dc;font-weight:700}.module-btn.administration.active{background-color:#ffcdd2;font-weight:700}.topbar-right{display:flex;align-items:center;gap:15px}.admin-login{display:flex;align-items:center;gap:12px;cursor:pointer;padding:10px 20px;border-radius:8px;transition:background-color 0.2s ease;min-width:160px;border:1px solid #e0e0e0;background-color:#f8f9fa}.admin-login:hover{background-color:#e9ecef}.admin-icon{width:40px;height:40px;background:linear-gradient(135deg,#00275e 0%,#1A3C7A 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:18px;box-shadow:0 2px 5px rgba(0,39,94,0.3)}.admin-info{display:flex;flex-direction:column;flex-grow:1}.admin-name{font-size:14px;font-weight:700;color:#00275e}.admin-status{font-size:12px;color:#5f6368;display:flex;align-items:center;gap:6px}.status-dot{width:8px;height:8px;background-color:#34a853;border-radius:50%;display:inline-block}.page-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;padding:0 5px}.page-title{font-size:24px;font-weight:700;color:#00275e;margin:0;padding:0}.header-actions{display:flex;align-items:center;gap:12px}.action-btn{background-color:#00275e;color:white;border:none;padding:8px 16px;border-radius:6px;font-weight:600;font-size:14px;cursor:pointer;transition:all 0.3s ease;display:flex;align-items:center;gap:8px;white-space:nowrap}.action-btn:hover{background-color:#1A3C7A;transform:translateY(-1px)}.action-btn.secondary{background-color:#f8f9fa;color:#00275e;border:1px solid #00275e}.action-btn.secondary:hover{background-color:#e9ecef}.action-btn.export{background-color:#4CAF50}.action-btn.export:hover{background-color:#45a049}.full-table-container{flex:1;display:flex;flex-direction:column;background-color:white;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.05);overflow:hidden;height:calc(100vh - var(--topbar-height) - 100px);width:100%}.split-container{display:flex;gap:20px;flex:1;height:calc(100vh - var(--topbar-height) - 100px);display:none}.split-container.active{display:flex}.table-container{flex:0 0 60%;display:flex;flex-direction:column;background-color:white;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.05);overflow:hidden;height:100%}.form-container{flex:0 0 40%;display:flex;flex-direction:column;background-color:white;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.05);overflow:hidden;height:100%}.form-header{padding:20px;border-bottom:2px solid #e2e8f0;background-color:#00275e}.form-title{font-size:18px;font-weight:700;color:#ffffff;margin:0}.form-body{padding:20px;flex:1;overflow-y:auto}.form-group{margin-bottom:20px}.form-label{display:block;margin-bottom:6px;font-weight:500;color:#333;font-size:14px}.form-label.required::after{content:" *";color:#dc3545}.form-control{width:100%;padding:8px 12px;border:1px solid #e2e8f0;border-radius:6px;font-size:14px;transition:all 0.3s ease;background-color:white}.form-control:focus{outline:none;border-color:#00275e;box-shadow:0 0 0 3px rgba(0,39,94,0.1)}.form-control.select{appearance:none;background-image:url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");background-repeat:no-repeat;background-position:right 12px center;background-size:16px;padding-right:40px}.weight-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:10px}.weight-input{display:flex;align-items:center;gap:8px}.weight-input label{font-size:14px;font-weight:500;color:#333;min-width:100px}.weight-input input{flex:1;max-width:80px;padding:6px 10px;border:1px solid #e2e8f0;border-radius:4px;text-align:right;font-size:14px}.weight-unit{color:#666;font-size:14px;min-width:30px}.form-footer{padding:15px 20px;border-top:2px solid #e2e8f0;background-color:#f8fafc;display:flex;justify-content:flex-end;gap:10px}.form-btn{padding:8px 16px;border-radius:6px;border:none;font-weight:600;font-size:14px;cursor:pointer;transition:all 0.3s ease;min-width:100px}.form-btn.primary{background-color:#00275e;color:white}.form-btn.primary:hover{background-color:#1A3C7A}.form-btn.secondary{background-color:#f8f9fa;color:#333;border:1px solid #e2e8f0}.form-btn.secondary:hover{background-color:#e9ecef}.table-title-bar{padding:15px 20px;border-bottom:2px solid #e2e8f0;background-color:#f8fafc;display:flex;justify-content:space-between;align-items:center}.table-title{font-size:24px;font-weight:700;color:#00275e;margin:0}.search-container{display:flex;align-items:center;gap:10px}.search-input{padding:8px 12px;border:1px solid #e2e8f0;border-radius:6px;font-size:14px;width:250px;transition:all 0.3s ease;background-color:white}.search-input:focus{outline:none;border-color:#00275e;box-shadow:0 0 0 3px rgba(0,39,94,0.1)}.search-btn{background-color:#00275e;color:white;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;transition:background-color 0.3s ease;display:flex;align-items:center;gap:6px;font-size:14px}.search-btn:hover{background-color:#1A3C7A}.clear-search{background-color:#6c757d;color:white;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;transition:background-color 0.3s ease;display:flex;align-items:center;gap:6px;font-size:14px}.clear-search:hover{background-color:#5a6268}.data-table-container{flex:1;overflow-y:auto;position:relative;max-height:calc(100vh - var(--topbar-height) - 250px)}.full-data-table-container{flex:1;overflow-y:auto;position:relative;max-height:calc(100vh - var(--topbar-height) - 165px)}.data-table{width:100%;border-collapse:collapse;table-layout:fixed}.data-table thead{background-color:#00275e;position:sticky;top:0;z-index:10;box-shadow:0 2px 3px rgba(0,0,0,0.05)}.data-table th{padding:12px 10px;text-align:left;font-weight:700;font-size:13px;color:#ffffff;border-bottom:2px solid #00275e;background-color:#00275e}.data-table tbody tr{border-bottom:1px solid #e2e8f0;transition:background-color 0.2s ease}.data-table tbody tr:hover{background-color:#f8fafc}.data-table td{padding:10px;font-size:13px;color:#555;vertical-align:middle}.data-table th:nth-child(1),.data-table td:nth-child(1){width:50%}.data-table th:nth-child(2),.data-table td:nth-child(2){width:25%;text-align:center}.data-table th:nth-child(3),.data-table td:nth-child(3){width:25%;text-align:center}.aircraft-description{font-weight:600;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.aircraft-code{font-weight:600;color:#00275e}.action-buttons{display:flex;gap:6px;justify-content:center}.table-btn{padding:4px 8px;border-radius:4px;border:1px solid #e2e8f0;background-color:#f8fafc;color:#333;font-size:12px;cursor:pointer;transition:all 0.2s ease;display:flex;align-items:center;gap:4px}.table-btn:hover{background-color:#e2e8f0}.table-btn.edit{background-color:#e3f2fd;color:#1565c0;border-color:#bbdefb}.table-btn.edit:hover{background-color:#bbdefb}.table-btn.delete{background-color:#ffebee;color:#c62828;border-color:#ffcdd2}.table-btn.delete:hover{background-color:#ffcdd2}.table-footer{padding:15px 20px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e2e8f0;background-color:#f8fafc;flex-shrink:0;flex-wrap:wrap;gap:15px}.entries-info{font-size:14px;color:#666;display:flex;align-items:center;gap:8px}.pagination-controls{display:flex;align-items:center;gap:8px}.pagination-btn{min-width:36px;height:36px;border-radius:6px;display:flex;align-items:center;justify-content:center;background-color:white;border:1px solid #e2e8f0;color:#333;transition:all 0.2s ease;cursor:pointer;font-size:14px;padding:0 6px}.pagination-btn:hover:not(.disabled){background-color:#f1f5f9;border-color:#00275e;color:#00275e}.pagination-btn.active{background-color:#00275e;border-color:#00275e;color:white;font-weight:600}.pagination-btn.disabled{opacity:0.5;cursor:not-allowed}.pagination-btn.disabled:hover{background-color:white;border-color:#e2e8f0;color:#333}.pagination-numbers{display:flex;gap:4px}.page-number{min-width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid #e2e8f0;background-color:white;border-radius:6px;font-size:14px;cursor:pointer;transition:all 0.2s;color:#333}.page-number:hover{background-color:#f1f5f9}.page-number.active{background-color:#00275e;color:white;border-color:#00275e;font-weight:600}.page-input{width:60px;padding:6px;border:1px solid #e2e8f0;border-radius:6px;font-size:14px;text-align:center}.page-input:focus{outline:none;border-color:#00275e}.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background-color:rgba(0,0,0,0.5);z-index:1001;align-items:center;justify-content:center}.modal-content{background-color:white;border-radius:8px;width:90%;max-width:800px;max-height:80vh;overflow-y:auto;box-shadow:0 4px 20px rgba(0,0,0,0.15)}.modal-header{padding:20px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center}.modal-title{font-size:18px;font-weight:600;color:#00275e;margin:0}.close-modal{background:none;border:none;font-size:24px;color:#666;cursor:pointer;padding:0;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:4px;transition:background-color 0.2s ease}.close-modal:hover{background-color:#f8fafc;color:#00275e}.modal-body{padding:20px}.modal-footer{padding:15px 20px;border-top:1px solid #e2e8f0;display:flex;justify-content:flex-end;gap:10px}.modal-btn{padding:8px 16px;border-radius:6px;border:none;font-weight:600;font-size:14px;cursor:pointer;transition:all 0.3s ease}.modal-btn.primary{background-color:#00275e;color:white}.modal-btn.primary:hover{background-color:#1A3C7A}.modal-btn.secondary{background-color:#f8f9fa;color:#333;border:1px solid #e2e8f0}.modal-btn.secondary:hover{background-color:#e9ecef}.modal-btn.danger{background-color:#dc3545;color:white}.modal-btn.danger:hover{background-color:#c82333}#activityLogsModal .modal-content{max-width:880px;width:94%;padding:0;border-radius:16px;overflow:hidden;box-shadow:0 28px 64px rgba(0,0,0,0.22);max-height:90vh;overflow-y:visible}.al-header{background:linear-gradient(135deg,#00275e 0%,#1a3c7a 55%,#0d4fa8 100%);padding:24px 28px 20px;position:relative;overflow:hidden}.al-header::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;background:rgba(255,255,255,0.05);border-radius:50%;pointer-events:none;z-index:0}.al-header::after{content:'';position:absolute;bottom:-70px;right:100px;width:240px;height:240px;background:rgba(255,255,255,0.04);border-radius:50%;pointer-events:none;z-index:0}.al-header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;position:relative;z-index:2}.al-header-left{display:flex;align-items:center;gap:14px}.al-header-icon{width:46px;height:46px;background:rgba(255,255,255,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;backdrop-filter:blur(6px);flex-shrink:0}.al-header-text h2{font-size:20px;font-weight:700;color:#fff;margin:0 0 2px}.al-header-text p{font-size:13px;color:rgba(255,255,255,0.6);margin:0}.al-close-btn{background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.22);color:#fff;width:36px;height:36px;border-radius:9px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:background 0.2s;flex-shrink:0;position:relative;z-index:10}.al-close-btn:hover{background:rgba(255,255,255,0.26)}.al-stats-bar{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:2}.al-stat{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.16);border-radius:10px;padding:8px 16px;display:flex;align-items:center;gap:8px;backdrop-filter:blur(4px)}.al-stat-icon{font-size:13px}.al-stat-icon.added{color:#6ee7b7}.al-stat-icon.edited{color:#93c5fd}.al-stat-icon.deleted{color:#fca5a5}.al-stat-icon.export{color:#fde68a}.al-stat-label{font-size:12px;color:rgba(255,255,255,0.6)}.al-stat-count{font-size:15px;font-weight:700;color:#fff}.al-toolbar{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid #e2e8f0;background:#f8fafc;gap:12px;flex-wrap:wrap}.al-filter-tabs{display:flex;gap:6px;flex-wrap:wrap}.al-filter-tab{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;border:1.5px solid #e2e8f0;cursor:pointer;transition:all 0.18s;background:#fff;color:#64748b}.al-filter-tab:hover{background:#f1f5f9;border-color:#cbd5e1}.al-filter-tab.f-all{background:#00275e;color:#fff;border-color:#00275e}.al-filter-tab.f-added{background:#d1fae5;color:#065f46;border-color:#6ee7b7}.al-filter-tab.f-edited{background:#dbeafe;color:#1e40af;border-color:#93c5fd}.al-filter-tab.f-deleted{background:#fee2e2;color:#991b1b;border-color:#fca5a5}.al-filter-tab.f-export{background:#fef3c7;color:#92400e;border-color:#fde68a}.al-search-box{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #e2e8f0;border-radius:8px;padding:7px 12px;transition:border-color 0.2s}.al-search-box:focus-within{border-color:#00275e}.al-search-box i{color:#94a3b8;font-size:13px}.al-search-box input{border:none;outline:none;background:transparent;font-size:13px;color:#334155;width:155px}.al-body{max-height:380px;overflow-y:auto}.al-body::-webkit-scrollbar{width:5px}.al-body::-webkit-scrollbar-track{background:#f1f5f9}.al-body::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:10px}.al-timeline{padding:14px 22px;display:flex;flex-direction:column;gap:9px}.al-entry{display:flex;align-items:flex-start;gap:14px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:13px 15px;transition:box-shadow 0.18s,border-color 0.18s;animation:alEntryIn 0.28s ease both}.al-entry:hover{box-shadow:0 4px 16px rgba(0,0,0,0.07);border-color:#cbd5e1}@keyframes alEntryIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}.al-entry-icon{width:36px;height:36px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px}.al-entry-icon.added{background:#d1fae5;color:#059669}.al-entry-icon.edited{background:#dbeafe;color:#2563eb}.al-entry-icon.deleted{background:#fee2e2;color:#dc2626}.al-entry-icon.export{background:#fef3c7;color:#d97706}.al-entry-body{flex:1;min-width:0}.al-entry-top{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}.al-badge{padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:0.4px;flex-shrink:0}.al-badge.added{background:#d1fae5;color:#065f46}.al-badge.added-lbl::before{content:'ADDED'}.al-badge.edited{background:#dbeafe;color:#1e40af}.al-badge.edited-lbl::before{content:'EDITED'}.al-badge.deleted{background:#fee2e2;color:#991b1b}.al-badge.deleted-lbl::before{content:'DELETED'}.al-badge.export{background:#fef3c7;color:#92400e}.al-badge.export-lbl::before{content:'EXPORT'}.al-entry-detail{font-size:12px;color:#64748b;line-height:1.55}.al-entry-meta{display:flex;align-items:center;gap:14px;margin-top:6px}.al-meta-item{display:flex;align-items:center;gap:5px;font-size:11px;color:#94a3b8}.al-meta-item i{font-size:10px}.al-empty{text-align:center;padding:48px 24px;color:#94a3b8}.al-empty i{font-size:36px;margin-bottom:12px;display:block;color:#cbd5e1}.al-empty p{font-size:14px;margin:0}.al-footer{display:flex;align-items:center;justify-content:space-between;padding:13px 22px;border-top:1px solid #e2e8f0;background:#f8fafc}.al-count-text{font-size:12px;color:#94a3b8}.al-export-btn{display:flex;align-items:center;gap:7px;padding:7px 16px;background:#00275e;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;transition:background 0.2s}.al-export-btn:hover{background:#1a3c7a}.user-icon{width:20px;height:20px;background-color:#00275e;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:10px;display:inline-block;margin-right:6px;text-align:center;line-height:20px}.data-table-container::-webkit-scrollbar,.full-data-table-container::-webkit-scrollbar{width:8px}.data-table-container::-webkit-scrollbar-track,.full-data-table-container::-webkit-scrollbar-track{background:#f1f1f1;border-radius:4px}.data-table-container::-webkit-scrollbar-thumb,.full-data-table-container::-webkit-scrollbar-thumb{background:#c1c1c1;border-radius:4px}.data-table-container::-webkit-scrollbar-thumb:hover,.full-data-table-container::-webkit-scrollbar-thumb:hover{background:#a8a8a8}.no-results{padding:40px 20px;text-align:center;color:#666;font-size:14px}.no-results i{font-size:32px;color:#e2e8f0;margin-bottom:10px;display:block}.close-form-btn{background:none;border:none;color:#fff;font-size:18px;cursor:pointer;padding:5px;border-radius:4px;transition:background-color 0.2s ease}.close-form-btn:hover{background-color:rgba(255,255,255,0.15);color:#fff}.show-all-rows tr{display:table-row !important}.searchable-select-wrapper{position:relative;width:100%;user-select:none}.searchable-select-trigger{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border:1px solid #e2e8f0;border-radius:6px;background:white;font-size:14px;color:#333;cursor:pointer;transition:border-color 0.2s,box-shadow 0.2s;min-height:38px}.searchable-select-trigger:focus,.searchable-select-wrapper.open .searchable-select-trigger{outline:none;border-color:#00275e;box-shadow:0 0 0 3px rgba(0,39,94,0.1)}.select-display-text{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.select-display-text.placeholder{color:#999}.select-arrow{font-size:12px;color:#666;flex-shrink:0;transition:transform 0.2s;margin-left:8px}.searchable-select-wrapper.open .select-arrow{transform:rotate(180deg)}.searchable-select-dropdown{position:absolute;top:calc(100%+4px);left:0;right:0;background:white;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,0.12);z-index:9999;display:none;overflow:hidden}.searchable-select-wrapper.open .searchable-select-dropdown{display:block}.select-search-box{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #e2e8f0;background:#f8fafc}.select-search-box i{color:#94a3b8;font-size:13px;flex-shrink:0}.select-search-box input{border:none;outline:none;background:transparent;font-size:13px;color:#333;width:100%}.select-options-list{max-height:220px;overflow-y:auto}.select-options-list::-webkit-scrollbar{width:5px}.select-options-list::-webkit-scrollbar-track{background:#f1f5f9}.select-options-list::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:10px}.select-option{padding:9px 14px;font-size:13px;color:#334155;cursor:pointer;transition:background 0.15s;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;gap:10px}.select-option:last-child{border-bottom:none}.select-option:hover{background:#f0f4ff;color:#00275e}.select-option.selected{background:#e8effe;color:#00275e;font-weight:600}.select-option .opt-code{font-family:monospace;font-size:12px;font-weight:600;background:#e2e8f0;color:#475569;padding:2px 6px;border-radius:4px;flex-shrink:0}.select-option.selected .opt-code{background:#c7d5f8;color:#1e3a8a}.select-no-results{padding:20px;text-align:center;color:#94a3b8;font-size:13px}.select-no-results i{display:block;font-size:20px;margin-bottom:6px;color:#cbd5e1}@media print{body *{visibility:hidden}.full-table-container,.full-table-container *{visibility:visible}.full-table-container{position:absolute;left:0;top:0;width:100%;height:auto;box-shadow:none;margin:0;padding:0}.search-container,.action-buttons,.table-footer,.header-actions{display:none !important}.table-title-bar{border:none;padding:10px 0}.data-table{border:1px solid #000}.data-table th,.data-table td{border:1px solid #000;padding:8px}}</style>
+    <style>
+        /* ====== COLOR CUSTOMIZER PANEL (SHARED COMPONENT) ====== */
+        .color-customizer-toggle {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary, #00275e);
+            color: white;
+            border: none;
+            border-radius: 8px 0 0 8px;
+            padding: 10px 8px;
+            cursor: grab;
+            z-index: 1100;
+            box-shadow: -2px 2px 8px rgba(0,0,0,0.2);
+            writing-mode: vertical-lr;
+            text-orientation: mixed;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+        .color-customizer-toggle:hover { background: var(--primary-light, #1A3C7A); }
+        .color-customizer-toggle i { writing-mode: horizontal-tb; font-size: 13px; }
+
+        /* Docked to the left edge — mirror of the default right dock */
+        .color-customizer-toggle.docked-left {
+            border-radius: 0 8px 8px 0;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Dropped away from an edge — becomes a normal floating pill button */
+        .color-customizer-toggle.floating {
+            writing-mode: horizontal-tb;
+            text-orientation: initial;
+            border-radius: 8px;
+            padding: 10px 16px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+        }
+        .color-customizer-toggle.floating i { font-size: 14px; }
+
+        .color-customizer-panel {
+            position: fixed;
+            right: -380px;
+            top: 0;
+            width: 380px;
+            height: 100vh;
+            background: #fff;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+            z-index: 1200;
+            transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .color-customizer-panel.open { right: 0; }
+
+        .customizer-header {
+            background: linear-gradient(135deg, var(--primary, #00275e) 0%, var(--primary-light, #1A3C7A) 100%);
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .customizer-header h6 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .customizer-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .customizer-close:hover { background: rgba(255,255,255,0.35); }
+
+        .customizer-body {
+            padding: 16px 20px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+        .customizer-body::-webkit-scrollbar { width: 4px; }
+        .customizer-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        .customizer-section {
+            margin-bottom: 20px;
+        }
+        .customizer-section-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #64748b;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .color-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .color-row label {
+            font-size: 0.8rem;
+            color: #334155;
+            font-weight: 500;
+            flex: 1;
+        }
+        .color-row input[type="color"] {
+            width: 38px;
+            height: 28px;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 1px;
+            cursor: pointer;
+            background: none;
+        }
+
+        .customizer-preset-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+        .preset-swatches {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .preset-swatch {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.15s, border-color 0.15s;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }
+        .preset-swatch:hover { transform: scale(1.15); border-color: #64748b; }
+        .preset-swatch.active { border-color: #1e293b; transform: scale(1.1); }
+
+        .customizer-footer {
+            padding: 12px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+            background: #f8fafc;
+        }
+        .customizer-btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid;
+            transition: all 0.2s;
+        }
+        .customizer-btn.apply {
+            background: var(--primary, #00275e);
+            color: white;
+            border-color: var(--primary, #00275e);
+        }
+        .customizer-btn.apply:hover { background: var(--primary-light, #1A3C7A); }
+        .customizer-btn.reset {
+            background: white;
+            color: #64748b;
+            border-color: #cbd5e1;
+        }
+        .customizer-btn.reset:hover { background: #f1f5f9; color: #334155; }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+        <a href="../Inventory Homepage/Inventory_Homepage.html" class="sidebar-brand-link">
+            <div class="sidebar-brand">
+                <div class="brand-content">
+                    <i class="fa-solid fa-plane-up brand-icon"></i>
+                    <span class="sidebar-brand-text">PSS-Inventory</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+        </a>
+
+        <div class="sidebar-menu">
+            <!-- Aircraft Manage -->
+            <div class="submodule-header">Aircraft Manage</div>
+            <a href="../Aircraft Cabins/Aircraft_cabins.html" class="feature-link"><i class="fa-solid fa-chair"></i><span>Aircraft Cabins</span></a>
+            <a href="../Aircraft Types/Aircraft_types.html" class="feature-link active"><i class="fa-solid fa-plane"></i><span>Aircraft Types</span></a>
+            <a href="../Aircraft Configuration/Aircraft_Configuration.html" class="feature-link"><i class="fa-solid fa-jet-fighter-up"></i><span>Aircraft Configuration</span></a>
+            <a href="../Seat Mapping/Seat_Mapping.html" class="feature-link"><i class="fa-solid fa-map"></i><span>Seat Mapping</span></a>
+
+            <!-- Ancillary & SSR Groups (expandable) -->
+            <div class="submenu-container">
+                <div class="feature-link submenu-trigger" id="ancillaryTrigger" aria-expanded="false">
+                    <a class="link-content" href="../Ancillary & SSR Groups/Ancillary.html" id="ancillaryTextLink">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Ancillary &amp; SSR Groups</span>
+                    </a>
+                    <span class="toggle-icon" id="expandIconBtn">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </span>
+                </div>
+                <div class="submenu-items" id="ancillarySubmenuItems">
+                    <a href="../Ancillary & SSR Groups/Ancillary.html" class="submenu-item" id="ancillaryManagementLink">
+                        <i class="fa-solid fa-cube"></i><span>Ancillary Management</span>
+                    </a>
+                    <a href="../Ancillary & SSR Groups/SSR_Management.html" class="submenu-item" id="ssrManagementLink">
+                        <i class="fa-solid fa-tag"></i><span>SSR Management</span>
+                    </a>
+                </div>
+            </div>
+
+            <a href="../RBDs Setup/RBDs_setup.html" class="feature-link"><i class="fa-solid fa-cube"></i><span>RBDs Setup</span></a>
+            <a href="../Offer Templates/Offer_templates.html" class="feature-link"><i class="fa-solid fa-file-contract"></i><span>Offer Template</span></a>
+
+            <!-- Airport Manage -->
+            <div class="submodule-header">Airport Manage</div>
+            <a href="../Operating Airports/Operating_airports.html" class="feature-link"><i class="fa-solid fa-building"></i><span>Operating Airports</span></a>
+            <a href="../DCS Airports/Dcs_airports.html" class="feature-link"><i class="fa-solid fa-terminal"></i><span>DCS Airports</span></a>
+            <a href="../City Pairs/City_pairs.html" class="feature-link"><i class="fa-solid fa-route"></i><span>City Pairs (Route)</span></a>
+            <a href="../Metropoliton City/Metropoliton_city.html" class="feature-link"><i class="fa-solid fa-city"></i><span>Metropoliton City</span></a>
+
+            <!-- Flight Schedule -->
+            <div class="submodule-header">Flight Schedule</div>
+            <a href="../Flight Schedules/Flight_schedules.html" class="feature-link"><i class="fa-solid fa-calendar-week"></i><span>Flight Schedules</span></a>
+            <a href="../Flight List/Flight_list.html" class="feature-link"><i class="fas fa-list"></i><span>Flight Lists</span></a>
+            <a href="../Connecting Flight/Connecting_flights.html" class="feature-link"><i class="fa-solid fa-link"></i><span>Connecting Flights</span></a>
+            <a href="../Flight Timetable/Flight_timetable.html" class="feature-link"><i class="fa-solid fa-calendar-alt"></i><span>Flight Timetable</span></a>
+            <a href="../Availabilities Tracking/Availabilities_tracking.html" class="feature-link"><i class="fa-solid fa-chart-line"></i><span>Availabilities Tracking</span></a>
+        </div>
+    </nav>
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <!-- Module Buttons -->
+        <div class="module-buttons">
+            <button class="module-btn inventory active">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                Inventory
+            </button>
+            <button class="module-btn pricing">
+                <i class="fa-solid fa-dollar-sign"></i>
+                Pricing
+            </button>
+            <button class="module-btn sales">
+                <i class="fa-solid fa-shopping-cart"></i>
+                Sales
+            </button>
+            <button class="module-btn postflight">
+                <i class="fa-solid fa-plane-arrival"></i>
+                Post Flight Management
+            </button>
+            <button class="module-btn reports">
+                <i class="fa-solid fa-chart-pie"></i>
+                Reports
+            </button>
+            <button class="module-btn administration" id="adminButton">
+                <i class="fa-solid fa-cogs"></i>
+                Administration
+            </button>
+        </div>
+
+        <!-- Right: Admin Login Section -->
+        <div class="topbar-right">
+            <!-- Admin Login Info -->
+            <div class="admin-login">
+                <div class="admin-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div class="admin-info">
+                    <span class="admin-name">Admin User</span>
+                    <span class="admin-status">
+                        <span class="status-dot"></span>
+                        Online
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- Page Header Removed as requested -->
+
+        <!-- Default: Full width table container -->
+        <div class="full-table-container" id="fullTableContainer">
+            <!-- Table Title Bar -->
+            <div class="table-title-bar">
+                <h2 class="table-title">Aircraft Types</h2>
+                <div class="search-container">
+                    <button class="action-btn" id="addAircraftBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Aircraft Type
+                    </button>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search by Code or Description..." autocomplete="off">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fa-solid fa-search"></i>
+                        Search
+                    </button>
+                    <button class="clear-search" id="clearSearchBtn" style="display: none;">
+                        <i class="fa-solid fa-times"></i>
+                        Clear
+                    </button>
+                    <button class="action-btn secondary" id="activityLogsBtn">
+                        <i class="fa-solid fa-history"></i>
+                        Activity Logs
+                    </button>
+                    <button class="action-btn export" id="exportDataBtn">
+                        <i class="fa-solid fa-download"></i>
+                        Export Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Data Table Container with Scroll -->
+            <div class="full-data-table-container">
+                <table class="data-table" id="aircraftTable">
+                    <thead>
+                        <tr>
+                            <th>Aircraft Type Description</th>
+                            <th>Aircraft Type Code</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+                <div id="noResultsMessage" class="no-results" style="display: none;">
+                    <i class="fa-solid fa-plane-slash"></i>
+                    <p>No aircraft types found matching your search criteria.</p>
+                </div>
+            </div>
+
+            <!-- UPDATED: Table Footer with Pagination to match Aircraft Cabins -->
+            <div class="table-footer">
+                <div class="entries-info" id="pageInfo">
+                    Showing 1 to 15 of 30 entries
+                </div>
+                <div class="pagination-controls">
+                    <button class="pagination-btn" id="firstPage">
+                        <i class="fas fa-angle-double-left"></i>
+                    </button>
+                    <button class="pagination-btn" id="prevPage">
+                        <i class="fas fa-angle-left"></i>
+                    </button>
+                    <div class="pagination-numbers" id="pageNumbers">
+                        <!-- Page numbers will be populated by JavaScript -->
+                    </div>
+                    <button class="pagination-btn" id="nextPage">
+                        <i class="fas fa-angle-right"></i>
+                    </button>
+                    <button class="pagination-btn" id="lastPage">
+                        <i class="fas fa-angle-double-right"></i>
+                    </button>
+                    <div>
+                        <span>Go to:</span>
+                        <input type="number" min="1" class="page-input" id="pageInput">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Split Container for Table and Form (hidden by default) -->
+        <div class="split-container" id="splitContainer">
+            <!-- Table Section (60% width) -->
+            <div class="table-container" id="splitTableContainer">
+                <!-- Table Title Bar -->
+                <div class="table-title-bar">
+                    <h2 class="table-title">Aircraft Types</h2>
+                    <div class="search-container">
+                        <button class="action-btn" id="splitAddAircraftBtn">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Aircraft Type
+                        </button>
+                        <input type="text" class="search-input" id="splitSearchInput" placeholder="Search by Code or Description..." autocomplete="off">
+                        <button class="search-btn" id="splitSearchBtn">
+                            <i class="fa-solid fa-search"></i>
+                            Search
+                        </button>
+                        <button class="clear-search" id="splitClearSearchBtn" style="display: none;">
+                            <i class="fa-solid fa-times"></i>
+                            Clear
+                        </button>
+                        <button class="action-btn secondary" id="splitActivityLogsBtn">
+                            <i class="fa-solid fa-history"></i>
+                            Activity Logs
+                        </button>
+                        <button class="action-btn export" id="splitExportDataBtn">
+                            <i class="fa-solid fa-download"></i>
+                            Export Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Data Table Container with Scroll -->
+                <div class="data-table-container">
+                    <table class="data-table" id="splitAircraftTable">
+                        <thead>
+                            <tr>
+                                <th>Aircraft Type Description</th>
+                                <th>Aircraft Type Code</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="splitTableBody">
+                            <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                    <div id="splitNoResultsMessage" class="no-results" style="display: none;">
+                        <i class="fa-solid fa-plane-slash"></i>
+                        <p>No aircraft types found matching your search criteria.</p>
+                    </div>
+                </div>
+
+                <!-- UPDATED: Table Footer with Pagination to match Aircraft Cabins -->
+                <div class="table-footer">
+                    <div class="entries-info" id="splitPageInfo">
+                        <!-- Pagination info will be populated by JavaScript -->
+                    </div>
+                    <div class="pagination-controls">
+                        <button class="pagination-btn" id="splitFirstPage">
+                            <i class="fas fa-angle-double-left"></i>
+                        </button>
+                        <button class="pagination-btn" id="splitPrevPage">
+                            <i class="fas fa-angle-left"></i>
+                        </button>
+                        <div class="pagination-numbers" id="splitPageNumbers">
+                            <!-- Page numbers will be populated by JavaScript -->
+                        </div>
+                        <button class="pagination-btn" id="splitNextPage">
+                            <i class="fas fa-angle-right"></i>
+                        </button>
+                        <button class="pagination-btn" id="splitLastPage">
+                            <i class="fas fa-angle-double-right"></i>
+                        </button>
+                        <div>
+                            <span>Go to:</span>
+                            <input type="number" min="1" class="page-input" id="splitPageInput">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Section (40% width) -->
+            <div class="form-container" id="formContainer">
+                <div class="form-header">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h3 class="form-title" id="formTitle">Add / Modify an aircraft type</h3>
+                        <button class="close-form-btn" id="closeFormBtn">
+                            <i class="fa-solid fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-body">
+                    <form id="aircraftForm" novalidate>
+                        <div class="form-group">
+                            <label for="aircraftType" class="form-label required">Aircraft type</label>
+                            <!-- Searchable dropdown wrapper -->
+                            <div class="searchable-select-wrapper" id="searchableSelectWrapper">
+                                <div class="searchable-select-trigger" id="selectTrigger" tabindex="0">
+                                    <span class="select-display-text" id="selectDisplayText">Select an aircraft type</span>
+                                    <i class="fas fa-chevron-down select-arrow" id="selectArrow"></i>
+                                </div>
+                                <div class="searchable-select-dropdown" id="selectDropdown">
+                                    <div class="select-search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" id="selectSearchInput" placeholder="Search aircraft type..." autocomplete="off">
+                                    </div>
+                                    <div class="select-options-list" id="selectOptionsList"></div>
+                                </div>
+                            </div>
+                            <!-- Hidden real select for form value -->
+                            <select id="aircraftType" class="form-control select" style="display:none;position:absolute;width:0;height:0;opacity:0;pointer-events:none;"></select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label required">Average weight (Kg)</label>
+                            <div class="weight-grid">
+                                <div class="weight-input">
+                                    <label for="manWeight">Man weight *</label>
+                                    <input type="number" id="manWeight" min="0" step="0.1" required>
+                                    <span class="weight-unit">Kg</span>
+                                </div>
+                                <div class="weight-input">
+                                    <label for="childWeight">Child weight *</label>
+                                    <input type="number" id="childWeight" min="0" step="0.1" required>
+                                    <span class="weight-unit">Kg</span>
+                                </div>
+                                <div class="weight-input">
+                                    <label for="womanWeight">Woman weight *</label>
+                                    <input type="number" id="womanWeight" min="0" step="0.1" required>
+                                    <span class="weight-unit">Kg</span>
+                                </div>
+                                <div class="weight-input">
+                                    <label for="infantWeight">Infant weight *</label>
+                                    <input type="number" id="infantWeight" min="0" step="0.1" required>
+                                    <span class="weight-unit">Kg</span>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="form-footer">
+                    <button type="button" class="form-btn secondary" id="cancelFormBtn">Cancel</button>
+                    <button type="button" class="form-btn primary" id="saveFormBtn">Save</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Activity Logs Modal -->
+    <div class="modal" id="activityLogsModal">
+        <div class="modal-content">
+            <!-- Header -->
+            <div class="al-header">
+                <div class="al-header-top">
+                    <div class="al-header-left">
+                        <div class="al-header-icon"><i class="fas fa-history"></i></div>
+                        <div class="al-header-text">
+                            <h2>Activity Log</h2>
+                            <p>Track all aircraft type configuration changes</p>
+                        </div>
+                    </div>
+                    <button class="al-close-btn" id="closeActivityModal" onclick="document.getElementById('activityLogsModal').style.display='none'" style="position:relative;z-index:10;"><i class="fas fa-times" style="pointer-events:none;"></i></button>
+                </div>
+                <div class="al-stats-bar">
+                    <div class="al-stat"><i class="fas fa-plus-circle al-stat-icon added"></i><span class="al-stat-label">Added</span><span class="al-stat-count" id="alStatAdded">0</span></div>
+                    <div class="al-stat"><i class="fas fa-edit al-stat-icon edited"></i><span class="al-stat-label">Edited</span><span class="al-stat-count" id="alStatEdited">0</span></div>
+                    <div class="al-stat"><i class="fas fa-trash al-stat-icon deleted"></i><span class="al-stat-label">Deleted</span><span class="al-stat-count" id="alStatDeleted">0</span></div>
+                    <div class="al-stat"><i class="fas fa-download al-stat-icon export"></i><span class="al-stat-label">Exports</span><span class="al-stat-count" id="alStatExport">0</span></div>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="al-toolbar">
+                <div class="al-filter-tabs" id="alFilterTabs">
+                    <button class="al-filter-tab f-all"    data-filter="all">All</button>
+                    <button class="al-filter-tab"          data-filter="added">Added</button>
+                    <button class="al-filter-tab"          data-filter="edited">Edited</button>
+                    <button class="al-filter-tab"          data-filter="deleted">Deleted</button>
+                    <button class="al-filter-tab"          data-filter="export">Export</button>
+                </div>
+                <div class="al-search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="alSearchInput" placeholder="Search logs…">
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="al-body">
+                <div class="al-timeline" id="alTimeline"></div>
+            </div>
+
+            <!-- Footer -->
+            <div class="al-footer">
+                <span class="al-count-text" id="alCountText">0 entries</span>
+                <button class="al-export-btn" id="alExportBtn"><i class="fas fa-download"></i> Export Log</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Confirm Delete</h3>
+                <button class="close-modal" id="closeDeleteModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this aircraft type? This action cannot be undone.</p>
+                <div id="deleteModalContent">
+                    <!-- Content will be filled by JavaScript -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary" id="cancelDeleteBtn">Cancel</button>
+                <button class="modal-btn danger" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>function parseAircraftListFromFile() {
+
+const listContent = `ATT - ATR 72-600
+738 - Boeing 737-800
+7M8 - Boeing 737 MAX 8
+DH4 - DHC8-Q400
+333 - Airbus A330-300
+312 - Airbus A310-200 Passenger
+ND2 - Aerospatiale (Nord) 262
+CRV - Aerospatiale (Sud Aviation) SE.210 Caravelle
+NDC - Aerospatiale SN601 Corvette
+AT5 - Aerospatiale/Alenia ATR 42-500
+SSC - Aerospatiale/BAC Concorde
+AGH - AgustaWestland A109
+AWH - AgustaWestland AW139
+AW8 - AgustaWestland AW189
+ABY - Airbus A300-600 Freighter
+AB6 - Airbus A300-600 Passenger
+ABB - Airbus A300-600ST Beluga Freighter
+AB4 - Airbus A300B2 / A300B4 Passenger
+ABX - Airbus A300B4 / A300C4 / A300F4 Freighter
+31X - Airbus A310-200 Freighter
+312 - Airbus A310-200 Passenger
+31Y - Airbus A310-300 Freighter
+313 - Airbus A310-300 Passenger
+318 - Airbus A318
+31A - Airbus A318 (Sharklets)
+319 - Airbus A319
+31B - Airbus A319 (Sharklets)
+320 - Airbus A320
+321 - Airbus A321
+32B - Airbus A321 (Sharklets)
+32X - Airbus A321 Freighter
+332 - Airbus A330-200
+33X - Airbus A330-200 Freighter
+333 - Airbus A330-300
+342 - Airbus A340-200
+343 - Airbus A340-300
+345 - Airbus A340-500
+346 - Airbus A340-600
+351 - Airbus A350-1000
+358 - Airbus A350-800
+359 - Airbus A350-900
+388 - Airbus A380-800 Passenger
+387 - Airbus A380-800F Freighter
+L4T - Aircraft Industries (LET) 410
+L4F - Aircraft Industries (LET) 410 Freighter
+ANF - Antonov An-12
+A4F - Antonov An-124 Ruslan
+A40 - Antonov An-140
+A81 - Antonov An-148-100
+A58 - Antonov An-158
+A22 - Antonov An-22
+A5F - Antonov An-225
+AM4 - Antonov An-24
+A26 - Antonov An-26
+A28 - Antonov An-28 / PZL Mielec M-28 SkyTruck
+A30 - Antonov An-30
+A32 - Antonov An-32
+A38 - Antonov An-38
+ANT - Antonov An-72 / An-74
+ATZ - ATR 42 Freighter
+AT4 - ATR 42-300 / 320
+ATT - ATR 72-600
+ATF - ATR 72 Freighter
+AWZ - AgustaWestland AW200
+AR1 - Avro RJ100
+AR7 - Avro RJ70
+AR8 - Avro RJ85
+AX1 - Avro RJX100
+AX8 - Avro RJX85
+ARX - Avro RJX85 / RJX100
+ALM - Ayres LM-200 Loadmaster
+ATP - BAE Systems ATP
+B13 - BAE Systems (BAC) One-Eleven 300
+B14 - BAE Systems (BAC) One-Eleven 400 / 475
+B15 - BAE Systems (BAC) One-Eleven 500 / RomBac One-Eleven 560
+DHD - BAE Systems (De Havilland) 104 Dove
+DHH - BAE Systems (De Havilland) 114 Heron
+HS7 - BAE Systems (Hawker Siddeley) 748 / Andover
+14X - BAE Systems 146-100 Freighter
+141 - BAE Systems 146-100 Passenger
+14Y - BAE Systems 146-200 Freighter
+142 - BAE Systems 146-200 Passenger
+14Z - BAE Systems 146-300 Freighter
+143 - BAE Systems 146-300 Passenger
+J31 - BAE Systems Jetstream 31
+J41 - BAE Systems Jetstream 41
+BH2 - Bell (Helicopters)
+D11 - Boeing (Douglas) DC-10-10 / 15 Passenger
+D1X - Boeing (Douglas) DC-10-10 Freighter
+D1Y - Boeing (Douglas) DC-10-30 / 40 Freighter
+D1C - Boeing (Douglas) DC-10-30 / 40 Passenger
+D1M - Boeing (Douglas) DC-10-30 Mixed Configuration
+D3F - Boeing (Douglas) DC-3 Freighter
+DC3 - Boeing (Douglas) DC-3 Passenger
+DC4 - Boeing (Douglas) DC-4
+D6F - Boeing (Douglas) DC-6A / DC-6B / DC-6C Freighter
+DC6 - Boeing (Douglas) DC-6B Passenger
+D8T - Boeing (Douglas) DC-8-50 Freighter
+D8X - Boeing (Douglas) DC-8-61 / 62 / 63 Freighter
+D8M - Boeing (Douglas) DC-8-62 Mixed Configuration
+D8L - Boeing (Douglas) DC-8-62 Passenger
+D8Y - Boeing (Douglas) DC-8-71 / 72 / 73 Freighter
+D8Q - Boeing (Douglas) DC-8-72 Passenger
+D9X - Boeing (Douglas) DC-9-10 Freighter
+D9I - Boeing (Douglas) DC-9-10 Passenger
+D9Z - Boeing (Douglas) DC-9-20 Passenger
+D9C - Boeing (Douglas) DC-9-30 Freighter
+D93 - Boeing (Douglas) DC-9-30 Passenger
+D9D - Boeing (Douglas) DC-9-40 Freighter
+D94 - Boeing (Douglas) DC-9-40 Passenger
+D95 - Boeing (Douglas) DC-9-50 Passenger
+M1F - Boeing (Douglas) MD-11 Freighter
+M1M - Boeing (Douglas) MD-11 Mixed Configuration
+M11 - Boeing (Douglas) MD-11 Passenger
+M81 - Boeing (Douglas) MD-81
+M82 - Boeing (Douglas) MD-82
+M2F - Boeing (Douglas) MD-82 Freighter
+M83 - Boeing (Douglas) MD-83
+M3F - Boeing (Douglas) MD-83 Freighter
+M87 - Boeing (Douglas) MD-87
+M88 - Boeing (Douglas) MD-88
+M8F - Boeing (Douglas) MD-88 Freighter
+M90 - Boeing (Douglas) MD-90
+70F - Boeing 707-320B / 320C Freighter
+70M - Boeing 707-320B / 320C Mixed Configuration
+703 - Boeing 707-320B / 320C Passenger
+717 - Boeing 717-200
+B72 - Boeing 720-020B
+72X - Boeing 727-100 Freighter
+72B - Boeing 727-100 Mixed Configuration
+721 - Boeing 727-100 Passenger
+72W - Boeing 727-200 (Winglets) Passenger
+72S - Boeing 727-200 Advanced Passenger
+72Y - Boeing 727-200 Freighter
+72C - Boeing 727-200 Mixed Configuration
+722 - Boeing 727-200 Passenger
+731 - Boeing 737-100 Passenger
+73X - Boeing 737-200 Freighter
+73M - Boeing 737-200 Mixed Configuration
+732 - Boeing 737-200 Passenger
+73W - Boeing 737-300 (Winglets) Passenger
+73F - Boeing 737-300 Freighter
+73M - Boeing 737-300 Mixed Configuration
+733 - Boeing 737-300 Passenger
+73G - Boeing 737-400 Freighter
+74M - Boeing 737-400 Mixed Configuration
+734 - Boeing 737-400 Passenger
+73E - Boeing 737-500 (Winglets) Passenger
+735 - Boeing 737-500 Passenger
+736 - Boeing 737-600 Passenger
+73G - Boeing 737-700 (Winglets) Passenger/BBJ1
+73F - Boeing 737-700 Freighter
+73M - Boeing 737-700 Mixed Configuration/BBJC
+73C - Boeing 737-700 Passenger
+73H - Boeing 737-800 (Winglets) Passenger/BBJ2
+738 - Boeing 737-800 Passenger
+73J - Boeing 737-900 (Winglets) Passenger/BBJ3
+739 - Boeing 737-900 Passenger
+74F - Boeing 747-100 Freighter
+741 - Boeing 747-100 Passenger
+74M - Boeing 747-200 Mixed Configuration
+742 - Boeing 747-200 Passenger
+743 - Boeing 747-300 / 747-100/200 SUD Passenger
+74F - Boeing 747-300 / 747-200 SUD Freighter
+74D - Boeing 747-300 / 747-200 SUD Mixed Configuration
+74J - Boeing 747-400 (Domestic) Passenger
+74Y - Boeing 747-400 Freighter
+74E - Boeing 747-400 Mixed Configuration
+744 - Boeing 747-400 Passenger
+74B - Boeing 747-400 Swingtail Freighter
+74H - Boeing 747-8 Passenger
+74N - Boeing 747-8F Freighter
+74L - Boeing 747SP Passenger
+74V - Boeing 747SR Freighter
+74R - Boeing 747SR Passenger
+75W - Boeing 757-200 (Winglets) Passenger
+75F - Boeing 757-200 Freighter
+75M - Boeing 757-200 Mixed Configuration
+752 - Boeing 757-200 Passenger
+75T - Boeing 757-300 (Winglets) Passenger
+753 - Boeing 757-300 Passenger
+76X - Boeing 767-200 Freighter
+76F - Boeing 767-300 Freighter
+763 - Boeing 767-300 Passenger
+764 - Boeing 767-400 Passenger
+772 - Boeing 777-200 / 200ER
+77X - Boeing 777-200F Freighter
+77L - Boeing 777-200LR
+773 - Boeing 777-300
+77W - Boeing 777-300ER
+788 - Boeing 787-8
+789 - Boeing 787-9
+CCX - Bombardier BD-700 Global Express/Global 500
+CL3 - Bombardier Challenger 300
+CL5 - Bombardier Challenger 350
+CS1 - Bombardier CS100
+CS3 - Bombardier CS300
+BNI - Britten-Norman BN-2A / BN-2B Islander
+BNT - Britten-Norman BN-2A Mk.III Trislander
+BTA - Business Turbo-Prop Aircraft
+CCJ - Canadair (Bombardier) CL-600 / 601 / 604 / 605 Challenger
+CR1 - Canadair (Bombardier) Regional Jet 100
+CRK - Canadair (Bombardier) Regional Jet 1000
+CR2 - Canadair (Bombardier) Regional Jet 200
+CR7 - Canadair (Bombardier) Regional Jet 700 and Challenger 870
+CRA - Canadair (Bombardier) Regional Jet 705
+CR9 - Canadair (Bombardier) Regional Jet 900 and Challenger 890
+CRF - Canadair (Bombardier) Regional Jet Freighter
+CL4 - Canadair CL-44
+CS2 - CASA / IPTN 212 Aviocar
+CS9 - CASA / IPTN C-295
+CS5 - CASA / IPTN CN-235
+CNT - Cessna (Light aircraft - twin turboprop engines)
+CN1 - Cessna 172/207
+CNC - Cessna 182T
+CNJ - Cessna 208 Caravan
+CNF - Cessna 208B Caravan
+CNF - Cessna 208B Caravan Freighter
+CN2 - Cessna 404/208B EX
+CJ1 - Cessna 500/501/525/M2 Citation
+CJM - Cessna 510 Mustang Citation
+CJ2 - Cessna 550/551/552 Citation
+CJ5 - Cessna 560 Citation
+CJL - Cessna 560 XL/XLS Citation
+CJ6 - Cessna 650 Citation
+CJ8 - Cessna 660 Citation
+CJ8 - Cessna 680 Citation
+CJX - Cessna 750 Citation X
+CNJ - Cessna Citation
+CZ7 - Comac ARJ21-700
+CWF - Convair 240 Freighter
+CV2 - Convair 240 Passenger
+CVX - Convair 340/440 Freighter
+CV4 - Convair 440 Metropolitan Passenger
+CVY - Convair 580/5800/600/640 Freighter
+CV5 - Convair 580 Passenger
+CWC - Curtiss C-46 Commando
+DF3 - Dassault (Breguet Mystère) Falcon 50/900
+DF1 - Dassault Falcon 10/100
+DF2 - Dassault Falcon 20/200
+D20 - Dassault Falcon 2000/2000DX
+D2L - Dassault Falcon 2000EX/EASy/LX
+DF5 - Dassault Falcon 50/50EX
+DF7 - Dassault Falcon 7X
+DF9 - Dassault Falcon 900/900B/900C/900DX/900EX/EASy
+D9L - Dassault Falcon 900LX
+DHP - De Havilland (Bombardier) DHC-2 Beaver
+DHR - De Havilland (Bombardier) DHC-2 Turbo Beaver`;
+
+const lines = listContent.split('\n');
+const aircraftOptions = [];
+
+lines.forEach(line => {
+line = line.trim();
+if (line) {
+
+const parts = line.split(' - ');
+if (parts.length >= 2) {
+const code = parts[0].trim();
+const description = parts.slice(1).join(' - ').trim();
+aircraftOptions.push({
+code: code,
+description: description,
+fullText: line
+});
+}
+}
+});
+
+return aircraftOptions;
+ }
+
+ const aircraftOptionsList = parseAircraftListFromFile();
+
+ const LS_DATA = 'aircraftTypes_data';
+ const LS_LOGS = 'aircraftTypes_logs';
+ const LS_VERSION = 'aircraftTypes_version';
+ const DATA_VERSION = 'v2';
+
+ if (localStorage.getItem(LS_VERSION) !== DATA_VERSION) {
+localStorage.removeItem(LS_DATA);
+localStorage.removeItem(LS_LOGS);
+localStorage.setItem(LS_VERSION, DATA_VERSION);
+ }
+ function saveToStorage() {
+localStorage.setItem(LS_DATA, JSON.stringify(aircraftData));
+localStorage.setItem(LS_LOGS, JSON.stringify(activityLogs));
+ }
+ function loadFromStorage(key) {
+try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : null; } catch(e) { return null; }
+ }
+
+ function generateInitialAircraftData() {
+return [
+{ code: 'ATT', description: 'ATR 72-600',               manWeight: 80, womanWeight: 75, childWeight: 35, infantWeight: 10 },
+{ code: '738', description: 'Boeing 737-800',            manWeight: 82, womanWeight: 77, childWeight: 36, infantWeight: 11 },
+{ code: '7M8', description: 'Boeing 737 MAX 8',          manWeight: 81, womanWeight: 76, childWeight: 36, infantWeight: 10 },
+{ code: 'DH4', description: 'DHC8-Q400',                 manWeight: 79, womanWeight: 74, childWeight: 34, infantWeight:  9 },
+{ code: '333', description: 'Airbus A330-300',           manWeight: 83, womanWeight: 78, childWeight: 37, infantWeight: 11 },
+{ code: '312', description: 'Airbus A310-200 Passenger', manWeight: 80, womanWeight: 75, childWeight: 35, infantWeight: 10 },
+{ code: 'ATT', description: 'ATR 72-600',               manWeight: 78, womanWeight: 73, childWeight: 34, infantWeight:  9 },
+{ code: '738', description: 'Boeing 737-800',            manWeight: 82, womanWeight: 77, childWeight: 36, infantWeight: 11 },
+{ code: 'DH4', description: 'DHC8-Q400',                 manWeight: 76, womanWeight: 71, childWeight: 33, infantWeight:  9 },
+{ code: '333', description: 'Airbus A330-300',           manWeight: 84, womanWeight: 79, childWeight: 38, infantWeight: 12 },
+{ code: '7M8', description: 'Boeing 737 MAX 8',          manWeight: 80, womanWeight: 75, childWeight: 35, infantWeight: 10 },
+{ code: '312', description: 'Airbus A310-200 Passenger', manWeight: 77, womanWeight: 72, childWeight: 33, infantWeight:  9 },
+{ code: 'ATT', description: 'ATR 72-600',               manWeight: 83, womanWeight: 78, childWeight: 37, infantWeight: 11 },
+{ code: '738', description: 'Boeing 737-800',            manWeight: 79, womanWeight: 74, childWeight: 35, infantWeight: 10 },
+{ code: '333', description: 'Airbus A330-300',           manWeight: 81, womanWeight: 76, childWeight: 36, infantWeight: 11 }
+];
+ }
+
+ const _storedData = loadFromStorage(LS_DATA);
+ const aircraftData = (_storedData && _storedData.length > 0) ? _storedData : generateInitialAircraftData();
+ if (!_storedData) localStorage.setItem(LS_DATA, JSON.stringify(aircraftData));
+
+ let currentPage = 1;
+ let splitCurrentPage = 1;
+ const rowsPerPage = 15;
+ const splitRowsPerPage = 11;
+ let filteredData = [...aircraftData];
+ let splitFilteredData = [...aircraftData];
+ let searchActive = false;
+ let splitSearchActive = false;
+
+ let isEditMode = false;
+ let editingAircraftId = null;
+
+ const _storedLogs = loadFromStorage(LS_LOGS);
+ const activityLogs = _storedLogs || [
+{ time: '2026-06-15 10:12:00', action: 'Aircraft Type Added',   details: 'ATT - ATR 72-600 (Man: 80kg, Woman: 75kg, Child: 35kg, Infant: 10kg)', user: 'Admin User' },
+{ time: '2026-06-15 10:18:00', action: 'Aircraft Type Added',   details: '738 - Boeing 737-800 (Man: 82kg, Woman: 77kg, Child: 36kg, Infant: 11kg)', user: 'Admin User' },
+{ time: '2026-06-14 09:30:00', action: 'Aircraft Type Added',   details: '7M8 - Boeing 737 MAX 8 (Man: 81kg, Woman: 76kg, Child: 36kg, Infant: 10kg)', user: 'Admin User' },
+{ time: '2026-06-14 09:45:00', action: 'Aircraft Type Added',   details: 'DH4 - DHC8-Q400 (Man: 79kg, Woman: 74kg, Child: 34kg, Infant: 9kg)', user: 'Admin User' },
+{ time: '2026-06-13 11:20:00', action: 'Aircraft Type Added',   details: '333 - Airbus A330-300 (Man: 83kg, Woman: 78kg, Child: 37kg, Infant: 11kg)', user: 'Admin User' },
+{ time: '2026-06-13 11:35:00', action: 'Aircraft Type Added',   details: '312 - Airbus A310-200 Passenger (Man: 80kg, Woman: 75kg, Child: 35kg, Infant: 10kg)', user: 'Admin User' },
+{ time: '2026-06-12 14:10:00', action: 'Aircraft Type Edited',  details: 'ATT - ATR 72-600 weight config updated', user: 'Admin User' },
+{ time: '2026-06-11 09:05:00', action: 'Aircraft Type Edited',  details: '333 - Airbus A330-300 (Man: 84kg, Woman: 79kg, Child: 38kg, Infant: 12kg)', user: 'Admin User' },
+{ time: '2026-06-10 15:50:00', action: 'Aircraft Type Deleted', details: '312 - Airbus A310-200 Passenger (old config)', user: 'Admin User' },
+{ time: '2026-06-09 13:30:00', action: 'Data Exported',         details: '15 aircraft types exported to CSV', user: 'Admin User' }
+ ];
+
+ document.addEventListener('DOMContentLoaded', function() {
+
+const sidebar = document.getElementById('sidebar');
+const sidebarToggle = document.getElementById('sidebarToggle');
+const adminButton = document.getElementById('adminButton');
+const moduleButtons = document.querySelectorAll('.module-btn');
+
+const fullTableContainer = document.getElementById('fullTableContainer');
+const searchInput = document.getElementById('searchInput');
+const searchBtn = document.getElementById('searchBtn');
+const clearSearchBtn = document.getElementById('clearSearchBtn');
+const tableBody = document.getElementById('tableBody');
+const pageInfo = document.getElementById('pageInfo');
+const noResultsMessage = document.getElementById('noResultsMessage');
+
+const splitContainer = document.getElementById('splitContainer');
+const splitSearchInput = document.getElementById('splitSearchInput');
+const splitSearchBtn = document.getElementById('splitSearchBtn');
+const splitClearSearchBtn = document.getElementById('splitClearSearchBtn');
+const splitTableBody = document.getElementById('splitTableBody');
+const splitPageInfo = document.getElementById('splitPageInfo');
+const splitNoResultsMessage = document.getElementById('splitNoResultsMessage');
+
+const activityLogsBtn = document.getElementById('activityLogsBtn');
+const exportDataBtn = document.getElementById('exportDataBtn');
+const addAircraftBtn = document.getElementById('addAircraftBtn');
+const splitAddAircraftBtn = document.getElementById('splitAddAircraftBtn');
+const splitActivityLogsBtn = document.getElementById('splitActivityLogsBtn');
+const splitExportDataBtn = document.getElementById('splitExportDataBtn');
+const activityLogsModal = document.getElementById('activityLogsModal');
+const closeActivityModal = document.getElementById('closeActivityModal');
+const activityLogsContent = document.getElementById('activityLogsContent');
+
+if (closeActivityModal) {
+closeActivityModal.addEventListener('click', function() {
+activityLogsModal.style.display = 'none';
+});
+}
+const deleteModal = document.getElementById('deleteModal');
+const closeDeleteModal = document.getElementById('closeDeleteModal');
+const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+const deleteModalContent = document.getElementById('deleteModalContent');
+
+const formTitle = document.getElementById('formTitle');
+const closeFormBtn = document.getElementById('closeFormBtn');
+const cancelFormBtn = document.getElementById('cancelFormBtn');
+const saveFormBtn = document.getElementById('saveFormBtn');
+const aircraftForm = document.getElementById('aircraftForm');
+const aircraftTypeSelect = document.getElementById('aircraftType');
+const manWeightInput = document.getElementById('manWeight');
+const womanWeightInput = document.getElementById('womanWeight');
+const childWeightInput = document.getElementById('childWeight');
+const infantWeightInput = document.getElementById('infantWeight');
+
+let aircraftToDelete = null;
+
+const selectWrapper   = document.getElementById('searchableSelectWrapper');
+const selectTrigger   = document.getElementById('selectTrigger');
+const selectDisplayText = document.getElementById('selectDisplayText');
+const selectArrow     = document.getElementById('selectArrow');
+const selectDropdown  = document.getElementById('selectDropdown');
+const selectSearchInp = document.getElementById('selectSearchInput');
+const selectOptionsList = document.getElementById('selectOptionsList');
+let selectedAircraftValue = '';
+
+function renderSelectOptions(filter) {
+const q = (filter || '').toLowerCase();
+const filtered = aircraftOptionsList.filter(o =>
+o.code.toLowerCase().includes(q) || o.description.toLowerCase().includes(q)
+);
+if (filtered.length === 0) {
+selectOptionsList.innerHTML = `<div class="select-no-results"><i class="fas fa-search"></i>No aircraft found</div>`;
+return;
+}
+selectOptionsList.innerHTML = filtered.map(o => {
+const val = `${o.code} - ${o.description}`;
+const isSel = val === selectedAircraftValue;
+return `<div class="select-option${isSel ? ' selected' : ''}" data-value="${val}" data-code="${o.code}" data-desc="${o.description}">
+<span class="opt-code">${o.code}</span>
+<span>${o.description}</span>
+</div>`;
+}).join('');
+selectOptionsList.querySelectorAll('.select-option').forEach(el => {
+el.addEventListener('click', () => {
+selectedAircraftValue = el.dataset.value;
+selectDisplayText.textContent = el.dataset.value;
+selectDisplayText.classList.remove('placeholder');
+aircraftTypeSelect.value = el.dataset.value;
+closeSelectDropdown();
+});
+});
+}
+
+function openSelectDropdown() {
+selectWrapper.classList.add('open');
+selectSearchInp.value = '';
+renderSelectOptions('');
+selectSearchInp.focus();
+}
+function closeSelectDropdown() {
+selectWrapper.classList.remove('open');
+}
+
+selectTrigger.addEventListener('click', () => {
+selectWrapper.classList.contains('open') ? closeSelectDropdown() : openSelectDropdown();
+});
+selectTrigger.addEventListener('keydown', e => {
+if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSelectDropdown(); }
+if (e.key === 'Escape') closeSelectDropdown();
+});
+selectSearchInp.addEventListener('input', () => renderSelectOptions(selectSearchInp.value));
+document.addEventListener('click', e => {
+if (!selectWrapper.contains(e.target)) closeSelectDropdown();
+});
+
+function setSelectValue(val) {
+selectedAircraftValue = val;
+if (val) {
+selectDisplayText.textContent = val;
+selectDisplayText.classList.remove('placeholder');
+} else {
+selectDisplayText.textContent = 'Select an aircraft type';
+selectDisplayText.classList.add('placeholder');
+}
+aircraftTypeSelect.value = val;
+}
+
+function resetSelectDropdown() {
+setSelectValue('');
+}
+
+function populateAircraftDropdown() {
+
+aircraftTypeSelect.innerHTML = '<option value="">Select an aircraft type</option>';
+aircraftOptionsList.forEach(option => {
+const opt = document.createElement('option');
+opt.value = `${option.code} - ${option.description}`;
+opt.textContent = option.fullText;
+aircraftTypeSelect.appendChild(opt);
+});
+
+renderSelectOptions('');
+
+selectDisplayText.textContent = 'Select an aircraft type';
+selectDisplayText.classList.add('placeholder');
+}
+
+populateAircraftDropdown();
+renderFullTable();
+updateFullPaginationInfo();
+
+renderSplitTable();
+updateSplitPaginationInfo();
+
+document.getElementById('ancillaryTextLink').addEventListener('click', function(e) {
+e.stopPropagation();
+document.querySelectorAll('.feature-link, .submenu-item').forEach(el => el.classList.remove('active'));
+this.closest('.submenu-trigger').classList.add('active');
+});
+
+document.getElementById('expandIconBtn').addEventListener('click', function(e) {
+e.preventDefault();
+e.stopPropagation();
+const trigger = document.getElementById('ancillaryTrigger');
+const items   = document.getElementById('ancillarySubmenuItems');
+const expanded = trigger.getAttribute('aria-expanded') === 'true';
+trigger.setAttribute('aria-expanded', !expanded);
+items.classList.toggle('expanded', !expanded);
+});
+
+document.getElementById('ancillarySubmenuItems').addEventListener('click', function(e) {
+const item = e.target.closest('.submenu-item');
+if (!item) return;
+e.preventDefault();
+e.stopPropagation();
+document.querySelectorAll('.feature-link, .submenu-item').forEach(el => el.classList.remove('active'));
+item.classList.add('active');
+window.location.href = item.getAttribute('href');
+});
+
+sidebarToggle.addEventListener('click', function(e) {
+e.preventDefault();
+e.stopPropagation();
+const collapsed = sidebar.classList.toggle('collapsed');
+const icon = this.querySelector('i');
+icon.classList.toggle('fa-chevron-left', !collapsed);
+icon.classList.toggle('fa-chevron-right', collapsed);
+localStorage.setItem('sidebarCollapsed', collapsed);
+});
+
+if (localStorage.getItem('sidebarCollapsed') === 'true') {
+sidebar.classList.add('collapsed');
+sidebarToggle.querySelector('i').classList.replace('fa-chevron-left', 'fa-chevron-right');
+}
+
+adminButton.addEventListener('click', function() {
+window.location.href = '../../PSS Admin Module/Homepage/Homepage.html';
+});
+
+document.querySelector('.module-buttons').addEventListener('click', function(e) {
+const btn = e.target.closest('.module-btn');
+if (!btn) return;
+document.querySelectorAll('.module-btn').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+
+});
+
+function performFullSearch() {
+const searchTerm = searchInput.value.toLowerCase().trim();
+
+if (searchTerm === '') {
+filteredData = [...aircraftData];
+searchActive = false;
+clearSearchBtn.style.display = 'none';
+} else {
+filteredData = aircraftData.filter(item => {
+const code = item.code.toLowerCase();
+const description = item.description.toLowerCase();
+return code.includes(searchTerm) || description.includes(searchTerm);
+});
+
+searchActive = true;
+clearSearchBtn.style.display = 'flex';
+}
+
+currentPage = 1;
+renderFullTable();
+updateFullPaginationInfo();
+
+splitFilteredData = [...filteredData];
+splitCurrentPage = 1;
+renderSplitTable();
+updateSplitPaginationInfo();
+}
+
+let fullSearchTimeout;
+searchInput.addEventListener('input', function() {
+clearTimeout(fullSearchTimeout);
+fullSearchTimeout = setTimeout(performFullSearch, 300);
+});
+
+searchInput.addEventListener('keyup', function(e) {
+if (e.key === 'Enter') {
+performFullSearch();
+}
+});
+
+searchBtn.addEventListener('click', performFullSearch);
+
+function clearFullSearch() {
+searchInput.value = '';
+filteredData = [...aircraftData];
+searchActive = false;
+clearSearchBtn.style.display = 'none';
+
+currentPage = 1;
+renderFullTable();
+updateFullPaginationInfo();
+
+splitFilteredData = [...filteredData];
+splitCurrentPage = 1;
+renderSplitTable();
+updateSplitPaginationInfo();
+}
+
+clearSearchBtn.addEventListener('click', clearFullSearch);
+
+function renderFullTable() {
+tableBody.innerHTML = '';
+
+const startIndex = (currentPage - 1) * rowsPerPage;
+const endIndex = startIndex + rowsPerPage;
+const pageData = filteredData.slice(startIndex, endIndex);
+
+if (pageData.length === 0) {
+noResultsMessage.style.display = 'block';
+} else {
+noResultsMessage.style.display = 'none';
+
+pageData.forEach((item, index) => {
+const row = document.createElement('tr');
+
+row.innerHTML = `
+<td>
+<span class="aircraft-description" title="${item.description}">${item.description}</span>
+</td>
+<td>
+<span class="aircraft-code">${item.code}</span>
+</td>
+<td>
+<div class="action-buttons">
+<button class="table-btn edit" data-index="${startIndex + index}">
+<i class="fa-solid fa-edit"></i> Edit
+</button>
+<button class="table-btn delete" data-index="${startIndex + index}">
+<i class="fa-solid fa-trash"></i> Delete
+</button>
+</div>
+</td>
+`;
+
+tableBody.appendChild(row);
+});
+}
+
+document.querySelectorAll('#tableBody .table-btn.edit').forEach(button => {
+button.addEventListener('click', function(e) {
+e.stopPropagation();
+const index = parseInt(this.getAttribute('data-index'));
+const aircraft = filteredData[index];
+showEditForm(aircraft, index);
+});
+});
+
+document.querySelectorAll('#tableBody .table-btn.delete').forEach(button => {
+button.addEventListener('click', function(e) {
+e.stopPropagation();
+const index = parseInt(this.getAttribute('data-index'));
+const aircraft = filteredData[index];
+showDeleteModal(aircraft.code, aircraft.description);
+});
+});
+
+updateFullPageNumbers();
+updatePaginationButtons();
+}
+
+function updateFullPaginationInfo() {
+const totalItems = filteredData.length;
+const totalPages = Math.ceil(totalItems / rowsPerPage);
+const startItem = totalItems > 0 ? (currentPage - 1) * rowsPerPage + 1 : 0;
+const endItem = Math.min(currentPage * rowsPerPage, totalItems);
+
+if (totalItems === 0) {
+pageInfo.textContent = 'No results found';
+} else {
+
+pageInfo.textContent = `Showing ${startItem} to ${endItem} of ${totalItems} entries`;
+}
+
+updatePaginationButtons();
+}
+
+function updateFullPageNumbers() {
+const pageNumbersContainer = document.getElementById('pageNumbers');
+pageNumbersContainer.innerHTML = '';
+
+const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+
+if (totalPages <= 1) return;
+
+addFullPageNumber(1);
+
+let startPage = Math.max(2, currentPage - 1);
+let endPage = Math.min(totalPages - 1, currentPage + 1);
+
+if (startPage > 2) {
+pageNumbersContainer.innerHTML += '<span class="page-number">...</span>';
+}
+
+for (let i = startPage; i <= endPage; i++) {
+if (i !== 1 && i !== totalPages) {
+addFullPageNumber(i);
+}
+}
+
+if (endPage < totalPages - 1) {
+pageNumbersContainer.innerHTML += '<span class="page-number">...</span>';
+}
+
+if (totalPages > 1) {
+addFullPageNumber(totalPages);
+}
+}
+
+function addFullPageNumber(page) {
+const pageElement = document.createElement('span');
+pageElement.className = 'page-number';
+if (page === currentPage) {
+pageElement.classList.add('active');
+}
+pageElement.textContent = page;
+pageElement.addEventListener('click', function() {
+currentPage = page;
+renderFullTable();
+updateFullPaginationInfo();
+});
+document.getElementById('pageNumbers').appendChild(pageElement);
+}
+
+function updatePaginationButtons() {
+const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+
+document.getElementById('firstPage').disabled = currentPage === 1;
+document.getElementById('prevPage').disabled = currentPage === 1;
+document.getElementById('nextPage').disabled = currentPage === totalPages || totalPages === 0;
+document.getElementById('lastPage').disabled = currentPage === totalPages || totalPages === 0;
+
+document.getElementById('pageInput').value = currentPage;
+document.getElementById('pageInput').max = totalPages;
+}
+
+function performSplitSearch() {
+const searchTerm = splitSearchInput.value.toLowerCase().trim();
+
+if (searchTerm === '') {
+splitFilteredData = [...filteredData];
+splitSearchActive = false;
+splitClearSearchBtn.style.display = 'none';
+} else {
+splitFilteredData = filteredData.filter(item => {
+const code = item.code.toLowerCase();
+const description = item.description.toLowerCase();
+return code.includes(searchTerm) || description.includes(searchTerm);
+});
+
+splitSearchActive = true;
+splitClearSearchBtn.style.display = 'flex';
+}
+
+splitCurrentPage = 1;
+renderSplitTable();
+updateSplitPaginationInfo();
+}
+
+let splitSearchTimeout;
+splitSearchInput.addEventListener('input', function() {
+clearTimeout(splitSearchTimeout);
+splitSearchTimeout = setTimeout(performSplitSearch, 300);
+});
+
+splitSearchInput.addEventListener('keyup', function(e) {
+if (e.key === 'Enter') {
+performSplitSearch();
+}
+});
+
+splitSearchBtn.addEventListener('click', performSplitSearch);
+
+function clearSplitSearch() {
+splitSearchInput.value = '';
+splitFilteredData = [...filteredData];
+splitSearchActive = false;
+splitClearSearchBtn.style.display = 'none';
+
+splitCurrentPage = 1;
+renderSplitTable();
+updateSplitPaginationInfo();
+}
+
+splitClearSearchBtn.addEventListener('click', clearSplitSearch);
+
+function renderSplitTable() {
+splitTableBody.innerHTML = '';
+
+const startIndex = (splitCurrentPage - 1) * splitRowsPerPage;
+const endIndex = startIndex + splitRowsPerPage;
+const pageData = splitFilteredData.slice(startIndex, endIndex);
+
+if (pageData.length === 0) {
+splitNoResultsMessage.style.display = 'block';
+} else {
+splitNoResultsMessage.style.display = 'none';
+
+pageData.forEach((item, index) => {
+const row = document.createElement('tr');
+
+row.innerHTML = `
+<td>
+<span class="aircraft-description" title="${item.description}">${item.description}</span>
+</td>
+<td>
+<span class="aircraft-code">${item.code}</span>
+</td>
+<td>
+<div class="action-buttons">
+<button class="table-btn edit" data-index="${startIndex + index}">
+<i class="fa-solid fa-edit"></i> Edit
+</button>
+<button class="table-btn delete" data-index="${startIndex + index}">
+<i class="fa-solid fa-trash"></i> Delete
+</button>
+</div>
+</td>
+`;
+
+splitTableBody.appendChild(row);
+});
+
+if (pageData.length < splitRowsPerPage) {
+for (let i = pageData.length; i < splitRowsPerPage; i++) {
+const emptyRow = document.createElement('tr');
+emptyRow.innerHTML = `
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+`;
+splitTableBody.appendChild(emptyRow);
+}
+}
+}
+
+document.querySelectorAll('#splitTableBody .table-btn.edit').forEach(button => {
+button.addEventListener('click', function(e) {
+e.stopPropagation();
+const index = parseInt(this.getAttribute('data-index'));
+const aircraft = splitFilteredData[index];
+showEditForm(aircraft, index);
+});
+});
+
+document.querySelectorAll('#splitTableBody .table-btn.delete').forEach(button => {
+button.addEventListener('click', function(e) {
+e.stopPropagation();
+const index = parseInt(this.getAttribute('data-index'));
+const aircraft = splitFilteredData[index];
+showDeleteModal(aircraft.code, aircraft.description);
+});
+});
+
+updateSplitPageNumbers();
+updateSplitPaginationButtons();
+}
+
+function updateSplitPaginationInfo() {
+const totalItems = splitFilteredData.length;
+const totalPages = Math.ceil(totalItems / splitRowsPerPage);
+const startItem = totalItems > 0 ? (splitCurrentPage - 1) * splitRowsPerPage + 1 : 0;
+const endItem = Math.min(splitCurrentPage * splitRowsPerPage, totalItems);
+
+if (totalItems === 0) {
+splitPageInfo.textContent = 'No results found';
+} else {
+splitPageInfo.textContent = `Showing ${startItem} to ${endItem} of ${totalItems} entries`;
+}
+
+updateSplitPaginationButtons();
+}
+
+function updateSplitPageNumbers() {
+const pageNumbersContainer = document.getElementById('splitPageNumbers');
+pageNumbersContainer.innerHTML = '';
+
+const totalPages = Math.ceil(splitFilteredData.length / splitRowsPerPage);
+
+if (totalPages <= 1) return;
+
+addSplitPageNumber(1);
+
+let startPage = Math.max(2, splitCurrentPage - 1);
+let endPage = Math.min(totalPages - 1, splitCurrentPage + 1);
+
+if (startPage > 2) {
+pageNumbersContainer.innerHTML += '<span class="page-number">...</span>';
+}
+
+for (let i = startPage; i <= endPage; i++) {
+if (i !== 1 && i !== totalPages) {
+addSplitPageNumber(i);
+}
+}
+
+if (endPage < totalPages - 1) {
+pageNumbersContainer.innerHTML += '<span class="page-number">...</span>';
+}
+
+if (totalPages > 1) {
+addSplitPageNumber(totalPages);
+}
+}
+
+function addSplitPageNumber(page) {
+const pageElement = document.createElement('span');
+pageElement.className = 'page-number';
+if (page === splitCurrentPage) {
+pageElement.classList.add('active');
+}
+pageElement.textContent = page;
+pageElement.addEventListener('click', function() {
+splitCurrentPage = page;
+renderSplitTable();
+updateSplitPaginationInfo();
+});
+document.getElementById('splitPageNumbers').appendChild(pageElement);
+}
+
+function updateSplitPaginationButtons() {
+const totalPages = Math.ceil(splitFilteredData.length / splitRowsPerPage);
+
+document.getElementById('splitFirstPage').disabled = splitCurrentPage === 1;
+document.getElementById('splitPrevPage').disabled = splitCurrentPage === 1;
+document.getElementById('splitNextPage').disabled = splitCurrentPage === totalPages || totalPages === 0;
+document.getElementById('splitLastPage').disabled = splitCurrentPage === totalPages || totalPages === 0;
+
+document.getElementById('splitPageInput').value = splitCurrentPage;
+document.getElementById('splitPageInput').max = totalPages;
+}
+
+function showAddForm() {
+isEditMode = false;
+formTitle.textContent = 'Add / Modify an aircraft type';
+aircraftForm.reset();
+
+resetSelectDropdown();
+manWeightInput.value = '75';
+womanWeightInput.value = '70';
+childWeightInput.value = '35';
+infantWeightInput.value = '10';
+
+fullTableContainer.style.display = 'none';
+splitContainer.classList.add('active');
+
+splitFilteredData = [...filteredData];
+splitCurrentPage = 1;
+splitSearchInput.value = searchInput.value;
+renderSplitTable();
+updateSplitPaginationInfo();
+}
+
+function showEditForm(aircraft, index) {
+isEditMode = true;
+editingAircraftId = index;
+formTitle.textContent = 'Add / Modify an aircraft type';
+
+const optionValue = `${aircraft.code} - ${aircraft.description}`;
+setSelectValue(optionValue);
+manWeightInput.value = aircraft.manWeight || '75';
+womanWeightInput.value = aircraft.womanWeight || '70';
+childWeightInput.value = aircraft.childWeight || '35';
+infantWeightInput.value = aircraft.infantWeight || '10';
+
+fullTableContainer.style.display = 'none';
+splitContainer.classList.add('active');
+
+splitFilteredData = [...filteredData];
+splitCurrentPage = Math.floor(index / splitRowsPerPage) + 1;
+splitSearchInput.value = searchInput.value;
+renderSplitTable();
+updateSplitPaginationInfo();
+}
+
+function hideForm() {
+
+splitContainer.classList.remove('active');
+fullTableContainer.style.display = 'flex';
+
+aircraftForm.reset();
+resetSelectDropdown();
+isEditMode = false;
+editingAircraftId = null;
+}
+
+addAircraftBtn.addEventListener('click', showAddForm);
+splitAddAircraftBtn.addEventListener('click', showAddForm);
+
+closeFormBtn.addEventListener('click', hideForm);
+cancelFormBtn.addEventListener('click', hideForm);
+
+saveFormBtn.addEventListener('click', function() {
+const selectedType = aircraftTypeSelect.value;
+if (!selectedType) {
+alert('Please select an aircraft type');
+return;
+}
+const manWeight = parseFloat(manWeightInput.value);
+const womanWeight = parseFloat(womanWeightInput.value);
+const childWeight = parseFloat(childWeightInput.value);
+const infantWeight = parseFloat(infantWeightInput.value);
+if (isNaN(manWeight) || isNaN(womanWeight) || isNaN(childWeight) || isNaN(infantWeight)) {
+alert('Please fill in all weight fields');
+return;
+}
+const [code, ...descParts] = selectedType.split(' - ');
+const description = descParts.join(' - ');
+
+if (isEditMode && editingAircraftId !== null) {
+
+const aircraft = splitFilteredData[editingAircraftId];
+const oldWeights = {
+man: aircraft.manWeight,
+woman: aircraft.womanWeight,
+child: aircraft.childWeight,
+infant: aircraft.infantWeight
+};
+
+aircraft.code = code;
+aircraft.description = description;
+aircraft.manWeight = manWeight;
+aircraft.womanWeight = womanWeight;
+aircraft.childWeight = childWeight;
+aircraft.infantWeight = infantWeight;
+
+const mainIndex = aircraftData.findIndex(item =>
+item.code === aircraft.code && item.description === aircraft.description);
+if (mainIndex > -1) {
+aircraftData[mainIndex] = { ...aircraft };
+}
+
+const now = new Date();
+const timestamp = now.toISOString().replace('T', ' ').substr(0, 19);
+activityLogs.unshift({
+time: timestamp,
+action: 'Aircraft Type Edited',
+details: `${code} - ${description}<br>Man: ${oldWeights.man}kg → ${manWeight}kg<br>Woman: ${oldWeights.woman}kg → ${womanWeight}kg<br>Child: ${oldWeights.child}kg → ${childWeight}kg<br>Infant: ${oldWeights.infant}kg → ${infantWeight}kg`,
+user: 'Admin User'
+});
+
+saveToStorage();
+saveToStorage();
+alert(`Aircraft Type updated: ${code} - ${description}`);
+} else {
+
+const existingIndex = aircraftData.findIndex(item =>
+item.code === code && item.description === description);
+
+if (existingIndex > -1) {
+alert('This aircraft type already exists! Use edit instead.');
+return;
+}
+
+const newAircraft = {
+code,
+description,
+manWeight,
+womanWeight,
+childWeight,
+infantWeight
+};
+
+aircraftData.unshift(newAircraft);
+filteredData.unshift(newAircraft);
+splitFilteredData.unshift(newAircraft);
+
+const now = new Date();
+const timestamp = now.toISOString().replace('T', ' ').substr(0, 19);
+activityLogs.unshift({
+time: timestamp,
+action: 'Aircraft Type Added',
+details: `${code} - ${description}<br>Man: ${manWeight}kg<br>Woman: ${womanWeight}kg<br>Child: ${childWeight}kg<br>Infant: ${infantWeight}kg`,
+user: 'Admin User'
+});
+
+saveToStorage();
+saveToStorage();
+alert(`Aircraft Type added: ${code} - ${description}`);
+}
+
+renderFullTable();
+updateFullPaginationInfo();
+
+renderSplitTable();
+updateSplitPaginationInfo();
+
+hideForm();
+});
+
+let alActiveFilter = 'all';
+let alSearchQuery  = '';
+
+function alGetCategory(action) {
+const a = action.toLowerCase();
+if (a.includes('added') || a.includes('add')) return 'added';
+if (a.includes('edit') || a.includes('modif') || a.includes('updat')) return 'edited';
+if (a.includes('delet') || a.includes('remov')) return 'deleted';
+if (a.includes('export')) return 'export';
+return 'added';
+}
+const alIcons   = { added:'fa-plus-circle', edited:'fa-pen', deleted:'fa-trash', export:'fa-download' };
+const alLabels  = { added:'ADDED', edited:'EDITED', deleted:'DELETED', export:'EXPORT' };
+
+function renderAlTimeline() {
+const timeline   = document.getElementById('alTimeline');
+const countText  = document.getElementById('alCountText');
+if (!timeline) return;
+
+const filtered = activityLogs.filter(log => {
+const cat = alGetCategory(log.action);
+const matchFilter = alActiveFilter === 'all' || cat === alActiveFilter;
+const q = alSearchQuery.toLowerCase();
+const matchSearch = !q || log.action.toLowerCase().includes(q)
+|| log.details.toLowerCase().includes(q)
+|| log.user.toLowerCase().includes(q)
+|| log.time.toLowerCase().includes(q);
+return matchFilter && matchSearch;
+});
+
+countText.textContent = `${filtered.length} entr${filtered.length === 1 ? 'y' : 'ies'}`;
+
+if (filtered.length === 0) {
+timeline.innerHTML = `<div class="al-empty"><i class="fas fa-inbox"></i><p>No log entries found</p></div>`;
+return;
+}
+
+timeline.innerHTML = filtered.map((log, i) => {
+const cat   = alGetCategory(log.action);
+const icon  = alIcons[cat]  || 'fa-circle';
+const label = alLabels[cat] || cat.toUpperCase();
+return `
+<div class="al-entry" style="animation-delay:${i * 0.04}s">
+<div class="al-entry-icon ${cat}"><i class="fas ${icon}"></i></div>
+<div class="al-entry-body">
+<div class="al-entry-top">
+<span class="al-badge ${cat}">${label}</span>
+<span style="font-size:13px;font-weight:600;color:#1e293b;">${log.action}</span>
+</div>
+<div class="al-entry-detail">${log.details}</div>
+<div class="al-entry-meta">
+<span class="al-meta-item"><i class="fas fa-user"></i>${log.user}</span>
+<span class="al-meta-item"><i class="fas fa-clock"></i>${log.time}</span>
+</div>
+</div>
+</div>`;
+}).join('');
+}
+
+function updateAlStats() {
+const counts = { added:0, edited:0, deleted:0, export:0 };
+activityLogs.forEach(l => { const c = alGetCategory(l.action); if (counts[c] !== undefined) counts[c]++; });
+document.getElementById('alStatAdded').textContent   = counts.added;
+document.getElementById('alStatEdited').textContent  = counts.edited;
+document.getElementById('alStatDeleted').textContent = counts.deleted;
+document.getElementById('alStatExport').textContent  = counts.export;
+}
+
+function renderActivityLogs() { updateAlStats(); renderAlTimeline(); }
+
+function showActivityLogs() {
+alActiveFilter = 'all';
+alSearchQuery  = '';
+
+document.querySelectorAll('.al-filter-tab').forEach(b => {
+b.className = 'al-filter-tab';
+if (b.dataset.filter === 'all') b.classList.add('f-all');
+});
+
+const si = document.getElementById('alSearchInput');
+if (si) { si.value = ''; si.oninput = () => { alSearchQuery = si.value; renderAlTimeline(); }; }
+
+document.querySelectorAll('.al-filter-tab').forEach(btn => {
+btn.onclick = () => {
+alActiveFilter = btn.dataset.filter;
+document.querySelectorAll('.al-filter-tab').forEach(b => b.className = 'al-filter-tab');
+const cls = alActiveFilter === 'all' ? 'f-all'
+: alActiveFilter === 'added'   ? 'f-added'
+: alActiveFilter === 'edited'  ? 'f-edited'
+: alActiveFilter === 'deleted' ? 'f-deleted' : 'f-export';
+btn.classList.add(cls);
+renderAlTimeline();
+};
+});
+
+const expBtn = document.getElementById('alExportBtn');
+if (expBtn) expBtn.onclick = () => {
+let csv = 'Time,Action,Details,User\n';
+activityLogs.forEach(l => { csv += `"${l.time}","${l.action}","${l.details}","${l.user}"\n`; });
+const a = document.createElement('a');
+a.href = 'data:text/csv;charset=utf-8,' + encodeURI(csv);
+a.download = `ActivityLog_${new Date().toISOString().slice(0,10)}.csv`;
+a.click();
+};
+renderActivityLogs();
+activityLogsModal.style.display = 'flex';
+}
+
+activityLogsBtn.addEventListener('click', showActivityLogs);
+splitActivityLogsBtn.addEventListener('click', showActivityLogs);
+
+window.addEventListener('click', function(event) {
+if (event.target === activityLogsModal) {
+activityLogsModal.style.display = 'none';
+}
+if (event.target === deleteModal) {
+deleteModal.style.display = 'none';
+}
+});
+
+function exportData() {
+
+let csvContent = "data:text/csv;charset=utf-8,";
+csvContent += "Aircraft Type Code,Aircraft Type Description,Man Weight (kg),Woman Weight (kg),Child Weight (kg),Infant Weight (kg)\n";
+
+filteredData.forEach(item => {
+csvContent += `"${item.code}","${item.description}","${item.manWeight}","${item.womanWeight}","${item.childWeight}","${item.infantWeight}"\n`;
+});
+
+const encodedUri = encodeURI(csvContent);
+const link = document.createElement("a");
+link.setAttribute("href", encodedUri);
+link.setAttribute("download", "aircraft_types.csv");
+document.body.appendChild(link);
+
+link.click();
+document.body.removeChild(link);
+
+const now = new Date();
+const timestamp = now.toISOString().replace('T', ' ').substr(0, 19);
+activityLogs.unshift({
+time: timestamp,
+action: 'Data Exported',
+details: `${filteredData.length} aircraft types exported to CSV`,
+user: 'Admin User'
+});
+saveToStorage();
+}
+
+exportDataBtn.addEventListener('click', exportData);
+splitExportDataBtn.addEventListener('click', exportData);
+
+function showDeleteModal(code, description) {
+aircraftToDelete = { code, description };
+deleteModalContent.innerHTML = `
+<p><strong>Aircraft Type Code:</strong> ${code}</p>
+<p><strong>Aircraft Type Description:</strong> ${description}</p>
+`;
+deleteModal.style.display = 'flex';
+}
+
+closeDeleteModal.addEventListener('click', function() {
+deleteModal.style.display = 'none';
+aircraftToDelete = null;
+});
+
+cancelDeleteBtn.addEventListener('click', function() {
+deleteModal.style.display = 'none';
+aircraftToDelete = null;
+});
+
+confirmDeleteBtn.addEventListener('click', function() {
+if (aircraftToDelete) {
+
+const index1 = aircraftData.findIndex(item =>
+item.code === aircraftToDelete.code && item.description === aircraftToDelete.description);
+if (index1 > -1) aircraftData.splice(index1, 1);
+
+const index2 = filteredData.findIndex(item =>
+item.code === aircraftToDelete.code && item.description === aircraftToDelete.description);
+if (index2 > -1) filteredData.splice(index2, 1);
+
+const index3 = splitFilteredData.findIndex(item =>
+item.code === aircraftToDelete.code && item.description === aircraftToDelete.description);
+if (index3 > -1) splitFilteredData.splice(index3, 1);
+
+renderFullTable();
+updateFullPaginationInfo();
+
+renderSplitTable();
+updateSplitPaginationInfo();
+
+const now = new Date();
+const timestamp = now.toISOString().replace('T', ' ').substr(0, 19);
+activityLogs.unshift({
+time: timestamp,
+action: 'Aircraft Type Deleted',
+details: `${aircraftToDelete.code} - ${aircraftToDelete.description}`,
+user: 'Admin User'
+});
+
+saveToStorage();
+saveToStorage();
+
+alert(`Aircraft Type deleted: ${aircraftToDelete.code} - ${aircraftToDelete.description}`);
+
+deleteModal.style.display = 'none';
+aircraftToDelete = null;
+}
+});
+
+document.getElementById('firstPage').addEventListener('click', function() {
+if (currentPage > 1) {
+currentPage = 1;
+renderFullTable();
+updateFullPaginationInfo();
+}
+});
+
+document.getElementById('prevPage').addEventListener('click', function() {
+if (currentPage > 1) {
+currentPage--;
+renderFullTable();
+updateFullPaginationInfo();
+}
+});
+
+document.getElementById('nextPage').addEventListener('click', function() {
+const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+if (currentPage < totalPages) {
+currentPage++;
+renderFullTable();
+updateFullPaginationInfo();
+}
+});
+
+document.getElementById('lastPage').addEventListener('click', function() {
+const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+if (currentPage < totalPages) {
+currentPage = totalPages;
+renderFullTable();
+updateFullPaginationInfo();
+}
+});
+
+document.getElementById('pageInput').addEventListener('change', function() {
+const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+let page = parseInt(this.value);
+
+if (isNaN(page) || page < 1) {
+page = 1;
+} else if (page > totalPages) {
+page = totalPages;
+}
+
+currentPage = page;
+this.value = page;
+renderFullTable();
+updateFullPaginationInfo();
+});
+
+document.getElementById('splitFirstPage').addEventListener('click', function() {
+if (splitCurrentPage > 1) {
+splitCurrentPage = 1;
+renderSplitTable();
+updateSplitPaginationInfo();
+}
+});
+
+document.getElementById('splitPrevPage').addEventListener('click', function() {
+if (splitCurrentPage > 1) {
+splitCurrentPage--;
+renderSplitTable();
+updateSplitPaginationInfo();
+}
+});
+
+document.getElementById('splitNextPage').addEventListener('click', function() {
+const totalPages = Math.ceil(splitFilteredData.length / splitRowsPerPage);
+if (splitCurrentPage < totalPages) {
+splitCurrentPage++;
+renderSplitTable();
+updateSplitPaginationInfo();
+}
+});
+
+document.getElementById('splitLastPage').addEventListener('click', function() {
+const totalPages = Math.ceil(splitFilteredData.length / splitRowsPerPage);
+if (splitCurrentPage < totalPages) {
+splitCurrentPage = totalPages;
+renderSplitTable();
+updateSplitPaginationInfo();
+}
+});
+
+document.getElementById('splitPageInput').addEventListener('change', function() {
+const totalPages = Math.ceil(splitFilteredData.length / splitRowsPerPage);
+let page = parseInt(this.value);
+
+if (isNaN(page) || page < 1) {
+page = 1;
+} else if (page > totalPages) {
+page = totalPages;
+}
+
+splitCurrentPage = page;
+this.value = page;
+renderSplitTable();
+updateSplitPaginationInfo();
+});
+ });</script>
+
+    <!-- COLOR CUSTOMIZER TOGGLE -->
+    <button class="color-customizer-toggle" id="customizerToggleBtn" title="Customize Theme">
+        <i class="fa-solid fa-palette"></i>
+        THEME
+    </button>
+
+    <!-- COLOR CUSTOMIZER PANEL -->
+    <div class="color-customizer-panel" id="customizerPanel">
+        <div class="customizer-header">
+            <h6><i class="fa-solid fa-palette"></i> Color Customizer</h6>
+            <button class="customizer-close" id="customizerClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="customizer-body">
+            <!-- Presets -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Theme Presets</div>
+                <div class="preset-swatches" id="presetSwatches">
+                    <div class="preset-swatch active" data-preset="navy" style="background:#00275e" title="Navy Blue (Default)"></div>
+                    <div class="preset-swatch" data-preset="teal" style="background:#0d6e6e" title="Teal"></div>
+                    <div class="preset-swatch" data-preset="slate" style="background:#1e293b" title="Dark Slate"></div>
+                    <div class="preset-swatch" data-preset="emerald" style="background:#065f46" title="Emerald"></div>
+                    <div class="preset-swatch" data-preset="crimson" style="background:#7f1d1d" title="Crimson"></div>
+                    <div class="preset-swatch" data-preset="purple" style="background:#4c1d95" title="Purple"></div>
+                    <div class="preset-swatch" data-preset="indigo" style="background:#312e81" title="Indigo"></div>
+                    <div class="preset-swatch" data-preset="orange" style="background:#7c2d12" title="Burnt Orange"></div>
+                    <div class="preset-swatch" data-preset="rose" style="background:#9f1239" title="Rose"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Sidebar</div>
+                <div class="color-row">
+                    <label>Sidebar Background</label>
+                    <input type="color" id="cc-sidebar-bg" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Header Highlight</label>
+                    <input type="color" id="cc-header-highlight" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Hover Border</label>
+                    <input type="color" id="cc-hover-border" value="#d32f2f">
+                </div>
+            </div>
+
+            <!-- Primary Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Primary Brand</div>
+                <div class="color-row">
+                    <label>Primary Color</label>
+                    <input type="color" id="cc-primary" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Primary Light</label>
+                    <input type="color" id="cc-primary-light" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Table Header</label>
+                    <input type="color" id="cc-table-header" value="#00275e">
+                </div>
+            </div>
+
+            <!-- Status Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Status Colors</div>
+                <div class="color-row">
+                    <label>Success</label>
+                    <input type="color" id="cc-success" value="#10b981">
+                </div>
+                <div class="color-row">
+                    <label>Warning</label>
+                    <input type="color" id="cc-warning" value="#f59e0b">
+                </div>
+                <div class="color-row">
+                    <label>Danger</label>
+                    <input type="color" id="cc-danger" value="#ef4444">
+                </div>
+            </div>
+
+            <!-- Page Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Page & Content</div>
+                <div class="color-row">
+                    <label>Page Background</label>
+                    <input type="color" id="cc-bg-body" value="#f4f7fa">
+                </div>
+                <div class="color-row">
+                    <label>Day Box Selected</label>
+                    <input type="color" id="cc-day-selected" value="#00275e">
+                </div>
+            </div>
+        </div>
+        <div class="customizer-footer">
+            <button class="customizer-btn reset" id="customizerReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <button class="customizer-btn apply" id="customizerApply"><i class="fa-solid fa-check"></i> Apply & Save</button>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        const COLOR_PREFS_KEY = 'colorPreferences';
+
+        const presetThemes = {
+            navy:    { sidebar: '#00275e', headerHL: '#1A3C7A', primary: '#00275e', primaryLight: '#1A3C7A', hoverBorder: '#d32f2f', tableHeader: '#00275e', daySelected: '#00275e' },
+            teal:    { sidebar: '#0d4d4d', headerHL: '#0d6e6e', primary: '#0d6e6e', primaryLight: '#0d9488', hoverBorder: '#f59e0b', tableHeader: '#0d4d4d', daySelected: '#0d6e6e' },
+            slate:   { sidebar: '#0f172a', headerHL: '#1e293b', primary: '#1e293b', primaryLight: '#334155', hoverBorder: '#3b82f6', tableHeader: '#0f172a', daySelected: '#1e293b' },
+            emerald: { sidebar: '#052e16', headerHL: '#065f46', primary: '#065f46', primaryLight: '#047857', hoverBorder: '#f59e0b', tableHeader: '#052e16', daySelected: '#065f46' },
+            crimson: { sidebar: '#450a0a', headerHL: '#7f1d1d', primary: '#7f1d1d', primaryLight: '#991b1b', hoverBorder: '#f59e0b', tableHeader: '#450a0a', daySelected: '#7f1d1d' },
+            purple:  { sidebar: '#2e1065', headerHL: '#4c1d95', primary: '#4c1d95', primaryLight: '#5b21b6', hoverBorder: '#f59e0b', tableHeader: '#2e1065', daySelected: '#4c1d95' },
+            indigo:  { sidebar: '#1e1b4b', headerHL: '#312e81', primary: '#312e81', primaryLight: '#3730a3', hoverBorder: '#f59e0b', tableHeader: '#1e1b4b', daySelected: '#312e81' },
+            orange:  { sidebar: '#431407', headerHL: '#7c2d12', primary: '#7c2d12', primaryLight: '#9a3412', hoverBorder: '#3b82f6', tableHeader: '#431407', daySelected: '#7c2d12' },
+            rose:     { sidebar: '#4c0519', headerHL: '#9f1239', primary: '#9f1239', primaryLight: '#be123c', hoverBorder: '#f59e0b', tableHeader: '#4c0519', daySelected: '#9f1239' }
+        };
+
+        function applyCSSVars(prefs) {
+            const root = document.documentElement;
+            if (prefs.sidebar)      root.style.setProperty('--sidebar-bg', prefs.sidebar);
+            if (prefs.headerHL)     root.style.setProperty('--header-highlight-bg', prefs.headerHL);
+            if (prefs.primary)      root.style.setProperty('--primary', prefs.primary);
+            if (prefs.primaryLight) root.style.setProperty('--primary-light', prefs.primaryLight);
+            if (prefs.hoverBorder)  root.style.setProperty('--hover-border', prefs.hoverBorder);
+            if (prefs.success)      root.style.setProperty('--success', prefs.success);
+            if (prefs.warning)      root.style.setProperty('--warning', prefs.warning);
+            if (prefs.danger)       root.style.setProperty('--danger', prefs.danger);
+            if (prefs.bgBody)       root.style.setProperty('--bg-body', prefs.bgBody);
+            if (prefs.daySelected)  root.style.setProperty('--day-box-selected', prefs.daySelected);
+            // Update table header gradient via CSS variable workaround
+            if (prefs.tableHeader) {
+                document.querySelectorAll('.table-custom thead th').forEach(th => {
+                    th.style.background = `linear-gradient(180deg, ${prefs.tableHeader} 0%, ${prefs.primary || prefs.tableHeader} 100%)`;
+                });
+            }
+        }
+
+        function syncInputsToPrefs(prefs) {
+            if (prefs.sidebar)      document.getElementById('cc-sidebar-bg').value = prefs.sidebar;
+            if (prefs.headerHL)     document.getElementById('cc-header-highlight').value = prefs.headerHL;
+            if (prefs.hoverBorder)  document.getElementById('cc-hover-border').value = prefs.hoverBorder;
+            if (prefs.primary)      document.getElementById('cc-primary').value = prefs.primary;
+            if (prefs.primaryLight) document.getElementById('cc-primary-light').value = prefs.primaryLight;
+            if (prefs.tableHeader)  document.getElementById('cc-table-header').value = prefs.tableHeader;
+            if (prefs.success)      document.getElementById('cc-success').value = prefs.success;
+            if (prefs.warning)      document.getElementById('cc-warning').value = prefs.warning;
+            if (prefs.danger)       document.getElementById('cc-danger').value = prefs.danger;
+            if (prefs.bgBody)       document.getElementById('cc-bg-body').value = prefs.bgBody;
+            if (prefs.daySelected)  document.getElementById('cc-day-selected').value = prefs.daySelected;
+        }
+
+        function getInputPrefs() {
+            return {
+                sidebar:      document.getElementById('cc-sidebar-bg').value,
+                headerHL:     document.getElementById('cc-header-highlight').value,
+                hoverBorder:  document.getElementById('cc-hover-border').value,
+                primary:      document.getElementById('cc-primary').value,
+                primaryLight: document.getElementById('cc-primary-light').value,
+                tableHeader:  document.getElementById('cc-table-header').value,
+                success:      document.getElementById('cc-success').value,
+                warning:      document.getElementById('cc-warning').value,
+                danger:       document.getElementById('cc-danger').value,
+                bgBody:       document.getElementById('cc-bg-body').value,
+                daySelected:  document.getElementById('cc-day-selected').value,
+            };
+        }
+
+        // Load saved color prefs
+        try {
+            const saved = localStorage.getItem(COLOR_PREFS_KEY);
+            if (saved) { const p = JSON.parse(saved); applyCSSVars(p); syncInputsToPrefs(p); }
+        } catch(e) {}
+
+        // Make the color customizer toggle draggable anywhere on the page.
+        // Docks (vertical tab) when dropped near the left/right edge, otherwise
+        // becomes a free-floating horizontal button wherever it's placed.
+        (function() {
+            const btn = document.getElementById('customizerToggleBtn');
+            const DRAG_POS_KEY = 'colorCustomizerTogglePos';
+            const EDGE_DOCK_THRESHOLD = 40;
+            let dragging = false, moved = false, startX = 0, startY = 0, startLeft = 0, startTop = 0;
+
+            function clamp(value, max) {
+                if (typeof value !== 'number' || !isFinite(value)) value = 0;
+                if (typeof max !== 'number' || !isFinite(max)) max = 0;
+                return Math.max(0, Math.min(value, max));
+            }
+
+            function isValidPos(pos) {
+                if (!pos || typeof pos !== 'object') return false;
+                if (pos.mode !== 'left' && pos.mode !== 'right' && pos.mode !== 'floating') return false;
+                if (typeof pos.top !== 'number' || !isFinite(pos.top)) return false;
+                if (pos.mode === 'floating' && (typeof pos.left !== 'number' || !isFinite(pos.left))) return false;
+                return true;
+            }
+
+            function applyPosition(pos) {
+                btn.classList.remove('docked-left', 'floating');
+                btn.style.transform = 'none';
+                const top = clamp(pos.top, window.innerHeight - btn.offsetHeight);
+                if (pos.mode === 'left') {
+                    btn.style.left = '0px';
+                    btn.style.right = 'auto';
+                    btn.style.top = top + 'px';
+                    btn.classList.add('docked-left');
+                } else if (pos.mode === 'right') {
+                    btn.style.right = '0px';
+                    btn.style.left = 'auto';
+                    btn.style.top = top + 'px';
+                } else {
+                    const left = clamp(pos.left, window.innerWidth - btn.offsetWidth);
+                    btn.style.left = left + 'px';
+                    btn.style.right = 'auto';
+                    btn.style.top = top + 'px';
+                    btn.classList.add('floating');
+                }
+            }
+
+            try {
+                const raw = localStorage.getItem(DRAG_POS_KEY);
+                if (raw) {
+                    const saved = JSON.parse(raw);
+                    if (isValidPos(saved)) {
+                        applyPosition(saved);
+                    } else {
+                        localStorage.removeItem(DRAG_POS_KEY);
+                    }
+                }
+            } catch (e) {
+                try { localStorage.removeItem(DRAG_POS_KEY); } catch (e2) {}
+            }
+
+            btn.addEventListener('mousedown', function(e) {
+                dragging = true;
+                moved = false;
+                const rect = btn.getBoundingClientRect();
+                startX = e.clientX;
+                startY = e.clientY;
+                startLeft = rect.left;
+                startTop = rect.top;
+                // Switch to free left/top positioning while dragging
+                btn.style.left = startLeft + 'px';
+                btn.style.right = 'auto';
+                btn.style.top = startTop + 'px';
+                btn.style.transform = 'none';
+                btn.style.transition = 'none';
+                btn.style.cursor = 'grabbing';
+                document.body.style.userSelect = 'none';
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', function(e) {
+                if (!dragging) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+                const newLeft = clamp(startLeft + dx, window.innerWidth - btn.offsetWidth);
+                const newTop = clamp(startTop + dy, window.innerHeight - btn.offsetHeight);
+                btn.style.left = newLeft + 'px';
+                btn.style.top = newTop + 'px';
+                // Live preview of the mode it will snap to on drop
+                if (newLeft <= EDGE_DOCK_THRESHOLD) {
+                    btn.classList.add('docked-left');
+                    btn.classList.remove('floating');
+                } else if (window.innerWidth - (newLeft + btn.offsetWidth) <= EDGE_DOCK_THRESHOLD) {
+                    btn.classList.remove('docked-left', 'floating');
+                } else {
+                    btn.classList.add('floating');
+                    btn.classList.remove('docked-left');
+                }
+            });
+
+            document.addEventListener('mouseup', function() {
+                if (!dragging) return;
+                dragging = false;
+                btn.style.transition = '';
+                btn.style.cursor = 'grab';
+                document.body.style.userSelect = '';
+                if (moved) {
+                    const rect = btn.getBoundingClientRect();
+                    let pos;
+                    if (rect.left <= EDGE_DOCK_THRESHOLD) {
+                        pos = { mode: 'left', top: rect.top };
+                    } else if (window.innerWidth - rect.right <= EDGE_DOCK_THRESHOLD) {
+                        pos = { mode: 'right', top: rect.top };
+                    } else {
+                        pos = { mode: 'floating', top: rect.top, left: rect.left };
+                    }
+                    applyPosition(pos);
+                    try { localStorage.setItem(DRAG_POS_KEY, JSON.stringify(pos)); } catch (e) {}
+                }
+            });
+
+            btn.addEventListener('click', function(e) {
+                if (moved) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    moved = false;
+                }
+            }, true);
+        })();
+
+        document.getElementById('customizerToggleBtn').addEventListener('click', () => {
+            document.getElementById('customizerPanel').classList.toggle('open');
+        });
+        document.getElementById('customizerClose').addEventListener('click', () => {
+            document.getElementById('customizerPanel').classList.remove('open');
+        });
+
+        // Preset swatches
+        document.querySelectorAll('.preset-swatch').forEach(swatch => {
+            swatch.addEventListener('click', function() {
+                document.querySelectorAll('.preset-swatch').forEach(s => s.classList.remove('active'));
+                this.classList.add('active');
+                const theme = presetThemes[this.dataset.preset];
+                if (theme) { applyCSSVars(theme); syncInputsToPrefs(theme); }
+            });
+        });
+
+        // Live preview on color input change
+        document.querySelectorAll('.customizer-body input[type="color"]').forEach(inp => {
+            inp.addEventListener('input', () => applyCSSVars(getInputPrefs()));
+        });
+
+        // Apply & Save
+        document.getElementById('customizerApply').addEventListener('click', () => {
+            const prefs = getInputPrefs();
+            applyCSSVars(prefs);
+            localStorage.setItem(COLOR_PREFS_KEY, JSON.stringify(prefs));
+            document.getElementById('customizerPanel').classList.remove('open');
+        });
+
+        // Reset
+        document.getElementById('customizerReset').addEventListener('click', () => {
+            localStorage.removeItem(COLOR_PREFS_KEY);
+            const defaults = presetThemes.navy;
+            applyCSSVars({ ...defaults, success: '#10b981', warning: '#f59e0b', danger: '#ef4444', bgBody: '#f4f7fa', daySelected: '#00275e' });
+            syncInputsToPrefs({ ...defaults, success: '#10b981', warning: '#f59e0b', danger: '#ef4444', bgBody: '#f4f7fa', daySelected: '#00275e' });
+            document.querySelectorAll('.preset-swatch').forEach(s => s.classList.remove('active'));
+            document.querySelector('[data-preset="navy"]').classList.add('active');
+        });
+    })();
+    </script>
+</body>
+</html>

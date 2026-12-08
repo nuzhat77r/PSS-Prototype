@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Aircraft Configuration | US-Bangla Inventory</title>
+    <link rel="stylesheet" href="css/aircraft-configuration.css">
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+        <a href="index.html" class="sidebar-brand-link">
+            <div class="sidebar-brand">
+                <div class="brand-content">
+                    <i class="fa-solid fa-plane-up brand-icon"></i>
+                    <span class="sidebar-brand-text">PSS-Inventory</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+        </a>
+
+        <div class="sidebar-menu">
+            <!-- Aircraft Manage -->
+            <div class="submodule-header">Aircraft Manage</div>
+            <a href="aircraft-cabins.html" class="feature-link"><i class="fa-solid fa-chair"></i><span>Aircraft Cabins</span></a>
+            <a href="aircraft-types.html" class="feature-link"><i class="fa-solid fa-plane"></i><span>Aircraft Types</span></a>
+            <a href="aircraft-configuration.html" class="feature-link active"><i class="fa-solid fa-jet-fighter-up"></i><span>Aircraft Configuration</span></a>
+            <a href="seat-mapping.html" class="feature-link"><i class="fa-solid fa-map"></i><span>Seat Mapping</span></a>
+
+            <!-- Ancillary & SSR Groups (expandable) -->
+            <div class="submenu-container">
+                <div class="feature-link submenu-trigger" id="ancillaryTrigger" aria-expanded="false">
+                    <a class="link-content" href="ancillary-management.html" id="ancillaryTextLink">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Ancillary &amp; SSR Groups</span>
+                    </a>
+                    <span class="toggle-icon" id="expandIconBtn">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </span>
+                </div>
+                <div class="submenu-items" id="ancillarySubmenuItems">
+                    <a href="ancillary-management.html" class="submenu-item" id="ancillaryManagementLink">
+                        <i class="fa-solid fa-cube"></i><span>Ancillary Management</span>
+                    </a>
+                    <a href="ssr-management.html" class="submenu-item" id="ssrManagementLink">
+                        <i class="fa-solid fa-tag"></i><span>SSR Management</span>
+                    </a>
+                </div>
+            </div>
+
+            <a href="rbds-setup.html" class="feature-link"><i class="fa-solid fa-cube"></i><span>RBDs Setup</span></a>
+            <a href="offer-template.html" class="feature-link"><i class="fa-solid fa-file-contract"></i><span>Offer Template</span></a>
+
+            <!-- Airport Manage -->
+            <div class="submodule-header">Airport Manage</div>
+            <a href="operating-airports.html" class="feature-link"><i class="fa-solid fa-building"></i><span>Operating Airports</span></a>
+            <a href="dcs-airports.html" class="feature-link"><i class="fa-solid fa-terminal"></i><span>DCS Airports</span></a>
+            <a href="city-pairs.html" class="feature-link"><i class="fa-solid fa-route"></i><span>City Pairs (Route)</span></a>
+            <a href="metropoliton-city.html" class="feature-link"><i class="fa-solid fa-city"></i><span>Metropoliton City</span></a>
+
+            <!-- Flight Schedule -->
+            <div class="submodule-header">Flight Schedule</div>
+            <a href="flight-schedules.html" class="feature-link"><i class="fa-solid fa-calendar-week"></i><span>Flight Schedules</span></a>
+            <a href="flight-lists.html" class="feature-link"><i class="fas fa-list"></i><span>Flight Lists</span></a>
+            <a href="connecting-flights.html" class="feature-link"><i class="fa-solid fa-link"></i><span>Connecting Flights</span></a>
+            <a href="flight-timetable.html" class="feature-link"><i class="fa-solid fa-calendar-alt"></i><span>Flight Timetable</span></a>
+            <a href="availabilities-tracking.html" class="feature-link"><i class="fa-solid fa-chart-line"></i><span>Availabilities Tracking</span></a>
+        </div>
+    </nav>
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <div class="module-buttons">
+            <button class="module-btn inventory active"><i class="fa-solid fa-boxes-stacked"></i>Inventory</button>
+            <button class="module-btn pricing"><i class="fa-solid fa-dollar-sign"></i>Pricing</button>
+            <button class="module-btn sales"><i class="fa-solid fa-shopping-cart"></i>Sales</button>
+            <button class="module-btn postflight"><i class="fa-solid fa-plane-arrival"></i>Post Flight Management</button>
+            <button class="module-btn reports"><i class="fa-solid fa-chart-pie"></i>Reports</button>
+            <button class="module-btn administration" id="adminButton"><i class="fa-solid fa-cogs"></i>Administration</button>
+        </div>
+        <div class="topbar-right">
+            <div class="admin-login">
+                <div class="admin-icon"><i class="fa-solid fa-user-tie"></i></div>
+                <div class="admin-info">
+                    <span class="admin-name">Admin User</span>
+                    <span class="admin-status"><span class="status-dot"></span>Online</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- Full width table container -->
+        <div class="full-table-container" id="fullTableContainer">
+            <div class="table-header">
+                <h2 class="table-title">Aircraft Configuration</h2>
+                <div class="search-filter-container">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search aircraft, code, registration, airline...">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                    <div class="status-filter">
+                        <label for="statusFilter">Status:</label>
+                        <select id="statusFilter" class="status-select">
+                            <option value="all">All Status</option>
+                            <option value="available">Available</option>
+<option value="maintenance">Maintenance</option>
+<option value="unavailable">Not available</option>
+<option value="outoforder">Out of order</option>
+                        </select>
+                    </div>
+                    <div class="table-action-buttons">
+                        <button class="btn-add" id="addAircraftBtn"><i class="fas fa-plus"></i>Add New Aircraft</button>
+                        <button class="btn-activity-log" id="activityLogBtn"><i class="fas fa-history"></i>Activity Log</button>
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="aircraft-table">
+                    <thead>
+                        <tr><th class="sortable" data-sort="type">Aircraft Type<i class="fas fa-sort sort-ico"></i></th><th class="sortable" data-sort="code">Aircraft Code<i class="fas fa-sort sort-ico"></i></th><th class="sortable" data-sort="registration">Registration<i class="fas fa-sort sort-ico"></i></th><th class="sortable" data-sort="airline">Airline<i class="fas fa-sort sort-ico"></i></th><th>Total Seats</th><th>Jump Seats</th><th>Status</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+            <div class="pagination-container">
+                <div class="pagination-info" id="pageInfo"></div>
+                <div class="pagination-controls">
+                    <button class="pagination-btn" id="firstPage"><i class="fas fa-angle-double-left"></i></button>
+                    <button class="pagination-btn" id="prevPage"><i class="fas fa-angle-left"></i></button>
+                    <div class="pagination-numbers" id="pageNumbers"></div>
+                    <button class="pagination-btn" id="nextPage"><i class="fas fa-angle-right"></i></button>
+                    <button class="pagination-btn" id="lastPage"><i class="fas fa-angle-double-right"></i></button>
+                    <div><span>Go to:</span><input type="number" min="1" class="page-input" id="pageInput"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Split Container (55/45) -->
+        <div class="split-container" id="splitContainer">
+            <div class="split-table-container">
+                <div class="table-header">
+                    <h2 class="table-title">Aircraft Configuration</h2>
+                    <div class="search-filter-container">
+                        <div class="search-box">
+                            <input type="text" id="splitSearchInput" placeholder="Search aircraft, code, registration, airline...">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                        <div class="status-filter">
+                            <label for="splitStatusFilter">Status:</label>
+                            <select id="splitStatusFilter" class="status-select">
+                                <option value="all">All Status</option>
+                                <option value="available">Available</option>
+<option value="maintenance">Maintenance</option>
+<option value="unavailable">Not available</option>
+<option value="outoforder">Out of order</option>
+                            </select>
+                        </div>
+                        <div class="table-action-buttons">
+                            <button class="btn-add" id="splitAddAircraftBtn"><i class="fas fa-plus"></i>Add New Aircraft</button>
+                            <button class="btn-activity-log" id="splitActivityLogBtn"><i class="fas fa-history"></i>Activity Log</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="aircraft-table">
+                        <thead><tr><th class="sortable" data-sort="type">Aircraft Type<i class="fas fa-sort sort-ico"></i></th><th class="sortable" data-sort="code">Aircraft Code<i class="fas fa-sort sort-ico"></i></th><th class="sortable" data-sort="registration">Registration<i class="fas fa-sort sort-ico"></i></th><th class="sortable" data-sort="airline">Airline<i class="fas fa-sort sort-ico"></i></th><th>Total Seats</th><th>Jump Seats</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody id="splitTableBody"></tbody>
+                    </table>
+                </div>
+                <div class="pagination-container">
+                    <div class="pagination-info" id="splitPageInfo"></div>
+                    <div class="pagination-controls">
+                        <button class="pagination-btn" id="splitFirstPage"><i class="fas fa-angle-double-left"></i></button>
+                        <button class="pagination-btn" id="splitPrevPage"><i class="fas fa-angle-left"></i></button>
+                        <div class="pagination-numbers" id="splitPageNumbers"></div>
+                        <button class="pagination-btn" id="splitNextPage"><i class="fas fa-angle-right"></i></button>
+                        <button class="pagination-btn" id="splitLastPage"><i class="fas fa-angle-double-right"></i></button>
+                        <div><span>Go to:</span><input type="number" min="1" class="page-input" id="splitPageInput"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Section -->
+            <div class="split-form-container">
+                <div class="form-header">
+                    <div>
+                        <h2 class="form-title" id="formTitle">Add New Aircraft</h2>
+                        <p class="form-subtitle" id="formSubtitle">Configure a new aircraft type with weight specifications.</p>
+                    </div>
+                    <button class="close-form-btn" id="closeFormBtn"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="form-content">
+                    <!-- Aircraft Type & Code row -->
+                    <div class="form-section">
+                        <h3 class="section-title">Aircraft Type & Code</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" id="aircraftTypeLabel">Select the type of aircraft
+                                    <span class="info-icon-container"><i class="fas fa-info-circle info-icon"></i><span class="info-tooltip">This tool ensures the aircraft type cannot be changed once used on an upcoming flight schedule.</span></span>
+                                </label>
+                                <select class="form-select" id="aircraftTypeSelect">
+                                    <option value="">Select aircraft type</option>
+                                    <option value="737-800">Boeing 737-800</option>
+                                    <option value="A380">Airbus A380-800 Passenger</option>
+                                    <option value="A320">Airbus A320-200</option>
+                                    <option value="777-300ER">Boeing 777-300ER</option>
+                                    <option value="787-9">Boeing 787-9 Dreamliner</option>
+                                    <option value="A350">Airbus A350-900</option>
+                                    <option value="737-MAX8">Boeing 737 MAX 8</option>
+                                    <option value="A321neo">Airbus A321neo</option>
+                                    <option value="747-8i">Boeing 747-8i</option>
+                                    <option value="A330">Airbus A330-300</option>
+                                    <option value="ATR72-600">ATR 72-600</option>
+                                    <option value="DHC8-Q400">DHC8-Q400</option>
+                                    <option value="A310">Airbus A310-200 Passenger</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" id="aircraftCodeLabel">Aircraft Code</label>
+                                <input type="text" class="form-input" id="aircraftCodeInput" placeholder="e.g. 738, 388">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Basic Information -->
+                    <div class="form-section">
+                        <h3 class="section-title">Information</h3>
+                        <div class="form-row">
+                            <div class="form-group"><label class="form-label" id="registrationLabel">Aircraft Registration Number</label><input type="text" class="form-input" id="registrationNumber" placeholder="e.g. N123AB"></div>
+                            <div class="form-group"><label class="form-label" id="airlineLabel">Airline</label><input type="text" class="form-input" id="airlineCode" placeholder="Enter Airline Code"></div>
+                        </div>
+                        <div class="form-group">
+                            <div class="checkbox-group"><input type="checkbox" id="modifiableByExternal" class="form-checkbox"><label for="modifiableByExternal" class="checkbox-label">Modifiable by External System</label></div>                        </div>
+                    </div>
+                    <!-- Status & Capacity -->
+                    <div class="form-section">
+                        <h3 class="section-title">Status & Capacity</h3>
+                        <div class="form-row">
+                            <div class="form-group"><label class="form-label required">Aircraft Status</label><select class="form-select" id="aircraftStatus"><option value="">Select status</option><option value="available">Available</option><option value="maintenance">Maintenance</option><option value="unavailable">Not available</option><option value="outoforder">Out of order</option></select></div>
+                            <div class="form-group"><label class="form-label required">Total Seats</label><input type="number" class="form-input" id="totalSeats" placeholder="e.g. 180"></div>
+                            <div class="form-group"><label class="form-label">Jump Seats</label><input type="number" class="form-input" id="jumpSeats" placeholder="e.g. 20"></div>
+                        </div>
+                        <!-- Aircraft Status Schedule -->
+                        <div class="sched-card" id="statusSchedule">
+                            <div class="sched-head"><i class="fas fa-calendar-check"></i> Aircraft Status Schedule</div>                            <div class="sched-form">
+                                <div class="ssr-field"><label>Aircraft status</label>
+                                    <select class="form-select" id="schedStatus"><option value="" disabled selected>Select status</option><option value="available">Available</option><option value="maintenance">Maintenance</option><option value="unavailable">Not available</option><option value="outoforder">Out of order</option></select>
+                                </div>
+                                <div class="ssr-field"><label>Schedule Start (GMT)</label><div class="dtp"><input type="hidden" id="schedStart"><button type="button" class="form-input dtp-trigger placeholder" id="schedTrigger"><i class="fas fa-calendar-days"></i><span>Select date & time</span></button><div class="dtp-pop" id="schedPop"></div></div></div>
+                                <button type="button" class="ssr-add-btn" id="schedAddBtn"><i class="fas fa-plus"></i>Add Schedule</button>
+                            </div>
+                            <div class="sched-table-wrap">
+                                <table class="sched-table">
+                                    <thead><tr><th>Aircraft status</th><th>Schedule Start (GMT)</th><th class="c">Actions</th></tr></thead>
+                                    <tbody id="schedBody"></tbody>
+                                </table>
+                            </div>
+                            <div class="sched-head sub"><i class="fas fa-clock-rotate-left"></i> Recently Processed <span class="sched-count" id="procCount">0</span></div>
+                            <div class="sched-table-wrap">
+                                <table class="sched-table">
+                                    <thead><tr><th>Aircraft status</th><th>Schedule Start (GMT)</th><th>Processed Date (GMT)</th></tr></thead>
+                                    <tbody id="procBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Weight Limits & Alerts -->
+                    <div class="form-section">
+                        <h3 class="section-title">Weight Limits & Alerts</h3>
+                        <div class="form-row">
+                            <div class="form-group"><label class="form-label">Total Allowed Weight</label><input type="number" class="form-input" id="totalAllowed" placeholder="0"></div>
+                            <div class="form-group"><label class="form-label field-with-info"><span class="form-label-wrapper">Max Weight<i class="fas fa-info-circle info-icon-inline"></i><span class="inline-info-tooltip">Maximum weight including the weight of passengers whose coupons are issued or in option, their baggage allowance, excess baggage and ancillaries</span></span></label><input type="number" class="form-input" id="maxWeight" placeholder="0"></div>
+                            <div class="form-group"><label class="form-label field-with-info"><span class="form-label-wrapper">Alert Threshold (%)<i class="fas fa-info-circle info-icon-inline"></i><span class="inline-info-tooltip">Percentage of the total weight that triggers the alert (e.g. enter 80 for 80%)</span></span></label><div style="position:relative;"><input type="number" class="form-input" id="alertThreshold" placeholder="e.g. 80" min="0" max="100" style="padding-right:36px;"><span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#6b7280;font-size:14px;font-weight:500;pointer-events:none;">%</span></div></div>
+                        </div>
+                    </div>
+                    <!-- Number of Seats Per Cabin -->
+                    <div class="form-section cabin-section">
+                        <h3 class="section-title"><i class="fas fa-chair"></i> Number of Seats Per Cabin</h3>
+                        <p class="restriction-hint">Split the aircraft capacity between its cabins. The total cannot exceed the aircraft seats.</p>
+                        <div class="restriction-list" id="cabinConfiguration"></div>
+                        <div class="cabin-footer-row" id="cabinFooterRow">
+                            <button type="button" class="add-cabin-btn" id="addCabinBtn"><i class="fas fa-plus"></i>Add Cabin</button>
+                            <div class="cabin-created" id="cabinCreated"></div>
+                        </div>
+                    </div>
+                    <!-- Passenger Type Constraints -->
+                    <div class="form-section restriction-section" id="restrictionSection">
+                        <h3 class="section-title"><i class="fas fa-hand"></i> Passenger Type Constraints for this Aircraft</h3>                        <div class="restriction-list" id="restrictionList"></div>
+                        <div class="cabin-footer-row">
+                            <button type="button" class="add-cabin-btn" id="addRestrictionBtn"><i class="fas fa-plus"></i>Add a restriction</button>
+                            <div class="cabin-created" id="restrictionCreated"></div>
+                        </div>
+                    </div>
+                    <!-- SSR Stock Management -->
+                    <div class="form-section ssr-section" id="ssrSection">
+                        <h3 class="section-title"><i class="fas fa-wheelchair-move"></i> SSR Stock Management for this Aircraft</h3>                        <div class="restriction-list" id="ssrCards"></div>
+                        <div class="restriction-card editing" id="ssrEditor" style="display:none;">
+                            <div class="ssr-editor">
+                                <div class="ssr-field"><label>Special service(s)</label>
+                                    <div class="ms" id="ssrMulti">
+                                        <button type="button" class="form-select ms-trigger placeholder" id="ssrTrigger">Select service(s)</button>
+                                        <div class="ms-panel">
+                                            <input type="text" class="ms-search" id="ssrSearch" placeholder="Search SSR code or name..." autocomplete="off">
+                                            <div class="ms-list" id="ssrOptions"></div>
+                                            <div class="ms-foot"><button type="button" id="ssrClearSel">Clear</button><button type="button" id="ssrDoneSel" class="primary">Done</button></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ssr-field"><label>Cabin</label><select class="form-select" id="ssrCabin"></select></div>
+                                <div class="ssr-field"><label>Max quantity</label><input type="number" min="1" class="form-input" id="ssrMax" placeholder="0"></div>
+                                <div class="ssr-field"><label title="Minutes before the flight until which this service can be sold">Available until (mins)</label><input type="number" min="0" class="form-input" id="ssrMinutes" placeholder="e.g. 120"></div>
+                                <div class="restriction-actions">
+                                    <button type="button" class="r-save" id="ssrAddBtn"><i class="fas fa-floppy-disk"></i>Save</button>
+                                    <button type="button" class="r-del" id="ssrDeleteBtn"><i class="fas fa-trash"></i>Delete</button>
+                                    <button type="button" class="r-cancel" id="ssrCancelBtn"><i class="fas fa-xmark"></i>Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cabin-footer-row">
+                            <button type="button" class="add-cabin-btn" id="addSsrBtn"><i class="fas fa-plus"></i>Add SSR stock</button>
+                            <div class="cabin-created" id="ssrCreated"></div>
+                        </div>                        <label class="ssr-replace"><input type="checkbox" id="ssrReplace"><span>Replace actual configuration for all related flights</span></label>
+                    </div>
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" id="cancelFormBtn">Cancel</button>
+                        <button type="button" class="btn-save" id="saveFormBtn">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="duplicateModal"><div class="modal-content"><div class="modal-header"><div class="modal-icon dup"><i class="fas fa-copy"></i></div><h3 class="modal-title">Duplicate Aircraft</h3><button class="modal-close" id="closeDuplicateModal"><i class="fas fa-times"></i></button></div><p class="modal-message" id="duplicateMessage"></p><div class="dup-preview" id="duplicatePreview"></div><div class="modal-actions"><button class="btn-modal btn-modal-cancel" id="cancelDuplicate">Cancel</button><button class="btn-modal btn-modal-dup" id="confirmDuplicate"><i class="fas fa-copy"></i> Duplicate</button></div></div></div>
+    <div class="modal-overlay" id="deleteModal"><div class="modal-content"><div class="modal-header"><div class="modal-icon"><i class="fas fa-exclamation-triangle"></i></div><h3 class="modal-title">Confirm Deletion</h3><button class="modal-close" id="closeDeleteModal"><i class="fas fa-times"></i></button></div><p class="modal-message" id="modalMessage">Are you sure you want to delete this aircraft? This action cannot be undone.</p><div class="modal-actions"><button class="btn-modal btn-modal-cancel" id="cancelDelete">Cancel</button><button class="btn-modal btn-modal-delete" id="confirmDelete">Delete</button></div></div></div>
+
+    <!-- Activity Log Modal -->
+    <div class="modal-overlay log-modal" id="activityLogModal">
+        <div class="modal-content">
+            <!-- Header -->
+            <div class="log-modal-header">
+                <div class="log-header-top">
+                    <div class="log-header-left">
+                        <div class="log-header-icon"><i class="fas fa-history"></i></div>
+                        <div class="log-header-text">
+                            <h2>Activity Log</h2>
+                            <p>Track all aircraft configuration changes</p>
+                        </div>
+                    </div>
+                    <button class="log-close-btn" id="closeLogModal"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="log-stats-bar" id="logStatsBar">
+                    <div class="log-stat">
+                        <i class="fas fa-plus-circle log-stat-icon create"></i>
+                        <span class="log-stat-label">Created</span>
+                        <span class="log-stat-count" id="statCreate">0</span>
+                    </div>
+                    <div class="log-stat">
+                        <i class="fas fa-edit log-stat-icon update"></i>
+                        <span class="log-stat-label">Updated</span>
+                        <span class="log-stat-count" id="statUpdate">0</span>
+                    </div>
+                    <div class="log-stat">
+                        <i class="fas fa-trash log-stat-icon delete"></i>
+                        <span class="log-stat-label">Deleted</span>
+                        <span class="log-stat-count" id="statDelete">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="log-toolbar">
+                <div class="log-filter-tabs">
+                    <button class="log-filter-tab active-all" data-filter="all">All</button>
+                    <button class="log-filter-tab" data-filter="create">Created</button>
+                    <button class="log-filter-tab" data-filter="update">Updated</button>
+                    <button class="log-filter-tab" data-filter="delete">Deleted</button>
+                </div>
+                <div class="log-search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="logSearchInput" placeholder="Search aircraft, user…">
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="log-body">
+                <div class="log-timeline" id="logTimeline"></div>
+            </div>
+
+            <!-- Footer -->
+            <div class="log-footer">
+                <span class="log-count-text" id="logCountText">0 entries</span>
+                <button class="log-export-btn" id="exportLogBtn">
+                    <i class="fas fa-download"></i> Export Log
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- COLOR CUSTOMIZER TOGGLE -->
+    <button class="color-customizer-toggle" id="customizerToggleBtn" title="Customize Theme">
+        <i class="fa-solid fa-palette"></i>
+        THEME
+    </button>
+
+    <!-- COLOR CUSTOMIZER PANEL -->
+    <div class="color-customizer-panel" id="customizerPanel">
+        <div class="customizer-header">
+            <h6><i class="fa-solid fa-palette"></i> Color Customizer</h6>
+            <button class="customizer-close" id="customizerClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="customizer-body">
+            <!-- Presets -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Theme Presets</div>
+                <div class="preset-swatches" id="presetSwatches">
+                    <div class="preset-swatch active" data-preset="navy" style="background:#00275e" title="Navy Blue (Default)"></div>
+                    <div class="preset-swatch" data-preset="teal" style="background:#0d6e6e" title="Teal"></div>
+                    <div class="preset-swatch" data-preset="slate" style="background:#1e293b" title="Dark Slate"></div>
+                    <div class="preset-swatch" data-preset="emerald" style="background:#065f46" title="Emerald"></div>
+                    <div class="preset-swatch" data-preset="crimson" style="background:#7f1d1d" title="Crimson"></div>
+                    <div class="preset-swatch" data-preset="purple" style="background:#4c1d95" title="Purple"></div>
+                    <div class="preset-swatch" data-preset="indigo" style="background:#312e81" title="Indigo"></div>
+                    <div class="preset-swatch" data-preset="orange" style="background:#7c2d12" title="Burnt Orange"></div>
+                    <div class="preset-swatch" data-preset="rose" style="background:#9f1239" title="Rose"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Sidebar</div>
+                <div class="color-row">
+                    <label>Sidebar Background</label>
+                    <input type="color" id="cc-sidebar-bg" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Header Highlight</label>
+                    <input type="color" id="cc-header-highlight" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Hover Border</label>
+                    <input type="color" id="cc-hover-border" value="#d32f2f">
+                </div>
+            </div>
+
+            <!-- Primary Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Primary Brand</div>
+                <div class="color-row">
+                    <label>Primary Color</label>
+                    <input type="color" id="cc-primary" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Primary Light</label>
+                    <input type="color" id="cc-primary-light" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Table Header</label>
+                    <input type="color" id="cc-table-header" value="#00275e">
+                </div>
+            </div>
+
+            <!-- Status Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Status Colors</div>
+                <div class="color-row">
+                    <label>Success</label>
+                    <input type="color" id="cc-success" value="#10b981">
+                </div>
+                <div class="color-row">
+                    <label>Warning</label>
+                    <input type="color" id="cc-warning" value="#f59e0b">
+                </div>
+                <div class="color-row">
+                    <label>Danger</label>
+                    <input type="color" id="cc-danger" value="#ef4444">
+                </div>
+            </div>
+
+            <!-- Page Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Page & Content</div>
+                <div class="color-row">
+                    <label>Page Background</label>
+                    <input type="color" id="cc-bg-body" value="#f4f7fa">
+                </div>
+                <div class="color-row">
+                    <label>Day Box Selected</label>
+                    <input type="color" id="cc-day-selected" value="#00275e">
+                </div>
+            </div>
+        </div>
+        <div class="customizer-footer">
+            <button class="customizer-btn reset" id="customizerReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <button class="customizer-btn apply" id="customizerApply"><i class="fa-solid fa-check"></i> Apply & Save</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="js/aircraft-configuration.js"></script>
+</body>
+</html>

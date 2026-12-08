@@ -1,0 +1,19 @@
+.level-help { margin: -4px 0 6px; font-size: 0.82rem; color: var(--gray-600); }
+.level-help summary { cursor: pointer; color: var(--info); }
+.level-help ul { margin: 6px 0 0; padding-left: 18px; }
+
+/* Time-limit editor */
+.tl-editor.disabled .tl-table-wrap { opacity: 0.55; }
+.tl-head { margin-bottom: 10px; }
+.switch { display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+.switch input { width: 34px; height: 18px; appearance: none; background: var(--gray-300); border-radius: 10px; position: relative; cursor: pointer; transition: background 0.2s; }
+.switch input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+.switch input:checked { background: var(--success); }
+.switch input:checked::after { transform: translateX(16px); }
+.switch input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+
+.duration-input { display: flex; gap: 4px; min-width: 140px; }
+.duration-input input { width: 64px; flex: 1 1 64px; padding: 0.35rem 0.5rem; height: 2.1rem; }
+.duration-input select { width: 76px; flex: 0 0 76px; padding: 0.35rem 0.4rem; height: 2.1rem; }
+.tl-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }

@@ -1,0 +1,950 @@
+[
+ {
+  "code": "ATT",
+  "description": "ATR 72-600"
+ },
+ {
+  "code": "738",
+  "description": "Boeing 737-800"
+ },
+ {
+  "code": "7M8",
+  "description": "Boeing 737 MAX 8"
+ },
+ {
+  "code": "DH4",
+  "description": "DHC8-Q400"
+ },
+ {
+  "code": "333",
+  "description": "Airbus A330-300"
+ },
+ {
+  "code": "312",
+  "description": "Airbus A310-200 Passenger"
+ },
+ {
+  "code": "ND2",
+  "description": "Aerospatiale (Nord) 262"
+ },
+ {
+  "code": "CRV",
+  "description": "Aerospatiale (Sud Aviation) SE.210 Caravelle"
+ },
+ {
+  "code": "NDC",
+  "description": "Aerospatiale SN601 Corvette"
+ },
+ {
+  "code": "AT5",
+  "description": "Aerospatiale/Alenia ATR 42-500"
+ },
+ {
+  "code": "SSC",
+  "description": "Aerospatiale/BAC Concorde"
+ },
+ {
+  "code": "AGH",
+  "description": "AgustaWestland A109"
+ },
+ {
+  "code": "AWH",
+  "description": "AgustaWestland AW139"
+ },
+ {
+  "code": "AW8",
+  "description": "AgustaWestland AW189"
+ },
+ {
+  "code": "ABY",
+  "description": "Airbus A300-600 Freighter"
+ },
+ {
+  "code": "AB6",
+  "description": "Airbus A300-600 Passenger"
+ },
+ {
+  "code": "ABB",
+  "description": "Airbus A300-600ST Beluga Freighter"
+ },
+ {
+  "code": "AB4",
+  "description": "Airbus A300B2 / A300B4 Passenger"
+ },
+ {
+  "code": "ABX",
+  "description": "Airbus A300B4 / A300C4 / A300F4 Freighter"
+ },
+ {
+  "code": "31X",
+  "description": "Airbus A310-200 Freighter"
+ },
+ {
+  "code": "31Y",
+  "description": "Airbus A310-300 Freighter"
+ },
+ {
+  "code": "313",
+  "description": "Airbus A310-300 Passenger"
+ },
+ {
+  "code": "318",
+  "description": "Airbus A318"
+ },
+ {
+  "code": "31A",
+  "description": "Airbus A318 (Sharklets)"
+ },
+ {
+  "code": "319",
+  "description": "Airbus A319"
+ },
+ {
+  "code": "31B",
+  "description": "Airbus A319 (Sharklets)"
+ },
+ {
+  "code": "320",
+  "description": "Airbus A320"
+ },
+ {
+  "code": "321",
+  "description": "Airbus A321"
+ },
+ {
+  "code": "32B",
+  "description": "Airbus A321 (Sharklets)"
+ },
+ {
+  "code": "32X",
+  "description": "Airbus A321 Freighter"
+ },
+ {
+  "code": "332",
+  "description": "Airbus A330-200"
+ },
+ {
+  "code": "33X",
+  "description": "Airbus A330-200 Freighter"
+ },
+ {
+  "code": "342",
+  "description": "Airbus A340-200"
+ },
+ {
+  "code": "343",
+  "description": "Airbus A340-300"
+ },
+ {
+  "code": "345",
+  "description": "Airbus A340-500"
+ },
+ {
+  "code": "346",
+  "description": "Airbus A340-600"
+ },
+ {
+  "code": "351",
+  "description": "Airbus A350-1000"
+ },
+ {
+  "code": "358",
+  "description": "Airbus A350-800"
+ },
+ {
+  "code": "359",
+  "description": "Airbus A350-900"
+ },
+ {
+  "code": "388",
+  "description": "Airbus A380-800 Passenger"
+ },
+ {
+  "code": "387",
+  "description": "Airbus A380-800F Freighter"
+ },
+ {
+  "code": "L4T",
+  "description": "Aircraft Industries (LET) 410"
+ },
+ {
+  "code": "L4F",
+  "description": "Aircraft Industries (LET) 410 Freighter"
+ },
+ {
+  "code": "ANF",
+  "description": "Antonov An-12"
+ },
+ {
+  "code": "A4F",
+  "description": "Antonov An-124 Ruslan"
+ },
+ {
+  "code": "A40",
+  "description": "Antonov An-140"
+ },
+ {
+  "code": "A81",
+  "description": "Antonov An-148-100"
+ },
+ {
+  "code": "A58",
+  "description": "Antonov An-158"
+ },
+ {
+  "code": "A22",
+  "description": "Antonov An-22"
+ },
+ {
+  "code": "A5F",
+  "description": "Antonov An-225"
+ },
+ {
+  "code": "AM4",
+  "description": "Antonov An-24"
+ },
+ {
+  "code": "A26",
+  "description": "Antonov An-26"
+ },
+ {
+  "code": "A28",
+  "description": "Antonov An-28 / PZL Mielec M-28 SkyTruck"
+ },
+ {
+  "code": "A30",
+  "description": "Antonov An-30"
+ },
+ {
+  "code": "A32",
+  "description": "Antonov An-32"
+ },
+ {
+  "code": "A38",
+  "description": "Antonov An-38"
+ },
+ {
+  "code": "ANT",
+  "description": "Antonov An-72 / An-74"
+ },
+ {
+  "code": "ATZ",
+  "description": "ATR 42 Freighter"
+ },
+ {
+  "code": "AT4",
+  "description": "ATR 42-300 / 320"
+ },
+ {
+  "code": "ATF",
+  "description": "ATR 72 Freighter"
+ },
+ {
+  "code": "AWZ",
+  "description": "AgustaWestland AW200"
+ },
+ {
+  "code": "AR1",
+  "description": "Avro RJ100"
+ },
+ {
+  "code": "AR7",
+  "description": "Avro RJ70"
+ },
+ {
+  "code": "AR8",
+  "description": "Avro RJ85"
+ },
+ {
+  "code": "AX1",
+  "description": "Avro RJX100"
+ },
+ {
+  "code": "AX8",
+  "description": "Avro RJX85"
+ },
+ {
+  "code": "ARX",
+  "description": "Avro RJX85 / RJX100"
+ },
+ {
+  "code": "ALM",
+  "description": "Ayres LM-200 Loadmaster"
+ },
+ {
+  "code": "ATP",
+  "description": "BAE Systems ATP"
+ },
+ {
+  "code": "B13",
+  "description": "BAE Systems (BAC) One-Eleven 300"
+ },
+ {
+  "code": "B14",
+  "description": "BAE Systems (BAC) One-Eleven 400 / 475"
+ },
+ {
+  "code": "B15",
+  "description": "BAE Systems (BAC) One-Eleven 500 / RomBac One-Eleven 560"
+ },
+ {
+  "code": "DHD",
+  "description": "BAE Systems (De Havilland) 104 Dove"
+ },
+ {
+  "code": "DHH",
+  "description": "BAE Systems (De Havilland) 114 Heron"
+ },
+ {
+  "code": "HS7",
+  "description": "BAE Systems (Hawker Siddeley) 748 / Andover"
+ },
+ {
+  "code": "14X",
+  "description": "BAE Systems 146-100 Freighter"
+ },
+ {
+  "code": "141",
+  "description": "BAE Systems 146-100 Passenger"
+ },
+ {
+  "code": "14Y",
+  "description": "BAE Systems 146-200 Freighter"
+ },
+ {
+  "code": "142",
+  "description": "BAE Systems 146-200 Passenger"
+ },
+ {
+  "code": "14Z",
+  "description": "BAE Systems 146-300 Freighter"
+ },
+ {
+  "code": "143",
+  "description": "BAE Systems 146-300 Passenger"
+ },
+ {
+  "code": "J31",
+  "description": "BAE Systems Jetstream 31"
+ },
+ {
+  "code": "J41",
+  "description": "BAE Systems Jetstream 41"
+ },
+ {
+  "code": "BH2",
+  "description": "Bell (Helicopters)"
+ },
+ {
+  "code": "D11",
+  "description": "Boeing (Douglas) DC-10-10 / 15 Passenger"
+ },
+ {
+  "code": "D1X",
+  "description": "Boeing (Douglas) DC-10-10 Freighter"
+ },
+ {
+  "code": "D1Y",
+  "description": "Boeing (Douglas) DC-10-30 / 40 Freighter"
+ },
+ {
+  "code": "D1C",
+  "description": "Boeing (Douglas) DC-10-30 / 40 Passenger"
+ },
+ {
+  "code": "D1M",
+  "description": "Boeing (Douglas) DC-10-30 Mixed Configuration"
+ },
+ {
+  "code": "D3F",
+  "description": "Boeing (Douglas) DC-3 Freighter"
+ },
+ {
+  "code": "DC3",
+  "description": "Boeing (Douglas) DC-3 Passenger"
+ },
+ {
+  "code": "DC4",
+  "description": "Boeing (Douglas) DC-4"
+ },
+ {
+  "code": "D6F",
+  "description": "Boeing (Douglas) DC-6A / DC-6B / DC-6C Freighter"
+ },
+ {
+  "code": "DC6",
+  "description": "Boeing (Douglas) DC-6B Passenger"
+ },
+ {
+  "code": "D8T",
+  "description": "Boeing (Douglas) DC-8-50 Freighter"
+ },
+ {
+  "code": "D8X",
+  "description": "Boeing (Douglas) DC-8-61 / 62 / 63 Freighter"
+ },
+ {
+  "code": "D8M",
+  "description": "Boeing (Douglas) DC-8-62 Mixed Configuration"
+ },
+ {
+  "code": "D8L",
+  "description": "Boeing (Douglas) DC-8-62 Passenger"
+ },
+ {
+  "code": "D8Y",
+  "description": "Boeing (Douglas) DC-8-71 / 72 / 73 Freighter"
+ },
+ {
+  "code": "D8Q",
+  "description": "Boeing (Douglas) DC-8-72 Passenger"
+ },
+ {
+  "code": "D9X",
+  "description": "Boeing (Douglas) DC-9-10 Freighter"
+ },
+ {
+  "code": "D9I",
+  "description": "Boeing (Douglas) DC-9-10 Passenger"
+ },
+ {
+  "code": "D9Z",
+  "description": "Boeing (Douglas) DC-9-20 Passenger"
+ },
+ {
+  "code": "D9C",
+  "description": "Boeing (Douglas) DC-9-30 Freighter"
+ },
+ {
+  "code": "D93",
+  "description": "Boeing (Douglas) DC-9-30 Passenger"
+ },
+ {
+  "code": "D9D",
+  "description": "Boeing (Douglas) DC-9-40 Freighter"
+ },
+ {
+  "code": "D94",
+  "description": "Boeing (Douglas) DC-9-40 Passenger"
+ },
+ {
+  "code": "D95",
+  "description": "Boeing (Douglas) DC-9-50 Passenger"
+ },
+ {
+  "code": "M1F",
+  "description": "Boeing (Douglas) MD-11 Freighter"
+ },
+ {
+  "code": "M1M",
+  "description": "Boeing (Douglas) MD-11 Mixed Configuration"
+ },
+ {
+  "code": "M11",
+  "description": "Boeing (Douglas) MD-11 Passenger"
+ },
+ {
+  "code": "M81",
+  "description": "Boeing (Douglas) MD-81"
+ },
+ {
+  "code": "M82",
+  "description": "Boeing (Douglas) MD-82"
+ },
+ {
+  "code": "M2F",
+  "description": "Boeing (Douglas) MD-82 Freighter"
+ },
+ {
+  "code": "M83",
+  "description": "Boeing (Douglas) MD-83"
+ },
+ {
+  "code": "M3F",
+  "description": "Boeing (Douglas) MD-83 Freighter"
+ },
+ {
+  "code": "M87",
+  "description": "Boeing (Douglas) MD-87"
+ },
+ {
+  "code": "M88",
+  "description": "Boeing (Douglas) MD-88"
+ },
+ {
+  "code": "M8F",
+  "description": "Boeing (Douglas) MD-88 Freighter"
+ },
+ {
+  "code": "M90",
+  "description": "Boeing (Douglas) MD-90"
+ },
+ {
+  "code": "70F",
+  "description": "Boeing 707-320B / 320C Freighter"
+ },
+ {
+  "code": "70M",
+  "description": "Boeing 707-320B / 320C Mixed Configuration"
+ },
+ {
+  "code": "703",
+  "description": "Boeing 707-320B / 320C Passenger"
+ },
+ {
+  "code": "717",
+  "description": "Boeing 717-200"
+ },
+ {
+  "code": "B72",
+  "description": "Boeing 720-020B"
+ },
+ {
+  "code": "72X",
+  "description": "Boeing 727-100 Freighter"
+ },
+ {
+  "code": "72B",
+  "description": "Boeing 727-100 Mixed Configuration"
+ },
+ {
+  "code": "721",
+  "description": "Boeing 727-100 Passenger"
+ },
+ {
+  "code": "72W",
+  "description": "Boeing 727-200 (Winglets) Passenger"
+ },
+ {
+  "code": "72S",
+  "description": "Boeing 727-200 Advanced Passenger"
+ },
+ {
+  "code": "72Y",
+  "description": "Boeing 727-200 Freighter"
+ },
+ {
+  "code": "72C",
+  "description": "Boeing 727-200 Mixed Configuration"
+ },
+ {
+  "code": "722",
+  "description": "Boeing 727-200 Passenger"
+ },
+ {
+  "code": "731",
+  "description": "Boeing 737-100 Passenger"
+ },
+ {
+  "code": "73X",
+  "description": "Boeing 737-200 Freighter"
+ },
+ {
+  "code": "73M",
+  "description": "Boeing 737-200 Mixed Configuration"
+ },
+ {
+  "code": "732",
+  "description": "Boeing 737-200 Passenger"
+ },
+ {
+  "code": "73W",
+  "description": "Boeing 737-300 (Winglets) Passenger"
+ },
+ {
+  "code": "73F",
+  "description": "Boeing 737-300 Freighter"
+ },
+ {
+  "code": "733",
+  "description": "Boeing 737-300 Passenger"
+ },
+ {
+  "code": "73G",
+  "description": "Boeing 737-400 Freighter"
+ },
+ {
+  "code": "74M",
+  "description": "Boeing 737-400 Mixed Configuration"
+ },
+ {
+  "code": "734",
+  "description": "Boeing 737-400 Passenger"
+ },
+ {
+  "code": "73E",
+  "description": "Boeing 737-500 (Winglets) Passenger"
+ },
+ {
+  "code": "735",
+  "description": "Boeing 737-500 Passenger"
+ },
+ {
+  "code": "736",
+  "description": "Boeing 737-600 Passenger"
+ },
+ {
+  "code": "73C",
+  "description": "Boeing 737-700 Passenger"
+ },
+ {
+  "code": "73H",
+  "description": "Boeing 737-800 (Winglets) Passenger/BBJ2"
+ },
+ {
+  "code": "73J",
+  "description": "Boeing 737-900 (Winglets) Passenger/BBJ3"
+ },
+ {
+  "code": "739",
+  "description": "Boeing 737-900 Passenger"
+ },
+ {
+  "code": "74F",
+  "description": "Boeing 747-100 Freighter"
+ },
+ {
+  "code": "741",
+  "description": "Boeing 747-100 Passenger"
+ },
+ {
+  "code": "742",
+  "description": "Boeing 747-200 Passenger"
+ },
+ {
+  "code": "743",
+  "description": "Boeing 747-300 / 747-100/200 SUD Passenger"
+ },
+ {
+  "code": "74D",
+  "description": "Boeing 747-300 / 747-200 SUD Mixed Configuration"
+ },
+ {
+  "code": "74J",
+  "description": "Boeing 747-400 (Domestic) Passenger"
+ },
+ {
+  "code": "74Y",
+  "description": "Boeing 747-400 Freighter"
+ },
+ {
+  "code": "74E",
+  "description": "Boeing 747-400 Mixed Configuration"
+ },
+ {
+  "code": "744",
+  "description": "Boeing 747-400 Passenger"
+ },
+ {
+  "code": "74B",
+  "description": "Boeing 747-400 Swingtail Freighter"
+ },
+ {
+  "code": "74H",
+  "description": "Boeing 747-8 Passenger"
+ },
+ {
+  "code": "74N",
+  "description": "Boeing 747-8F Freighter"
+ },
+ {
+  "code": "74L",
+  "description": "Boeing 747SP Passenger"
+ },
+ {
+  "code": "74V",
+  "description": "Boeing 747SR Freighter"
+ },
+ {
+  "code": "74R",
+  "description": "Boeing 747SR Passenger"
+ },
+ {
+  "code": "75W",
+  "description": "Boeing 757-200 (Winglets) Passenger"
+ },
+ {
+  "code": "75F",
+  "description": "Boeing 757-200 Freighter"
+ },
+ {
+  "code": "75M",
+  "description": "Boeing 757-200 Mixed Configuration"
+ },
+ {
+  "code": "752",
+  "description": "Boeing 757-200 Passenger"
+ },
+ {
+  "code": "75T",
+  "description": "Boeing 757-300 (Winglets) Passenger"
+ },
+ {
+  "code": "753",
+  "description": "Boeing 757-300 Passenger"
+ },
+ {
+  "code": "76X",
+  "description": "Boeing 767-200 Freighter"
+ },
+ {
+  "code": "76F",
+  "description": "Boeing 767-300 Freighter"
+ },
+ {
+  "code": "763",
+  "description": "Boeing 767-300 Passenger"
+ },
+ {
+  "code": "764",
+  "description": "Boeing 767-400 Passenger"
+ },
+ {
+  "code": "772",
+  "description": "Boeing 777-200 / 200ER"
+ },
+ {
+  "code": "77X",
+  "description": "Boeing 777-200F Freighter"
+ },
+ {
+  "code": "77L",
+  "description": "Boeing 777-200LR"
+ },
+ {
+  "code": "773",
+  "description": "Boeing 777-300"
+ },
+ {
+  "code": "77W",
+  "description": "Boeing 777-300ER"
+ },
+ {
+  "code": "788",
+  "description": "Boeing 787-8"
+ },
+ {
+  "code": "789",
+  "description": "Boeing 787-9"
+ },
+ {
+  "code": "CCX",
+  "description": "Bombardier BD-700 Global Express/Global 500"
+ },
+ {
+  "code": "CL3",
+  "description": "Bombardier Challenger 300"
+ },
+ {
+  "code": "CL5",
+  "description": "Bombardier Challenger 350"
+ },
+ {
+  "code": "CS1",
+  "description": "Bombardier CS100"
+ },
+ {
+  "code": "CS3",
+  "description": "Bombardier CS300"
+ },
+ {
+  "code": "BNI",
+  "description": "Britten-Norman BN-2A / BN-2B Islander"
+ },
+ {
+  "code": "BNT",
+  "description": "Britten-Norman BN-2A Mk.III Trislander"
+ },
+ {
+  "code": "BTA",
+  "description": "Business Turbo-Prop Aircraft"
+ },
+ {
+  "code": "CCJ",
+  "description": "Canadair (Bombardier) CL-600 / 601 / 604 / 605 Challenger"
+ },
+ {
+  "code": "CR1",
+  "description": "Canadair (Bombardier) Regional Jet 100"
+ },
+ {
+  "code": "CRK",
+  "description": "Canadair (Bombardier) Regional Jet 1000"
+ },
+ {
+  "code": "CR2",
+  "description": "Canadair (Bombardier) Regional Jet 200"
+ },
+ {
+  "code": "CR7",
+  "description": "Canadair (Bombardier) Regional Jet 700 and Challenger 870"
+ },
+ {
+  "code": "CRA",
+  "description": "Canadair (Bombardier) Regional Jet 705"
+ },
+ {
+  "code": "CR9",
+  "description": "Canadair (Bombardier) Regional Jet 900 and Challenger 890"
+ },
+ {
+  "code": "CRF",
+  "description": "Canadair (Bombardier) Regional Jet Freighter"
+ },
+ {
+  "code": "CL4",
+  "description": "Canadair CL-44"
+ },
+ {
+  "code": "CS2",
+  "description": "CASA / IPTN 212 Aviocar"
+ },
+ {
+  "code": "CS9",
+  "description": "CASA / IPTN C-295"
+ },
+ {
+  "code": "CS5",
+  "description": "CASA / IPTN CN-235"
+ },
+ {
+  "code": "CNT",
+  "description": "Cessna (Light aircraft - twin turboprop engines)"
+ },
+ {
+  "code": "CN1",
+  "description": "Cessna 172/207"
+ },
+ {
+  "code": "CNC",
+  "description": "Cessna 182T"
+ },
+ {
+  "code": "CNJ",
+  "description": "Cessna 208 Caravan"
+ },
+ {
+  "code": "CNF",
+  "description": "Cessna 208B Caravan"
+ },
+ {
+  "code": "CN2",
+  "description": "Cessna 404/208B EX"
+ },
+ {
+  "code": "CJ1",
+  "description": "Cessna 500/501/525/M2 Citation"
+ },
+ {
+  "code": "CJM",
+  "description": "Cessna 510 Mustang Citation"
+ },
+ {
+  "code": "CJ2",
+  "description": "Cessna 550/551/552 Citation"
+ },
+ {
+  "code": "CJ5",
+  "description": "Cessna 560 Citation"
+ },
+ {
+  "code": "CJL",
+  "description": "Cessna 560 XL/XLS Citation"
+ },
+ {
+  "code": "CJ6",
+  "description": "Cessna 650 Citation"
+ },
+ {
+  "code": "CJ8",
+  "description": "Cessna 660 Citation"
+ },
+ {
+  "code": "CJX",
+  "description": "Cessna 750 Citation X"
+ },
+ {
+  "code": "CZ7",
+  "description": "Comac ARJ21-700"
+ },
+ {
+  "code": "CWF",
+  "description": "Convair 240 Freighter"
+ },
+ {
+  "code": "CV2",
+  "description": "Convair 240 Passenger"
+ },
+ {
+  "code": "CVX",
+  "description": "Convair 340/440 Freighter"
+ },
+ {
+  "code": "CV4",
+  "description": "Convair 440 Metropolitan Passenger"
+ },
+ {
+  "code": "CVY",
+  "description": "Convair 580/5800/600/640 Freighter"
+ },
+ {
+  "code": "CV5",
+  "description": "Convair 580 Passenger"
+ },
+ {
+  "code": "CWC",
+  "description": "Curtiss C-46 Commando"
+ },
+ {
+  "code": "DF3",
+  "description": "Dassault (Breguet Mystère) Falcon 50/900"
+ },
+ {
+  "code": "DF1",
+  "description": "Dassault Falcon 10/100"
+ },
+ {
+  "code": "DF2",
+  "description": "Dassault Falcon 20/200"
+ },
+ {
+  "code": "D20",
+  "description": "Dassault Falcon 2000/2000DX"
+ },
+ {
+  "code": "D2L",
+  "description": "Dassault Falcon 2000EX/EASy/LX"
+ },
+ {
+  "code": "DF5",
+  "description": "Dassault Falcon 50/50EX"
+ },
+ {
+  "code": "DF7",
+  "description": "Dassault Falcon 7X"
+ },
+ {
+  "code": "DF9",
+  "description": "Dassault Falcon 900/900B/900C/900DX/900EX/EASy"
+ },
+ {
+  "code": "D9L",
+  "description": "Dassault Falcon 900LX"
+ },
+ {
+  "code": "DHP",
+  "description": "De Havilland (Bombardier) DHC-2 Beaver"
+ },
+ {
+  "code": "DHR",
+  "description": "De Havilland (Bombardier) DHC-2 Turbo Beaver"
+ },
+ {
+  "code": "32N",
+  "description": "Airbus A320neo"
+ },
+ {
+  "code": "32Q",
+  "description": "Airbus A321neo"
+ }
+]

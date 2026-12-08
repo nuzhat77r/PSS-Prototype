@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PSS Sales Portal — Booking Presentation Script</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --primary: #1a56db;
+    --primary-dark: #1341a8;
+    --primary-light: #e8f0fe;
+    --accent: #f59e0b;
+    --accent-light: #fef3c7;
+    --success: #059669;
+    --success-light: #d1fae5;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --neutral: #374151;
+    --neutral-light: #f9fafb;
+    --border: #e5e7eb;
+    --text: #111827;
+    --muted: #6b7280;
+    --bg: #ffffff;
+    --section-num: #1a56db;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.65;
+    color: var(--text);
+    background: #f3f4f6;
+  }
+
+  /* ── PAGE WRAPPER ── */
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--bg);
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1a56db 100%);
+    color: #fff;
+    padding: 72px 60px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .cover-tag {
+    display: inline-block;
+    background: rgba(245,158,11,0.2);
+    border: 1px solid rgba(245,158,11,0.5);
+    color: #fbbf24;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+  .cover h1 {
+    font-size: 30pt;
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+  .cover h2 {
+    font-size: 14pt;
+    font-weight: 400;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 36px;
+    letter-spacing: 0.2px;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .cover-meta-item { display: flex; flex-direction: column; gap: 2px; }
+  .cover-meta-label { font-size: 7.5pt; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,0.45); }
+  .cover-meta-value { font-size: 9.5pt; font-weight: 600; color: rgba(255,255,255,0.9); }
+
+  .cover-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .cover-badge {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.85);
+    font-size: 8pt;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cover-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: #34d399; flex-shrink: 0; }
+
+  /* ── TABLE OF CONTENTS ── */
+  .toc {
+    background: var(--neutral-light);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 48px;
+  }
+  .toc-title { font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); margin-bottom: 14px; }
+  .toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 32px; }
+  .toc-item { display: flex; align-items: center; gap: 10px; padding: 4px 0; border-bottom: 1px dotted #d1d5db; }
+  .toc-num { font-size: 8.5pt; font-weight: 700; color: var(--primary); min-width: 22px; }
+  .toc-label { font-size: 9pt; color: var(--neutral); font-weight: 500; }
+  .toc-time { font-size: 8pt; color: var(--muted); margin-left: auto; font-style: italic; }
+
+  /* ── LEGEND ── */
+  .legend {
+    background: #fff8ed;
+    border: 1.5px solid #fed7aa;
+    border-radius: 8px;
+    margin: 24px 40px;
+    padding: 14px 20px;
+  }
+  .legend-title { font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #92400e; margin-bottom: 10px; }
+  .legend-items { display: flex; flex-wrap: wrap; gap: 16px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 8.5pt; color: #374151; }
+  .legend-swatch { width: 28px; height: 16px; border-radius: 4px; flex-shrink: 0; }
+
+  /* ── CONTENT BODY ── */
+  .content { padding: 0 40px 60px; }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0 8px;
+    margin-top: 36px;
+    border-bottom: 2.5px solid var(--primary);
+    margin-bottom: 20px;
+    page-break-before: auto;
+  }
+  .section-num-badge {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 14pt;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: -1px;
+  }
+  .section-title-wrap { flex: 1; }
+  .section-title { font-size: 14pt; font-weight: 800; color: var(--primary-dark); letter-spacing: -0.3px; line-height: 1; }
+  .section-subtitle { font-size: 8.5pt; font-weight: 500; color: var(--muted); margin-top: 2px; }
+  .section-time-badge {
+    background: var(--primary-light);
+    border: 1px solid var(--primary);
+    color: var(--primary-dark);
+    font-size: 8pt;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* ── SUBSECTION HEADERS ── */
+  .subsection {
+    margin-top: 22px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .subsection-bullet {
+    width: 4px; height: 22px; border-radius: 2px;
+    background: linear-gradient(180deg, var(--primary) 0%, #60a5fa 100%);
+    flex-shrink: 0;
+  }
+  .subsection-title { font-size: 11pt; font-weight: 700; color: var(--neutral); }
+  .subsection-time { font-size: 8pt; color: var(--muted); font-style: italic; margin-left: auto; }
+
+  /* ── SCRIPT BLOCKS ── */
+  .script-block {
+    background: linear-gradient(135deg, #f0f7ff 0%, #e8f0fe 100%);
+    border-left: 4px solid var(--primary);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 10px 0;
+    font-size: 10pt;
+    line-height: 1.7;
+    color: #1e293b;
+    position: relative;
+  }
+  .script-block::before {
+    content: '🎤';
+    position: absolute;
+    top: 12px; right: 14px;
+    font-size: 12pt;
+    opacity: 0.4;
+  }
+  .script-block p { margin-bottom: 8px; }
+  .script-block p:last-child { margin-bottom: 0; }
+
+  /* ── ACTION BLOCKS ── */
+  .action-block {
+    background: #0f172a;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin: 8px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5pt;
+    color: #e2e8f0;
+  }
+  .action-icon { color: #34d399; flex-shrink: 0; font-size: 10pt; margin-top: 1px; }
+  .action-text { color: #cbd5e1; }
+  .action-text strong { color: #7dd3fc; }
+
+  /* ── TIP BLOCKS ── */
+  .tip-block {
+    background: #fffbeb;
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin: 8px 0;
+    font-size: 9.5pt;
+    color: #78350f;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .tip-icon { font-size: 13pt; flex-shrink: 0; }
+  .tip-content strong { color: #92400e; }
+
+  /* ── INFO BLOCKS ── */
+  .info-block {
+    background: #f0fdf4;
+    border-left: 4px solid var(--success);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin: 8px 0;
+    font-size: 9.5pt;
+    color: #14532d;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .info-icon { font-size: 13pt; flex-shrink: 0; }
+
+  /* ── FEATURE LISTS ── */
+  .feature-list { list-style: none; margin: 8px 0 8px 4px; }
+  .feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 4px 0;
+    font-size: 9.5pt;
+    color: var(--neutral);
+    border-bottom: 1px dotted #e5e7eb;
+  }
+  .feature-list li:last-child { border-bottom: none; }
+  .feature-list .bullet {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 10pt;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .feature-list .check { color: var(--success); flex-shrink: 0; font-size: 12pt; margin-top: 1px; }
+
+  /* ── TABLES ── */
+  .styled-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 9pt; }
+  .styled-table th {
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 14px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 8.5pt;
+    letter-spacing: 0.3px;
+  }
+  .styled-table th:first-child { border-radius: 6px 0 0 0; }
+  .styled-table th:last-child { border-radius: 0 6px 0 0; }
+  .styled-table td { padding: 8px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .styled-table tr:nth-child(even) td { background: var(--neutral-light); }
+  .styled-table tr:hover td { background: var(--primary-light); }
+  .styled-table .tag {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  .styled-table .tag-green {
+    background: var(--success-light);
+    color: var(--success);
+  }
+  .styled-table .tag-amber {
+    background: var(--accent-light);
+    color: #b45309;
+  }
+
+  /* ── FLOW DIAGRAM ── */
+  .flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin: 14px 0;
+    flex-wrap: wrap;
+    overflow-x: auto;
+  }
+  .flow-step {
+    flex: 1;
+    min-width: 110px;
+    background: var(--primary-light);
+    border: 1.5px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 10px 12px;
+    text-align: center;
+    position: relative;
+  }
+  .flow-step-num { font-size: 18pt; font-weight: 800; color: var(--primary); line-height: 1; }
+  .flow-step-label { font-size: 8pt; font-weight: 600; color: var(--primary-dark); margin-top: 4px; line-height: 1.3; }
+  .flow-arrow {
+    display: flex; align-items: center; padding: 0 4px;
+    color: var(--primary); font-size: 14pt; font-weight: 700; flex-shrink: 0;
+  }
+
+  /* ── DEMO FLOW ── */
+  .demo-steps { list-style: none; margin: 10px 0; }
+  .demo-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 10px 14px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    background: var(--neutral-light);
+    border: 1px solid var(--border);
+  }
+  .demo-step-num {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--primary); color: #fff;
+    font-size: 10pt; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .demo-step-content { flex: 1; }
+  .demo-step-title { font-size: 9.5pt; font-weight: 700; color: var(--text); }
+  .demo-step-detail { font-size: 8.5pt; color: var(--muted); margin-top: 2px; }
+  .demo-step-time { font-size: 8pt; color: var(--primary); font-weight: 600; background: var(--primary-light); padding: 2px 8px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 14px 0;
+    position: relative;
+  }
+  .highlight-box-label {
+    position: absolute;
+    top: -10px; left: 14px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* ── SEPARATOR ── */
+  .sep { height: 1px; background: var(--border); margin: 24px 0; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: #0f172a;
+    color: rgba(255,255,255,0.55);
+    padding: 18px 48px;
+    font-size: 8pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .footer strong { color: rgba(255,255,255,0.85); }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; font-size: 9.5pt; }
+    .page { max-width: 100%; box-shadow: none; }
+    .section-header { page-break-before: always; }
+    .section-header:first-of-type { page-break-before: avoid; }
+    .cover { page-break-after: always; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .toc { page-break-after: always; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .script-block, .action-block, .tip-block, .info-block, .highlight-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .styled-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .action-block { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { margin: 18mm 16mm; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ══════════════════════════════════════════════
+     COVER PAGE
+═══════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-tag">Presentation Script — Internal Use Only</div>
+  <h1>Complete Booking Phase<br>&amp; Booking Management</h1>
+  <h2>PSS Sales Portal · US-Bangla Airlines</h2>
+  <div class="cover-badges">
+    <div class="cover-badge"><span class="dot"></span> Booking Phase</div>
+    <div class="cover-badge"><span class="dot"></span> PNR Management</div>
+    <div class="cover-badge"><span class="dot"></span> Ticket Issuance</div>
+    <div class="cover-badge"><span class="dot"></span> Refund &amp; Split</div>
+    <div class="cover-badge"><span class="dot"></span> SSR &amp; Ancillaries</div>
+    <div class="cover-badge"><span class="dot"></span> RBAC</div>
+  </div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Date</div>
+      <div class="cover-meta-value">June 18, 2026</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">System</div>
+      <div class="cover-meta-value">PSS Sales Portal v1.0</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Airline</div>
+      <div class="cover-meta-value">US-Bangla Airlines (BS)</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Total Duration</div>
+      <div class="cover-meta-value">~55–65 minutes</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Classification</div>
+      <div class="cover-meta-value">Internal — Sales Team</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TABLE OF CONTENTS
+═══════════════════════════════════════════════════ -->
+<div class="toc">
+  <div class="toc-title">Table of Contents</div>
+  <div class="toc-grid">
+    <div class="toc-item"><span class="toc-num">§0</span><span class="toc-label">Opening &amp; Orientation</span><span class="toc-time">2 min</span></div>
+    <div class="toc-item"><span class="toc-num">§4</span><span class="toc-label">Ticket Issuance</span><span class="toc-time">8–10 min</span></div>
+    <div class="toc-item"><span class="toc-num">§1</span><span class="toc-label">Booking Phase</span><span class="toc-time">15–18 min</span></div>
+    <div class="toc-item"><span class="toc-num">§5</span><span class="toc-label">Refunds, Split PNR &amp; Reissue</span><span class="toc-time">10–12 min</span></div>
+    <div class="toc-item"><span class="toc-num">§2</span><span class="toc-label">Booking Management</span><span class="toc-time">20–25 min</span></div>
+    <div class="toc-item"><span class="toc-num">§6</span><span class="toc-label">RBAC &amp; Access Control</span><span class="toc-time">5 min</span></div>
+    <div class="toc-item"><span class="toc-num">§3</span><span class="toc-label">SSR &amp; Ancillary Deep Dive</span><span class="toc-time">Included in §2</span></div>
+    <div class="toc-item"><span class="toc-num">§7</span><span class="toc-label">Closing &amp; Q&amp;A Reference</span><span class="toc-time">3 min</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     LEGEND
+═══════════════════════════════════════════════════ -->
+<div class="legend">
+  <div class="legend-title">How to Use This Script</div>
+  <div class="legend-items">
+    <div class="legend-item"><div class="legend-swatch" style="background:linear-gradient(135deg,#f0f7ff,#e8f0fe);border-left:4px solid #1a56db;"></div> Blue = spoken words</div>
+    <div class="legend-item"><div class="legend-swatch" style="background:#0f172a;border-radius:4px;"></div> Dark = on-screen action</div>
+    <div class="legend-item"><div class="legend-swatch" style="background:#fffbeb;border-left:4px solid #f59e0b;"></div> Amber = presenter tip / emphasis</div>
+    <div class="legend-item"><div class="legend-swatch" style="background:#f0fdf4;border-left:4px solid #059669;"></div> Green = system behaviour note</div>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ══════════════════════════════════════════════
+     SECTION 0 — OPENING
+═══════════════════════════════════════════════════ -->
+<div class="section-header">
+  <div class="section-num-badge">0</div>
+  <div class="section-title-wrap">
+    <div class="section-title">Opening &amp; Orientation</div>
+    <div class="section-subtitle">Set the stage — context, agenda, what to expect</div>
+  </div>
+  <div class="section-time-badge">⏱ 2 minutes</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[SHOW]</strong> Login screen or main dashboard — logged in as Sales Staff</span></div>
+
+<div class="script-block">
+  <p>"Thank you for joining us today. What we're going to walk through is the <strong>complete booking lifecycle</strong> inside the PSS Sales Portal — from the moment a customer calls to request a flight, all the way through to ticketed confirmation and post-booking management."</p>
+  <p>"This system was purpose-built for <strong>US-Bangla Airlines</strong> and handles everything your sales team and agency partners need — in a single, unified platform. No tab-switching, no external tools."</p>
+  <p>"Here's what we'll cover in this session:"</p>
+</div>
+
+<div class="flow">
+  <div class="flow-step"><div class="flow-step-num">1</div><div class="flow-step-label">Booking Phase</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step"><div class="flow-step-num">2</div><div class="flow-step-label">PNR Management</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step"><div class="flow-step-num">3</div><div class="flow-step-label">Ticketing &amp; Ancillaries</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step"><div class="flow-step-num">4</div><div class="flow-step-label">Refunds &amp; Splits</div></div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step"><div class="flow-step-num">5</div><div class="flow-step-label">Access Control</div></div>
+</div>
+
+<div class="script-block">
+  <p>"Let's get into it. I'll start with a live walk-through and pause for questions at the end of each major section."</p>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 1 — BOOKING PHASE
+═══════════════════════════════════════════════════ -->
+<div class="section-header">
+  <div class="section-num-badge">1</div>
+  <div class="section-title-wrap">
+    <div class="section-title">The Complete Booking Phase</div>
+    <div class="section-subtitle">Flight Search → Selection → Customer → Passenger Details → PNR Creation</div>
+  </div>
+  <div class="section-time-badge">⏱ 15–18 minutes</div>
+</div>
+
+<!-- 1.1 -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">1.1 — Flight Search</div>
+  <div class="subsection-time">⏱ ~2 min</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[NAVIGATE TO]</strong> Search Page — Show trip type selector: One-way / Round-trip / Multi-city</span></div>
+
+<div class="script-block">
+  <p>"Every booking journey starts here — the Flight Search page. From this single screen, a sales agent can search for <strong>one-way, round-trip, or multi-city</strong> flights without changing modules."</p>
+  <p>"Notice how the form adapts intelligently. Select round-trip and the return date field appears automatically. Select multi-city and additional leg rows are added dynamically — no page reload."</p>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[ENTER SEARCH]</strong> Origin: DAC · Destination: DXB · Date: tomorrow · 1 Adult · Economy class</span></div>
+
+<div class="script-block">
+  <p>"We fill in the route, travel date, and passenger counts. Adults, Children, and Infants are captured separately — because they carry different fare rules and ticketing requirements."</p>
+</div>
+
+<div class="tip-block">
+  <div class="tip-icon">💡</div>
+  <div class="tip-content"><strong>Key point:</strong> The system enforces that you cannot enter more infants than adults. This validation happens at the search entry level — before any data is submitted.</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[CLICK]</strong> "Search Flights" button</span></div>
+
+<!-- 1.2 -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">1.2 — Flight Selection</div>
+  <div class="subsection-time">⏱ ~2 min</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[SHOW]</strong> Flight results grid — point to fare cards, cabin classes, seat availability</span></div>
+
+<div class="script-block">
+  <p>"The results page surfaces available flights with full fare transparency. Each fare card shows you the <strong>flight number, departure and arrival times, duration, booking class,</strong> and remaining seat availability."</p>
+  <p>"The fare structure is clearly broken out before any commitment:"</p>
+</div>
+
+<table class="styled-table">
+  <tr><th>Passenger Type</th><th>Base Fare (USD)</th><th>Tax (USD)</th><th>Per Segment</th></tr>
+  <tr><td>Adult (ADT)</td><td>$312.00</td><td>$40.00</td><td>Yes — per leg</td></tr>
+  <tr><td>Child (CHD)</td><td>$250.00</td><td>$40.00</td><td>Yes — per leg</td></tr>
+  <tr><td>Infant (INF)</td><td>$50.00</td><td>$40.00</td><td>Yes — per leg</td></tr>
+</table>
+
+<div class="script-block">
+  <p>"For a round-trip booking, these fares are multiplied by two — one for the outbound leg, one for the return. The total is computed automatically."</p>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[CLICK]</strong> Select flight — e.g., BS107 Economy class · System stores full selection data</span></div>
+
+<!-- 1.3 -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">1.3 — Customer Selection</div>
+  <div class="subsection-time">⏱ ~2 min</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[NAVIGATE TO]</strong> Customer Details screen — point to both options</span></div>
+
+<div class="script-block">
+  <p>"Now we link this booking to a customer. The agent has two options — and both are available on the same screen without leaving the booking flow."</p>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[POINT TO]</strong> Search Customer field — type a name and show live search results</span></div>
+
+<div class="script-block">
+  <p>"<strong>Option one</strong> — search an existing customer by name or customer ID. The system pulls up all matching profiles from the CRM so there's no duplicate data entry. Contact details populate automatically."</p>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[POINT TO]</strong> "Create New Customer" option</span></div>
+
+<div class="script-block">
+  <p>"<strong>Option two</strong> — create a new customer profile right within the booking flow. No need to exit and go to a separate customer module. The record is saved to the CRM instantly."</p>
+</div>
+
+<div class="tip-block">
+  <div class="tip-icon">💡</div>
+  <div class="tip-content"><strong>RBAC note for audience:</strong> Agency users can only create new customers if their agency has the <strong>CREATE_CUSTOMER</strong> feature enabled by the airline admin. This is configurable per agency — more on that in the access control section.</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[SELECT]</strong> An existing customer — confirm contact details auto-populate — click Continue</span></div>
+
+<!-- 1.4 -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">1.4 — Passenger Information Entry</div>
+  <div class="subsection-time">⏱ ~4 min</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[NAVIGATE TO]</strong> Passenger Details screen — all passenger cards visible</span></div>
+
+<div class="script-block">
+  <p>"This is where we collect the per-passenger information needed to build the PNR. The form auto-generates exactly the right number of passenger cards based on the search — one per adult, per child, per infant."</p>
+  <p>"For each passenger we collect:"</p>
+</div>
+
+<ul class="feature-list">
+  <li><span class="check">✔</span> <strong>Title</strong> — MR, MRS, MS, MISS, or MASTER (auto-set to MASTER for infants)</li>
+  <li><span class="check">✔</span> <strong>First Name &amp; Last Name</strong> — validated as required fields</li>
+  <li><span class="check">✔</span> <strong>Date of Birth</strong> — validated against passenger type: Adult ≥12 years, Child 2–11 years, Infant under 2</li>
+  <li><span class="check">✔</span> <strong>FFP Number</strong> — Frequent Flyer Programme number, optional but stored for loyalty accrual</li>
+</ul>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[POINT TO]</strong> Infant section — show the Adult Association panel with yellow background</span></div>
+
+<div class="script-block">
+  <p>"For infant passengers, this yellow panel appears automatically — <strong>'Adult Association'</strong>. Each infant must be linked to a specific adult in the booking via this dropdown. If an agent clicks Book with an unlinked infant, the system throws an immediate validation error: <em>'Please assign each infant to an adult before booking.'</em>"</p>
+</div>
+
+<div class="info-block">
+  <div class="info-icon">ℹ️</div>
+  <div>This is a critical data quality safeguard. Unlinked infants on a PNR can cause issues at check-in and with airline systems. The validation prevents the error at source — before the PNR is ever created.</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[POINT TO]</strong> "Command Center" quick actions on each passenger card: Search Passenger · FFP Member Search · Add Ancillaries · Clear All</span></div>
+
+<div class="script-block">
+  <p>"Each passenger card has a Command Center — quick actions for looking up an existing passenger profile, searching by FFP membership number, or pre-adding ancillaries at the booking stage."</p>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[POINT TO]</strong> Group PNR checkbox — note it is disabled/hidden for Agency users without the feature</span></div>
+
+<div class="script-block">
+  <p>"For direct sales staff, there's a Group PNR option for bulk bookings — groups above a certain passenger count. Agency users only see this if their agency has been explicitly granted the <strong>CREATE_GROUP_PNR</strong> feature. Another example of the granular access control built into the platform."</p>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[FILL IN]</strong> Sample: MR · KARIM · RAHMAN · DOB: 12 Mar 1985 · FFP: BS123456 · Click Book</span></div>
+
+<!-- 1.5 -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">1.5 — PNR Creation (What Happens Behind the Scenes)</div>
+  <div class="subsection-time">⏱ ~2 min</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[SHOW]</strong> Loading state → Success confirmation with PNR code displayed</span></div>
+
+<div class="script-block">
+  <p>"In under one second, the system has done the following:"</p>
+</div>
+
+<ul class="feature-list">
+  <li><span class="check">✔</span> Generated a <strong>unique 6-character alphanumeric PNR</strong> — using only unambiguous characters (no 0, 1, O, or I to prevent misreading in voice communications)</li>
+  <li><span class="check">✔</span> Built the full <strong>segment array</strong> with flight numbers, routes, dates, booking classes</li>
+  <li><span class="check">✔</span> Calculated the <strong>fare breakdown</strong> per passenger per segment and the grand total</li>
+  <li><span class="check">✔</span> Set a <strong>30-minute Ticketing Time Limit</strong> automatically</li>
+  <li><span class="check">✔</span> Applied the default remark: <em>"Customer advised of BS terms and conditions."</em></li>
+  <li><span class="check">✔</span> Saved <strong>customer and contact information</strong> from the customer profile</li>
+  <li><span class="check">✔</span> Tagged the PNR with the <strong>creating user's ID and agency ID</strong> for data ownership</li>
+</ul>
+
+<div class="tip-block">
+  <div class="tip-icon">💡</div>
+  <div class="tip-content"><strong>Data isolation:</strong> If this booking was created by an agency user, the <code>agencyId</code> is attached at creation. That single tag is what ensures Agency A can never see Agency B's bookings — the filter applies automatically on every query throughout the system's lifetime.</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 2 — BOOKING MANAGEMENT
+═══════════════════════════════════════════════════ -->
+<div class="section-header">
+  <div class="section-num-badge">2</div>
+  <div class="section-title-wrap">
+    <div class="section-title">Booking Management</div>
+    <div class="section-subtitle">The post-booking operations hub — every section of the PNR explained</div>
+  </div>
+  <div class="section-time-badge">⏱ 20–25 minutes</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[NAVIGATE TO]</strong> BookingManagement screen for the newly created PNR — PNR code visible in header</span></div>
+
+<div class="script-block">
+  <p>"Now we're inside the Booking Management module — the <strong>operational heart of the system</strong>. This is where everything that happens after a booking is created lives: from itinerary review, to ticketing, to ancillaries, refunds, and advanced operations."</p>
+  <p>"The interface is organized into <strong>collapsible sections</strong> so agents can focus on exactly what they need — and collapse sections they've finished with. Let me walk through each one."</p>
+</div>
+
+<!-- 2.1 Customers -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">2.1 — Customer &amp; Passenger Section</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[EXPAND]</strong> Customers section — show customer name, ID, contact info</span></div>
+
+<div class="script-block">
+  <p>"The Customer section shows the primary account holder tied to this PNR — name, customer ID, and contact details. The passenger list below it shows each traveller with their title, type, date of birth, and FFP number."</p>
+  <p>"Notice the infant passengers are shown with their linked adult clearly labelled — so at a glance the agent can verify the infant association is correct without expanding another section."</p>
+</div>
+
+<!-- 2.2 Itinerary -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">2.2 — Itinerary</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[EXPAND]</strong> Itinerary section — show all segment rows with flight details</span></div>
+
+<div class="script-block">
+  <p>"The Itinerary section gives the agent a complete view of all flight segments — <strong>origin, destination, flight number, date, departure time, booking class (RBD), segment status,</strong> and flight duration."</p>
+  <p>"For a round-trip, both the outbound and inbound segments appear in sequence. For multi-city, all legs are listed. Segment statuses — HK for confirmed, UN for unable — are shown inline on each row."</p>
+  <p>"If there's a schedule change or a passenger needs a different date, the agent can initiate a <strong>segment reroute</strong> directly from this view. If the new flight impacts the stored fare, the system detects it automatically and redirects to the Reissue workflow with full context pre-loaded."</p>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[POINT TO]</strong> Reroute button on a segment row — note it is greyed out for flown segments</span></div>
+
+<div class="info-block">
+  <div class="info-icon">ℹ️</div>
+  <div>Segments marked as <strong>FLOWN</strong> have their reroute button disabled — you cannot modify a segment the passenger has already travelled.</div>
+</div>
+
+<!-- 2.3 Fares -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">2.3 — Fare Breakdown</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[EXPAND]</strong> Fares section — show per-passenger per-segment breakdown</span></div>
+
+<div class="script-block">
+  <p>"The Fare Breakdown section provides complete financial transparency — structured by segment, then by passenger within each segment."</p>
+  <p>"For each passenger you see: <strong>base fare, tax, and total</strong>. The section header shows the grand total for the entire booking. The currency matches what the booking was created in — BDT, USD, EUR, or GBP — with the correct symbol and formatting applied."</p>
+</div>
+
+<div class="tip-block">
+  <div class="tip-icon">💡</div>
+  <div class="tip-content">This level of per-passenger, per-segment transparency is critical for agency accountability and for resolving any fare disputes without going back to a GDS command line.</div>
+</div>
+
+<!-- 2.4 Time Limits -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">2.4 — Ticketing Time Limit (TTL)</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[EXPAND]</strong> Time Limit section — show auto-set TTL with city, date-time, and remarks</span></div>
+
+<div class="script-block">
+  <p>"Every booking receives an automatic Ticketing Time Limit — set to <strong>30 minutes from creation</strong> by default. This is the window during which the fare is protected and the booking can be ticketed."</p>
+  <p>"Agents with sufficient authority — Admin and Sales roles — can extend or modify this TTL here. The destination city is captured alongside the deadline so the agent knows which office the limit belongs to."</p>
+  <p>"Multiple time limits can coexist — for example, a different TTL per destination city in a multi-city booking. The system always evaluates against the latest deadline."</p>
+  <p>"If the TTL expires before ticketing, the system blocks the Issue button and displays a clear warning. The agent must re-price before proceeding."</p>
+</div>
+
+<div class="info-block">
+  <div class="info-icon">ℹ️</div>
+  <div>All TTL changes are recorded in the booking's audit history — agent name, previous deadline, new deadline, timestamp — ensuring full accountability.</div>
+</div>
+
+<!-- 2.5 Contacts -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">2.5 — Contacts</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[EXPAND]</strong> Contacts section — show three tabs: Passenger · Agent · Emergency</span></div>
+
+<div class="script-block">
+  <p>"The Contacts section is split into three tabs:"</p>
+  <p>"<strong>Passenger contacts</strong> — the primary traveller's phone and email. Each contact row can be linked to a specific passenger in the booking, with international country code support."</p>
+  <p>"<strong>Agent contacts</strong> — the booking agent's contact details, useful for airline communications and schedule change notifications."</p>
+  <p>"<strong>Emergency contacts</strong> — optional but important for international travel. These are stored in the PNR and available to airline staff if needed."</p>
+  <p>"There's also a 'Contact Refused' flag — if the passenger declines to provide contact details, the agent checks this box to formally document the refusal rather than leaving the field blank."</p>
+</div>
+
+<!-- 2.6 OSI -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">2.6 — OSI (Other Service Information)</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[EXPAND]</strong> OSI section — show free-text entry with carrier field</span></div>
+
+<div class="script-block">
+  <p>"OSI — Other Service Information — is used for free-text operational notes transmitted to a specific airline. Unlike SSRs, these are not coded requests — they're open text for things like VIP handling instructions, loyalty tier notifications, or special operational notes. Maximum 70 characters per OSI line, which is the IATA standard."</p>
+</div>
+
+<!-- 2.7 Remarks -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">2.7 — Remarks</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[EXPAND]</strong> Remarks section — show pre-populated default remark</span></div>
+
+<div class="script-block">
+  <p>"The Remarks section shows all internal notes on the PNR. Every booking is pre-populated with the default remark: <em>'Customer advised of BS terms and conditions.'</em>"</p>
+  <p>"Agents can add additional remarks at any time. These are internal — they are not transmitted to the airline. They're for agent notation, follow-up tracking, and internal communication."</p>
+  <p>"All remarks are time-stamped and attributed to the agent who added them in the audit log."</p>
+</div>
+
+<!-- 2.8 E-Ticket & EMD -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">2.8 — E-Ticket &amp; EMD Records</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[EXPAND]</strong> E-Ticket section — show ticket number fields, status, issuance date</span></div>
+
+<div class="script-block">
+  <p>"The E-Ticket section stores the issued ticket numbers for each passenger. Ticket numbers follow the <strong>176xxxxxxxxxx</strong> format — the 176 prefix is US-Bangla Airlines' IATA airline code prefix."</p>
+  <p>"Before issuance the status shows <em>Not Issued</em>. After ticketing it updates to <em>Issued</em> with the exact timestamp."</p>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[EXPAND]</strong> EMD section — show document number, type, and amount fields</span></div>
+
+<div class="script-block">
+  <p>"The EMD — Electronic Miscellaneous Document — section records any ancillary charges that have been settled via an EMD-S. This applies to ancillaries like excess baggage, lounge access, or change fees that were settled as separate documents rather than included in the base ticket fare."</p>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 3 — SSR & ANCILLARIES
+═══════════════════════════════════════════════════ -->
+<div class="section-header">
+  <div class="section-num-badge">3</div>
+  <div class="section-title-wrap">
+    <div class="section-title">SSR &amp; Ancillary Services</div>
+    <div class="section-subtitle">Special service requests, seat map, and ancillary product catalog</div>
+  </div>
+  <div class="section-time-badge">⏱ Included in §2</div>
+</div>
+
+<!-- SSR -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">3.1 — SSR Management (Special Service Requests)</div>
+  <div class="subsection-time">⏱ ~3 min</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[EXPAND]</strong> SSR section — click "Add SSR" — show the code dropdown and form fields</span></div>
+
+<div class="script-block">
+  <p>"SSRs — Special Service Requests — are the formal channel for communicating passenger needs to the airline. The system supports the <strong>full IATA SSR code library</strong>, organized by category."</p>
+</div>
+
+<table class="styled-table">
+  <tr><th>Category</th><th>Sample Codes</th><th>Additional Input Required</th></tr>
+  <tr><td><strong>Meal Preferences</strong></td><td>VGML, KSML, BBML, BLML, AVML…</td><td>One per passenger per segment</td></tr>
+  <tr><td><strong>Wheelchair / Mobility</strong></td><td>WCHR, WCHS, WCHC, WCMP, WCBD…</td><td>Free-text for weight / dimensions</td></tr>
+  <tr><td><strong>Medical</strong></td><td>MEDA, OXYG, STCR, DEAF, BLND</td><td>MEDIF form upload (PDF, 5 MB max)</td></tr>
+  <tr><td><strong>Travel Documents</strong></td><td>DOCS, DOCO, DOCA</td><td>Passport / visa structured form (API)</td></tr>
+  <tr><td><strong>Infant Services</strong></td><td>INFT, CBBG</td><td>Name, DOB; links to adult</td></tr>
+  <tr><td><strong>Unaccompanied Minor</strong></td><td>UMNR</td><td>Escort, pick-up/drop-off contacts</td></tr>
+  <tr><td><strong>Loyalty / FFP</strong></td><td>FQTV, FQTS, FQTU</td><td>Carrier prefix validated per segment</td></tr>
+  <tr><td><strong>Secure Flight / API</strong></td><td>SSAN, DOCA</td><td>Gender, DOB, redress number</td></tr>
+</table>
+
+<div class="script-block">
+  <p>"Each SSR requires a <strong>passenger association</strong> and a <strong>segment association</strong> — so the airline knows exactly who needs what, and on which flight. You can target a specific passenger and segment, or apply to all passengers or all segments."</p>
+  <p>"After submission, each SSR row shows the airline's response in real time:"</p>
+</div>
+
+<ul class="feature-list">
+  <li><span class="bullet">HK</span> Confirmed by airline</li>
+  <li><span class="bullet">KK</span> Confirmed by carrier (re-confirmed)</li>
+  <li><span class="bullet">HL</span> Waitlisted</li>
+  <li><span class="bullet">UN</span> Unable to action — agent follow-up required</li>
+  <li><span class="bullet">NO</span> No action taken — agent follow-up required</li>
+</ul>
+
+<div class="tip-block">
+  <div class="tip-icon">💡</div>
+  <div class="tip-content"><strong>System alert:</strong> If any SSR returns a UN or NO status, the system surfaces an alert banner immediately — it does not silently fail. The agent is forced to acknowledge and follow up.</div>
+</div>
+
+<!-- Ancillaries -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">3.2 — Ancillary Services</div>
+  <div class="subsection-time">⏱ ~3 min</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[EXPAND]</strong> Ancillary section — click "Add Ancillary" — show product dropdown and passenger selector</span></div>
+
+<div class="script-block">
+  <p>"Beyond the base ticket, the system offers a full ancillary catalog — additional services that generate ancillary revenue and improve the passenger experience."</p>
+</div>
+
+<table class="styled-table">
+  <tr><th>Ancillary Type</th><th>Unit Price (BDT)</th><th>Association</th></tr>
+  <tr><td>🧳 Excess Baggage</td><td>2,000 BDT / unit</td><td>Per passenger · Per segment</td></tr>
+  <tr><td>🍽️ Pre-ordered Meals</td><td>600 BDT / meal</td><td>Per passenger · Per segment</td></tr>
+  <tr><td>💺 Preferred Seat</td><td>800 BDT / seat</td><td>Per passenger · Per segment → links to Seat Map</td></tr>
+  <tr><td>🛋️ Lounge Access</td><td>2,500 BDT / pass</td><td>Per passenger · Origin airport</td></tr>
+</table>
+
+<div class="script-block">
+  <p>"For each ancillary, the agent selects the type, the passenger it applies to, the segment, and the quantity. The unit price populates automatically. A <strong>running cart summary</strong> shows the real-time subtotal."</p>
+  <p>"If EMD issuance is enabled for the agency, each confirmed ancillary automatically generates an EMD-S document alongside the booking record update."</p>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[ADD]</strong> 1 × Baggage for Passenger 1 on SEG1 — show running total update in cart panel</span></div>
+
+<!-- Seat Map -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">3.3 — Seat Map</div>
+  <div class="subsection-time">⏱ ~2 min</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[NAVIGATE TO]</strong> Seat Map component — triggered via Ancillary → Seat, or from Itinerary section</span></div>
+
+<div class="script-block">
+  <p>"The Seat Map renders an interactive aircraft cabin view. Available seats, occupied seats, and premium chargeable positions are visually colour-coded and immediately distinguishable."</p>
+  <p>"<strong>Standard seat assignment</strong> — selecting a non-premium seat — is handled as an SSR RQST element and has no additional charge. <strong>Premium seat selection</strong> — exit rows, extra legroom, bulkhead seats — generates an ancillary charge and an EMD."</p>
+  <p>"The agent clicks the seat, it highlights the selection, and the assignment is immediately reflected in the PNR. The seat number appears in the passenger row in the Itinerary section."</p>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 4 — TICKET ISSUANCE
+═══════════════════════════════════════════════════ -->
+<div class="section-header">
+  <div class="section-num-badge">4</div>
+  <div class="section-title-wrap">
+    <div class="section-title">Ticket Issuance</div>
+    <div class="section-subtitle">Validation gates, issuance form, confirmation, and post-issuance output</div>
+  </div>
+  <div class="section-time-badge">⏱ 8–10 minutes</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[POINT TO]</strong> "Issue Ticket" button in the top action bar of Booking Management</span></div>
+
+<div class="script-block">
+  <p>"When the booking is complete and the agent has the appropriate authority, we move to ticket issuance. Before the Issue button is even enabled, the system runs a series of silent pre-flight checks."</p>
+</div>
+
+<!-- 4.1 Pre-Issuance Validation -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">4.1 — Pre-Issuance Validation Gates</div>
+</div>
+
+<div class="highlight-box">
+  <div class="highlight-box-label">System Checks Before Issue is Enabled</div>
+  <ul class="feature-list" style="margin-top: 8px;">
+    <li><span class="check">✔</span> Is the user's role <strong>ADMIN or SALES</strong>, or does the agency have <strong>ADD_TICKET</strong> feature enabled?</li>
+    <li><span class="check">✔</span> Is there at least one passenger selected?</li>
+    <li><span class="check">✔</span> Is the stored fare <strong>current</strong>? (If older than 30 minutes, a Re-price trigger is shown)</li>
+    <li><span class="check">✔</span> Is the <strong>Ticketing Time Limit still valid</strong>? (If expired, issuance is blocked with a clear warning)</li>
+    <li><span class="check">✔</span> Is the booking status <strong>BOOKED</strong> (not already TICKETED, REFUNDED, or CANCELLED)?</li>
+  </ul>
+</div>
+
+<div class="tip-block">
+  <div class="tip-icon">💡</div>
+  <div class="tip-content">These guardrails prevent the most common and costly ticketing errors — issuing on an expired fare or past the TTL — that are expensive to reverse once the BSP settlement cycle runs.</div>
+</div>
+
+<!-- 4.2 Issuance Form -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">4.2 — Issuance Form Fields</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[CLICK]</strong> "Issue Ticket" — Issue Modal opens — walk through each field</span></div>
+
+<div class="script-block">
+  <p>"The issuance modal presents all the required fields for committing the ticket. Let me walk through them:"</p>
+</div>
+
+<table class="styled-table">
+  <tr><th>Field</th><th>Required</th><th>Behaviour</th></tr>
+  <tr><td>Passenger Selection</td><td><span class="tag tag-green">Required</span></td><td>Checkboxes — issue for all or selectively per passenger</td></tr>
+  <tr><td>Fare Basis / Stored Fare</td><td><span class="tag tag-green">Required</span></td><td>Read-only confirmation — base fare, taxes, total</td></tr>
+  <tr><td>Ticketing Time Limit</td><td><span class="tag tag-green">Required</span></td><td>Read-only — shows TTL timestamp and warning if near expiry</td></tr>
+  <tr><td>Form of Payment</td><td><span class="tag tag-green">Required</span></td><td>Cash · Credit Card · BSP/ARC · Account Credit · Voucher</td></tr>
+  <tr><td>Credit Card Details</td><td>Conditional</td><td>Appears when Credit Card is selected — masked card number, expiry, billing name</td></tr>
+  <tr><td>Tour Code</td><td>Optional</td><td>Private fare validation — hidden for Agency unless IT/AT fare in use</td></tr>
+  <tr><td>Endorsement Box</td><td>Optional</td><td>Max 70 chars — pre-populated from fare conditions if mandatory</td></tr>
+  <tr><td>Commission Override</td><td>Optional</td><td>Visible to ADMIN / SALES only — % or flat amount</td></tr>
+  <tr><td>Send E-ticket Email</td><td>Optional</td><td>Checkbox + email field pre-filled from PNR contact — editable</td></tr>
+  <tr><td>Queue on Issue</td><td>Optional</td><td>Visible to ADMIN / SALES — routes PNR to specified queue post-issue</td></tr>
+</table>
+
+<!-- 4.3 Confirmation & Output -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">4.3 — Confirmation Modal &amp; Post-Issuance Output</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[CLICK]</strong> Issue button — Confirmation modal appears with full charge breakdown</span></div>
+
+<div class="script-block">
+  <p>"Before any final commitment, the system presents a <strong>confirmation modal</strong> summarising the full charge — total fare, taxes, form of payment. One last opportunity to verify before the ticket is committed to the airline."</p>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[CLICK]</strong> Final Confirm — Show PNR status updating to TICKETED in real time</span></div>
+
+<div class="script-block">
+  <p>"On confirmation, the system does the following instantly:"</p>
+</div>
+
+<ul class="feature-list">
+  <li><span class="check">✔</span> Assigns a unique <strong>e-ticket number</strong> in the 176xxxxxxxxxx format to each passenger</li>
+  <li><span class="check">✔</span> Updates PNR status to <strong>TICKETED</strong> — visible immediately in the booking grid</li>
+  <li><span class="check">✔</span> Records the transaction in the <strong>audit log</strong> — agent ID, timestamp, amount, form of payment</li>
+  <li><span class="check">✔</span> Dispatches the <strong>e-ticket email</strong> to the passenger if the notification option was selected</li>
+  <li><span class="check">✔</span> Displays the <strong>void eligibility window</strong> — typically same calendar day — in the E-ticket section</li>
+  <li><span class="check">✔</span> Enables the <strong>Print Ticket</strong> action for a formatted ticket printout</li>
+</ul>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 5 — REFUNDS, SPLITS & REISSUE
+═══════════════════════════════════════════════════ -->
+<div class="section-header">
+  <div class="section-num-badge">5</div>
+  <div class="section-title-wrap">
+    <div class="section-title">Refunds, Split PNR, Booking Transfer &amp; Reissue</div>
+    <div class="section-subtitle">Post-ticketing lifecycle operations and complex booking management</div>
+  </div>
+  <div class="section-time-badge">⏱ 10–12 minutes</div>
+</div>
+
+<!-- 5.1 Refunds -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">5.1 — Refund Processing</div>
+  <div class="subsection-time">⏱ ~4 min</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[NAVIGATE TO]</strong> Refund — from top action bar or booking actions menu</span></div>
+
+<div class="script-block">
+  <p>"The refund module handles both full and partial refunds with <strong>complete financial accuracy</strong> — no manual calculation required at any step."</p>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[SHOW]</strong> Refund Type radio selector</span></div>
+
+<div class="script-block">
+  <p>"The agent first selects the refund type:"</p>
+</div>
+
+<ul class="feature-list">
+  <li><span class="bullet">1</span> <strong>Full Refund</strong> — all coupons, all passengers</li>
+  <li><span class="bullet">2</span> <strong>Partial Refund</strong> — unused coupons only, for example if one segment was already flown</li>
+  <li><span class="bullet">3</span> <strong>Involuntary Refund</strong> — triggered by airline cancellation or schedule change; suppresses penalty calculation automatically</li>
+</ul>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[POINT TO]</strong> Cancellation Penalty display — show Penalty Waiver Code field</span></div>
+
+<div class="script-block">
+  <p>"The system resolves the cancellation penalty from the fare rules automatically. Admin and Sales users can enter an <strong>airline-issued waiver code</strong> to suppress or reduce the fee — used for involuntary cancellations or VIP exceptions."</p>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[POINT TO]</strong> Tax Refundability Matrix — highlight the itemized tax rows</span></div>
+
+<div class="script-block">
+  <p>"This is one of the most powerful features of the refund module — the <strong>Tax Refundability Matrix</strong>."</p>
+  <p>"Every tax and surcharge component is itemized and automatically classified as Refundable, Non-Refundable, or Partially Refundable. YQ and YR fuel surcharges are handled according to the airline contract."</p>
+  <p>"Non-refundable taxes are automatically excluded from the net calculation — the agent never has to manually work this out."</p>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[POINT TO]</strong> Net Refund Amount — prominently displayed</span></div>
+
+<div class="script-block">
+  <p>"The net refund amount — <em>Total Paid minus Cancellation Penalty minus Non-Refundable Taxes</em> — is displayed prominently. Zero ambiguity."</p>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[SHOW]</strong> Refund Method dropdown · Refund Reason dropdown · Supporting Document Upload</span></div>
+
+<div class="script-block">
+  <p>"The agent selects the <strong>refund method</strong> — Original Form of Payment, Credit Shell, EMD-S, or Manual Bank Transfer — and the <strong>refund reason</strong> from a standardized dropdown."</p>
+  <p>"For medical or bereavement reasons, a <strong>supporting document upload</strong> is required — PDF, JPG, or PNG, up to 5 MB. This is enforced by the form before the Confirm button enables."</p>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[CLICK]</strong> Confirm Refund — show status update to REFUNDED</span></div>
+
+<div class="script-block">
+  <p>"On confirmation, the coupon status updates to <strong>REFUNDED</strong>, the financial ledger records the transaction, and the full audit trail captures the agent, reason, amount, and timestamp."</p>
+</div>
+
+<!-- 5.2 Split PNR -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">5.2 — Split PNR</div>
+  <div class="subsection-time">⏱ ~3 min</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[NAVIGATE TO]</strong> Split PNR — from actions menu on a multi-passenger booking</span></div>
+
+<div class="script-block">
+  <p>"Split PNR is one of our most powerful post-booking tools. When passengers in a group booking need to travel on <strong>different dates, different cabins, or have diverging travel plans</strong>, the split function separates them cleanly without losing any data."</p>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[SHOW]</strong> Passenger checkboxes for split selection — show minimum rules</span></div>
+
+<div class="script-block">
+  <p>"The agent selects which passengers move to the new Child PNR. The rules are:"</p>
+</div>
+
+<ul class="feature-list">
+  <li><span class="check">✔</span> At least <strong>one passenger must remain</strong> in the original Parent PNR</li>
+  <li><span class="check">✔</span> At least <strong>one passenger must be selected</strong> for the new Child PNR</li>
+  <li><span class="check">✔</span> If passengers are ticketed, their open-status ticket numbers <strong>migrate to the Child PNR</strong></li>
+</ul>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[SHOW]</strong> SSR handling options · Seat handling options · Contact info for child PNR</span></div>
+
+<div class="script-block">
+  <p>"The agent then decides how SSRs and seat assignments are handled — carry all, carry selected, or drop all. Contact information for the new PNR is pre-filled but must be confirmed before execution."</p>
+  <p>"A <strong>split reason</strong> is required — Separate Travel Plans, Upgrade Divergence, Different Return Dates, Involuntary Re-accommodation, and so on — which is recorded in the audit log of both the parent and child PNR."</p>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[CLICK]</strong> Execute Split — show new child PNR code appearing with cross-reference</span></div>
+
+<div class="script-block">
+  <p>"On execution, a new independent PNR is created with a fresh locator. Both PNRs are <strong>cross-referenced</strong> in their remarks — so any agent looking at either record immediately knows the other exists."</p>
+</div>
+
+<!-- 5.3 Booking Transfer -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">5.3 — Booking Transfer</div>
+  <div class="subsection-time">⏱ ~1 min</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[SHOW]</strong> Transfer Booking modal — customer search field</span></div>
+
+<div class="script-block">
+  <p>"The Booking Transfer function handles scenarios where a booking needs to change ownership — for example, a direct booking that needs to be moved to an agency for ongoing management, or a customer requesting that their booking be transferred to a different profile."</p>
+  <p>"The agent searches for the target customer, confirms the selection, and on execution the PNR's ownership tags are updated. The transfer is recorded in the audit log as an admin-level operation with the agent's credentials."</p>
+</div>
+
+<!-- 5.4 Reissue -->
+<div class="subsection">
+  <div class="subsection-bullet"></div>
+  <div class="subsection-title">5.4 — Ticket Reissue</div>
+  <div class="subsection-time">⏱ ~2 min</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[POINT TO OR BRIEFLY SHOW]</strong> Reissue workflow</span></div>
+
+<div class="script-block">
+  <p>"When a ticketed passenger wants to change their itinerary — a different date or routing — that's a Reissue rather than a simple modification. The system handles this as a distinct workflow:"</p>
+</div>
+
+<ul class="feature-list">
+  <li><span class="bullet">1</span> Agent enters the new itinerary using the same segment builder as the original search</li>
+  <li><span class="bullet">2</span> System <strong>auto-prices</strong> the new itinerary against applicable fare rules</li>
+  <li><span class="bullet">3</span> System retrieves the <strong>original fare value</strong> and displays a side-by-side comparison</li>
+  <li><span class="bullet">4</span> <strong>Change penalty</strong> is resolved from fare rules automatically — with a waiver code override for ADMIN/SALES</li>
+  <li><span class="bullet">5</span> <strong>Additional Collection (ADC)</strong> is calculated: New Total + Penalty − Original Total Paid</li>
+  <li><span class="bullet">6</span> If ADC is negative (new fare is cheaper), the system offers to issue an <strong>EMD-S for the residual value</strong></li>
+  <li><span class="bullet">7</span> All original endorsements and restrictions carry over — ADMIN may modify if new fare rules permit</li>
+  <li><span class="bullet">8</span> A full cost breakdown confirmation modal is shown before any final commit</li>
+</ul>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 6 — RBAC
+═══════════════════════════════════════════════════ -->
+<div class="section-header">
+  <div class="section-num-badge">6</div>
+  <div class="section-title-wrap">
+    <div class="section-title">Role-Based Access Control (RBAC)</div>
+    <div class="section-subtitle">4 user roles · 13 feature flags · Per-agency customization · Full data isolation</div>
+  </div>
+  <div class="section-time-badge">⏱ 5 minutes</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[SHOW]</strong> Admin Dashboard → Agency management → Feature assignment screen</span></div>
+
+<div class="script-block">
+  <p>"One of the most powerful architectural aspects of this platform is its <strong>Role-Based Access Control</strong> system. Everything we've seen today — every button, every field, every data record — is filtered through the logged-in user's role and permission set."</p>
+  <p>"There are <strong>four user roles</strong> in the system, each with a distinct scope of access:"</p>
+</div>
+
+<table class="styled-table">
+  <tr><th>Role</th><th>Scope</th><th>Key Capabilities</th></tr>
+  <tr><td><strong>ADMIN</strong></td><td>Full system</td><td>All PNRs, all agencies, cashbox, user management, all 13 features</td></tr>
+  <tr><td><strong>SALES</strong></td><td>Full sales operations</td><td>Create/edit/ticket any PNR, manage customers, cashbox</td></tr>
+  <tr><td><strong>AGENCY</strong></td><td>Own bookings only</td><td>Configurable per agency — 3 to 6 features enabled</td></tr>
+  <tr><td><strong>CORPORATE</strong></td><td>Own bookings only</td><td>Configurable per corporate — 2 to 5 features enabled</td></tr>
+</table>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[SHOW]</strong> Feature assignment screen for an agency — 13 feature toggles</span></div>
+
+<div class="script-block">
+  <p>"For agency and corporate users, the Admin can granularly control which of the <strong>13 available features</strong> they have access to. This creates natural tiers:"</p>
+</div>
+
+<table class="styled-table">
+  <tr><th>Feature</th><th>ADMIN</th><th>SALES</th><th>AGENCY</th><th>CORPORATE</th></tr>
+  <tr><td>CREATE_BOOKING</td><td><span class="tag tag-green">✔ Always</span></td><td><span class="tag tag-green">✔ Always</span></td><td><span class="tag tag-green">✔ Default</span></td><td><span class="tag tag-green">✔ Default</span></td></tr>
+  <tr><td>VIEW_BOOKINGS</td><td><span class="tag tag-green">✔ Always</span></td><td><span class="tag tag-green">✔ Always</span></td><td><span class="tag tag-green">✔ Default</span></td><td><span class="tag tag-green">✔ Default</span></td></tr>
+  <tr><td>ADD_TICKET</td><td><span class="tag tag-green">✔ Always</span></td><td><span class="tag tag-green">✔ Always</span></td><td><span class="tag tag-amber">⭐ Optional</span></td><td><span class="tag">✖ Unavailable</span></td></tr>
+  <tr><td>CREATE_GROUP_PNR</td><td><span class="tag tag-green">✔ Always</span></td><td><span class="tag tag-green">✔ Always</span></td><td><span class="tag">✖ Unavailable</span></td><td><span class="tag">✖ Unavailable</span></td></tr>
+  <tr><td>MANAGE_CASHBOX</td><td><span class="tag tag-green">✔ Always</span></td><td><span class="tag tag-green">✔ Always</span></td><td><span class="tag">✖ Unavailable</span></td><td><span class="tag">✖ Unavailable</span></td></tr>
+  <tr><td>GLOBAL_SEARCH</td><td><span class="tag tag-green">✔ Always</span></td><td><span class="tag tag-green">✔ Always</span></td><td><span class="tag">✖ Unavailable</span></td><td><span class="tag">✖ Unavailable</span></td></tr>
+  <tr><td>CRM_TRACKING</td><td><span class="tag tag-green">✔ Always</span></td><td><span class="tag tag-green">✔ Always</span></td><td><span class="tag tag-amber">⭐ Optional</span></td><td><span class="tag">✖ Unavailable</span></td></tr>
+</table>
+
+<div class="script-block">
+  <p>"<strong>Data isolation</strong> is enforced at both the UI and data layer. Agency 1 can never see Agency 2's bookings — ever. This isn't just a UI filter — the query itself uses the logged-in user's agency ID as a mandatory constraint."</p>
+</div>
+
+<table class="styled-table">
+  <tr><th>User</th><th>Query Filter</th><th>Visible PNRs</th></tr>
+  <tr><td>Admin</td><td>No filter</td><td>All 100+ PNRs</td></tr>
+  <tr><td>Sales Staff</td><td>No filter</td><td>All 100+ PNRs</td></tr>
+  <tr><td>Agency 1 (Global Travel)</td><td><code>agencyId = "agency_001"</code></td><td>8 PNRs — own only</td></tr>
+  <tr><td>Agency 2 (Express Tours)</td><td><code>agencyId = "agency_002"</code></td><td>3 PNRs — own only</td></tr>
+  <tr><td>Corporate 1 (TechCorp)</td><td><code>corporateId = "corp_001"</code></td><td>5 PNRs — own only</td></tr>
+</table>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 7 — CLOSING & Q&A
+═══════════════════════════════════════════════════ -->
+<div class="section-header">
+  <div class="section-num-badge">7</div>
+  <div class="section-title-wrap">
+    <div class="section-title">Closing &amp; Q&amp;A Reference</div>
+    <div class="section-subtitle">Summary, key value points, and rapid demo flow</div>
+  </div>
+  <div class="section-time-badge">⏱ 3 minutes</div>
+</div>
+
+<div class="action-block"><span class="action-icon">▶</span><span class="action-text"><strong>[RETURN TO]</strong> Dashboard or main search screen</span></div>
+
+<div class="script-block">
+  <p>"Let me bring this together. What we've walked through today is the <strong>complete booking lifecycle</strong> of the PSS Sales Portal — from flight search, through passenger entry, PNR creation, all the way to ticketing, ancillary management, refunds, and advanced operations like split bookings and reissuance."</p>
+  <p>"Everything runs through a robust RBAC framework — four user roles, 13 configurable features, per-agency customization — ensuring that every user sees exactly what they should, and nothing they shouldn't."</p>
+  <p>"The system is built on React 18 with a clean API-driven architecture, making it straightforward to connect to real GDS or airline PSS backends as the deployment scales beyond the current JSON-server prototype."</p>
+  <p>"I'll now open the floor for questions."</p>
+</div>
+
+<div class="sep"></div>
+
+<h3 style="font-size:11pt;font-weight:700;color:var(--neutral);margin-bottom:12px;">Key Value Points for Q&amp;A</h3>
+
+<table class="styled-table">
+  <tr><th>Feature / Capability</th><th>Business Value</th></tr>
+  <tr><td>Unified booking flow — One-way, Round-trip, Multi-city</td><td>Reduces agent training time; single platform for all trip types</td></tr>
+  <tr><td>Infant-to-adult linking validation</td><td>Prevents invalid PNRs at source — before any API call is made</td></tr>
+  <tr><td>Auto-generated TTL (30 min)</td><td>Protects fare and eliminates expired-TTL ticketing errors</td></tr>
+  <tr><td>Tax Refundability Matrix</td><td>Eliminates manual refund calculation errors; audit-ready</td></tr>
+  <tr><td>Split PNR</td><td>Handles complex real-world itinerary divergence without re-booking</td></tr>
+  <tr><td>Granular RBAC + 13 Feature flags</td><td>Supports tiered agency pricing models; admin control without code changes</td></tr>
+  <tr><td>Full audit trail on every action</td><td>Regulatory compliance; dispute resolution; agent accountability</td></tr>
+  <tr><td>Per-agency data isolation</td><td>Protects commercial relationships; GDPR-aligned data segregation</td></tr>
+  <tr><td>Full IATA SSR code library</td><td>Handles all passenger assistance, medical, and document categories</td></tr>
+  <tr><td>Real-time SSR airline response display</td><td>Immediate visibility on service confirmation — no manual follow-up queue</td></tr>
+  <tr><td>Segment reroute → auto-redirect to Reissue</td><td>Prevents agent errors when modifications have fare impact</td></tr>
+  <tr><td>EMD-S generation for ancillaries</td><td>BSP-compliant ancillary settlement; no manual EMD creation</td></tr>
+</table>
+
+<div class="sep"></div>
+
+<h3 style="font-size:11pt;font-weight:700;color:var(--neutral);margin-bottom:12px;">⚡ Rapid Demo Flow (10-Minute Version)</h3>
+<p style="font-size:9pt;color:var(--muted);margin-bottom:12px;">Use this sequence when time is limited — maximum impact in minimum time.</p>
+
+<ol class="demo-steps">
+  <li class="demo-step">
+    <div class="demo-step-num">1</div>
+    <div class="demo-step-content">
+      <div class="demo-step-title">Login as Sales Staff</div>
+      <div class="demo-step-detail">Credentials: sales1 / sales123</div>
+    </div>
+    <div class="demo-step-time">30 sec</div>
+  </li>
+  <li class="demo-step">
+    <div class="demo-step-num">2</div>
+    <div class="demo-step-content">
+      <div class="demo-step-title">Flight Search</div>
+      <div class="demo-step-detail">DAC → DXB · Tomorrow · 1 Adult · Economy · Click Search</div>
+    </div>
+    <div class="demo-step-time">1 min</div>
+  </li>
+  <li class="demo-step">
+    <div class="demo-step-num">3</div>
+    <div class="demo-step-content">
+      <div class="demo-step-title">Select Flight &amp; Customer</div>
+      <div class="demo-step-detail">Select BS107 Economy · Pick an existing customer</div>
+    </div>
+    <div class="demo-step-time">1 min</div>
+  </li>
+  <li class="demo-step">
+    <div class="demo-step-num">4</div>
+    <div class="demo-step-content">
+      <div class="demo-step-title">Enter Passenger Details &amp; Book</div>
+      <div class="demo-step-detail">Fill MR · KARIM · RAHMAN · DOB · Click Book</div>
+    </div>
+    <div class="demo-step-time">1 min</div>
+  </li>
+  <li class="demo-step">
+    <div class="demo-step-num">5</div>
+    <div class="demo-step-content">
+      <div class="demo-step-title">Open Booking Management</div>
+      <div class="demo-step-detail">Expand Itinerary → Fares → Time Limit — highlight auto-set TTL</div>
+    </div>
+    <div class="demo-step-time">2 min</div>
+  </li>
+  <li class="demo-step">
+    <div class="demo-step-num">6</div>
+    <div class="demo-step-content">
+      <div class="demo-step-title">Add SSR &amp; Ancillary</div>
+      <div class="demo-step-detail">Add WCHR for Passenger 1 · Add 1× Baggage · Show cart total</div>
+    </div>
+    <div class="demo-step-time">2 min</div>
+  </li>
+  <li class="demo-step">
+    <div class="demo-step-num">7</div>
+    <div class="demo-step-content">
+      <div class="demo-step-title">Issue Ticket</div>
+      <div class="demo-step-detail">Click Issue · Select passenger · Cash payment · Confirm</div>
+    </div>
+    <div class="demo-step-time">1.5 min</div>
+  </li>
+  <li class="demo-step">
+    <div class="demo-step-num">8</div>
+    <div class="demo-step-content">
+      <div class="demo-step-title">Show Status: TICKETED</div>
+      <div class="demo-step-detail">Point to e-ticket number (176…) · Show booking history / audit log</div>
+    </div>
+    <div class="demo-step-time">1 min</div>
+  </li>
+</ol>
+
+</div><!-- /content -->
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════ -->
+<div class="footer">
+  <div><strong>PSS Sales Portal</strong> · Booking Presentation Script v1.0</div>
+  <div>US-Bangla Airlines (BS) · June 18, 2026</div>
+  <div>Classification: <strong>Internal — Sales Team Use</strong></div>
+</div>
+
+</div><!-- /page -->
+</body>
+</html>

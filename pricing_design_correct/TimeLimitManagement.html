@@ -1,0 +1,1910 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Limit Management - US-Bangla Airlines PSS</title>
+    <link rel="stylesheet" href="https://cdn.webix.com/edge/webix.css" type="text/css"> 
+    <script src="https://cdn.webix.com/edge/webix.js" type="text/javascript"></script>
+    <link rel="stylesheet" href="https://cdn.materialdesignicons.com/5.4.55/css/materialdesignicons.min.css">
+    
+    <style>
+        /* ===== BASE RESET ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { 
+            width: 100%; height: 100%; 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            overflow-x: hidden;
+        }
+        #app_container { width: 100%; min-height: 100vh; background-color: var(--bg-page); display: flex; flex-direction: column; }
+
+        /* ===== TOP NAVIGATION BAR ===== */
+        .main_header { 
+            background: var(--bg-card); border-bottom: 1px solid var(--border); height: 55px; 
+            display: flex; align-items: center; padding: 0 20px; 
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000; flex-shrink: 0;
+        }
+        .logo { color: var(--primary-mid); font-weight: 700; font-size: 16px; width: 150px; }
+        .nav_spacer { flex: 1; }
+        .nav_button { 
+            background: transparent; border: none; color: var(--primary-mid);
+            padding: 8px 12px; margin: 0 2px; border-radius: 4px; cursor: pointer; 
+            font-size: 13px; display: flex; align-items: center; gap: 6px; 
+        }
+        .nav_button:hover { background: var(--primary-light); color: var(--primary-mid); }
+        .nav_button.active { background: var(--primary-light); color: var(--primary-mid); font-weight: 600; border-bottom: 2px solid var(--accent); }
+        .nav_icon { margin-right: 5px; font-size: 16px; color: var(--primary-mid); }
+        .header_icon { font-size: 20px; color: var(--primary-mid); margin-left: 15px; cursor: pointer; }
+        @media (max-width: 1200px) { .nav_button span:not(.nav_icon) { display: none; } .nav_button { padding: 8px; } }
+        @media (max-width: 768px) { .main_header { padding: 0 10px; } .nav_button { margin: 0 1px; padding: 6px; } .header_icon { margin-left: 10px; } }
+
+        /* ===== SIDEBAR ===== */
+        .main_sidebar { 
+            position: fixed; top: 55px; left: 0; bottom: 0; width: 260px; 
+            background: linear-gradient(180deg, var(--primary-mid) 0%, var(--primary) 100%);
+            border-right: 1px solid var(--primary); z-index: 999; overflow-y: auto; 
+            transition: all 0.3s ease; display: flex; flex-direction: column;
+        }
+        .main_sidebar.collapsed { width: 60px; }
+        @media (max-width: 768px) {
+            .main_sidebar { width: 260px; transform: translateX(-100%); }
+            .main_sidebar.mobile-open { transform: translateX(0); }
+            .main_sidebar.collapsed { width: 60px; transform: translateX(-100%); }
+            .main_sidebar.collapsed.mobile-open { transform: translateX(0); }
+        }
+        .sidebar_header { 
+            padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); color: var(--bg-card);
+            font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden;
+            display: flex; align-items: center; justify-content: space-between; height: 55px;
+        }
+        .sidebar_toggle_header { 
+            background: transparent; border: none; color: var(--bg-card); cursor: pointer; font-size: 20px; 
+            padding: 5px; border-radius: 4px; display: flex; align-items: center; 
+            justify-content: center; width: 30px; height: 30px; flex-shrink: 0;
+        }
+        .sidebar_toggle_header:hover { background: rgba(255,255,255,0.1); }
+        .sidebar_header_text { flex: 1; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 10px; }
+        .main_sidebar.collapsed .sidebar_header { padding: 15px; justify-content: center; }
+        .main_sidebar.collapsed .sidebar_header_text { display: none; }
+        .sidebar_menu { padding: 10px 0; flex: 1; overflow-y: auto; overflow-x: hidden; }
+        .menu_item { 
+            padding: 12px 15px; color: var(--bg-card); cursor: pointer; font-size: 13px; 
+            display: flex; align-items: center; gap: 12px; border-left: 3px solid transparent; 
+            position: relative; transition: all 0.3s ease;
+        }
+        .main_sidebar.collapsed .menu_item { padding: 16px 0; justify-content: center; }
+        .menu_item:hover { background: rgba(255,255,255,0.12); color: var(--bg-card); }
+        .menu_item.active { background: var(--accent); color: var(--bg-card); border-left: 3px solid var(--accent); font-weight: 600; }
+        .menu_item.active .menu_icon { color: var(--bg-card); }
+        .menu_item.active .menu_expand_icon { color: var(--bg-card); }
+        .menu_item.active:hover { background: var(--accent); }
+        .menu_item.expanded { background: rgba(255,255,255,0.08); }
+        .menu_item.expanded .menu_expand_icon { transform: rotate(90deg); }
+        .menu_item_text { flex: 1; white-space: nowrap; overflow: hidden; }
+        .main_sidebar.collapsed .menu_item_text { display: none; }
+        .menu_icon { font-size: 18px; min-width: 24px; text-align: center; color: rgba(255,255,255,0.8); }
+        .main_sidebar.collapsed .menu_icon { font-size: 20px; margin: 0; min-width: auto; }
+        .menu_expand_icon { font-size: 16px; transition: transform 0.3s ease; color: rgba(255,255,255,0.6); }
+        .main_sidebar.collapsed .menu_expand_icon { display: none; }
+        .submenu { display: none; background: rgba(0,0,0,0.1); padding: 0 0 0 30px; animation: fadeIn 0.3s ease; }
+        .submenu.expanded { display: block; }
+        .main_sidebar.collapsed .submenu { display: none !important; }
+        .submenu_item { 
+            padding: 8px 15px; color: rgba(255,255,255,0.8); cursor: pointer; font-size: 12px; 
+            text-decoration: none; display: block; white-space: nowrap; transition: all 0.3s ease;
+            border-left: 2px solid transparent; margin-left: -2px;
+        }
+        .submenu_item:hover { background: rgba(255,255,255,0.12); color: var(--bg-card); }
+        .submenu_item.active { background: var(--accent); color: var(--bg-card); font-weight: 600; border-left: 2px solid var(--accent); }
+        .submenu_item.active:hover { background: var(--accent); }
+
+        /* Tooltips */
+        .main_sidebar.collapsed .menu_item::after {
+            content: attr(data-title); position: absolute; left: 100%; top: 50%; transform: translateY(-50%);
+            background: var(--primary-mid); color: white; padding: 6px 10px; border-radius: 4px; font-size: 11px;
+            white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity 0.3s ease;
+            z-index: 1001; pointer-events: none; margin-left: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .main_sidebar.collapsed .menu_item:hover::after { opacity: 1; visibility: visible; }
+        .main_sidebar.collapsed .sidebar_header::after {
+            content: "PRICING MODULE"; position: absolute; left: 100%; top: 50%; transform: translateY(-50%);
+            background: var(--primary-mid); color: white; padding: 6px 10px; border-radius: 4px; font-size: 11px;
+            white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity 0.3s ease;
+            z-index: 1001; pointer-events: none; margin-left: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .main_sidebar.collapsed .sidebar_header:hover::after { opacity: 1; visibility: visible; }
+
+        /* ===== MOBILE OVERLAY ===== */
+        .mobile-overlay { display: none; position: fixed; top: 55px; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 998; }
+        .mobile-overlay.active { display: block; }
+
+        /* ===== MAIN CONTENT ===== */
+        .main_content { 
+            margin-left: 260px; margin-top: 55px; padding: 25px; 
+            min-height: calc(100vh - 55px); background: var(--bg-page); 
+            overflow-y: auto; transition: margin-left 0.3s ease; flex: 1;
+        }
+        .main_content.collapsed { margin-left: 60px; }
+        @media (max-width: 768px) { .main_content { margin-left: 0; padding: 15px; } .main_content.collapsed { margin-left: 0; } }
+
+        /* ===== PAGE HEADER ===== */
+        .page_header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px; }
+        .page_title { color: var(--primary-mid); font-weight: 800; font-size: 20px; padding-bottom: 5px; border-bottom: 3px solid var(--accent); display: inline-block; }
+        .create_button { 
+            background: #10b981; border: none; color: white; padding: 10px 24px; border-radius: 6px; 
+            font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 5px; 
+            font-weight: 500; transition: all 0.3s ease; flex-shrink: 0;
+        }
+        .create_button:hover { background: #0da271; }
+
+        /* ===== TABS ===== */
+        .tab_wrapper {
+            background: white; border-radius: 10px; border: 1px solid var(--border);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 20px; overflow: hidden;
+        }
+        .tab_container { 
+            display: flex; border-bottom: 2px solid var(--border); background: var(--bg-page); padding: 0 20px;
+        }
+        .tab_button { 
+            padding: 14px 24px; background: transparent; border: none; color: var(--text-muted); 
+            font-weight: 600; font-size: 13px; cursor: pointer; 
+            border-bottom: 3px solid transparent; margin-bottom: -2px;
+            display: flex; align-items: center; gap: 8px; transition: all 0.2s ease;
+        }
+        .tab_button:hover { color: var(--primary-mid); }
+        .tab_button.active { color: var(--primary-mid); border-bottom: 3px solid var(--accent); }
+
+        /* ===== CARDS ===== */
+        .search_card { 
+            background: white; border-radius: 10px; border: 1px solid var(--border); 
+            padding: 25px; margin-bottom: 20px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.1); 
+        }
+        .search_section_title { 
+            color: var(--primary-mid); font-weight: 700; font-size: 16px; margin-bottom: 20px; 
+            display: flex; align-items: center; gap: 10px; 
+            padding-bottom: 15px; border-bottom: 2px solid var(--border); 
+        }
+        .search_section_subtitle { font-size: 11px; color: var(--text-muted); font-weight: 400; margin-left: auto; }
+
+        /* ===== FORM ELEMENTS ===== */
+        .form_row { display: flex; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+        .form_group { flex: 1; min-width: 200px; }
+        .form_label { font-size: 13px; color: var(--text-secondary); font-weight: 600; display: block; margin-bottom: 8px; }
+        .form_select { 
+            width: 100%; padding: 10px 12px; border: 2px solid var(--border); border-radius: 6px; 
+            font-size: 13px; transition: all 0.3s ease; background: white; color: var(--text-secondary);
+        }
+        .form_select:focus { outline: none; border-color: var(--primary-mid); box-shadow: 0 0 0 3px rgba(26,82,118,0.1); }
+
+        /* Multi-select dropdown */
+        .multi_select_container { position: relative; width: 100%; }
+        .multi_select_dropdown { 
+            width: 100%; padding: 10px 12px; border: 2px solid var(--border); border-radius: 6px;
+            background: white; cursor: pointer; display: flex; justify-content: space-between;
+            align-items: center; font-size: 13px; color: var(--text-secondary); transition: all 0.3s ease;
+        }
+        .multi_select_dropdown:hover { border-color: var(--primary-mid); }
+        .multi_select_dropdown:focus-within { border-color: var(--primary-mid); box-shadow: 0 0 0 3px rgba(26,82,118,0.1); }
+        .multi_select_options { 
+            position: absolute; top: 100%; left: 0; right: 0; background: white;
+            border: 1px solid var(--border); border-radius: 6px; margin-top: 4px; 
+            max-height: 280px; overflow-y: auto; z-index: 1000; display: none;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        .multi_select_option { 
+            padding: 10px 12px; display: flex; align-items: center; gap: 10px; 
+            cursor: pointer; font-size: 13px; border-bottom: 1px solid var(--bg-surface); transition: background 0.2s;
+        }
+        .multi_select_option:last-child { border-bottom: none; }
+        .multi_select_option:hover { background: var(--primary-light); }
+        .multi_select_option input[type="checkbox"] { width: 15px; height: 15px; cursor: pointer; accent-color: var(--primary-mid); }
+
+        /* Selected items */
+        .selected_items_container { margin-top: 12px; }
+        .selected_items_label { font-size: 12px; color: var(--text-muted); font-weight: 600; margin-bottom: 6px; display: block; text-transform: uppercase; letter-spacing: 0.3px; }
+        .selected_items { 
+            display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; 
+            background: var(--bg-page); border-radius: 6px; min-height: 40px; border: 1px solid var(--border);
+        }
+        .selected_item { 
+            background: var(--primary-light); color: var(--primary-mid); padding: 4px 10px; border-radius: 6px; 
+            font-size: 12px; display: flex; align-items: center; gap: 6px; font-weight: 500;
+            border: 1px solid #bae6fd;
+        }
+        .remove_item { color: var(--text-muted); cursor: pointer; font-size: 14px; display: flex; align-items: center; transition: color 0.2s; }
+        .remove_item:hover { color: #d32f2f; }
+
+        /* Selection Summary */
+        .selection_summary_card {
+            margin-top: 20px; padding-top: 20px; border-top: 2px solid var(--border);
+        }
+        .selection_summary_title { font-size: 12px; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; display: block; text-transform: uppercase; letter-spacing: 0.3px; }
+        .selection_summary_items { 
+            display: flex; flex-wrap: wrap; gap: 6px; padding: 12px; 
+            background: #f0fdfa; border-radius: 6px; min-height: 44px; 
+            border: 1px solid #99f6e4;
+        }
+        .action_buttons_row { display: flex; gap: 10px; margin-top: 20px; padding-top: 20px; border-top: 2px solid var(--border); flex-wrap: wrap; }
+        .load_template_btn {
+            background: var(--primary-mid); border: none; color: white; padding: 10px 20px; border-radius: 6px; 
+            font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px; 
+            font-weight: 500; transition: all 0.3s ease;
+        }
+        .load_template_btn:hover { background: var(--primary); }
+
+        /* ===== TABLE CARD ===== */
+        .rules_card { 
+            background: white; border-radius: 10px; border: 1px solid var(--border); 
+            padding: 0; margin-bottom: 20px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.1); 
+            overflow: hidden;
+        }
+        .table_header_bar { 
+            background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%); 
+            padding: 15px 25px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .table_title { 
+            color: white; font-weight: 600; font-size: 14px; text-transform: uppercase; 
+            letter-spacing: 0.5px; display: flex; align-items: center; gap: 10px;
+        }
+        .table_subtitle { color: rgba(255,255,255,0.7); font-size: 11px; font-weight: 400; margin-top: 2px; }
+        .rules_table_container { overflow-x: auto; }
+        .rules_table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 700px; }
+        .rules_table thead { background: var(--bg-surface); border-bottom: 2px solid var(--border); }
+        .rules_table th { 
+            padding: 14px 12px; text-align: left; color: var(--text-secondary); font-weight: 600; font-size: 12px;
+            text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; border-bottom: 2px solid var(--border);
+        }
+        .rules_table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.2s ease; }
+        .rules_table tbody tr:nth-child(even) { background-color: var(--bg-surface); }
+        .rules_table tbody tr:hover { background: var(--primary-light); }
+        .rules_table td { padding: 10px 12px; color: var(--text-main); vertical-align: middle; white-space: nowrap; }
+
+        /* Table inline inputs */
+        .time_input { 
+            width: 100%; padding: 7px 10px; border: 2px solid var(--border); border-radius: 6px; 
+            font-size: 12px; color: var(--text-secondary); background: white; transition: border-color 0.2s;
+        }
+        .time_input:focus { outline: none; border-color: var(--primary-mid); box-shadow: 0 0 0 2px rgba(26,82,118,0.1); }
+        .time_select { 
+            width: 100%; padding: 7px 10px; border: 2px solid var(--border); border-radius: 6px; 
+            font-size: 12px; color: var(--text-secondary); background: white; cursor: pointer; transition: border-color 0.2s;
+        }
+        .time_select:focus { outline: none; border-color: var(--primary-mid); }
+
+        /* Status badges */
+        .status_badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
+        .status_active { background: #d1fae5; color: #065f46; border: 1px solid #86efac; }
+        .status_inactive { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+
+        /* Action icons */
+        .action_icon { color: var(--text-muted); cursor: pointer; font-size: 16px; margin-right: 8px; transition: color 0.2s; }
+        .action_icon:hover { color: var(--primary-mid); }
+
+        /* Table footer actions */
+        .table_footer { padding: 15px 25px; border-top: 2px solid var(--border); background: var(--bg-page); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .add_rule_btn { 
+            background: var(--primary-mid); border: none; color: white; padding: 8px 18px; border-radius: 6px; 
+            font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px; 
+            font-weight: 500; transition: all 0.3s ease;
+        }
+        .add_rule_btn:hover { background: var(--primary); }
+        .clear_btn {
+            background: white; border: 1px solid var(--border-strong); color: var(--text-secondary); padding: 8px 18px; 
+            border-radius: 6px; font-size: 13px; cursor: pointer; display: flex; align-items: center; 
+            gap: 6px; font-weight: 500; transition: all 0.3s ease;
+        }
+        .clear_btn:hover { background: var(--bg-surface); border-color: var(--text-muted); }
+        .save_btn { 
+            background: #10b981; border: none; color: white; padding: 8px 18px; border-radius: 6px; 
+            font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px; 
+            font-weight: 500; transition: all 0.3s ease;
+        }
+        .save_btn:hover { background: #0da271; }
+        .spacer { flex: 1; }
+
+        /* Pagination/counter bar */
+        .pagination_bar { 
+            padding: 15px 25px; border-top: 1px solid var(--border); background: var(--bg-page);
+            display: flex; align-items: center;
+        }
+        .counter_text { color: var(--text-muted); font-size: 13px; font-weight: 500; }
+
+        /* Templates tab */
+        .templates_card {
+            background: white; border-radius: 10px; border: 1px solid var(--border); 
+            padding: 0; margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .template_name_link { color: #0284c7; font-weight: 700; text-decoration: underline; cursor: pointer; }
+        .template_name_link:hover { color: #0369a1; text-decoration: none; }
+        .template_actions_row { padding: 20px 25px; border-top: 2px solid var(--border); background: var(--bg-page); display: flex; gap: 10px; flex-wrap: wrap; }
+
+        /* Responsive */
+        @media (max-width: 1024px) { .form_row { flex-direction: column; gap: 15px; } .form_group { min-width: 100%; } }
+        @media (max-width: 768px) {
+            .tab_container { padding: 0 10px; }
+            .tab_button { padding: 12px 16px; font-size: 12px; }
+            .search_card { padding: 15px; }
+            .rules_table th, .rules_table td { padding: 8px; }
+            .table_footer { flex-direction: column; align-items: stretch; }
+            .table_footer button { justify-content: center; }
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes slideOut { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+    
+        /* index.css theme variables */
+:root, :root[data-theme='indigo'] {
+  --primary:       #312e81;      /* Deep Indigo */
+  --primary-mid:   #4338ca;      /* Indigo 700  */
+  --primary-bright:#6366f1;      /* Indigo 500  */
+  --primary-dark:  #1e1b4b;      /* Indigo 950  */
+  --primary-light: #eef2ff;      /* Indigo 50   */
+  --primary-glow:  rgba(99,102,241,0.18);
+
+  --accent:        #7c3aed;      /* Violet 600  */
+  --accent-light:  #ede9fe;      /* Violet 100  */
+  --accent-bright: #8b5cf6;      /* Violet 500  */
+
+  --cyan:          #0891b2;      /* Cyan 600    */
+  --cyan-light:    #ecfeff;
+
+  --success:       #059669;
+  --warning:       #d97706;
+  --danger:        #dc2626;
+
+  --bg-page:       #f5f5ff;      /* Very faint indigo tint */
+  --bg-card:       #ffffff;
+  --bg-surface:    #fafaff;
+
+  --text-main:     #1e1b4b;
+  --text-secondary:#4b5563;
+  --text-muted:    #9ca3af;
+
+  --border:        #e0e7ff;      /* Indigo 100  */
+  --border-strong: #c7d2fe;      /* Indigo 200  */
+
+  --radius:        12px;
+  --radius-sm:     6px;
+  --radius-lg:     16px;
+  --radius-xl:     20px;
+
+  --shadow-xs:  0 1px 2px 0 rgba(30,27,75,0.06);
+  --shadow-sm:  0 2px 6px -1px rgba(30,27,75,0.08), 0 1px 3px -1px rgba(30,27,75,0.05);
+  --shadow:     0 6px 20px -4px rgba(30,27,75,0.12), 0 2px 8px -2px rgba(30,27,75,0.08);
+  --shadow-lg:  0 16px 40px -8px rgba(30,27,75,0.18), 0 6px 16px -4px rgba(30,27,75,0.10);
+  --shadow-xl:  0 24px 60px -12px rgba(30,27,75,0.25), 0 10px 24px -6px rgba(30,27,75,0.14);
+  --shadow-glow:0 0 0 3px var(--primary-glow);
+
+  /* ─── Typography ──────────────────────────────── */
+  /* Font families */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-sans:    'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* Type scale */
+  --text-2xs:  0.625rem;   /* 10px */
+  --text-xs:   0.6875rem;  /* 11px */
+  --text-sm:   0.8125rem;  /* 13px */
+  --text-base: 0.875rem;   /* 14px */
+  --text-md:   0.9375rem;  /* 15px */
+  --text-lg:   1.0625rem;  /* 17px */
+  --text-xl:   1.25rem;    /* 20px */
+  --text-2xl:  1.5rem;     /* 24px */
+  --text-3xl:  1.875rem;   /* 30px */
+  --text-4xl:  2.25rem;    /* 36px */
+  --text-5xl:  3rem;       /* 48px */
+
+  /* Line heights */
+  --leading-tight:  1.2;
+  --leading-snug:   1.35;
+  --leading-normal: 1.55;
+  --leading-relaxed:1.7;
+
+  /* Letter spacing */
+  --tracking-tighter: -0.03em;
+  --tracking-tight:   -0.015em;
+  --tracking-normal:   0;
+  --tracking-wide:     0.03em;
+  --tracking-wider:    0.06em;
+  --tracking-widest:   0.12em;
+
+  /* Weights */
+  --weight-light:     300;
+  --weight-normal:    400;
+  --weight-medium:    500;
+  --weight-semibold:  600;
+  --weight-bold:      700;
+  --weight-extrabold: 800;
+  --weight-black:     900;
+
+  --ambient-1:  rgba(99, 102, 241, 0.12);
+  --ambient-2:  rgba(124, 58, 237, 0.09);
+  --ambient-3:  rgba(8, 145, 178, 0.08);
+
+  /* Header gradient */
+  --header-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);
+  --sidebar-gradient: linear-gradient(180deg, #1e1b4b 0%, #312e81 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(135deg, #312e81 0%, #4338ca 100%);
+  --card-stat-1: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+  --card-stat-2: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  --card-stat-3: linear-gradient(135deg, #059669 0%, #065f46 100%);
+  --card-stat-4: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+  --card-action-active: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+  --card-action-bg: #f5f5ff;
+  --card-action-border: #e0e7ff;
+
+  --header-height: 48px;
+  --drawer-width: 220px;
+}
+
+/* ============================================
+   SAPPHIRE OCEAN — Alternate theme
+   ============================================ */
+:root[data-theme='ocean'] {
+  --primary:       #0c4a6e;
+  --primary-mid:   #0369a1;
+  --primary-bright:#0ea5e9;
+  --primary-dark:  #082f49;
+  --primary-light: #f0f9ff;
+  --primary-glow:  rgba(14,165,233,0.18);
+  --accent:        #0891b2;
+  --accent-light:  #cffafe;
+  --bg-page:       #f0f9ff;
+  --bg-card:       #ffffff;
+  --text-main:     #0c4a6e;
+  --text-secondary:#334155;
+  --border:        #bae6fd;
+  --border-strong: #7dd3fc;
+  --ambient-1: rgba(14, 165, 233, 0.12);
+  --ambient-2: rgba(8, 145, 178, 0.09);
+  --ambient-3: rgba(12, 74, 110, 0.07);
+  --header-gradient: linear-gradient(135deg, #082f49 0%, #0c4a6e 50%, #0369a1 100%);
+  --sidebar-gradient: linear-gradient(180deg, #082f49 0%, #0c4a6e 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%);
+  --card-stat-1: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  --card-stat-2: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+  --card-stat-3: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+  --card-stat-4: linear-gradient(135deg, #075985 0%, #0c4a6e 100%);
+  --card-action-active: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  --card-action-bg: #f0f9ff;
+  --card-action-border: #bae6fd;
+}
+
+/* ============================================
+   SKY HIGH — New theme from Figma design
+   ============================================ */
+:root[data-theme='sky'] {
+  --primary:       #0c4a6e;      /* Sky 900 */
+  --primary-mid:   #0369a1;      /* Sky 800 */
+  --primary-bright:#0284c7;      /* Sky 700 */
+  --primary-dark:  #075985;      /* Blue 800 */
+  --primary-light: #f0f9ff;      /* Sky 50 */
+  --primary-glow:  rgba(2, 132, 199, 0.18);
+  
+  --accent:        #38bdf8;      /* Sky 400 */
+  --accent-light:  #e0f2fe;      /* Sky 100 */
+  --accent-bright: #06b6d4;      /* Cyan 500 */
+  
+  --bg-page:       #f8fafc;      /* Slate 50 */
+  --bg-card:       #ffffff;
+  --bg-surface:    #f1f5f9;      /* Slate 100 */
+  
+  --text-main:     #0c4a6e;      /* Sky 900 */
+  --text-secondary:#334155;      /* Slate 700 */
+  --text-muted:    #64748b;      /* Slate 500 */
+  
+  --border:        #e2e8f0;      /* Slate 200 */
+  --border-strong: #cbd5e1;      /* Slate 300 */
+  
+  --ambient-1: rgba(2, 132, 199, 0.12);
+  --ambient-2: rgba(56, 189, 248, 0.09);
+  --ambient-3: rgba(12, 74, 110, 0.07);
+  
+  --header-gradient: linear-gradient(90deg, #0a3652 0%, #0C4A6E 50%, #0284C7 100%);
+  --sidebar-gradient: linear-gradient(180deg, #0a3652 0%, #0C4A6E 50%, #0369A1 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #0369A1 0%, #0284C7 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #0369A1 0%, #0EA5E9 100%);
+  --card-stat-2: linear-gradient(135deg, #0891B2 0%, #06B6D4 100%);
+  --card-stat-3: linear-gradient(135deg, #0369A1 0%, #38BDF8 100%);
+  --card-stat-4: linear-gradient(135deg, #0C4A6E 0%, #075985 100%);
+  --card-action-active: linear-gradient(180deg, #0369A1, #0EA5E9);
+  --card-action-bg: #f0f9ff;
+  --card-action-border: #bae6fd;
+  
+}
+
+.bg-fixed-sky {
+  background: #f0f9ff;
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(199,98%,48%,0.15) 0, transparent 50%), 
+    radial-gradient(at 50% 0%, hsla(187,92%,45%,0.05) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, hsla(199,98%,48%,0.15) 0, transparent 50%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.header-wave-container {
+  position: relative;
+  overflow: hidden;
+  background: var(--dash-header);
+}
+
+.header-wave-container::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: var(--dash-header-wave);
+  background-size: cover;
+  background-position: center bottom;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.header-wave-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f8fafc' fill-opacity='1' d='M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,149.3C672,149,768,203,864,218.7C960,235,1056,213,1152,186.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* ============================================
+   EMERALD EXECUTIVE — Alternate theme
+   ============================================ */
+:root[data-theme='emerald'] {
+  --primary:       #064e3b;
+  --primary-mid:   #065f46;
+  --primary-bright:#10b981;
+  --primary-dark:  #022c22;
+  --primary-light: #ecfdf5;
+  --primary-glow:  rgba(16,185,129,0.18);
+  --accent:        #0891b2;
+  --accent-light:  #cffafe;
+  --bg-page:       #f0fdf4;
+  --bg-card:       #ffffff;
+  --text-main:     #064e3b;
+  --text-secondary:#374151;
+  --border:        #a7f3d0;
+  --border-strong: #6ee7b7;
+  --ambient-1: rgba(16, 185, 129, 0.12);
+  --ambient-2: rgba(6, 78, 59, 0.09);
+  --ambient-3: rgba(8, 145, 178, 0.07);
+  --header-gradient: linear-gradient(135deg, #022c22 0%, #064e3b 50%, #065f46 100%);
+  --sidebar-gradient: linear-gradient(180deg, #022c22 0%, #064e3b 100%);
+}
+
+/* ============================================
+   LUSH FOREST — From new design
+   ============================================ */
+:root[data-theme='forest'] {
+  --primary:       #064e3b;
+  --primary-mid:   #047857;
+  --primary-bright:#10b981;
+  --primary-dark:  #022c22;
+  --primary-light: #ecfdf5;
+  --primary-glow:  rgba(16,185,129,0.18);
+  --accent:        #34d399;
+  --accent-light:  #d1fae5;
+  --accent-bright: #14b8a6;
+  --bg-page:       #f0fdf4;
+  --bg-card:       #ffffff;
+  --bg-surface:    #f2fbf6;
+  --text-main:     #064e3b;
+  --text-secondary:#374151;
+  --text-muted:    #6b7280;
+  --border:        #a7f3d0;
+  --border-strong: #6ee7b7;
+  --ambient-1: rgba(16, 185, 129, 0.12);
+  --ambient-2: rgba(52, 211, 153, 0.09);
+  --ambient-3: rgba(6, 78, 59, 0.07);
+  --header-gradient: linear-gradient(90deg, #022c22 0%, #064e3b 50%, #047857 100%);
+  --sidebar-gradient: linear-gradient(180deg, #022c22 0%, #064e3b 50%, #047857 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #047857 0%, #10b981 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #047857 0%, #10b981 100%);
+  --card-stat-2: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  --card-stat-3: linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%);
+  --card-stat-4: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
+  --card-action-active: linear-gradient(180deg, #047857, #10b981);
+  --card-action-bg: #ecfdf5;
+  --card-action-border: #a7f3d0;
+  
+}
+
+/* ============================================
+   MONOCHROME — Black, White, and Gray
+   ============================================ */
+:root[data-theme='mono'] {
+  --primary:       #111827;      /* Gray 900 */
+  --primary-mid:   #374151;      /* Gray 700 */
+  --primary-bright:#6b7280;      /* Gray 500 */
+  --primary-dark:  #030712;      /* Gray 950 */
+  --primary-light: #f3f4f6;      /* Gray 100 */
+  --primary-glow:  rgba(0, 0, 0, 0.15);
+  
+  --accent:        #4b5563;      /* Gray 600 */
+  --accent-light:  #e5e7eb;      /* Gray 200 */
+  --accent-bright: #9ca3af;      /* Gray 400 */
+  
+  --bg-page:       #f9fafb;      /* Gray 50 */
+  --bg-card:       #ffffff;
+  --bg-surface:    #f3f4f6;      /* Gray 100 */
+  
+  --text-main:     #111827;      /* Gray 900 */
+  --text-secondary:#4b5563;      /* Gray 600 */
+  --text-muted:    #9ca3af;      /* Gray 400 */
+  
+  --border:        #e5e7eb;      /* Gray 200 */
+  --border-strong: #d1d5db;      /* Gray 300 */
+  
+  --ambient-1: rgba(0, 0, 0, 0.08);
+  --ambient-2: rgba(75, 85, 99, 0.06);
+  --ambient-3: rgba(156, 163, 175, 0.04);
+  
+  --header-gradient: linear-gradient(90deg, #030712 0%, #111827 50%, #374151 100%);
+  --sidebar-gradient: linear-gradient(180deg, #030712 0%, #111827 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #111827 0%, #4b5563 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #111827 0%, #4b5563 100%);
+  --card-stat-2: linear-gradient(135deg, #374151 0%, #6b7280 100%);
+  --card-stat-3: linear-gradient(135deg, #4b5563 0%, #9ca3af 100%);
+  --card-stat-4: linear-gradient(135deg, #030712 0%, #111827 100%);
+  --card-action-active: linear-gradient(180deg, #111827, #4b5563);
+  --card-action-bg: #f9fafb;
+--card-action-bg: #f9fafb;
+  --card-action-border: #e5e7eb;
+  
+}
+
+/* ============================================
+   AMETHYST — White and Purple
+   ============================================ */
+:root[data-theme='amethyst'] {
+  --primary:       #ffffff;      /* White */
+  --primary-mid:   #f5f3ff;      /* Violet 50 */
+  --primary-bright:#ede9fe;      /* Violet 100 */
+  --primary-dark:  #ddd6fe;      /* Violet 200 */
+  --primary-light: #ffffff;      /* White */
+  --primary-glow:  rgba(124, 58, 237, 0.15);
+  
+  --accent:        #7c3aed;      /* Violet 600 */
+  --accent-light:  #f5f3ff;      /* Violet 50 */
+  --accent-bright: #8b5cf6;      /* Violet 500 */
+  
+  --bg-page:       #ffffff;      
+  --bg-card:       #ffffff;      
+  --bg-surface:    #f5f3ff;      /* Violet 50 */
+  
+  --text-main:     #4c1d95;      /* Violet 900 */
+  --text-secondary:#5b21b6;      /* Violet 800 */
+  --text-muted:    #6d28d9;      /* Violet 700 */
+  
+  --border:        #ede9fe;      /* Violet 100 */
+  --border-strong: #c4b5fd;      /* Violet 300 */
+  
+  --ambient-1: rgba(124, 58, 237, 0.10); 
+  --ambient-2: rgba(109, 40, 217, 0.08); 
+  --ambient-3: rgba(139, 92, 246, 0.06); 
+  
+  --header-gradient: linear-gradient(90deg, #ffffff 0%, #f5f3ff 50%, #ede9fe 100%);
+  --sidebar-gradient: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+
+  /* Dashboard Specifics - Rich Violet Content */
+  --dash-header: linear-gradient(90deg, #6d28d9 0%, #8b5cf6 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%);
+  --card-stat-2: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%);
+  --card-stat-3: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  --card-stat-4: linear-gradient(135deg, #5b21b6 0%, #6d28d9 100%);
+  --card-action-active: linear-gradient(180deg, #8b5cf6, #a78bfa);
+  --card-action-bg: #f5f3ff;
+  --card-action-border: #c4b5fd;
+  
+}
+
+/* ============================================
+   SUNRISE — White with Yellow Undertones
+   ============================================ */
+:root[data-theme='sunrise'] {
+  --primary:       #ffffff;      /* White */
+  --primary-mid:   #fefce8;      /* Yellow 50 */
+  --primary-bright:#fef9c3;      /* Yellow 100 */
+  --primary-dark:  #fde047;      /* Yellow 300 */
+  --primary-light: #ffffff;      /* White */
+  --primary-glow:  rgba(250, 204, 21, 0.2);
+  
+  --accent:        #eab308;      /* Yellow 500 */
+  --accent-light:  #fefce8;      /* Yellow 50 */
+  --accent-bright: #ca8a04;      /* Yellow 600 */
+  
+  --bg-page:       #ffffff;      
+  --bg-card:       #ffffff;      
+  --bg-surface:    #fefce8;      /* Yellow 50 */
+  
+  --text-main:     #422006;      /* Amber 950 */
+  --text-secondary:#713f12;      /* Amber 900 */
+  --text-muted:    #a16207;      /* Yellow 700 */
+  
+  --border:        #fef08a;      /* Yellow 200 */
+  --border-strong: #fde047;      /* Yellow 300 */
+  
+  --ambient-1: rgba(234, 179, 8, 0.08);  /* Yellow */
+  --ambient-2: rgba(250, 204, 21, 0.06); 
+  --ambient-3: rgba(253, 224, 71, 0.04); 
+  
+  --header-gradient: linear-gradient(90deg, #ffffff 0%, #fefce8 50%, #fef9c3 100%);
+  --sidebar-gradient: linear-gradient(180deg, #ffffff 0%, #fefce8 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #ffffff 0%, #fefce8 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #ffffff 0%, #fefce8 100%);
+  --card-stat-2: linear-gradient(135deg, #fefce8 0%, #fef9c3 100%);
+  --card-stat-3: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%);
+  --card-stat-4: linear-gradient(135deg, #ffffff 0%, #fef9c3 100%);
+  --card-action-active: linear-gradient(180deg, #fef9c3, #fde047);
+  --card-action-bg: #fefce8;
+  --card-action-border: #fef08a;
+  
+}
+
+/* OVERRIDES FOR HARDCODED TEXT-WHITE IN SIDEBAR & HEADER FOR LIGHT THEMES */
+:root[data-theme='sunrise'] .header-dark,
+:root[data-theme='amethyst'] .header-dark,
+:root[data-theme='sunrise'] .sidebar-dark,
+:root[data-theme='amethyst'] .sidebar-dark {
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white,
+:root[data-theme='amethyst'] .header-dark .text-white,
+:root[data-theme='sunrise'] .sidebar-dark .text-white,
+:root[data-theme='amethyst'] .sidebar-dark .text-white {
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .text-white,
+:root[data-theme='sunrise'] .card .text-white,
+:root[data-theme='sunrise'] .card-header-dark .text-white {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/90,
+:root[data-theme='amethyst'] .header-dark .text-white\/90 {
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .text-white\/90 {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/70,
+:root[data-theme='amethyst'] .header-dark .text-white\/70 {
+  color: var(--text-secondary) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .text-white\/70,
+:root[data-theme='sunrise'] .card .text-white\/70 {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/60,
+:root[data-theme='amethyst'] .header-dark .text-white\/60,
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/60,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/60 {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/50,
+:root[data-theme='amethyst'] .header-dark .text-white\/50,
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/50,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/50 {
+  color: var(--text-muted) !important;
+}
+:root[data-theme='sunrise'] .card .text-white\/50 {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/40,
+:root[data-theme='amethyst'] .header-dark .text-white\/40,
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/40,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/40 {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/30,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/30 {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .bg-white\/10,
+:root[data-theme='amethyst'] .header-dark .bg-white\/10,
+:root[data-theme='sunrise'] .sidebar-dark .bg-white\/10,
+:root[data-theme='amethyst'] .sidebar-dark .bg-white\/10,
+:root[data-theme='sunrise'] .sidebar-dark .bg-white\/5,
+:root[data-theme='amethyst'] .sidebar-dark .bg-white\/5,
+:root[data-theme='sunrise'] .header-dark .bg-white\/15,
+:root[data-theme='amethyst'] .header-dark .bg-white\/15,
+:root[data-theme='sunrise'] .sidebar-dark .bg-white\/15,
+:root[data-theme='amethyst'] .sidebar-dark .bg-white\/15 {
+  background-color: var(--primary-dark) !important;
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .card .bg-white\/20,
+:root[data-theme='sunrise'] .header-wave-container .bg-white\/20 {
+  background-color: var(--primary-dark) !important;
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .border-white\/10,
+:root[data-theme='amethyst'] .sidebar-dark .border-white\/10,
+:root[data-theme='sunrise'] .header-dark .border-white\/15,
+:root[data-theme='amethyst'] .header-dark .border-white\/15 {
+  border-color: var(--border-strong) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .border-white\/30,
+:root[data-theme='sunrise'] .card .border-white\/10 {
+  border-color: var(--border-strong) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .fill-white,
+:root[data-theme='amethyst'] .header-dark .fill-white {
+  fill: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .nav-item,
+:root[data-theme='amethyst'] .sidebar-dark .nav-item {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .nav-item:hover,
+:root[data-theme='amethyst'] .sidebar-dark .nav-item:hover,
+:root[data-theme='sunrise'] .sidebar-dark .nav-item.active,
+:root[data-theme='amethyst'] .sidebar-dark .nav-item.active {
+  color: var(--text-main) !important;
+  background-color: var(--primary-glow) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .nav-active-bar,
+:root[data-theme='amethyst'] .header-dark .nav-active-bar {
+  background-color: var(--accent) !important;
+}
+
+/* Quick Action Button Overrides for Light Themes */
+:root[data-theme='sunrise'] .quick-action-btn .icon-box,
+:root[data-theme='amethyst'] .quick-action-btn .icon-box {
+  background: var(--primary-dark) !important;
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .quick-action-btn:hover,
+:root[data-theme='amethyst'] .quick-action-btn:hover {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .quick-action-btn:hover .sub-text,
+:root[data-theme='amethyst'] .quick-action-btn:hover .sub-text {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .quick-action-btn:hover .icon-box,
+:root[data-theme='amethyst'] .quick-action-btn:hover .icon-box {
+  background: rgba(255, 255, 255, 0.4) !important;
+  color: var(--text-main) !important;
+}
+
+/* ============================================
+   BURGUNDY — Midnight
+   ============================================ */
+:root[data-theme='midnight'] {
+  --primary:       #831843;      /* Pink 900 */
+  --primary-mid:   #9d174d;      /* Pink 800 */
+  --primary-bright:#be185d;      /* Pink 700 */
+  --primary-dark:  #500724;      /* Pink 950 */
+  --primary-light: #fdf2f8;      /* Pink 50 */
+  --primary-glow:  rgba(190, 24, 93, 0.18);
+  
+  --accent:        #db2777;      /* Pink 600 */
+  --accent-light:  #fce7f3;      /* Pink 100 */
+  --accent-bright: #e11d48;      /* Rose 600 */
+  
+  --bg-page:       #fff1f2;      /* Rose 50 */
+  --bg-card:       #ffffff;
+  --bg-surface:    #ffe4e6;      /* Rose 100 */
+  
+  --text-main:     #4c0519;      /* Rose 950 */
+  --text-secondary:#881337;      /* Rose 900 */
+  --text-muted:    #9f1239;      /* Rose 800 */
+  
+  --border:        #fecdd3;      /* Rose 200 */
+  --border-strong: #fda4af;      /* Rose 300 */
+  
+  --ambient-1: rgba(190, 24, 93, 0.12);
+  --ambient-2: rgba(225, 29, 72, 0.09);
+  --ambient-3: rgba(157, 23, 77, 0.07);
+  
+  --header-gradient: linear-gradient(90deg, #500724 0%, #831843 50%, #9d174d 100%);
+  --sidebar-gradient: linear-gradient(180deg, #500724 0%, #831843 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #831843 0%, #be185d 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #831843 0%, #be185d 100%);
+  --card-stat-2: linear-gradient(135deg, #9d174d 0%, #db2777 100%);
+  --card-stat-3: linear-gradient(135deg, #be185d 0%, #e11d48 100%);
+  --card-stat-4: linear-gradient(135deg, #500724 0%, #831843 100%);
+  --card-action-active: linear-gradient(180deg, #831843, #be185d);
+  --card-action-bg: #fff1f2;
+  --card-action-border: #fecdd3;
+  
+}
+
+        /* ══════════════════════════════════════════════════════════
+           THEME OVERRIDES — wires every element to CSS variables
+           ══════════════════════════════════════════════════════════ */
+
+        /* Page background */
+        html, body, #app_container {
+            background-color: var(--bg-page) !important;
+        }
+
+        /* ── TOP HEADER ── */
+        .main_header {
+            background: var(--header-gradient) !important;
+            border-bottom: 1px solid rgba(0,0,0,0.10) !important;
+        }
+        .logo, .nav_button, .nav_icon, .header_icon {
+            color: rgba(255,255,255,0.92) !important;
+        }
+        .nav_button { background: transparent !important; }
+        .nav_button:hover {
+            background: rgba(255,255,255,0.12) !important;
+            color: #ffffff !important;
+        }
+        .nav_button.active {
+            background: rgba(255,255,255,0.15) !important;
+            color: #ffffff !important;
+            border-bottom: 2px solid var(--accent) !important;
+            border-radius: 0 !important;
+            font-weight: 600 !important;
+        }
+
+        /* ── SIDEBAR ── */
+        .main_sidebar {
+            background: var(--sidebar-gradient) !important;
+            border-right: 1px solid rgba(0,0,0,0.12) !important;
+        }
+        .sidebar_header, .sidebar_header_text {
+            color: #ffffff !important;
+            border-bottom-color: rgba(255,255,255,0.12) !important;
+        }
+        .sidebar_toggle_header { color: rgba(255,255,255,0.7) !important; }
+        .menu_item, .menu_item_text, .submenu_item,
+        .menu_icon, .menu_expand_icon {
+            color: rgba(255,255,255,0.82) !important;
+        }
+        .menu_item:hover, .submenu_item:hover {
+            background: rgba(255,255,255,0.12) !important;
+            color: #ffffff !important;
+        }
+        .menu_item.active, .submenu_item.active {
+            background: rgba(255,255,255,0.20) !important;
+            color: #ffffff !important;
+            border-left-color: var(--accent) !important;
+        }
+        .menu_item.active .menu_icon,
+        .menu_item.active .menu_item_text,
+        .menu_item.active .menu_expand_icon { color: #ffffff !important; }
+        .menu_item.expanded { background: rgba(255,255,255,0.06) !important; }
+        .main_sidebar.collapsed .menu_item::after {
+            background: var(--primary) !important;
+        }
+        .sidebar_section_title {
+            color: rgba(255,255,255,0.50) !important;
+        }
+
+        /* ── CARDS & CONTENT ── */
+        .card, .form_card, .search_card, .rules_card,
+        .table_card, .fare_card, .content_card, .panel {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+        }
+        .card-body, .card_body, .form_body { background: var(--bg-card) !important; }
+
+        /* ── DARK SECTION HEADER BARS ── */
+        .card-header, .card_header {
+            background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%) !important;
+            border-bottom-color: var(--primary) !important;
+        }
+        .card-title, .card_title { color: #ffffff !important; }
+
+        /* ── PAGE HEADER ── */
+        .page_header {
+            background: var(--bg-card) !important;
+            border-bottom-color: var(--border) !important;
+        }
+        .page_title, .page_header h1, .page_header h2 {
+            color: var(--primary-mid) !important;
+        }
+        .page_subtitle, .breadcrumb, .meta_info { color: var(--text-muted) !important; }
+
+        /* ── FORM SECTIONS ── */
+        .form_section, .form-section {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+        }
+        .form_section_title, .section_title, .section-title,
+        .compact_section_title, .search_section_title {
+            color: var(--primary-mid) !important;
+            border-bottom-color: var(--border) !important;
+        }
+        .section_title .mdi { color: var(--primary-mid) !important; }
+        .section_subtitle, .form_section_title { color: var(--text-secondary) !important; }
+        .section_label { color: var(--text-secondary) !important; }
+
+        /* ── TABLE ── */
+        table thead th, .sector_table th, .table_header {
+            background: var(--bg-surface) !important;
+            color: var(--text-secondary) !important;
+            border-color: var(--border-strong) !important;
+        }
+        table tbody td, .sector_table td {
+            color: var(--text-main) !important;
+            border-bottom-color: var(--border) !important;
+        }
+        table tbody tr:nth-child(even) { background: var(--bg-surface) !important; }
+        table tbody tr:hover { background: var(--primary-light) !important; }
+
+        /* ── INPUTS ── */
+        input, select, textarea {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+            color: var(--text-main) !important;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary-mid) !important;
+            box-shadow: 0 0 0 3px var(--primary-glow) !important;
+            outline: none !important;
+        }
+        label { color: var(--text-secondary) !important; }
+        input[type="checkbox"] { accent-color: var(--primary-mid) !important; }
+
+        /* ── BUTTONS ── */
+        .save_button, .btn_primary, .primary_btn {
+            background: var(--primary-mid) !important;
+            border-color: var(--primary-mid) !important;
+            color: #ffffff !important;
+        }
+        .save_button:hover { background: var(--primary) !important; }
+        .back_button, .secondary_button {
+            background: var(--bg-card) !important;
+            color: var(--text-secondary) !important;
+            border-color: var(--border-strong) !important;
+        }
+        .back_button:hover { background: var(--bg-surface) !important; }
+
+        /* ── INFO BOXES ── */
+        .info_box, .notice, .alert_info, [class*="info_notice"] {
+            background: var(--primary-light) !important;
+            border-left-color: var(--primary-bright) !important;
+            color: var(--primary) !important;
+        }
+
+        /* ── DROPDOWNS / MULTI-SELECT ── */
+        .multi_select_dropdown, .dropdown_menu, .select_dropdown {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+        }
+        .multi_select_item { border-bottom-color: var(--border) !important; color: var(--text-secondary) !important; }
+        .multi_select_label { color: var(--text-secondary) !important; }
+        .multi_select_item:hover { background: var(--primary-light) !important; }
+
+        /* ── MODAL ── */
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%) !important;
+            color: #ffffff !important;
+        }
+        .modal-body, .modal-content { background: var(--bg-card) !important; }
+
+        /* ── TABS ── */
+        .tab_item.active, .nav_tab.active {
+            color: var(--primary-mid) !important;
+            border-bottom-color: var(--primary-mid) !important;
+        }
+
+        /* ══════════════════════════════════════════════════════
+           SUNRISE — amber dark header/sidebar (CSS vars are white)
+           ══════════════════════════════════════════════════════ */
+        :root[data-theme='sunrise'] .main_header {
+            background: linear-gradient(90deg, #78350f 0%, #92400e 50%, #b45309 100%) !important;
+        }
+        :root[data-theme='sunrise'] .main_sidebar {
+            background: linear-gradient(180deg, #78350f 0%, #92400e 100%) !important;
+        }
+        :root[data-theme='sunrise'] .card-header,
+        :root[data-theme='sunrise'] .card_header {
+            background: linear-gradient(135deg, #92400e 0%, #b45309 100%) !important;
+        }
+        :root[data-theme='sunrise'] .save_button { background: #92400e !important; }
+        :root[data-theme='sunrise'] .save_button:hover { background: #78350f !important; }
+        :root[data-theme='sunrise'] .section_title,
+        :root[data-theme='sunrise'] .section_title .mdi,
+        :root[data-theme='sunrise'] .compact_section_title,
+        :root[data-theme='sunrise'] .page_title { color: #92400e !important; }
+        :root[data-theme='sunrise'] .form_section_title { color: #92400e !important; }
+        :root[data-theme='sunrise'] input:focus,
+        :root[data-theme='sunrise'] select:focus { border-color: #92400e !important; box-shadow: 0 0 0 3px rgba(146,64,14,0.15) !important; }
+
+        /* ══════════════════════════════════════════════════════
+           AMETHYST — violet dark header/sidebar (CSS vars are white)
+           ══════════════════════════════════════════════════════ */
+        :root[data-theme='amethyst'] .main_header {
+            background: linear-gradient(90deg, #3b0764 0%, #581c87 50%, #6d28d9 100%) !important;
+        }
+        :root[data-theme='amethyst'] .main_sidebar {
+            background: linear-gradient(180deg, #3b0764 0%, #581c87 100%) !important;
+        }
+        :root[data-theme='amethyst'] .card-header,
+        :root[data-theme='amethyst'] .card_header {
+            background: linear-gradient(135deg, #581c87 0%, #6d28d9 100%) !important;
+        }
+        :root[data-theme='amethyst'] .save_button { background: #581c87 !important; }
+        :root[data-theme='amethyst'] .save_button:hover { background: #3b0764 !important; }
+        :root[data-theme='amethyst'] .section_title,
+        :root[data-theme='amethyst'] .section_title .mdi,
+        :root[data-theme='amethyst'] .compact_section_title,
+        :root[data-theme='amethyst'] .page_title { color: #581c87 !important; }
+        :root[data-theme='amethyst'] .form_section_title { color: #581c87 !important; }
+
+        /* ── Theme Picker FAB ── */
+        .theme-fab { position:fixed; bottom:24px; right:24px; z-index:99999; display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+        .theme-picker-panel { display:none; align-items:center; gap:8px; background:rgba(15,15,15,0.82); backdrop-filter:blur(14px); border-radius:50px; padding:8px 12px; box-shadow:0 8px 32px rgba(0,0,0,0.35); }
+        .theme-picker-panel.open { display:flex; }
+        .tp-circle { width:28px; height:28px; border-radius:50%; cursor:pointer; flex-shrink:0; border:2.5px solid transparent; transition:transform 0.15s,border-color 0.15s; }
+        .tp-circle:hover { transform:scale(1.18); }
+        .tp-circle.active { border-color:#fff; box-shadow:0 0 0 2px rgba(255,255,255,0.35); }
+        .tp-x { width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,0.15); border:none; cursor:pointer; color:#fff; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:background 0.15s; }
+        .tp-x:hover { background:rgba(255,255,255,0.28); }
+        .tp-fab { width:40px; height:40px; border-radius:50%; background:var(--primary-mid,#1a5276); border:2px solid rgba(255,255,255,0.25); cursor:pointer; color:#fff; font-size:17px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,0.28); transition:transform 0.2s; }
+        .tp-fab:hover { transform:scale(1.08); }
+
+        </style>
+</head>
+<body>
+    <div id="app_container">
+
+        <!-- ===== TOP NAVIGATION ===== -->
+        <div class="main_header">
+            <button class="sidebar_toggle_header" id="sidebar_toggle_header" title="Toggle Sidebar">
+                <span class="mdi mdi-menu" id="sidebar_toggle_icon"></span>
+            </button>
+            <div class="logo">US-BANGLA PSS</div>
+            <div class="nav_spacer"></div>
+            <button class="nav_button"><span class="mdi mdi-briefcase-outline nav_icon"></span><span>Inventory</span></button>
+            <button class="nav_button active"><span class="mdi mdi-tag-outline nav_icon"></span><span>Pricing</span></button>
+            <button class="nav_button"><span class="mdi mdi-chart-line nav_icon"></span><span>Sales</span></button>
+            <button class="nav_button"><span class="mdi mdi-monitor nav_icon"></span><span>DCS</span></button>
+            <button class="nav_button"><span class="mdi mdi-account-group-outline nav_icon"></span><span>FFP</span></button>
+            <button class="nav_button"><span class="mdi mdi-file-outline nav_icon"></span><span>Reports</span></button>
+            <button class="nav_button"><span class="mdi mdi-cog-outline nav_icon"></span><span>Administration</span></button>
+            <div class="nav_spacer"></div>
+            <span class="mdi mdi-bell-outline header_icon"></span>
+            <span class="mdi mdi-account-circle-outline header_icon"></span>
+        </div>
+
+        <!-- Mobile overlay -->
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+
+        <!-- ===== SIDEBAR ===== -->
+        <div class="main_sidebar" id="main_sidebar">
+            <div class="sidebar_header">
+                <div class="sidebar_header_text"><span>PRICING MODULE</span></div>
+                <button class="sidebar_toggle_header" id="sidebar_toggle_header_inner" title="Toggle Sidebar">
+                    <span class="mdi mdi-menu" id="sidebar_toggle_icon_inner"></span>
+                </button>
+            </div>
+            <div class="sidebar_menu">
+                <!-- Classes Management -->
+                <div class="menu_item active expanded" id="menu_classes">
+                    <span class="mdi mdi-seat-recline-extra menu_icon"></span>
+                    <span class="menu_item_text">Classes Management</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu expanded" id="submenu_classes">
+                    <a href="ListOfRules.html" class="submenu_item">List of Rules</a>
+                    <a href="RulesManagement.html" class="submenu_item">Create Rules</a>
+                    <a href="ListOfFareClass.html" class="submenu_item">List of Fare Class</a>
+                    <a href="CreateNewFareClass.html" class="submenu_item">Create New Fare Class</a>
+                    <a href="TimeLimitManagement.html" class="submenu_item active">Time Limit Management</a>
+                    <a href="WebClasses.html" class="submenu_item">Web Classes</a>
+                </div>
+
+                <!-- Fares Management -->
+                <div class="menu_item" id="menu_fares">
+                    <span class="mdi mdi-tag-multiple-outline menu_icon"></span>
+                    <span class="menu_item_text">Fares Management</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu" id="submenu_fares">
+                    <a href="FaresSetup.html" class="submenu_item">Fare Setup</a>
+                    <a href="ViewFares.html" class="submenu_item">View Fares</a>
+                    <a href="FaresExport.html" class="submenu_item">Export Fares</a>
+                    <a href="FaresGlobalModification.html" class="submenu_item">Fares Global Modification</a>
+                    <a href="FaresCheck.html" class="submenu_item">Fares Check</a>
+                </div>
+
+                <!-- Taxes & Penalties -->
+                <div class="menu_item" id="menu_taxes">
+                    <span class="mdi mdi-file-percent-outline menu_icon"></span>
+                    <span class="menu_item_text">Taxes & Penalties</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu" id="submenu_taxes">
+                    <a href="TaxesSetup.html" class="submenu_item">Taxes Setup</a>
+                    <a href="TaxesGlobalModification.html" class="submenu_item">Taxes Global Modification</a>
+                    <a href="ExemptionOfTaxesOnFarebasis.html" class="submenu_item">Exemption of Taxes on Fareclass</a>
+                    <a href="TaxesSimulation.html" class="submenu_item">Taxes Simulation</a>
+                    <a href="Penalties Setup.html" class="submenu_item">Penalty Setup</a>
+                    <a href="PenaltyWaiverSetup.html" class="submenu_item">Penalty Waiver Setup</a>
+                    <a href="PenaltyCopy.html" class="submenu_item">Copy Penalty from Fare Class</a>
+                </div>
+
+                <!-- Other Settings -->
+                <div class="menu_item" id="menu_others">
+                    <span class="mdi mdi-cog-transfer-outline menu_icon"></span>
+                    <span class="menu_item_text">Other Settings</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu" id="submenu_others">
+                    <a href="ExchangeRate.html" class="submenu_item">Exchange Rate</a>
+                    <a href="CurrencyConversionRestrictions.html" class="submenu_item">Currency Conversion Restrictions</a>
+                    <a href="#" class="submenu_item">Passenger Types</a>
+                    <a href="#" class="submenu_item">Generate ATPCO</a>
+                    <a href="#" class="submenu_item">ATPCO Export</a>
+                    <a href="#" class="submenu_item">Other Services</a>
+                    <a href="#" class="submenu_item">Ancillaries</a>
+                    <a href="#" class="submenu_item">Tour Code</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <div class="main_content" id="main_content">
+            <div class="page_header">
+                <h1 class="page_title">Time Limit Management</h1>
+                <button class="create_button" onclick="showNewTimeLimitRule()">
+                    <span class="mdi mdi-plus"></span>
+                    Create New Rule
+                </button>
+            </div>
+
+            <!-- ===== TABS ===== -->
+            <div class="tab_container" style="background:#f8fafc; border-radius:10px 10px 0 0; border:1px solid #e2e8f0; border-bottom:none; margin-bottom:0;">
+                <button class="tab_button active" onclick="switchTab('edit')">
+                    <span class="mdi mdi-pencil-box-outline"></span>
+                    Edit Time Limit
+                </button>
+                <button class="tab_button" onclick="switchTab('templates')">
+                    <span class="mdi mdi-file-multiple-outline"></span>
+                    Templates
+                </button>
+            </div>
+
+            <!-- ===== EDIT TAB ===== -->
+            <div id="edit_tab">
+
+                <!-- Fare Class & PRBD Selection Card -->
+                <div class="search_card" style="border-radius: 0 10px 10px 10px; border-top: none;">
+                    <div class="search_section_title">
+                        <span class="mdi mdi-filter-variant"></span>
+                        Select Fare Class &amp; PRBD
+                        <span class="search_section_subtitle">Apply rules to selected combinations</span>
+                    </div>
+                    <div class="form_row">
+                        <div class="form_group">
+                            <label class="form_label">Fare Basis (Multiple Selection)</label>
+                            <div class="multi_select_container" id="fare_basis_container">
+                                <div class="multi_select_dropdown" onclick="toggleDropdown('fare_basis')">
+                                    <span id="fare_basis_display">Select Fare Basis...</span>
+                                    <span class="mdi mdi-chevron-down"></span>
+                                </div>
+                                <div class="multi_select_options" id="fare_basis_options"></div>
+                            </div>
+                            <div class="selected_items_container">
+                                <span class="selected_items_label">Selected Fare Basis:</span>
+                                <div class="selected_items" id="selected_fare_basis_items"></div>
+                            </div>
+                        </div>
+
+                        <div class="form_group">
+                            <label class="form_label">PRBD (Multiple Selection)</label>
+                            <div class="multi_select_container" id="prbd_container">
+                                <div class="multi_select_dropdown" onclick="toggleDropdown('prbd')">
+                                    <span id="prbd_display">Select PRBD...</span>
+                                    <span class="mdi mdi-chevron-down"></span>
+                                </div>
+                                <div class="multi_select_options" id="prbd_options"></div>
+                            </div>
+                            <div class="selected_items_container">
+                                <span class="selected_items_label">Selected PRBD:</span>
+                                <div class="selected_items" id="selected_prbd_items"></div>
+                            </div>
+                        </div>
+
+                        <div class="form_group">
+                            <label class="form_label">Distribution Channel</label>
+                            <select class="form_select" id="channel_select">
+                                <option value="all">All Channels</option>
+                                <option value="backoffice">Back Office</option>
+                                <option value="frontoffice">Front Office</option>
+                                <option value="extranet">Extranet Agency</option>
+                                <option value="gds">GDS</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="action_buttons_row">
+                        <button class="load_template_btn" onclick="loadTemplate()">
+                            <span class="mdi mdi-folder-open-outline"></span>
+                            Load Template
+                        </button>
+                    </div>
+
+                    <!-- Selection Summary -->
+                    <div class="selection_summary_card">
+                        <span class="selection_summary_title">Current Selection Summary:</span>
+                        <div class="selection_summary_items" id="selection_summary">
+                            <div style="color:#64748b; font-size:12px; padding:4px 8px;">
+                                No items selected. Please select Fare Basis and/or PRBD above.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Time Limit Rules Table -->
+                <div class="rules_card">
+                    <div class="table_header_bar">
+                        <div>
+                            <div class="table_title">
+                                <span class="mdi mdi-clock-outline"></span>
+                                Time Limit Rules
+                            </div>
+                            <div class="table_subtitle">Rules apply to selected Fare Basis and PRBD combinations</div>
+                        </div>
+                    </div>
+                    <div class="rules_table_container">
+                        <table class="rules_table">
+                            <thead>
+                                <tr>
+                                    <th>FROM</th>
+                                    <th>UNIT</th>
+                                    <th>TO</th>
+                                    <th>UNIT</th>
+                                    <th>AFTER BOOKING</th>
+                                    <th>BEFORE FLIGHT</th>
+                                    <th>STATUS</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rules_table_body"></tbody>
+                        </table>
+                    </div>
+                    <div class="table_footer">
+                        <button class="add_rule_btn" onclick="addNewRule()">
+                            <span class="mdi mdi-plus"></span>
+                            Add Rule
+                        </button>
+                        <button class="clear_btn" onclick="clearAllRules()">
+                            <span class="mdi mdi-close-circle-outline"></span>
+                            Clear All
+                        </button>
+                        <div class="spacer"></div>
+                        <button class="save_btn" onclick="saveTimeLimitRules()">
+                            <span class="mdi mdi-content-save-outline"></span>
+                            Save Rules
+                        </button>
+                    </div>
+                    <div class="pagination_bar">
+                        <span class="counter_text" id="rules_counter">Showing 1-5 of 5 Time Limit Rules</span>
+                    </div>
+                </div>
+
+            </div><!-- /edit_tab -->
+
+            <!-- ===== TEMPLATES TAB ===== -->
+            <div id="templates_tab" style="display:none;">
+                <div class="rules_card">
+                    <div class="table_header_bar">
+                        <div class="table_title">
+                            <span class="mdi mdi-file-multiple-outline"></span>
+                            Time Limit Templates
+                        </div>
+                    </div>
+                    <div class="rules_table_container">
+                        <table class="rules_table">
+                            <thead>
+                                <tr>
+                                    <th>TEMPLATE NAME</th>
+                                    <th>DESCRIPTION</th>
+                                    <th>RULES COUNT</th>
+                                    <th>LAST UPDATED</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="templates_table_body"></tbody>
+                        </table>
+                    </div>
+                    <div class="table_footer">
+                        <button class="add_rule_btn" onclick="createNewTemplate()">
+                            <span class="mdi mdi-plus"></span>
+                            Create New Template
+                        </button>
+                        <button class="load_template_btn" onclick="loadSelectedTemplate()">
+                            <span class="mdi mdi-folder-download-outline"></span>
+                            Load Selected Template
+                        </button>
+                    </div>
+                </div>
+            </div><!-- /templates_tab -->
+
+        </div><!-- /main_content -->
+    </div><!-- /app_container -->
+
+    <script type="text/javascript">
+        // ===== DATA =====
+        const timeLimitRulesData = [
+            { id: 1, from: "1000", from_unit: "Days",  to: "30", to_unit: "Days",  after_booking: "24 Hours", before_flight: "48 Hours", status: "active" },
+            { id: 2, from: "30",   from_unit: "Days",  to: "14", to_unit: "Days",  after_booking: "12 Hours", before_flight: "24 Hours", status: "active" },
+            { id: 3, from: "14",   from_unit: "Days",  to: "7",  to_unit: "Days",  after_booking: "6 Hours",  before_flight: "12 Hours", status: "active" },
+            { id: 4, from: "7",    from_unit: "Days",  to: "3",  to_unit: "Days",  after_booking: "3 Hours",  before_flight: "6 Hours",  status: "inactive" },
+            { id: 5, from: "3",    from_unit: "Days",  to: "0",  to_unit: "Days",  after_booking: "1 Hour",   before_flight: "3 Hours",  status: "active" }
+        ];
+        const templatesData = [
+            { id: 1, name: "Standard Domestic",  description: "Standard rules for domestic flights",        rules_count: 5, last_updated: "2023-10-15" },
+            { id: 2, name: "International Flex", description: "Flexible rules for international routes",    rules_count: 4, last_updated: "2023-09-22" },
+            { id: 3, name: "Promotional Fares",  description: "Special rules for promotional fares",        rules_count: 3, last_updated: "2023-11-05" }
+        ];
+        const fareBasisOptions = [
+            { id: "FB001", name: "B - Economy Flex | BDMV OW",           selected: false },
+            { id: "FB002", name: "B - Economy Flex | BDMV RT",           selected: false },
+            { id: "FB003", name: "B - Economy Flex | BDMY RT",           selected: false },
+            { id: "FB004", name: "B - Economy Flex | CGPCCU OW",         selected: false },
+            { id: "FB005", name: "B - Economy Flex | Ex-SHJ SITI RT",    selected: false },
+            { id: "FB006", name: "B - Economy Flex | BDCCU OW",          selected: false },
+            { id: "FB007", name: "B - Economy Flex | BDMV OW Special",   selected: false },
+            { id: "FB008", name: "B - Economy Flex | BDMV RT Premium",   selected: false },
+            { id: "FB009", name: "Y - Economy Full | YDMV OW",           selected: false },
+            { id: "FB010", name: "Y - Economy Full | YDMV RT",           selected: false },
+            { id: "FB011", name: "H - Economy Discount | HDMV OW",       selected: false },
+            { id: "FB012", name: "K - Economy Budget | KDMV OW",         selected: false },
+            { id: "FB013", name: "M - Economy Moderate | MDMV OW",       selected: false },
+            { id: "FB014", name: "V - Economy Promo | VDMV OW",          selected: false },
+            { id: "FB015", name: "W - Premium Economy | WDMV OW",        selected: false }
+        ];
+        const prbdOptions = [
+            { id: "A", name: "A - Premium Economy",   selected: false },
+            { id: "B", name: "B - Economy Flex",      selected: false },
+            { id: "C", name: "C - Business Saver",    selected: false },
+            { id: "D", name: "D - Business Saver",    selected: false },
+            { id: "E", name: "E - Economy Light",     selected: false },
+            { id: "F", name: "F - First Class",       selected: false },
+            { id: "G", name: "G - Economy Discount",  selected: false },
+            { id: "H", name: "H - Economy Moderate",  selected: false },
+            { id: "I", name: "I - Business Flex",     selected: false },
+            { id: "J", name: "J - First Class Premium", selected: false },
+            { id: "K", name: "K - Economy Budget",    selected: false },
+            { id: "L", name: "L - Business Corporate", selected: false },
+            { id: "M", name: "M - Economy Promo",     selected: false },
+            { id: "N", name: "N - First Class Suite", selected: false },
+            { id: "O", name: "O - Business Executive", selected: false }
+        ];
+        let currentRuleId = 6;
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded', function() {
+            initSidebar();
+            loadFareBasisOptions();
+            loadPrbdOptions();
+            loadTimeLimitRules();
+            loadTemplates();
+            updateSelectionSummary();
+            document.addEventListener('click', function(event) {
+                const fbOpts = document.getElementById('fare_basis_options');
+                const prbdOpts = document.getElementById('prbd_options');
+                if (fbOpts && !document.getElementById('fare_basis_container').contains(event.target)) fbOpts.style.display = 'none';
+                if (prbdOpts && !document.getElementById('prbd_container').contains(event.target)) prbdOpts.style.display = 'none';
+            });
+        });
+
+        // ===== SIDEBAR =====
+        function initSidebar() {
+            const sidebar = document.getElementById('main_sidebar');
+            const content = document.getElementById('main_content');
+            const toggleBtn = document.getElementById('sidebar_toggle_header');
+            const toggleIcon = document.getElementById('sidebar_toggle_icon');
+            const mobileOverlay = document.getElementById('mobileOverlay');
+            const isMobile = window.innerWidth <= 768;
+
+            document.querySelectorAll('.menu_item').forEach(menuItem => {
+                const menuText = menuItem.querySelector('.menu_item_text');
+                if (menuText) menuItem.setAttribute('data-title', menuText.textContent);
+            });
+
+            const menuState = { 'menu_classes': true, 'menu_fares': false, 'menu_taxes': false, 'menu_others': false };
+
+            function closeAllMenusExcept(exceptId = null) {
+                document.querySelectorAll('.menu_item').forEach(menu => {
+                    if (menu.id !== exceptId) {
+                        menu.classList.remove('expanded');
+                        const sub = document.getElementById(`submenu_${menu.id.split('_')[1]}`);
+                        if (sub) sub.classList.remove('expanded');
+                        menuState[menu.id] = false;
+                    }
+                });
+            }
+            function expandMenu(id) {
+                const item = document.getElementById(id);
+                const sub = document.getElementById(`submenu_${id.split('_')[1]}`);
+                if (!item || !sub) return;
+                item.classList.add('expanded'); sub.classList.add('expanded'); menuState[id] = true;
+            }
+            function collapseMenu(id) {
+                const item = document.getElementById(id);
+                const sub = document.getElementById(`submenu_${id.split('_')[1]}`);
+                if (!item || !sub) return;
+                item.classList.remove('expanded'); sub.classList.remove('expanded'); menuState[id] = false;
+            }
+            function toggleMenu(id) {
+                if (menuState[id]) { collapseMenu(id); } else { closeAllMenusExcept(id); expandMenu(id); }
+            }
+
+            document.querySelectorAll('.menu_item').forEach(mi => {
+                mi.addEventListener('click', function(e) { e.stopPropagation(); toggleMenu(this.id); });
+            });
+            document.querySelectorAll('.submenu_item').forEach(si => {
+                si.addEventListener('click', function(e) {
+                    document.querySelectorAll('.submenu_item').forEach(i => i.classList.remove('active'));
+                    document.querySelectorAll('.menu_item').forEach(m => m.classList.remove('active'));
+                    this.classList.add('active');
+                    const parent = this.closest('.submenu').previousElementSibling;
+                    if (parent) { parent.classList.add('active'); expandMenu(parent.id); }
+                    if (isMobile) { sidebar.classList.remove('mobile-open'); mobileOverlay.classList.remove('active'); toggleIcon.classList.replace('mdi-close','mdi-menu'); }
+                });
+            });
+
+            if (isMobile) { sidebar.classList.add('collapsed'); content.classList.add('collapsed'); }
+            else { sidebar.classList.remove('collapsed'); content.classList.remove('collapsed'); }
+            closeAllMenusExcept('menu_classes');
+
+            function toggleSidebar() {
+                if (isMobile) {
+                    sidebar.classList.toggle('mobile-open');
+                    mobileOverlay.classList.toggle('active');
+                    if (sidebar.classList.contains('mobile-open')) { toggleIcon.classList.replace('mdi-menu','mdi-close'); }
+                    else { toggleIcon.classList.replace('mdi-close','mdi-menu'); }
+                } else {
+                    sidebar.classList.toggle('collapsed');
+                    content.classList.toggle('collapsed');
+                    if (sidebar.classList.contains('collapsed')) { toggleIcon.classList.replace('mdi-menu','mdi-chevron-right'); }
+                    else { toggleIcon.classList.replace('mdi-chevron-right','mdi-menu'); }
+                }
+            }
+            toggleBtn.addEventListener('click', e => { e.stopPropagation(); toggleSidebar(); });
+            mobileOverlay.addEventListener('click', () => {
+                if (isMobile) { sidebar.classList.remove('mobile-open'); mobileOverlay.classList.remove('active'); toggleIcon.classList.replace('mdi-close','mdi-menu'); }
+            });
+            window.addEventListener('resize', () => { if ((window.innerWidth<=768) !== isMobile) window.location.reload(); });
+        }
+
+        // ===== DROPDOWN =====
+        function toggleDropdown(type) {
+            const opts = document.getElementById(`${type}_options`);
+            document.querySelectorAll('.multi_select_options').forEach(o => { if (o !== opts) o.style.display = 'none'; });
+            opts.style.display = opts.style.display === 'block' ? 'none' : 'block';
+            if (opts.style.display === 'block') opts.style.zIndex = '1001';
+        }
+
+        // ===== FARE BASIS =====
+        function loadFareBasisOptions() {
+            const container = document.getElementById('fare_basis_options');
+            container.innerHTML = '';
+            const selectAll = document.createElement('div');
+            selectAll.className = 'multi_select_option';
+            selectAll.style.cssText = 'background:#f1f5f9; font-weight:600;';
+            selectAll.innerHTML = `<input type="checkbox" id="select_all_fare_basis" onclick="toggleSelectAll('fare_basis')"><label for="select_all_fare_basis" style="cursor:pointer;">Select All Fare Basis</label>`;
+            container.appendChild(selectAll);
+            fareBasisOptions.forEach(opt => {
+                const el = document.createElement('div');
+                el.className = 'multi_select_option';
+                el.innerHTML = `<input type="checkbox" id="fb_${opt.id}" ${opt.selected?'checked':''} onclick="toggleSelection('fare_basis','${opt.id}')"><label for="fb_${opt.id}" style="cursor:pointer;">${opt.name}</label>`;
+                container.appendChild(el);
+            });
+            updateSelectedItemsDisplay('fare_basis');
+            updateDropdownDisplay('fare_basis');
+        }
+
+        // ===== PRBD =====
+        function loadPrbdOptions() {
+            const container = document.getElementById('prbd_options');
+            container.innerHTML = '';
+            const selectAll = document.createElement('div');
+            selectAll.className = 'multi_select_option';
+            selectAll.style.cssText = 'background:#f1f5f9; font-weight:600;';
+            selectAll.innerHTML = `<input type="checkbox" id="select_all_prbd" onclick="toggleSelectAll('prbd')"><label for="select_all_prbd" style="cursor:pointer;">Select All PRBD</label>`;
+            container.appendChild(selectAll);
+            prbdOptions.forEach(opt => {
+                const el = document.createElement('div');
+                el.className = 'multi_select_option';
+                el.innerHTML = `<input type="checkbox" id="prbd_${opt.id}" ${opt.selected?'checked':''} onclick="toggleSelection('prbd','${opt.id}')"><label for="prbd_${opt.id}" style="cursor:pointer;">${opt.name}</label>`;
+                container.appendChild(el);
+            });
+            updateSelectedItemsDisplay('prbd');
+            updateDropdownDisplay('prbd');
+        }
+
+        function toggleSelection(type, id) {
+            const arr = type === 'fare_basis' ? fareBasisOptions : prbdOptions;
+            const opt = arr.find(o => o.id === id);
+            if (opt) { opt.selected = !opt.selected; updateSelectedItemsDisplay(type); updateDropdownDisplay(type); updateSelectionSummary(); }
+        }
+
+        function toggleSelectAll(type) {
+            const arr = type === 'fare_basis' ? fareBasisOptions : prbdOptions;
+            const cb = document.getElementById(`select_all_${type}`);
+            arr.forEach(o => { o.selected = cb.checked; });
+            arr.forEach(o => {
+                const el = document.getElementById(`${type==='fare_basis'?'fb':'prbd'}_${o.id}`);
+                if (el) el.checked = cb.checked;
+            });
+            updateSelectedItemsDisplay(type); updateDropdownDisplay(type); updateSelectionSummary();
+        }
+
+        function updateSelectedItemsDisplay(type) {
+            const arr = type === 'fare_basis' ? fareBasisOptions : prbdOptions;
+            const container = document.getElementById(type === 'fare_basis' ? 'selected_fare_basis_items' : 'selected_prbd_items');
+            container.innerHTML = '';
+            const selected = arr.filter(o => o.selected);
+            if (selected.length === 0) {
+                container.innerHTML = `<div style="color:#64748b;font-size:12px;padding:4px 8px;">No items selected</div>`;
+            } else {
+                selected.forEach(o => {
+                    const el = document.createElement('div');
+                    el.className = 'selected_item';
+                    el.innerHTML = `${o.name}<span class="mdi mdi-close remove_item" onclick="removeSelectedItem('${type}','${o.id}')" title="Remove"></span>`;
+                    container.appendChild(el);
+                });
+            }
+        }
+
+        function updateDropdownDisplay(type) {
+            const arr = type === 'fare_basis' ? fareBasisOptions : prbdOptions;
+            const el = document.getElementById(type === 'fare_basis' ? 'fare_basis_display' : 'prbd_display');
+            const label = type === 'fare_basis' ? 'Fare Basis' : 'PRBD';
+            const count = arr.filter(o => o.selected).length;
+            el.textContent = count === 0 ? `Select ${label}...` : count === arr.length ? `All ${label} selected` : `${count} ${label} selected`;
+            el.style.color = count === 0 ? '#64748b' : '#1a5276';
+            const cb = document.getElementById(`select_all_${type}`);
+            if (cb) cb.checked = count === arr.length;
+        }
+
+        function removeSelectedItem(type, id) {
+            const arr = type === 'fare_basis' ? fareBasisOptions : prbdOptions;
+            const opt = arr.find(o => o.id === id);
+            if (opt) { opt.selected = false; const cb = document.getElementById(`${type==='fare_basis'?'fb':'prbd'}_${id}`); if(cb) cb.checked = false; updateSelectedItemsDisplay(type); updateDropdownDisplay(type); updateSelectionSummary(); }
+        }
+
+        function updateSelectionSummary() {
+            const container = document.getElementById('selection_summary');
+            container.innerHTML = '';
+            const selFB = fareBasisOptions.filter(o => o.selected);
+            const selPRBD = prbdOptions.filter(o => o.selected);
+            if (selFB.length === 0 && selPRBD.length === 0) {
+                container.innerHTML = `<div style="color:#64748b;font-size:12px;padding:4px 8px;">No items selected. Please select Fare Basis and/or PRBD above.</div>`;
+                return;
+            }
+            if (selFB.length > 0) {
+                const wrap = document.createElement('div'); wrap.style.marginBottom = '10px';
+                const lbl = document.createElement('div'); lbl.style.cssText = 'font-size:11px;color:#1a5276;font-weight:700;margin-bottom:6px;'; lbl.textContent = `Fare Basis (${selFB.length} selected):`;
+                wrap.appendChild(lbl);
+                selFB.forEach(fb => {
+                    const item = document.createElement('div'); item.className = 'selected_item'; item.style.marginBottom = '4px';
+                    item.innerHTML = `${fb.name}<span class="mdi mdi-close remove_item" onclick="removeSelectedItem('fare_basis','${fb.id}')" title="Remove"></span>`;
+                    wrap.appendChild(item);
+                });
+                container.appendChild(wrap);
+            }
+            if (selPRBD.length > 0) {
+                const wrap = document.createElement('div');
+                const lbl = document.createElement('div'); lbl.style.cssText = 'font-size:11px;color:#1a5276;font-weight:700;margin-bottom:6px;'; lbl.textContent = `PRBD (${selPRBD.length} selected):`;
+                wrap.appendChild(lbl);
+                selPRBD.forEach(p => {
+                    const item = document.createElement('div'); item.className = 'selected_item'; item.style.marginBottom = '4px';
+                    item.innerHTML = `${p.name}<span class="mdi mdi-close remove_item" onclick="removeSelectedItem('prbd','${p.id}')" title="Remove"></span>`;
+                    wrap.appendChild(item);
+                });
+                container.appendChild(wrap);
+            }
+        }
+
+        // ===== RULES TABLE =====
+        function loadTimeLimitRules() {
+            const body = document.getElementById('rules_table_body');
+            body.innerHTML = '';
+            timeLimitRulesData.forEach(rule => {
+                const row = document.createElement('tr');
+                const unitOpts = u => ['Days','Hours','Minutes'].map(v => `<option value="${v}" ${rule[u]===v?'selected':''}>${v}</option>`).join('');
+                row.innerHTML = `
+                    <td><input type="text" class="time_input" value="${rule.from}" onchange="updateRule(${rule.id},'from',this.value)" style="width:80px;"></td>
+                    <td><select class="time_select" onchange="updateRule(${rule.id},'from_unit',this.value)" style="width:90px;">${unitOpts('from_unit')}</select></td>
+                    <td><input type="text" class="time_input" value="${rule.to}" onchange="updateRule(${rule.id},'to',this.value)" style="width:80px;"></td>
+                    <td><select class="time_select" onchange="updateRule(${rule.id},'to_unit',this.value)" style="width:90px;">${unitOpts('to_unit')}</select></td>
+                    <td><input type="text" class="time_input" value="${rule.after_booking}" onchange="updateRule(${rule.id},'after_booking',this.value)" style="width:110px;"></td>
+                    <td><input type="text" class="time_input" value="${rule.before_flight}" onchange="updateRule(${rule.id},'before_flight',this.value)" style="width:110px;"></td>
+                    <td><span class="status_badge ${rule.status==='active'?'status_active':'status_inactive'}">${rule.status.toUpperCase()}</span></td>
+                    <td>
+                        <i class="mdi mdi-pencil action_icon" onclick="editRule(${rule.id})" title="Edit"></i>
+                        <i class="mdi mdi-delete action_icon" onclick="deleteRule(${rule.id})" title="Delete"></i>
+                    </td>`;
+                body.appendChild(row);
+            });
+            updateRulesCounter();
+        }
+
+        function loadTemplates() {
+            const body = document.getElementById('templates_table_body');
+            body.innerHTML = '';
+            templatesData.forEach(t => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><span class="template_name_link" onclick="viewTemplate(${t.id})">${t.name}</span></td>
+                    <td>${t.description}</td>
+                    <td style="text-align:center;">${t.rules_count}</td>
+                    <td style="text-align:center;">${t.last_updated}</td>
+                    <td>
+                        <i class="mdi mdi-eye action_icon" onclick="viewTemplate(${t.id})" title="View"></i>
+                        <i class="mdi mdi-pencil action_icon" onclick="editTemplate(${t.id})" title="Edit"></i>
+                        <i class="mdi mdi-delete action_icon" onclick="deleteTemplate(${t.id})" title="Delete"></i>
+                    </td>`;
+                body.appendChild(row);
+            });
+        }
+
+        function updateRule(id, field, value) {
+            const rule = timeLimitRulesData.find(r => r.id === id);
+            if (rule) rule[field] = value;
+        }
+        function addNewRule() {
+            timeLimitRulesData.push({ id: currentRuleId++, from: "", from_unit: "Days", to: "", to_unit: "Days", after_booking: "", before_flight: "", status: "active" });
+            loadTimeLimitRules();
+        }
+        function editRule(id) {
+            const rule = timeLimitRulesData.find(r => r.id === id);
+            if (rule) alert(`Editing Rule ID: ${id}\nFrom: ${rule.from} ${rule.from_unit}\nTo: ${rule.to} ${rule.to_unit}`);
+        }
+        function deleteRule(id) {
+            if (confirm("Are you sure you want to delete this rule?")) {
+                const idx = timeLimitRulesData.findIndex(r => r.id === id);
+                if (idx !== -1) { timeLimitRulesData.splice(idx, 1); loadTimeLimitRules(); showNotification("Rule deleted successfully", "success"); }
+            }
+        }
+        function clearAllRules() {
+            if (confirm("Are you sure you want to clear all rules?")) { timeLimitRulesData.length = 0; loadTimeLimitRules(); }
+        }
+        function saveTimeLimitRules() {
+            const selFB = fareBasisOptions.filter(fb => fb.selected);
+            const selPRBD = prbdOptions.filter(p => p.selected);
+            if (selFB.length === 0 && selPRBD.length === 0) { alert("Please select at least one Fare Basis or PRBD before saving rules."); return; }
+            let errors = "";
+            timeLimitRulesData.forEach((r, i) => { if (!r.from || !r.to) errors += `Rule ${i+1}: From and To values are required\n`; });
+            if (errors) { alert("Please fix the following errors:\n\n" + errors); return; }
+            let summary = "SAVING TIME LIMIT RULES\n\n=== SELECTION SUMMARY ===\n\n";
+            if (selFB.length > 0) { summary += `FARE BASIS (${selFB.length}):\n`; selFB.forEach(fb => { summary += `  • ${fb.name}\n`; }); summary += "\n"; }
+            if (selPRBD.length > 0) { summary += `PRBD (${selPRBD.length}):\n`; selPRBD.forEach(p => { summary += `  • ${p.name}\n`; }); summary += "\n"; }
+            summary += `=== RULES TO SAVE ===\nTotal Rules: ${timeLimitRulesData.length}\n`;
+            if (confirm(`${summary}\nClick OK to save these rules.`)) { showNotification("Time limit rules saved successfully!", "success"); }
+        }
+        function loadTemplate() {
+            const selFB = fareBasisOptions.filter(fb => fb.selected);
+            const selPRBD = prbdOptions.filter(p => p.selected);
+            if (selFB.length === 0 && selPRBD.length === 0) { alert("Please select at least one Fare Basis or PRBD before loading a template."); return; }
+            alert(`Loading template for ${selFB.length} Fare Basis and ${selPRBD.length} PRBD selections.`);
+        }
+        function createNewTemplate() { alert("Create new template form would open here."); }
+        function loadSelectedTemplate() { alert("Load selected template functionality would be implemented here."); }
+        function viewTemplate(id) { const t = templatesData.find(x => x.id === id); if (t) alert(`Viewing Template: ${t.name}\nDescription: ${t.description}\nRules Count: ${t.rules_count}`); }
+        function editTemplate(id) { const t = templatesData.find(x => x.id === id); if (t) alert(`Editing Template: ${t.name}`); }
+        function deleteTemplate(id) {
+            if (confirm("Are you sure you want to delete this template?")) {
+                const idx = templatesData.findIndex(t => t.id === id);
+                if (idx !== -1) { templatesData.splice(idx, 1); loadTemplates(); showNotification("Template deleted successfully", "success"); }
+            }
+        }
+        function showNewTimeLimitRule() {
+            const selFB = fareBasisOptions.filter(fb => fb.selected);
+            const selPRBD = prbdOptions.filter(p => p.selected);
+            if (selFB.length === 0 && selPRBD.length === 0) { alert("Please select at least one Fare Basis or PRBD before creating a new rule."); return; }
+            alert(`Creating new time limit rule for ${selFB.length} Fare Basis and ${selPRBD.length} PRBD selections.`);
+        }
+        function updateRulesCounter() {
+            const el = document.getElementById('rules_counter');
+            if (el) el.textContent = `Showing 1-${timeLimitRulesData.length} of ${timeLimitRulesData.length} Time Limit Rules`;
+        }
+        function switchTab(tab) {
+            const editTab = document.getElementById('edit_tab');
+            const templatesTab = document.getElementById('templates_tab');
+            const tabs = document.querySelectorAll('.tab_button');
+            if (tab === 'edit') {
+                editTab.style.display = 'block'; templatesTab.style.display = 'none';
+                tabs[0].classList.add('active'); tabs[1].classList.remove('active');
+            } else {
+                editTab.style.display = 'none'; templatesTab.style.display = 'block';
+                tabs[0].classList.remove('active'); tabs[1].classList.add('active');
+                loadTemplates();
+            }
+        }
+        function showNotification(message, type) {
+            const n = document.createElement('div');
+            n.style.cssText = `position:fixed;top:80px;right:20px;background:${type==='success'?'#dcfce7':'#dbeafe'};border:1px solid ${type==='success'?'#86efac':'#93c5fd'};color:${type==='success'?'#22543d':'#1e3a8a'};padding:12px 20px;border-radius:6px;font-size:12px;font-weight:500;z-index:1002;box-shadow:0 4px 12px rgba(0,0,0,0.1);animation:slideIn 0.3s ease;display:flex;align-items:center;gap:8px;`;
+            n.innerHTML = `<span class="mdi ${type==='success'?'mdi-check-circle':'mdi-information'}"></span> ${message}`;
+            document.body.appendChild(n);
+            setTimeout(() => { n.style.animation='slideOut 0.3s ease'; setTimeout(()=>n.remove(),300); }, 4000);
+        }
+    </script>
+        <div class="theme-fab">
+            <div class="theme-picker-panel" id="tpPanel">
+                <div class="tp-circle" data-theme="mono" style="background:#111827" title="Mono" onclick="pssSet('mono')"></div>
+                <div class="tp-circle" data-theme="midnight" style="background:#831843" title="Midnight" onclick="pssSet('midnight')"></div>
+                <div class="tp-circle" data-theme="indigo" style="background:#312e81" title="Indigo" onclick="pssSet('indigo')"></div>
+                <div class="tp-circle" data-theme="ocean" style="background:#0c4a6e" title="Ocean" onclick="pssSet('ocean')"></div>
+                <div class="tp-circle" data-theme="emerald" style="background:#064e3b" title="Emerald" onclick="pssSet('emerald')"></div>
+                <div class="tp-circle" data-theme="forest" style="background:#10b981" title="Forest" onclick="pssSet('forest')"></div>
+                <div class="tp-circle" data-theme="sky" style="background:#0284c7" title="Sky" onclick="pssSet('sky')"></div>
+                <div class="tp-circle" data-theme="amethyst" style="background:#7c3aed" title="Amethyst" onclick="pssSet('amethyst')"></div>
+                <div class="tp-circle" data-theme="sunrise" style="background:#eab308" title="Sunrise" onclick="pssSet('sunrise')"></div>
+                <button class="tp-x" onclick="document.getElementById('tpPanel').classList.remove('open')">&#x2715;</button>
+            </div>
+            <button class="tp-fab" onclick="document.getElementById('tpPanel').classList.toggle('open')" title="Theme">
+                <span class="mdi mdi-palette-outline"></span>
+            </button>
+        </div>
+    <script>
+        (function(){
+            var t = localStorage.getItem('pss_theme') || 'sky';
+            document.documentElement.setAttribute('data-theme', t);
+            document.addEventListener('DOMContentLoaded', function(){
+                document.querySelectorAll('.tp-circle').forEach(function(el){
+                    el.classList.toggle('active', el.getAttribute('data-theme') === t);
+                });
+            });
+        })();
+        function pssSet(name){
+            document.documentElement.setAttribute('data-theme', name);
+            localStorage.setItem('pss_theme', name);
+            document.querySelectorAll('.tp-circle').forEach(function(el){
+                el.classList.toggle('active', el.getAttribute('data-theme') === name);
+            });
+            document.getElementById('tpPanel').classList.remove('open');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+.cabin-chip.over { background: #fee2e2; color: #991b1b; }
+.cabin-chip.over b { color: #991b1b; }
+
+.lf-bar { position: relative; width: 90px; height: 18px; border-radius: 4px; background: var(--gray-100); overflow: hidden; }
+.lf-bar span { position: absolute; inset: 0 auto 0 0; background: #86b6ef; }
+.lf-bar span.high { background: #2a78d6; }
+.lf-bar span.over { background: #d03b3b; }
+.lf-bar em { position: relative; display: block; padding-left: 6px; font-style: normal; font-size: 0.72rem; font-weight: 700; line-height: 18px; color: var(--gray-700); }
+
+.leg-times { display: grid; grid-template-columns: minmax(90px, 1fr) 130px 120px 130px 64px auto; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 0.85rem; }
+.action-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+/* Transfer pax */
+.transfer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 1100px) { .transfer-grid { grid-template-columns: minmax(0, 1fr); } }
+.flight-card { padding: 12px 14px; border-radius: 8px; background: var(--gray-50); border: 1px solid var(--gray-200); }
+.flight-card h3 { margin: 0; font-size: 1rem; font-weight: 700; color: var(--primary); }
+.pnr-list { max-height: 520px; overflow-y: auto; }
+.pnr-row { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; padding: 9px 10px; border-bottom: 1px solid var(--gray-200); cursor: pointer; }
+.pnr-row:hover { background: var(--gray-50); }
+.pnr-row.selected { background: #f0f9ff; }
+.pnr-row input { margin-top: 3px; }
+.pnr-loc { font-weight: 700; color: var(--primary); letter-spacing: 0.5px; }
+.pnr-names { font-size: 0.8rem; color: var(--gray-600); }
+.pnr-meta { text-align: right; font-size: 0.75rem; color: var(--gray-500); }
+
+/* RBD Offer: closed RBDs (inactive or force-closed) are greyed out. */
+.tl-table tr.rbd-closed td { color: var(--gray-400); background: var(--gray-50, #f8fafc); }
+.tl-table tr.rbd-closed .rbd-letter { opacity: 0.5; text-decoration: line-through; }
+
+/* Edit flight panel: status controls, comment chips, GDS comments (as the Updated edit form). */
+.ef-status-row { display: flex; flex-wrap: wrap; gap: 14px 22px; margin-bottom: 14px; padding: 10px 12px; border: 1px solid var(--gray-200); border-radius: 8px; background: var(--gray-50); }
+.ef-status { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600; color: var(--gray-700); }
+.ef-opt { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--gray-300, #cbd5e1); background: #fff; cursor: pointer; font-weight: 600; font-size: 0.78rem; }
+.ef-opt input { accent-color: var(--primary); margin: 0; }
+.ef-opt.on.open { background: #e8f6ee; border-color: #1f9d55; color: #156b3a; }
+.ef-opt.on.close { background: #fdecec; border-color: #d03b3b; color: #9b2626; }
+.ef-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.ef-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--gray-300, #cbd5e1); background: #fff; cursor: pointer; font-size: 0.78rem; font-weight: 600; color: var(--gray-600); }
+.ef-chip input { display: none; }
+.ef-chip i { display: none; font-size: 0.7rem; }
+.ef-chip.on { background: #eaf1fb; border-color: var(--primary); color: var(--primary); }
+.ef-chip.on i { display: inline; }
+.ef-gds label { display: flex; align-items: center; gap: 6px; }
+.ef-count { text-align: right; font-size: 0.72rem; color: var(--gray-500); }
+.ef-count.near { color: #c2410c; font-weight: 700; }
+
+/* Flight List main table */
+.fl-cabin-line { min-height: 24px; line-height: 24px; white-space: nowrap; }
+.fl-cabin-total { border-top: 1px solid var(--gray-200); font-weight: 700; color: var(--primary); }
+.e-ticket-badge { margin-left: 6px; padding: 1px 5px; border-radius: 4px; background: #e0f2fe; color: #075985; font-size: 0.68rem; font-weight: 700; cursor: help; }
+.route-btn { padding: 0; border: none; background: none; font: inherit; font-weight: 600; color: var(--primary); cursor: pointer; }
+.route-btn:hover { text-decoration: underline; }
+.sales-checkbox { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+.fl-actions { display: grid; grid-template-columns: repeat(4, 28px); gap: 3px; justify-content: center; }
+.fl-actions .action-btn.fl-na { display: inline-flex; align-items: center; justify-content: center; opacity: 0.4; cursor: help; }
+.fl-actions .action-btn.fl-locked { color: var(--danger); border-color: var(--danger); }
+.fl-comm { display: inline-flex; flex-direction: column; gap: 3px; }
+.fl-inv { min-width: 0; }
+.fl-inv-CN { color: #991b1b; }
+.fl-inv-CC { color: #92400e; }
+.fl-multi-toggle { text-align: left; width: 100%; }
+.fl-multi-menu { min-width: 240px; padding: 6px 10px; max-height: 280px; overflow-y: auto; }
+.fl-multi-opt { margin-bottom: 4px; }
+
+/* Compact Flight List table: every column kept, the whole table fits its card at 1200px and up. */
+html body .fl-list .table-app { table-layout: auto; font-size: 0.76rem; }
+html body .fl-list .table-app thead th { padding: 7px 2px; font-size: 0.6rem; letter-spacing: 0; white-space: normal; line-height: 1.2; vertical-align: middle; }
+html body .fl-list .table-app tbody td { padding: 6px 2px; }
+html body .fl-list .table-app td:first-child, html body .fl-list .table-app th:first-child { padding-left: 8px; }
+html body .fl-list .table-app td:last-child, html body .fl-list .table-app th:last-child { padding-right: 8px; }
+.fl-list .fl-cabin-line { min-height: 22px; line-height: 22px; }
+.fl-list .cabin-chip { max-width: 84px; padding: 0 4px; line-height: 20px; white-space: nowrap; overflow: hidden; }
+.fl-list .cabin-chip b { overflow: hidden; text-overflow: ellipsis; }
+.fl-list .flight-no { font-size: 0.88rem; }
+.fl-list .text-nowrap { white-space: normal !important; }
+.fl-list .action-btn { width: 26px; height: 26px; font-size: 0.7rem; }
+.fl-list .fl-actions { grid-template-columns: repeat(3, 26px); gap: 3px; }
+.fl-list .fl-comm .btn-app { padding: 2px 0; width: 38px; font-size: 0.68rem; justify-content: center; }
+.fl-list .fl-inv { width: 84px; padding: 3px 16px 3px 4px; font-size: 0.7rem; text-overflow: ellipsis; background-position: right 4px center; }
+.fl-list .sales-checkbox { margin: 0; }
+.fl-list .route-cell { display: block; }
+@media (min-width: 1500px) {
+  html body .fl-list .table-app thead th { font-size: 0.68rem; padding: 8px 6px; }
+  html body .fl-list .table-app tbody td { padding: 6px 6px; }
+  .fl-list .cabin-chip { max-width: 130px; }
+  .fl-list .fl-actions { grid-template-columns: repeat(4, 26px); }
+  .fl-list .fl-inv { width: 150px; font-size: 0.74rem; }
+}
+
+/* Edit panel: leg times wrap inside the narrow panel instead of overflowing it. */
+.side-panel .leg-times { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.side-panel .leg-times > strong { grid-column: 1 / -1; }
+/* While the Edit panel is open the table gets less room: tighter columns. */
+.fl-list.fl-compact .fl-actions { grid-template-columns: repeat(3, 26px); }
+.fl-list.fl-compact .cabin-chip { max-width: 84px; }
+html body .fl-list.fl-compact .table-app thead th { font-size: 0.6rem; padding: 7px 2px; }
+html body .fl-list.fl-compact .table-app tbody td { padding: 6px 2px; }
+.side-panel .leg-times .input-app { min-width: 0; padding-left: 6px; padding-right: 4px; font-size: 0.8rem; }
+
+/* RBD Offer: headers share the alignment of their cells; both cabin tables use the same column widths. */
+.rbd-offer .tl-table { table-layout: fixed; }
+.rbd-offer .tl-table thead tr:first-child th { text-align: left; }
+.rbd-offer .tl-table thead tr:first-child th.text-end { text-align: right; }
+.rbd-offer .tl-table th:nth-child(1) { width: 80px; }
+.rbd-offer .tl-table th:nth-child(2) { width: 22%; }
+.rbd-offer .tl-table th:nth-child(3) { width: 90px; }
+.rbd-offer .tl-table th:last-child { width: 110px; padding-left: 24px; }
+.rbd-offer .tl-table td:last-child { padding-left: 24px; }
+
+/* Plain data tables: header cells follow their column's alignment (the shared .tl-table centres the first header row). */
+.tl-table.tl-left thead tr:first-child th { text-align: left; }
+.tl-table.tl-left thead tr:first-child th.text-end { text-align: right; }
+.tl-table.tl-left thead tr:first-child th.text-center { text-align: center; }

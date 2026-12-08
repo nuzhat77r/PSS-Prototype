@@ -1,0 +1,2927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Availabilities Tracking | US-Bangla Inventory</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* --- CORE VARIABLES --- */
+        :root {
+            /* Sidebar Colors */
+            --sidebar-bg: #00275e;
+            --header-highlight-bg: #1A3C7A;
+            --hover-bg: rgba(255, 255, 255, 0.1);
+            --hover-border: #d32f2f;
+            --sidebar-width: 260px;
+            --sidebar-collapsed-width: 60px;
+            --text-grey: #b0c4de;
+            
+            /* Page Colors */
+            --bg-body: #f4f7fa;
+            --card-bg: #ffffff;
+            --text-main: #333;
+            --border-color: #e2e8f0;
+            --input-bg: #f8fafc;
+            
+            /* Top Bar Colors */
+            --topbar-bg: #ffffff;
+            --topbar-height: 64px;
+            --topbar-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            --module-hover-bg: #d2e3fc;
+            
+            /* Module Button Colors - Light versions */
+            --module-inventory: #e8f5e9;
+            --module-pricing: #e3f2fd;
+            --module-sales: #fff3e0;
+            --module-postflight: #f3e5f5;
+            --module-reports: #eceff1;
+            --module-admin: #ffebee;
+            
+            /* Module Text Colors */
+            --module-inventory-text: #2e7d32;
+            --module-pricing-text: #1565c0;
+            --module-sales-text: #ef6c00;
+            --module-postflight-text: #7b1fa2;
+            --module-reports-text: #455a64;
+            --module-admin-text: #c62828;
+
+            /* flight alternating colors */
+            --flight-odd-bg: #f9fcff;
+            --flight-even-bg: #eef3f9;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            margin: 0;
+            padding: 0;
+            display: flex; 
+            min-height: 100vh;
+            transition: margin-left 0.3s ease;
+            overflow: hidden; /* Prevent overall scrolling */
+        }
+
+        /* --- 1. SIDEBAR STYLES --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background-color: var(--sidebar-bg);
+            color: #ffffff;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.15);
+            z-index: 1000;
+            transition: width 0.3s ease, transform 0.3s ease;
+        }
+
+        .sidebar.collapsed {
+            width: var(--sidebar-collapsed-width);
+        }
+
+        .sidebar.collapsed .sidebar-brand-text {
+            display: none;
+        }
+
+        .sidebar.collapsed .feature-link span,
+        .sidebar.collapsed .submodule-header,
+        .sidebar.collapsed .submenu-item span,
+        .sidebar.collapsed .toggle-icon { display: none; }
+        .sidebar.collapsed .submenu-items { display: none !important; }
+
+        .sidebar.collapsed .feature-link {
+            padding: 10px;
+            justify-content: center;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar.collapsed .feature-link i {
+            margin-right: 0;
+            font-size: 15px;
+        }
+
+        .sidebar.collapsed .feature-link:hover {
+            padding-left: 10px;
+        }
+
+        .sidebar-brand-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .sidebar-brand {
+            padding: 14px 16px;
+            background-color: rgba(0,0,0,0.2);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            min-height: 58px;
+        }
+
+        .brand-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .brand-icon {
+            font-size: 20px;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .sidebar-brand-text {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .sidebar-toggle {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 7px;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-menu {
+            padding-bottom: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Sub-Module Headers */
+        .submodule-header {
+            background-color: var(--header-highlight-bg);
+            color: #fff;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+            margin-bottom: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .submodule-header:first-of-type {
+            margin-top: 0;
+        }
+
+        /* Feature Links */
+        .feature-link {
+            display: flex;
+            align-items: center;
+            padding: 10px 12px 10px 22px;
+            color: var(--text-grey);
+            text-decoration: none;
+            font-size: 13.8px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .feature-link i {
+            width: 17px;
+            font-size: 13.8px;
+            opacity: 0.7;
+            transition: 0.2s;
+            margin-right: 9px;
+            flex-shrink: 0;
+        }
+
+        .feature-link:hover {
+            background-color: var(--hover-bg);
+            color: #ffffff;
+            padding-left: 24px;
+            border-left-color: var(--hover-border);
+        }
+
+        .feature-link:hover i {
+            opacity: 1;
+            color: #ffffff;
+        }
+
+        .feature-link.active {
+            background-color: var(--hover-bg);
+            color: white;
+            border-left-color: var(--hover-border);
+            font-weight: 600;
+        }
+
+        .feature-link.active i {
+            opacity: 1;
+            color: #ffffff;
+        }
+
+        /* Submenu */
+        .submenu-trigger { justify-content: space-between; cursor: default; }
+        .submenu-trigger .link-content {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .submenu-trigger .link-content:hover { color: #fff; }
+        .toggle-icon {
+            font-size: 13px;
+            width: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            flex-shrink: 0;
+        }
+        .toggle-icon:hover { background: rgba(255,255,255,0.15); }
+        .sidebar .toggle-icon i { margin-right: 0; pointer-events: none; width: auto; font-size: 13px; opacity: 1; color: #fff; }
+        .submenu-trigger[aria-expanded="true"] .toggle-icon { transform: rotate(90deg); }
+
+        .submenu-items {
+            padding-left: 28px;
+            margin: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .submenu-items.expanded { max-height: 200px; }
+
+        .submenu-item {
+            display: flex;
+            align-items: center;
+            padding: 7px 10px;
+            color: var(--text-grey);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+            white-space: nowrap;
+            overflow: hidden;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, padding-left 0.2s, border-color 0.2s;
+        }
+        .submenu-item i { width: 14px; font-size: 11px; margin-right: 8px; opacity: 0.6; }
+        .submenu-item:hover {
+            background: var(--hover-bg);
+            color: #fff;
+            border-left-color: var(--hover-border);
+            padding-left: 14px;
+        }
+
+        /* Scrollbar for Sidebar */
+        .sidebar::-webkit-scrollbar { width: 5px; }
+        .sidebar::-webkit-scrollbar-track { background: transparent; }
+        .sidebar::-webkit-scrollbar-thumb { background: #3e5c9a; border-radius: 4px; }
+        .sidebar::-webkit-scrollbar-thumb:hover { background: #5a7ec4; }
+
+        /* --- 2. TOP BAR STYLES --- */
+        .top-bar {
+            position: fixed;
+            left: var(--sidebar-width);
+            right: 0;
+            top: 0;
+            height: var(--topbar-height);
+            background-color: var(--topbar-bg);
+            box-shadow: var(--topbar-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            z-index: 999;
+            transition: left 0.3s ease;
+        }
+
+        .sidebar.collapsed + .top-bar {
+            left: var(--sidebar-collapsed-width);
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            margin-top: var(--topbar-height);
+            flex-grow: 1;
+            padding: 15px;
+            background-color: var(--bg-body);
+            transition: margin-left 0.3s ease;
+            overflow-y: auto; /* Only main content scrolls */
+            max-height: calc(100vh - var(--topbar-height));
+        }
+
+        .sidebar.collapsed + .top-bar + .main-content {
+            margin-left: var(--sidebar-collapsed-width);
+        }
+
+        /* Module Buttons Section */
+        .module-buttons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 10px 0;
+            flex-grow: 1;
+            max-width: calc(100% - 200px);
+        }
+
+        /* Hide scrollbar but keep functionality */
+        .module-buttons::-webkit-scrollbar {
+            height: 4px;
+        }
+        
+        .module-buttons::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 2px;
+        }
+        
+        .module-buttons::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 2px;
+        }
+        
+        .module-buttons::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+
+        .module-btn {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            padding: 0 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-width: 160px;
+            height: 48px;
+            text-align: left;
+        }
+
+        .module-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .module-btn i {
+            font-size: 16px;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Inventory Button */
+        .module-btn.inventory {
+            background-color: var(--module-inventory);
+            color: var(--module-inventory-text);
+            border-left: 4px solid var(--module-inventory-text);
+        }
+
+        .module-btn.inventory.active {
+            background-color: #c8e6c9;
+            font-weight: 700;
+        }
+
+        /* Pricing Button */
+        .module-btn.pricing {
+            background-color: var(--module-pricing);
+            color: var(--module-pricing-text);
+            border-left: 4px solid var(--module-pricing-text);
+        }
+
+        .module-btn.pricing.active {
+            background-color: #bbdefb;
+            font-weight: 700;
+        }
+
+        /* Sales Button */
+        .module-btn.sales {
+            background-color: var(--module-sales);
+            color: var(--module-sales-text);
+            border-left: 4px solid var(--module-sales-text);
+        }
+
+        .module-btn.sales.active {
+            background-color: #ffe0b2;
+            font-weight: 700;
+        }
+
+        /* Post Flight Button */
+        .module-btn.postflight {
+            background-color: var(--module-postflight);
+            color: var(--module-postflight-text);
+            border-left: 4px solid var(--module-postflight-text);
+        }
+
+        .module-btn.postflight.active {
+            background-color: #e1bee7;
+            font-weight: 700;
+        }
+
+        /* Reports Button */
+        .module-btn.reports {
+            background-color: var(--module-reports);
+            color: var(--module-reports-text);
+            border-left: 4px solid var(--module-reports-text);
+        }
+
+        .module-btn.reports.active {
+            background-color: #cfd8dc;
+            font-weight: 700;
+        }
+
+        /* Administration Button */
+        .module-btn.administration {
+            background-color: var(--module-admin);
+            color: var(--module-admin-text);
+            border-left: 4px solid var(--module-admin-text);
+        }
+
+        .module-btn.administration.active {
+            background-color: #ffcdd2;
+            font-weight: 700;
+        }
+
+        /* Right Section with Admin Login */
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .admin-login {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease;
+            min-width: 160px;
+            border: 1px solid #e0e0e0;
+            background-color: #f8f9fa;
+        }
+
+        .admin-login:hover {
+            background-color: #e9ecef;
+        }
+
+        .admin-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00275e 0%, #1A3C7A 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            box-shadow: 0 2px 5px rgba(0, 39, 94, 0.3);
+        }
+
+        .admin-info {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .admin-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #00275e;
+        }
+
+        .admin-status {
+            font-size: 12px;
+            color: #5f6368;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #34a853;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        
+        /* --- COMPACT SEARCH AND FILTER BAR STYLES --- */
+        .search-filter-container {
+            background-color: var(--card-bg);
+            border-radius: 6px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .search-filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .search-filter-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        
+        .search-actions-header {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .export-btn-header {
+            padding: 6px 16px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 32px;
+        }
+        
+        .export-btn-header:hover {
+            background-color: #218838;
+        }
+        
+        .reset-btn-header {
+            padding: 6px 16px;
+            background-color: #f8f9fa;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            height: 32px;
+        }
+        
+        .reset-btn-header:hover {
+            background-color: #e9ecef;
+        }
+        
+        .search-btn-header {
+            padding: 6px 16px;
+            background-color: #00275e;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            height: 32px;
+        }
+        
+        .search-btn-header:hover {
+            background-color: #1A3C7A;
+        }
+        
+        /* Filter Rows with Checkboxes */
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .filter-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+        
+        .filter-control {
+            width: 100%;
+            padding: 6px 8px;
+            font-size: 13px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background-color: var(--input-bg);
+            transition: border-color 0.2s ease;
+            height: 32px;
+            box-sizing: border-box;
+        }
+        
+        .filter-control:focus {
+            outline: none;
+            border-color: #00275e;
+        }
+
+        /* ── Days of Operation picker (inline, right of Offer Template) ──── */
+        /* Align this row's items to the bottom so the day chips line up with the selects */
+        .dow-filter-row {
+            align-items: flex-end;
+        }
+        /* The box is the last item in its row, so it always reaches the content
+           right edge (aligning with the Only GDS RBD checkbox). Rows 1-2 reserve a
+           250px checkbox column (+40px of gaps) before splitting the rest 4 ways,
+           which widens RBD/Aircraft. The 270px basis reserves that same 290px (minus
+           this row's 20px of gaps) so Nesting Group + Offer Template come out the
+           exact same width as RBD / Aircraft. */
+        .dow-group {
+            flex: 2 1 270px;
+        }
+        .dow-inline {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            min-height: 32px;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 5px 12px;
+        }
+        .dow-inline .dow-label {
+            display: inline-block;
+            margin: 0;
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748b;
+            white-space: nowrap;
+        }
+        .dow-options {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+        .dow-chip {
+            min-width: 35px;
+            padding: 3px 7px;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: #475569;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            user-select: none;
+            text-align: center;
+            transition: all .15s ease;
+        }
+        .dow-chip:hover {
+            border-color: #00275e;
+            color: #00275e;
+            background: #f1f5f9;
+        }
+        .dow-chip.active {
+            color: #ffffff;
+            border-color: #00275e;
+            background: #00275e;
+        }
+        /* All / Clear buttons — inside the Days of Operation box, pushed to the right */
+        .dow-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            margin-left: auto;
+        }
+        .dow-btn {
+            padding: 5px 13px;
+            height: 28px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            background-color: #f8f9fa;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .dow-btn:hover { background-color: #e9ecef; }
+        .dow-btn-primary {
+            color: #ffffff;
+            background-color: #00275e;
+            border: none;
+        }
+        .dow-btn-primary:hover { background-color: #1A3C7A; }
+        .dow-count {
+            font-size: 11px;
+            font-weight: 600;
+            color: #1565c0;
+            background: #e8f0fe;
+            border-radius: 12px;
+            padding: 2px 10px;
+        }
+        
+        /* Flight Number with Split Input */
+        .flight-number-split {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+        }
+        
+        .airline-code {
+            width: 50px;
+            padding: 6px 4px;
+            font-size: 13px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background-color: var(--input-bg);
+            text-align: center;
+            height: 32px;
+            box-sizing: border-box;
+        }
+        
+        .flight-number-code {
+            flex: 1;
+            min-width: 80px;
+            padding: 6px 8px;
+            font-size: 13px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background-color: var(--input-bg);
+            height: 32px;
+            box-sizing: border-box;
+        }
+        
+        /* Professional Checkbox Groups in Boxes */
+        .checkbox-box {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 4px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            height: 32px;
+            box-sizing: border-box;
+            margin-top: 20px;
+        }
+        
+        /* Added equal width for checkbox boxes — fill the column so the box's right
+           edge lines up with the Days of Operation box / content right edge */
+        .checkbox-box-equal {
+            width: 100%;
+            min-width: 200px;
+            max-width: 250px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin: 0;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 8px;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: #00275e;
+        }
+        
+        .checkbox-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            margin-bottom: 0;
+            white-space: nowrap;
+        }
+        
+        /* Checkbox container for first row */
+        .checkbox-container-row1 {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            min-width: 200px;
+            max-width: 250px;
+        }
+        
+        /* Checkbox container for second row */
+        .checkbox-container-row2 {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            min-width: 200px;
+            max-width: 250px;
+        }
+        
+        /* --- UPDATED TABLE STYLES with alternating colors and spacing --- */
+        /* Main container for all flight cards - now a single box */
+        .flights-wrapper {
+            background-color: var(--card-bg);
+            border-radius: 6px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+            padding: 8px;  /* Minimal padding around the flight list */
+            border: 1px solid var(--border-color);
+        }
+
+        /* flight row style: distinct background and more spacing */
+        .flight-data-container {
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin-bottom: 12px;         /* increased space between rows */
+            border: 1px solid transparent;
+            transition: box-shadow 0.1s;
+        }
+        .flight-data-container:last-child {
+            margin-bottom: 0;
+        }
+
+        /* alternating light colors */
+        .flight-data-container.flight-odd {
+            background-color: var(--flight-odd-bg);
+        }
+        .flight-data-container.flight-even {
+            background-color: var(--flight-even-bg);
+        }
+
+        .flight-header-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0; /* Removed margin-bottom completely */
+            padding-bottom: 0; 
+            border-bottom: none; 
+        }
+        
+        .flight-header-row .toggle-icon {
+            font-size: 13px;
+            color: #ffffff;
+            background-color: #00275e;
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,39,94,0.25);
+            flex-shrink: 0;
+        }
+
+        .flight-header-row .toggle-icon i {
+            color: #ffffff;
+            font-size: 12px;
+            pointer-events: none;
+            transition: transform 0.3s ease;
+        }
+        
+        .flight-header-row .toggle-icon:hover {
+            background-color: #1A3C7A;
+            box-shadow: 0 3px 10px rgba(0,39,94,0.4);
+            transform: scale(1.1);
+        }
+        
+        .flight-header-row .toggle-icon.expanded {
+            background-color: #1A3C7A;
+            transform: rotate(90deg);
+        }
+        
+        .flight-number-title {
+            font-size: 18px; /* Reduced further */
+            font-weight: 700;
+            color: #00275e;
+            margin-right: 12px;
+            min-width: 85px;
+        }
+        
+        .flight-route-display {
+            font-size: 14px; /* Reduced */
+            font-weight: 600;
+            color: var(--text-main);
+            margin-right: 20px;
+        }
+        
+        .flight-metrics-container {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+            gap: 2px; /* minimal gap */
+            width: 480px;
+            justify-content: space-between;
+        }
+        
+        .flight-metric {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 90px; /* slightly narrower */
+            text-align: center;
+        }
+        
+        .metric-label {
+            font-size: 10px; /* Reduced */
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 2px; 
+            text-transform: uppercase;
+        }
+        
+        .metric-value {
+            font-size: 14px; /* Reduced */
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .capacity-value {
+            color: #2e7d32;
+        }
+        
+        .confirmed-value {
+            color: #1976d2;
+        }
+        
+        .ticketed-value {
+            color: #7b1fa2;
+        }
+        
+        .available-value {
+            color: #388e3c;
+        }
+        
+        .load-value {
+            color: #f57c00;
+        }
+        
+        /* Child Table Container (Hidden by default) */
+        .child-table-container {
+            margin-top: 8px; /* Reduced */
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.3s ease;
+            border-radius: 4px;
+            border: 1px solid transparent;
+        }
+        
+        .child-table-container.expanded {
+            max-height: 1000px;
+            border-color: #e2e8f0;
+        }
+        
+        /* Table Container */
+        .table-container-main {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px; /* Reduced */
+        }
+        
+        /* First row with 3 main headers */
+        .table-main-headers {
+            background-color: #f1f5f9;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .main-header-cell {
+            padding: 6px 8px; /* Reduced */
+            text-align: center;
+            font-weight: 600;
+            color: #00275e;
+            border-right: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+        
+        .main-header-cell:last-child {
+            border-right: none;
+        }
+        
+        /* Sub-headers row */
+        .table-sub-headers {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .sub-header-cell {
+            padding: 5px 4px; /* Reduced */
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 11px; /* Reduced */
+            border-right: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+        
+        .sub-header-cell:last-child {
+            border-right: none;
+        }
+        
+        /* Table body rows */
+        .table-body-cell {
+            padding: 5px 4px; /* Reduced */
+            border-bottom: 1px solid #f1f5f9;
+            border-right: 1px solid #f1f5f9;
+            vertical-align: middle;
+            text-align: center;
+        }
+        
+        .table-body-cell:last-child {
+            border-right: none;
+        }
+        
+        /* Align left for RBD/Cabin columns */
+        .rbd-cabin-cell {
+            text-align: left;
+        }
+        
+        .rbd-col {
+            width: 50px;
+            font-weight: 600;
+        }
+        
+        .cabin-col {
+            width: 100px;
+        }
+        
+        /* Center align for numeric columns */
+        .numeric-col {
+            width: 70px;
+            font-weight: 600;
+        }
+        
+        .confirmed-col {
+            color: #1976d2;
+        }
+        
+        .ticketed-col {
+            color: #7b1fa2;
+        }
+        
+        .available-col {
+            color: #388e3c;
+        }
+        
+        /* Configuration columns */
+        .config-col {
+            width: 90px;
+        }
+        
+        /* NAVS Column with Hover Tooltip - SIMPLIFIED */
+        .navs-cell {
+            position: relative;
+            width: 90px;
+            text-align: center;
+            padding: 5px 4px; /* Reduced */
+        }
+        
+        .navs-cell span {
+            display: inline-block;
+            margin-right: 4px;
+        }
+        
+        .navs-icon {
+            color: #666;
+            font-size: 11px;
+            cursor: help;
+            vertical-align: middle;
+        }
+        
+        .navs-cell:hover .navs-tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        .navs-tooltip {
+            visibility: hidden;
+            position: absolute;
+            z-index: 100;
+            background-color: #000;
+            color: white;
+            text-align: center;
+            padding: 4px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            white-space: nowrap;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-bottom: 5px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .navs-tooltip::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 5px;
+            border-style: solid;
+            border-color: #000 transparent transparent transparent;
+        }
+
+        /* Status Button Tooltip Styles */
+        .status-btn-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .status-btn {
+            font-size: 10px;
+            border-radius: 4px;
+            padding: 2px 7px;
+            margin-right: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .status-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .status-btn-tooltip {
+            visibility: hidden;
+            position: absolute;
+            z-index: 1000;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            text-align: center;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-bottom: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .status-btn-tooltip::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 6px;
+            border-style: solid;
+            border-color: #2d2d2d transparent transparent transparent;
+        }
+
+        .status-btn-container:hover .status-btn-tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 1200px) {
+            .filter-group {
+                min-width: 140px;
+            }
+            
+            .checkbox-container-row1,
+            .checkbox-container-row2 {
+                min-width: 180px;
+            }
+            
+            .flight-metrics-container {
+                width: 450px;
+            }
+            
+            .flight-metric {
+                width: 85px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .filter-row {
+                gap: 8px;
+            }
+            
+            .filter-group {
+                min-width: calc(50% - 8px);
+            }
+            
+            .checkbox-container-row1,
+            .checkbox-container-row2 {
+                min-width: calc(50% - 8px);
+                margin-top: 0;
+            }
+            
+            .checkbox-box {
+                margin-top: 0;
+            }
+            
+            .flight-header-row {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .flight-metrics-container {
+                margin-left: 0;
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .table-container-main {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .filter-group {
+                min-width: 100%;
+            }
+            
+            .checkbox-container-row1,
+            .checkbox-container-row2 {
+                min-width: 100%;
+                margin-top: 8px;
+            }
+            
+            .search-actions-header {
+                flex-wrap: wrap;
+            }
+            
+            .flight-header-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .flight-metrics-container {
+                flex-wrap: wrap;
+                gap: 10px;
+                justify-content: flex-start;
+            }
+            
+            .flight-metric {
+                min-width: calc(50% - 10px);
+                align-items: flex-start;
+                text-align: left;
+            }
+            
+            .sub-header-cell {
+                font-size: 11px;
+                padding: 6px 3px;
+            }
+            
+            .table-body-cell {
+                padding: 6px 3px;
+                font-size: 12px;
+            }
+        }
+    </style>
+    <style>
+        /* ====== COLOR CUSTOMIZER PANEL (SHARED COMPONENT) ====== */
+        .color-customizer-toggle {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary, #00275e);
+            color: white;
+            border: none;
+            border-radius: 8px 0 0 8px;
+            padding: 10px 8px;
+            cursor: grab;
+            z-index: 1100;
+            box-shadow: -2px 2px 8px rgba(0,0,0,0.2);
+            writing-mode: vertical-lr;
+            text-orientation: mixed;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+        .color-customizer-toggle:hover { background: var(--primary-light, #1A3C7A); }
+        .color-customizer-toggle i { writing-mode: horizontal-tb; font-size: 13px; }
+
+        /* Docked to the left edge — mirror of the default right dock */
+        .color-customizer-toggle.docked-left {
+            border-radius: 0 8px 8px 0;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Dropped away from an edge — becomes a normal floating pill button */
+        .color-customizer-toggle.floating {
+            writing-mode: horizontal-tb;
+            text-orientation: initial;
+            border-radius: 8px;
+            padding: 10px 16px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+        }
+        .color-customizer-toggle.floating i { font-size: 14px; }
+
+        .color-customizer-panel {
+            position: fixed;
+            right: -380px;
+            top: 0;
+            width: 380px;
+            height: 100vh;
+            background: #fff;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+            z-index: 1200;
+            transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .color-customizer-panel.open { right: 0; }
+
+        .customizer-header {
+            background: linear-gradient(135deg, var(--primary, #00275e) 0%, var(--primary-light, #1A3C7A) 100%);
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .customizer-header h6 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .customizer-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .customizer-close:hover { background: rgba(255,255,255,0.35); }
+
+        .customizer-body {
+            padding: 16px 20px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+        .customizer-body::-webkit-scrollbar { width: 4px; }
+        .customizer-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        .customizer-section {
+            margin-bottom: 20px;
+        }
+        .customizer-section-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #64748b;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .color-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .color-row label {
+            font-size: 0.8rem;
+            color: #334155;
+            font-weight: 500;
+            flex: 1;
+        }
+        .color-row input[type="color"] {
+            width: 38px;
+            height: 28px;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 1px;
+            cursor: pointer;
+            background: none;
+        }
+
+        .customizer-preset-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+        .preset-swatches {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .preset-swatch {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.15s, border-color 0.15s;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }
+        .preset-swatch:hover { transform: scale(1.15); border-color: #64748b; }
+        .preset-swatch.active { border-color: #1e293b; transform: scale(1.1); }
+
+        .customizer-footer {
+            padding: 12px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+            background: #f8fafc;
+        }
+        .customizer-btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid;
+            transition: all 0.2s;
+        }
+        .customizer-btn.apply {
+            background: var(--primary, #00275e);
+            color: white;
+            border-color: var(--primary, #00275e);
+        }
+        .customizer-btn.apply:hover { background: var(--primary-light, #1A3C7A); }
+        .customizer-btn.reset {
+            background: white;
+            color: #64748b;
+            border-color: #cbd5e1;
+        }
+        .customizer-btn.reset:hover { background: #f1f5f9; color: #334155; }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar" id="sidebar">
+        <a href="../Inventory Homepage/Inventory_Homepage.html" class="sidebar-brand-link">
+            <div class="sidebar-brand">
+                <div class="brand-content">
+                    <i class="fa-solid fa-plane-up brand-icon"></i>
+                    <span class="sidebar-brand-text">PSS-Inventory</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+        </a>
+        <div class="sidebar-menu">
+            <!-- Aircraft Manage -->
+            <div class="submodule-header">Aircraft Manage</div>
+            <a href="../Aircraft Cabins/Aircraft_cabins.html" class="feature-link"><i class="fa-solid fa-chair"></i><span>Aircraft Cabins</span></a>
+            <a href="../Aircraft Types/Aircraft_types.html" class="feature-link"><i class="fa-solid fa-plane"></i><span>Aircraft Types</span></a>
+            <a href="../Aircraft Configuration/Aircraft_Configuration.html" class="feature-link"><i class="fa-solid fa-jet-fighter-up"></i><span>Aircraft Configuration</span></a>
+            <a href="../Seat Mapping/Seat_Mapping.html" class="feature-link"><i class="fa-solid fa-map"></i><span>Seat Mapping</span></a>
+
+            <!-- Ancillary & SSR Groups (expandable) -->
+            <div class="submenu-container">
+                <div class="feature-link submenu-trigger" id="ancillaryTrigger" aria-expanded="false">
+                    <a class="link-content" href="../Ancillary & SSR Groups/Ancillary.html" id="ancillaryTextLink">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Ancillary &amp; SSR Groups</span>
+                    </a>
+                    <span class="toggle-icon" id="expandIconBtn">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </span>
+                </div>
+                <div class="submenu-items" id="ancillarySubmenuItems">
+                    <a href="../Ancillary & SSR Groups/Ancillary.html" class="submenu-item">
+                        <i class="fa-solid fa-cube"></i><span>Ancillary Management</span>
+                    </a>
+                    <a href="../Ancillary & SSR Groups/SSR_Management.html" class="submenu-item">
+                        <i class="fa-solid fa-tag"></i><span>SSR Management</span>
+                    </a>
+                </div>
+            </div>
+
+            <a href="../RBDs Setup/RBDs_setup.html" class="feature-link"><i class="fa-solid fa-cube"></i><span>RBDs Setup</span></a>
+            <a href="../Offer Templates/Offer_templates.html" class="feature-link"><i class="fa-solid fa-file-contract"></i><span>Offer Template</span></a>
+
+            <!-- Airport Manage -->
+            <div class="submodule-header">Airport Manage</div>
+            <a href="../Operating Airports/Operating_airports.html" class="feature-link"><i class="fa-solid fa-building"></i><span>Operating Airports</span></a>
+            <a href="../DCS Airports/Dcs_airports.html" class="feature-link"><i class="fa-solid fa-terminal"></i><span>DCS Airports</span></a>
+            <a href="../City Pairs/City_pairs.html" class="feature-link"><i class="fa-solid fa-route"></i><span>City Pairs (Route)</span></a>
+            <a href="../Metropoliton City/Metropoliton_city.html" class="feature-link"><i class="fa-solid fa-city"></i><span>Metropoliton City</span></a>
+
+            <!-- Flight Schedule -->
+            <div class="submodule-header">Flight Schedule</div>
+            <a href="../Flight Schedules/Flight_schedules.html" class="feature-link"><i class="fa-solid fa-calendar-week"></i><span>Flight Schedules</span></a>
+            <a href="../Flight List/Flight_list.html" class="feature-link"><i class="fas fa-list"></i><span>Flight Lists</span></a>
+            <a href="../Connecting Flight/Connecting_flights.html" class="feature-link"><i class="fa-solid fa-link"></i><span>Connecting Flights</span></a>
+            <a href="../Flight Timetable/Flight_timetable.html" class="feature-link"><i class="fa-solid fa-calendar-alt"></i><span>Flight Timetable</span></a>
+            <a href="../Availabilities Tracking/Availabilities_tracking.html" class="feature-link active"><i class="fa-solid fa-chart-line"></i><span>Availabilities Tracking</span></a>
+        </div>
+    </nav>
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <!-- Module Buttons -->
+        <div class="module-buttons">
+            <button class="module-btn inventory active">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                Inventory
+            </button>
+            <button class="module-btn pricing">
+                <i class="fa-solid fa-dollar-sign"></i>
+                Pricing
+            </button>
+            <button class="module-btn sales">
+                <i class="fa-solid fa-shopping-cart"></i>
+                Sales
+            </button>
+            <button class="module-btn postflight">
+                <i class="fa-solid fa-plane-arrival"></i>
+                Post Flight Management
+            </button>
+            <button class="module-btn reports">
+                <i class="fa-solid fa-chart-pie"></i>
+                Reports
+            </button>
+            <button class="module-btn administration" id="adminButton">
+                <i class="fa-solid fa-cogs"></i>
+                Administration
+            </button>
+        </div>
+
+        <!-- Right: Admin Login Section -->
+        <div class="topbar-right">
+            <!-- Admin Login Info -->
+            <div class="admin-login">
+                <div class="admin-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div class="admin-info">
+                    <span class="admin-name">Admin User</span>
+                    <span class="admin-status">
+                        <span class="status-dot"></span>
+                        Online
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- Search and Filter Bar -->
+        <div class="search-filter-container">
+            <div class="search-filter-header">
+                <div class="search-filter-title">Availability checking</div>
+                
+                <div class="search-actions-header">
+                    <button class="export-btn-header">
+                        <i class="fa-solid fa-download"></i>
+                        Export Data
+                    </button>
+                    <button class="reset-btn-header">Reset</button>
+                    <button class="search-btn-header">Search</button>
+                </div>
+            </div>
+            
+            <!-- First Row of Filters with Checkbox -->
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="prbd">RBD</label>
+                    <select id="prbd" class="filter-control">
+                        <option value="">Nothing selected</option>
+                        <option>A - Premium Economy</option>
+                        <option>B - Economy Flex</option>
+                        <option>C - Business</option>
+                        <option>D - Premium</option>
+                        <option>E - Economy Light</option>
+                        <option>F - First Class</option>
+                        <option>G - Economy Light</option>
+                        <option>H - Economy Value</option>
+                        <option>I - Business</option>
+                        <option>J - First Class</option>
+                        <option>K - Economy Flex</option>
+                        <option>L - Economy Value</option>
+                        <option>M - Economy</option>
+                        <option>N - Economy Basic</option>
+                        <option>O - Economy Value</option>
+                        <option>P - Premium Economy</option>
+                        <option>Q - Business</option>
+                        <option>R - Economy Promo</option>
+                        <option>S - Economy</option>
+                        <option>T - Business Promo</option>
+                        <option>U - Economy Promo</option>
+                        <option>V - Economy Flex</option>
+                        <option>W - Economy</option>
+                        <option>X - Economy Promo</option>
+                        <option>Y - Economy</option>
+                        <option>Z - Economy Basic</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="cabin">Cabin</label>
+                    <select id="cabin" class="filter-control">
+                        <option value="">Nothing selected</option>
+                        <option>F - First Class</option>
+                        <option>J - Business Class</option>
+                        <option>Y - Econmoy Class</option>
+                        <option>W - Premium Economy Class</option>
+                        <option>C - Club Class</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="departure-airport">Departure airport</label>
+                    <select id="departure-airport" class="filter-control">
+                        <option value="">Nothing selected</option>
+                        <option value="DAC">DAC - Dhaka</option>
+                        <option value="CXB">CXB - Cox's Bazar</option>
+                        <option value="CGP">CGP - Chittagong</option>
+                        <option value="JSR">JSR - Jessore</option>
+                        <option value="ZYL">ZYL - Sylhet</option>
+                        <option value="BZL">BZL - Barisal</option>
+                        <option value="RJH">RJH - Rajshahi</option>
+                        <option value="SPD">SPD - Saidpur</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="flight-from">Flight from</label>
+                    <input type="date" id="flight-from" class="filter-control" value="#">
+                </div>
+                
+                <!-- Checkbox aligned with first row - Now in a box -->
+                <div class="checkbox-container-row1">
+                    <div class="checkbox-box checkbox-box-equal">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="only-flights-open">
+                            <label for="only-flights-open">Only flights open for sale</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Second Row of Filters with Checkbox -->
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="flight-number">Flight number</label>
+                    <div class="flight-number-split">
+                        <input type="text" id="airline-code" class="airline-code" value="BS" maxlength="2">
+                        <input type="text" id="flight-number-code" class="flight-number-code" placeholder="Flight number">
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="aircraft">Aircraft</label>
+                    <select id="aircraft" class="filter-control">
+                        <option>Nothing selected</option>
+                        <option>Airbus A330-300 -- ko</option>
+                        <option>Airbus A330-300--S2-ALJ</option>
+                        <option>Boeing 737-800</option>
+                        <option>Airbus A320</option>
+                        <option>Boeing 787 Dreamliner</option>
+                        <option>ATR 72-600--S2-AKG</option>
+                        <option>ATR 72-600--S2-AKH</option>
+                        <option>ATR 72-600--S2-AKI</option>
+                        <option>ATR 72-600--S2-AKJ</option>
+                        <option>ATR 72-600--S2-AKK</option>
+                        <option>ATR 72-600--S2-AKL</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="arrival-airport">Arrival airport</label>
+                    <select id="arrival-airport" class="filter-control">
+                        <option value="">Nothing selected</option>
+                        <option value="CXB">CXB - Cox's Bazar</option>
+                        <option value="DAC">DAC - Dhaka</option>
+                        <option value="CGP">CGP - Chittagong</option>
+                        <option value="JSR">JSR - Jessore</option>
+                        <option value="ZYL">ZYL - Sylhet</option>
+                        <option value="BZL">BZL - Barisal</option>
+                        <option value="RJH">RJH - Rajshahi</option>
+                        <option value="SPD">SPD - Saidpur</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="flight-to">Flight To</label>
+                    <input type="date" id="flight-to" class="filter-control" value="#">
+                </div>
+                
+                <!-- Checkbox aligned with second row - Now in a box -->
+                <div class="checkbox-container-row2">
+                    <div class="checkbox-box checkbox-box-equal">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="only-gds-prbd">
+                            <label for="only-gds-prbd">Only GDS RBD</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Third Row of Filters: Nesting Group + Offer Template + Days of Operation -->
+            <div class="filter-row dow-filter-row">
+                <div class="filter-group">
+                    <label for="nesting-group">Nesting Group</label>
+                    <select id="nesting-group" class="filter-control">
+                        <option value="">Nothing selected</option>
+                        <!-- Numeric options populated from data by JS -->
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="offer-template">Offer Template</label>
+                    <select id="offer-template" class="filter-control">
+                        <option value="">Nothing selected</option>
+                        <!-- Template names populated from the Offer Templates file by JS -->
+                    </select>
+                </div>
+
+                <!-- Days of Operation — to the right of Offer Template -->
+                <div class="filter-group dow-group">
+                    <div class="dow-inline">
+                        <label class="dow-label">Days of Operation:</label>
+                        <div class="dow-options" id="dow-options">
+                            <button type="button" class="dow-chip" data-dow="1">Mo</button>
+                            <button type="button" class="dow-chip" data-dow="2">Tu</button>
+                            <button type="button" class="dow-chip" data-dow="3">We</button>
+                            <button type="button" class="dow-chip" data-dow="4">Th</button>
+                            <button type="button" class="dow-chip" data-dow="5">Fr</button>
+                            <button type="button" class="dow-chip" data-dow="6">Sa</button>
+                            <button type="button" class="dow-chip" data-dow="0">Su</button>
+                        </div>
+                        <div class="dow-actions">
+                            <span class="dow-count" id="dow-count" style="display:none;"></span>
+                            <button type="button" class="dow-btn dow-btn-primary" id="dow-all">All</button>
+                            <button type="button" class="dow-btn" id="dow-clear">Clear</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flights Wrapper: all flights inside one box, rendered by JS -->
+        <div class="flights-wrapper">
+        </div>
+        <!-- End flights-wrapper - content rendered by JS -->
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // ─── FLIGHT DATA ──────────────────────────────────────────────────────────
+        const ALL_FLIGHTS = [
+            {
+                id: 1, flightNumber: 'BS101', departure: 'DAC', arrival: 'CGP',
+                date: '2025-11-05', timeInfo: '05 Nov 2025 • 07:00 → 07:55',
+                capacity: 72, confirmed: 28, ticketed: 34, available: 38, load: '47.2%',
+                openForSale: true,
+                rbds: [
+                    { rbd:'A', cabin:'P- Premium Economy', offer:72, confirmed:10, ticketed:12, available:60, nestGroup:1, nestType:'No Nesting', nestLevel:1, template:'CGP 2025', navs:'LA' },
+                    { rbd:'B', cabin:'Y- Economy Flex',    offer:72, confirmed:8,  ticketed:10, available:54, nestGroup:2, nestType:'Horizontal', nestLevel:5, template:'DAC 2025', navs:'L5' },
+                    { rbd:'C', cabin:'C- Business',        offer:72, confirmed:6,  ticketed:8,  available:58, nestGroup:3, nestType:'Vertical',   nestLevel:8, template:'CXB 2025', navs:'L8' },
+                    { rbd:'D', cabin:'D- Premium',         offer:72, confirmed:4,  ticketed:4,  available:68, nestGroup:1, nestType:'No Nesting', nestLevel:3, template:'CGP 2025', navs:'L7' }
+                ]
+            },
+            {
+                id: 2, flightNumber: 'BS102', departure: 'CGP', arrival: 'DAC',
+                date: '2025-11-06', timeInfo: '06 Nov 2025 • 09:00 → 09:55',
+                capacity: 180, confirmed: 82, ticketed: 95, available: 85, load: '52.8%',
+                openForSale: true,
+                rbds: [
+                    { rbd:'E', cabin:'Y- Economy Light',   offer:180, confirmed:35, ticketed:40, available:140, nestGroup:2, nestType:'No Nesting', nestLevel:4,  template:'DAC 2025',     navs:'LA' },
+                    { rbd:'F', cabin:'F- First Class',     offer:180, confirmed:12, ticketed:14, available:166, nestGroup:1, nestType:'Horizontal', nestLevel:7,  template:'DAC 2025',     navs:'L5' },
+                    { rbd:'G', cabin:'Y- Economy Light',   offer:180, confirmed:18, ticketed:22, available:158, nestGroup:3, nestType:'Vertical',   nestLevel:9,  template:'CGP 2025',     navs:'L8' },
+                    { rbd:'H', cabin:'Y- Economy Value',   offer:180, confirmed:11, ticketed:13, available:167, nestGroup:1, nestType:'No Nesting', nestLevel:2,  template:'CGP 2025',     navs:'L7' },
+                    { rbd:'I', cabin:'C- Business',        offer:180, confirmed:6,  ticketed:6,  available:174, nestGroup:4, nestType:'Hybrid',     nestLevel:14, template:'Premium 2025', navs:'LA' }
+                ]
+            },
+            {
+                id: 3, flightNumber: 'BS103', departure: 'DAC', arrival: 'JSR',
+                date: '2025-11-06', timeInfo: '06 Nov 2025 • 14:30 → 15:40',
+                capacity: 72, confirmed: 24, ticketed: 28, available: 44, load: '38.9%',
+                openForSale: false,
+                rbds: [
+                    { rbd:'J', cabin:'F- First Class',     offer:72, confirmed:8,  ticketed:9,  available:63, nestGroup:1, nestType:'No Nesting', nestLevel:2, template:'JSR 2025', navs:'LA' },
+                    { rbd:'K', cabin:'Y- Economy Flex',    offer:72, confirmed:10, ticketed:12, available:60, nestGroup:2, nestType:'Horizontal', nestLevel:6, template:'DAC 2025', navs:'L5' },
+                    { rbd:'L', cabin:'Y- Economy Value',   offer:72, confirmed:6,  ticketed:7,  available:65, nestGroup:3, nestType:'Vertical',   nestLevel:9, template:'JSR 2025', navs:'L8' }
+                ]
+            },
+            {
+                id: 4, flightNumber: 'BS104', departure: 'DAC', arrival: 'CXB',
+                date: '2025-11-07', timeInfo: '07 Nov 2025 • 11:00 → 11:45',
+                capacity: 320, confirmed: 210, ticketed: 228, available: 92, load: '71.3%',
+                openForSale: true,
+                rbds: [
+                    { rbd:'M', cabin:'Y- Economy',         offer:320, confirmed:80, ticketed:88,  available:232, nestGroup:3, nestType:'No Nesting', nestLevel:6,  template:'CXB 2025',     navs:'LA' },
+                    { rbd:'N', cabin:'Y- Economy Basic',   offer:320, confirmed:55, ticketed:60,  available:260, nestGroup:2, nestType:'Horizontal', nestLevel:11, template:'DAC 2025',     navs:'L5' },
+                    { rbd:'O', cabin:'Y- Economy Value',   offer:320, confirmed:40, ticketed:45,  available:275, nestGroup:4, nestType:'Vertical',   nestLevel:13, template:'CXB 2025',     navs:'L8' },
+                    { rbd:'P', cabin:'P- Premium Economy', offer:320, confirmed:20, ticketed:22,  available:298, nestGroup:1, nestType:'No Nesting', nestLevel:5,  template:'CGP 2025',     navs:'L7' },
+                    { rbd:'Q', cabin:'C- Business',        offer:320, confirmed:10, ticketed:10,  available:310, nestGroup:3, nestType:'Hybrid',     nestLevel:15, template:'Premium 2025', navs:'LA' },
+                    { rbd:'R', cabin:'Y- Economy Promo',   offer:320, confirmed:5,  ticketed:3,   available:317, nestGroup:2, nestType:'Horizontal', nestLevel:9,  template:'Basic 2025',   navs:'L9' }
+                ]
+            },
+            {
+                id: 5, flightNumber: 'BS105', departure: 'DAC', arrival: 'ZYL',
+                date: '2025-11-08', timeInfo: '08 Nov 2025 • 13:00 → 14:20',
+                capacity: 148, confirmed: 78, ticketed: 88, available: 60, load: '59.5%',
+                openForSale: true,
+                rbds: [
+                    { rbd:'S', cabin:'Y- Economy',         offer:148, confirmed:40, ticketed:45, available:103, nestGroup:2, nestType:'No Nesting', nestLevel:3,  template:'ZYL 2025', navs:'LA' },
+                    { rbd:'T', cabin:'C- Business Promo',  offer:148, confirmed:18, ticketed:20, available:128, nestGroup:1, nestType:'Horizontal', nestLevel:6,  template:'DAC 2025', navs:'L5' },
+                    { rbd:'U', cabin:'Y- Economy Promo',   offer:148, confirmed:12, ticketed:15, available:133, nestGroup:3, nestType:'Vertical',   nestLevel:10, template:'ZYL 2025', navs:'L8' },
+                    { rbd:'V', cabin:'Y- Economy Flex',    offer:148, confirmed:8,  ticketed:8,  available:140, nestGroup:1, nestType:'No Nesting', nestLevel:4,  template:'ZYL 2025', navs:'L7' }
+                ]
+            },
+            {
+                id: 6, flightNumber: 'BS106', departure: 'CXB', arrival: 'DAC',
+                date: '2025-11-08', timeInfo: '08 Nov 2025 • 14:00 → 14:45',
+                capacity: 72, confirmed: 12, ticketed: 15, available: 57, load: '20.8%',
+                openForSale: false,
+                rbds: [
+                    { rbd:'W', cabin:'Y- Economy',         offer:72, confirmed:5, ticketed:6,  available:66, nestGroup:1, nestType:'No Nesting', nestLevel:3,  template:'DAC 2025', navs:'LA' },
+                    { rbd:'X', cabin:'Y- Economy Promo',   offer:72, confirmed:4, ticketed:5,  available:67, nestGroup:2, nestType:'Horizontal', nestLevel:8,  template:'DAC 2025', navs:'L5' },
+                    { rbd:'Y', cabin:'Y- Economy',         offer:72, confirmed:2, ticketed:3,  available:69, nestGroup:3, nestType:'Vertical',   nestLevel:12, template:'CXB 2025', navs:'L8' },
+                    { rbd:'Z', cabin:'Y- Economy Basic',   offer:72, confirmed:1, ticketed:1,  available:71, nestGroup:1, nestType:'No Nesting', nestLevel:4,  template:'CGP 2025', navs:'L7' }
+                ]
+            },
+            {
+                id: 7, flightNumber: 'BS107', departure: 'ZYL', arrival: 'DAC',
+                date: '2025-11-09', timeInfo: '09 Nov 2025 • 15:00 → 16:20',
+                capacity: 96, confirmed: 42, ticketed: 48, available: 48, load: '50.0%',
+                openForSale: true,
+                rbds: [
+                    { rbd:'A', cabin:'P- Premium Economy', offer:96, confirmed:8,  ticketed:10, available:86, nestGroup:2, nestType:'No Nesting', nestLevel:5,  template:'DAC 2025', navs:'LA' },
+                    { rbd:'C', cabin:'C- Business',        offer:96, confirmed:14, ticketed:16, available:80, nestGroup:1, nestType:'Horizontal', nestLevel:7,  template:'ZYL 2025', navs:'L5' },
+                    { rbd:'E', cabin:'Y- Economy Light',   offer:96, confirmed:20, ticketed:22, available:74, nestGroup:3, nestType:'Vertical',   nestLevel:10, template:'ZYL 2025', navs:'L8' }
+                ]
+            },
+            {
+                id: 8, flightNumber: 'BS108', departure: 'DAC', arrival: 'SPD',
+                date: '2025-11-09', timeInfo: '09 Nov 2025 • 10:15 → 11:30',
+                capacity: 72, confirmed: 18, ticketed: 20, available: 52, load: '27.8%',
+                openForSale: false,
+                rbds: [
+                    { rbd:'G', cabin:'Y- Economy Light',   offer:72, confirmed:8,  ticketed:9,  available:63, nestGroup:1, nestType:'No Nesting', nestLevel:2, template:'SPD 2025', navs:'LA' },
+                    { rbd:'I', cabin:'C- Business',        offer:72, confirmed:4,  ticketed:5,  available:67, nestGroup:2, nestType:'Horizontal', nestLevel:5, template:'DAC 2025', navs:'L5' },
+                    { rbd:'K', cabin:'Y- Economy Flex',    offer:72, confirmed:4,  ticketed:4,  available:68, nestGroup:3, nestType:'Vertical',   nestLevel:8, template:'SPD 2025', navs:'L8' },
+                    { rbd:'M', cabin:'Y- Economy',         offer:72, confirmed:2,  ticketed:2,  available:70, nestGroup:1, nestType:'No Nesting', nestLevel:3, template:'SPD 2025', navs:'L7' }
+                ]
+            },
+            {
+                id: 9, flightNumber: 'BS110', departure: 'DAC', arrival: 'BZL',
+                date: '2025-11-10', timeInfo: '10 Nov 2025 • 06:30 → 07:20',
+                capacity: 240, confirmed: 165, ticketed: 178, available: 62, load: '74.2%',
+                openForSale: true,
+                rbds: [
+                    { rbd:'N', cabin:'Y- Economy Basic',   offer:240, confirmed:70, ticketed:76, available:164, nestGroup:1, nestType:'No Nesting', nestLevel:2, template:'BZL 2025',     navs:'LA' },
+                    { rbd:'O', cabin:'Y- Economy Value',   offer:240, confirmed:50, ticketed:55, available:185, nestGroup:2, nestType:'Horizontal', nestLevel:5, template:'DAC 2025',     navs:'L5' },
+                    { rbd:'P', cabin:'P- Premium Economy', offer:240, confirmed:30, ticketed:32, available:208, nestGroup:3, nestType:'Vertical',   nestLevel:7, template:'BZL 2025',     navs:'L8' },
+                    { rbd:'Q', cabin:'C- Business',        offer:240, confirmed:15, ticketed:15, available:225, nestGroup:4, nestType:'Hybrid',     nestLevel:12, template:'Premium 2025', navs:'LA' }
+                ]
+            },
+            {
+                id: 10, flightNumber: 'BS111', departure: 'BZL', arrival: 'DAC',
+                date: '2025-11-10', timeInfo: '10 Nov 2025 • 09:00 → 09:50',
+                capacity: 96, confirmed: 30, ticketed: 36, available: 60, load: '37.5%',
+                openForSale: true,
+                rbds: [
+                    { rbd:'R', cabin:'Y- Economy Promo',   offer:96, confirmed:15, ticketed:18, available:78, nestGroup:1, nestType:'No Nesting', nestLevel:3, template:'DAC 2025', navs:'LA' },
+                    { rbd:'S', cabin:'Y- Economy',         offer:96, confirmed:10, ticketed:12, available:84, nestGroup:2, nestType:'Horizontal', nestLevel:6, template:'DAC 2025', navs:'L5' },
+                    { rbd:'T', cabin:'C- Business Promo',  offer:96, confirmed:5,  ticketed:6,  available:90, nestGroup:1, nestType:'No Nesting', nestLevel:4, template:'BZL 2025', navs:'L7' }
+                ]
+            },
+            {
+                id: 11, flightNumber: 'BS113', departure: 'DAC', arrival: 'RJH',
+                date: '2025-11-11', timeInfo: '11 Nov 2025 • 08:00 → 09:05',
+                capacity: 450, confirmed: 300, ticketed: 324, available: 126, load: '72.0%',
+                openForSale: true,
+                rbds: [
+                    { rbd:'U', cabin:'Y- Economy Promo',   offer:450, confirmed:120, ticketed:130, available:320, nestGroup:2, nestType:'No Nesting', nestLevel:4,  template:'RJH 2025',     navs:'LA' },
+                    { rbd:'V', cabin:'Y- Economy Flex',    offer:450, confirmed:80,  ticketed:88,  available:362, nestGroup:1, nestType:'Horizontal', nestLevel:8,  template:'DAC 2025',     navs:'L5' },
+                    { rbd:'W', cabin:'Y- Economy',         offer:450, confirmed:60,  ticketed:65,  available:385, nestGroup:3, nestType:'Vertical',   nestLevel:11, template:'RJH 2025',     navs:'L8' },
+                    { rbd:'X', cabin:'Y- Economy Promo',   offer:450, confirmed:25,  ticketed:28,  available:422, nestGroup:1, nestType:'No Nesting', nestLevel:5,  template:'RJH 2025',     navs:'L7' },
+                    { rbd:'Y', cabin:'Y- Economy',         offer:450, confirmed:15,  ticketed:13,  available:437, nestGroup:2, nestType:'Horizontal', nestLevel:9,  template:'Basic 2025',   navs:'L9' }
+                ]
+            },
+            {
+                id: 12, flightNumber: 'BS114', departure: 'RJH', arrival: 'DAC',
+                date: '2025-11-11', timeInfo: '11 Nov 2025 • 11:30 → 12:35',
+                capacity: 72, confirmed: 8, ticketed: 10, available: 62, load: '13.9%',
+                openForSale: false,
+                rbds: [
+                    { rbd:'Z', cabin:'Y- Economy Basic',   offer:72, confirmed:4, ticketed:5, available:67, nestGroup:1, nestType:'No Nesting', nestLevel:2, template:'DAC 2025', navs:'LA' },
+                    { rbd:'A', cabin:'P- Premium Economy', offer:72, confirmed:2, ticketed:3, available:69, nestGroup:2, nestType:'Horizontal', nestLevel:5, template:'DAC 2025', navs:'L5' },
+                    { rbd:'B', cabin:'Y- Economy Flex',    offer:72, confirmed:2, ticketed:2, available:70, nestGroup:3, nestType:'Vertical',   nestLevel:7, template:'RJH 2025', navs:'L8' }
+                ]
+            },
+            {
+                id: 13, flightNumber: 'BS116', departure: 'CGP', arrival: 'CXB',
+                date: '2025-11-12', timeInfo: '12 Nov 2025 • 10:45 → 11:30',
+                capacity: 180, confirmed: 142, ticketed: 155, available: 25, load: '86.1%',
+                openForSale: true,
+                rbds: [
+                    { rbd:'C', cabin:'C- Business',        offer:180, confirmed:55, ticketed:60, available:120, nestGroup:2, nestType:'No Nesting', nestLevel:3,  template:'CXB 2025',     navs:'LA' },
+                    { rbd:'D', cabin:'D- Premium',         offer:180, confirmed:40, ticketed:44, available:136, nestGroup:1, nestType:'Horizontal', nestLevel:6,  template:'CGP 2025',     navs:'L5' },
+                    { rbd:'E', cabin:'Y- Economy Light',   offer:180, confirmed:30, ticketed:33, available:147, nestGroup:3, nestType:'Hybrid',     nestLevel:13, template:'Premium 2025', navs:'LA' },
+                    { rbd:'F', cabin:'F- First Class',     offer:180, confirmed:17, ticketed:18, available:162, nestGroup:2, nestType:'Horizontal', nestLevel:8,  template:'Basic 2025',   navs:'L9' }
+                ]
+            },
+            {
+                id: 14, flightNumber: 'BS118', departure: 'DAC', arrival: 'ZYL',
+                date: '2025-11-12', timeInfo: '12 Nov 2025 • 16:00 → 17:15',
+                capacity: 320, confirmed: 268, ticketed: 285, available: 35, load: '89.1%',
+                openForSale: true,
+                rbds: [
+                    { rbd:'G', cabin:'Y- Economy Light',   offer:320, confirmed:110, ticketed:118, available:202, nestGroup:3, nestType:'No Nesting', nestLevel:5,  template:'ZYL 2025',     navs:'LA' },
+                    { rbd:'H', cabin:'Y- Economy Value',   offer:320, confirmed:80,  ticketed:86,  available:234, nestGroup:2, nestType:'Horizontal', nestLevel:9,  template:'DAC 2025',     navs:'L5' },
+                    { rbd:'I', cabin:'C- Business',        offer:320, confirmed:42,  ticketed:45,  available:275, nestGroup:4, nestType:'Vertical',   nestLevel:12, template:'ZYL 2025',     navs:'L8' },
+                    { rbd:'J', cabin:'F- First Class',     offer:320, confirmed:22,  ticketed:22,  available:298, nestGroup:1, nestType:'No Nesting', nestLevel:6,  template:'ZYL 2025',     navs:'L7' },
+                    { rbd:'K', cabin:'Y- Economy Flex',    offer:320, confirmed:10,  ticketed:10,  available:310, nestGroup:3, nestType:'Hybrid',     nestLevel:14, template:'Premium 2025', navs:'LA' },
+                    { rbd:'L', cabin:'Y- Economy Value',   offer:320, confirmed:4,   ticketed:4,   available:316, nestGroup:2, nestType:'Horizontal', nestLevel:10, template:'Basic 2025',   navs:'L9' }
+                ]
+            },
+            {
+                id: 15, flightNumber: 'BS120', departure: 'ZYL', arrival: 'CGP',
+                date: '2025-11-13', timeInfo: '13 Nov 2025 • 07:30 → 09:10',
+                capacity: 96, confirmed: 40, ticketed: 45, available: 51, load: '46.9%',
+                openForSale: false,
+                rbds: [
+                    { rbd:'M', cabin:'Y- Economy',         offer:96, confirmed:22, ticketed:25, available:71, nestGroup:1, nestType:'No Nesting', nestLevel:3, template:'CGP 2025', navs:'LA' },
+                    { rbd:'N', cabin:'Y- Economy Basic',   offer:96, confirmed:12, ticketed:14, available:82, nestGroup:2, nestType:'Horizontal', nestLevel:7, template:'ZYL 2025', navs:'L5' },
+                    { rbd:'O', cabin:'Y- Economy Value',   offer:96, confirmed:6,  ticketed:6,  available:90, nestGroup:3, nestType:'Vertical',   nestLevel:9, template:'CGP 2025', navs:'L8' }
+                ]
+            },
+            {
+                id: 16, flightNumber: 'BS122', departure: 'DAC', arrival: 'JSR',
+                date: '2025-11-13', timeInfo: '13 Nov 2025 • 12:00 → 13:10',
+                capacity: 148, confirmed: 90, ticketed: 98, available: 50, load: '66.2%',
+                openForSale: true,
+                rbds: [
+                    { rbd:'P', cabin:'P- Premium Economy', offer:148, confirmed:30, ticketed:32, available:116, nestGroup:2, nestType:'No Nesting', nestLevel:4,  template:'JSR 2025',     navs:'LA' },
+                    { rbd:'Q', cabin:'C- Business',        offer:148, confirmed:25, ticketed:28, available:120, nestGroup:1, nestType:'Horizontal', nestLevel:7,  template:'DAC 2025',     navs:'L5' },
+                    { rbd:'R', cabin:'Y- Economy Promo',   offer:148, confirmed:20, ticketed:22, available:126, nestGroup:3, nestType:'Vertical',   nestLevel:10, template:'JSR 2025',     navs:'L8' },
+                    { rbd:'S', cabin:'Y- Economy',         offer:148, confirmed:15, ticketed:16, available:132, nestGroup:4, nestType:'Hybrid',     nestLevel:13, template:'Premium 2025', navs:'LA' }
+                ]
+            },
+            {
+                id: 17, flightNumber: 'BS124', departure: 'JSR', arrival: 'DAC',
+                date: '2025-11-13', timeInfo: '13 Nov 2025 • 15:30 → 16:40',
+                capacity: 72, confirmed: 22, ticketed: 25, available: 47, load: '34.7%',
+                openForSale: false,
+                rbds: [
+                    { rbd:'T', cabin:'C- Business Promo',  offer:72, confirmed:8,  ticketed:9,  available:63, nestGroup:1, nestType:'No Nesting', nestLevel:2, template:'DAC 2025', navs:'LA' },
+                    { rbd:'U', cabin:'Y- Economy Promo',   offer:72, confirmed:8,  ticketed:10, available:62, nestGroup:2, nestType:'Horizontal', nestLevel:5, template:'DAC 2025', navs:'L5' },
+                    { rbd:'V', cabin:'Y- Economy Flex',    offer:72, confirmed:6,  ticketed:6,  available:66, nestGroup:1, nestType:'No Nesting', nestLevel:3, template:'JSR 2025', navs:'L7' }
+                ]
+            },
+            {
+                id: 18, flightNumber: 'BS126', departure: 'DAC', arrival: 'CXB',
+                date: '2025-11-14', timeInfo: '14 Nov 2025 • 08:30 → 09:15',
+                capacity: 450, confirmed: 362, ticketed: 388, available: 62, load: '86.2%',
+                openForSale: true,
+                rbds: [
+                    { rbd:'W', cabin:'Y- Economy',         offer:450, confirmed:150, ticketed:162, available:288, nestGroup:3, nestType:'No Nesting', nestLevel:6,  template:'CXB 2025',     navs:'LA' },
+                    { rbd:'X', cabin:'Y- Economy Promo',   offer:450, confirmed:100, ticketed:108, available:342, nestGroup:2, nestType:'Horizontal', nestLevel:10, template:'DAC 2025',     navs:'L5' },
+                    { rbd:'Y', cabin:'Y- Economy',         offer:450, confirmed:60,  ticketed:65,  available:385, nestGroup:4, nestType:'Vertical',   nestLevel:13, template:'CXB 2025',     navs:'L8' },
+                    { rbd:'Z', cabin:'Y- Economy Basic',   offer:450, confirmed:30,  ticketed:32,  available:418, nestGroup:1, nestType:'No Nesting', nestLevel:5,  template:'CGP 2025',     navs:'L7' },
+                    { rbd:'A', cabin:'P- Premium Economy', offer:450, confirmed:15,  ticketed:16,  available:434, nestGroup:3, nestType:'Hybrid',     nestLevel:15, template:'Premium 2025', navs:'LA' },
+                    { rbd:'C', cabin:'C- Business',        offer:450, confirmed:7,   ticketed:5,   available:445, nestGroup:2, nestType:'Horizontal', nestLevel:9,  template:'Basic 2025',   navs:'L9' }
+                ]
+            },
+            {
+                id: 19, flightNumber: 'BS128', departure: 'CXB', arrival: 'CGP',
+                date: '2025-11-14', timeInfo: '14 Nov 2025 • 11:00 → 11:55',
+                capacity: 96, confirmed: 50, ticketed: 56, available: 40, load: '58.3%',
+                openForSale: true,
+                rbds: [
+                    { rbd:'D', cabin:'D- Premium',         offer:96, confirmed:22, ticketed:25, available:71, nestGroup:1, nestType:'No Nesting', nestLevel:3, template:'CGP 2025', navs:'LA' },
+                    { rbd:'E', cabin:'Y- Economy Light',   offer:96, confirmed:18, ticketed:20, available:76, nestGroup:2, nestType:'Horizontal', nestLevel:6, template:'CXB 2025', navs:'L5' },
+                    { rbd:'F', cabin:'F- First Class',     offer:96, confirmed:10, ticketed:11, available:85, nestGroup:3, nestType:'Vertical',   nestLevel:9, template:'CGP 2025', navs:'L8' }
+                ]
+            },
+            {
+                id: 20, flightNumber: 'BS130', departure: 'DAC', arrival: 'SPD',
+                date: '2025-11-15', timeInfo: '15 Nov 2025 • 07:00 → 08:20',
+                capacity: 240, confirmed: 210, ticketed: 222, available: 18, load: '92.5%',
+                openForSale: true,
+                rbds: [
+                    { rbd:'G', cabin:'Y- Economy Light',   offer:240, confirmed:90,  ticketed:95,  available:145, nestGroup:2, nestType:'No Nesting', nestLevel:4,  template:'SPD 2025',     navs:'LA' },
+                    { rbd:'H', cabin:'Y- Economy Value',   offer:240, confirmed:70,  ticketed:75,  available:165, nestGroup:1, nestType:'Horizontal', nestLevel:7,  template:'DAC 2025',     navs:'L5' },
+                    { rbd:'I', cabin:'C- Business',        offer:240, confirmed:30,  ticketed:32,  available:208, nestGroup:3, nestType:'Vertical',   nestLevel:10, template:'SPD 2025',     navs:'L8' },
+                    { rbd:'J', cabin:'F- First Class',     offer:240, confirmed:20,  ticketed:20,  available:220, nestGroup:4, nestType:'Hybrid',     nestLevel:14, template:'Premium 2025', navs:'LA' }
+                ]
+            },
+            {
+                id: 21, flightNumber: 'BS132', departure: 'SPD', arrival: 'DAC',
+                date: '2025-11-15', timeInfo: '15 Nov 2025 • 10:30 → 11:50',
+                capacity: 72, confirmed: 14, ticketed: 16, available: 56, load: '22.2%',
+                openForSale: false,
+                rbds: [
+                    { rbd:'K', cabin:'Y- Economy Flex',    offer:72, confirmed:6,  ticketed:7,  available:65, nestGroup:1, nestType:'No Nesting', nestLevel:2, template:'DAC 2025', navs:'LA' },
+                    { rbd:'L', cabin:'Y- Economy Value',   offer:72, confirmed:5,  ticketed:6,  available:66, nestGroup:2, nestType:'Horizontal', nestLevel:5, template:'DAC 2025', navs:'L5' },
+                    { rbd:'M', cabin:'Y- Economy',         offer:72, confirmed:3,  ticketed:3,  available:69, nestGroup:1, nestType:'No Nesting', nestLevel:3, template:'SPD 2025', navs:'L7' }
+                ]
+            },
+            {
+                id: 22, flightNumber: 'BS135', departure: 'DAC', arrival: 'BZL',
+                date: '2025-11-16', timeInfo: '16 Nov 2025 • 09:15 → 10:05',
+                capacity: 148, confirmed: 96, ticketed: 104, available: 44, load: '70.3%',
+                openForSale: true,
+                rbds: [
+                    { rbd:'N', cabin:'Y- Economy Basic',   offer:148, confirmed:42, ticketed:46, available:102, nestGroup:2, nestType:'No Nesting', nestLevel:3,  template:'BZL 2025',     navs:'LA' },
+                    { rbd:'O', cabin:'Y- Economy Value',   offer:148, confirmed:28, ticketed:30, available:118, nestGroup:1, nestType:'Horizontal', nestLevel:6,  template:'DAC 2025',     navs:'L5' },
+                    { rbd:'P', cabin:'P- Premium Economy', offer:148, confirmed:18, ticketed:20, available:128, nestGroup:3, nestType:'Vertical',   nestLevel:8,  template:'BZL 2025',     navs:'L8' },
+                    { rbd:'Q', cabin:'C- Business',        offer:148, confirmed:8,  ticketed:8,  available:140, nestGroup:4, nestType:'Hybrid',     nestLevel:12, template:'Premium 2025', navs:'LA' }
+                ]
+            },
+            {
+                id: 23, flightNumber: 'BS137', departure: 'CGP', arrival: 'JSR',
+                date: '2025-11-16', timeInfo: '16 Nov 2025 • 14:00 → 15:30',
+                capacity: 96, confirmed: 32, ticketed: 36, available: 60, load: '37.5%',
+                openForSale: true,
+                rbds: [
+                    { rbd:'R', cabin:'Y- Economy Promo',   offer:96, confirmed:15, ticketed:17, available:79, nestGroup:1, nestType:'No Nesting', nestLevel:4, template:'JSR 2025', navs:'LA' },
+                    { rbd:'S', cabin:'Y- Economy',         offer:96, confirmed:10, ticketed:12, available:84, nestGroup:2, nestType:'Horizontal', nestLevel:7, template:'CGP 2025', navs:'L5' },
+                    { rbd:'T', cabin:'C- Business Promo',  offer:96, confirmed:7,  ticketed:7,  available:89, nestGroup:3, nestType:'Vertical',   nestLevel:9, template:'JSR 2025', navs:'L8' }
+                ]
+            },
+            {
+                id: 24, flightNumber: 'BS139', departure: 'DAC', arrival: 'RJH',
+                date: '2025-11-17', timeInfo: '17 Nov 2025 • 06:45 → 07:55',
+                capacity: 320, confirmed: 290, ticketed: 305, available: 15, load: '95.3%',
+                openForSale: true,
+                rbds: [
+                    { rbd:'U', cabin:'Y- Economy Promo',   offer:320, confirmed:120, ticketed:128, available:192, nestGroup:3, nestType:'No Nesting', nestLevel:5,  template:'RJH 2025',     navs:'LA' },
+                    { rbd:'V', cabin:'Y- Economy Flex',    offer:320, confirmed:80,  ticketed:85,  available:235, nestGroup:2, nestType:'Horizontal', nestLevel:9,  template:'DAC 2025',     navs:'L5' },
+                    { rbd:'W', cabin:'Y- Economy',         offer:320, confirmed:50,  ticketed:54,  available:266, nestGroup:4, nestType:'Vertical',   nestLevel:12, template:'RJH 2025',     navs:'L8' },
+                    { rbd:'X', cabin:'Y- Economy Promo',   offer:320, confirmed:25,  ticketed:25,  available:295, nestGroup:1, nestType:'No Nesting', nestLevel:6,  template:'RJH 2025',     navs:'L7' },
+                    { rbd:'Y', cabin:'Y- Economy',         offer:320, confirmed:12,  ticketed:10,  available:310, nestGroup:3, nestType:'Hybrid',     nestLevel:15, template:'Premium 2025', navs:'LA' },
+                    { rbd:'Z', cabin:'Y- Economy Basic',   offer:320, confirmed:3,   ticketed:3,   available:317, nestGroup:2, nestType:'Horizontal', nestLevel:10, template:'Basic 2025',   navs:'L9' }
+                ]
+            },
+            {
+                id: 25, flightNumber: 'BS141', departure: 'RJH', arrival: 'CGP',
+                date: '2025-11-17', timeInfo: '17 Nov 2025 • 10:00 → 11:45',
+                capacity: 72, confirmed: 28, ticketed: 32, available: 40, load: '44.4%',
+                openForSale: false,
+                rbds: [
+                    { rbd:'A', cabin:'P- Premium Economy', offer:72, confirmed:12, ticketed:14, available:58, nestGroup:1, nestType:'No Nesting', nestLevel:3, template:'CGP 2025', navs:'LA' },
+                    { rbd:'B', cabin:'Y- Economy Flex',    offer:72, confirmed:10, ticketed:12, available:60, nestGroup:2, nestType:'Horizontal', nestLevel:6, template:'RJH 2025', navs:'L5' },
+                    { rbd:'C', cabin:'C- Business',        offer:72, confirmed:6,  ticketed:6,  available:66, nestGroup:3, nestType:'Vertical',   nestLevel:8, template:'CGP 2025', navs:'L8' }
+                ]
+            },
+            {
+                id: 26, flightNumber: 'BS143', departure: 'DAC', arrival: 'CXB',
+                date: '2025-11-18', timeInfo: '18 Nov 2025 • 13:30 → 14:15',
+                capacity: 240, confirmed: 130, ticketed: 145, available: 95, load: '60.4%',
+                openForSale: true,
+                rbds: [
+                    { rbd:'D', cabin:'D- Premium',         offer:240, confirmed:50, ticketed:55, available:185, nestGroup:3, nestType:'No Nesting', nestLevel:6,  template:'CXB 2025',     navs:'LA' },
+                    { rbd:'E', cabin:'Y- Economy Light',   offer:240, confirmed:40, ticketed:44, available:196, nestGroup:2, nestType:'Horizontal', nestLevel:10, template:'DAC 2025',     navs:'L5' },
+                    { rbd:'F', cabin:'F- First Class',     offer:240, confirmed:22, ticketed:24, available:216, nestGroup:4, nestType:'Vertical',   nestLevel:13, template:'CXB 2025',     navs:'L8' },
+                    { rbd:'G', cabin:'Y- Economy Light',   offer:240, confirmed:12, ticketed:14, available:226, nestGroup:1, nestType:'No Nesting', nestLevel:5,  template:'CGP 2025',     navs:'L7' },
+                    { rbd:'H', cabin:'Y- Economy Value',   offer:240, confirmed:6,  ticketed:8,  available:232, nestGroup:3, nestType:'Hybrid',     nestLevel:15, template:'Premium 2025', navs:'LA' }
+                ]
+            },
+            {
+                id: 27, flightNumber: 'BS145', departure: 'ZYL', arrival: 'CXB',
+                date: '2025-11-18', timeInfo: '18 Nov 2025 • 16:15 → 18:00',
+                capacity: 148, confirmed: 136, ticketed: 142, available: 6, load: '96.0%',
+                openForSale: true,
+                rbds: [
+                    { rbd:'I', cabin:'C- Business',        offer:148, confirmed:55, ticketed:58, available:90,  nestGroup:2, nestType:'No Nesting', nestLevel:4,  template:'CXB 2025',     navs:'LA' },
+                    { rbd:'J', cabin:'F- First Class',     offer:148, confirmed:40, ticketed:42, available:106, nestGroup:1, nestType:'Horizontal', nestLevel:7,  template:'ZYL 2025',     navs:'L5' },
+                    { rbd:'K', cabin:'Y- Economy Flex',    offer:148, confirmed:28, ticketed:28, available:120, nestGroup:3, nestType:'Hybrid',     nestLevel:13, template:'Premium 2025', navs:'LA' },
+                    { rbd:'L', cabin:'Y- Economy Value',   offer:148, confirmed:13, ticketed:14, available:134, nestGroup:2, nestType:'Horizontal', nestLevel:9,  template:'Basic 2025',   navs:'L9' }
+                ]
+            },
+            {
+                id: 28, flightNumber: 'BS147', departure: 'DAC', arrival: 'JSR',
+                date: '2025-11-19', timeInfo: '19 Nov 2025 • 08:00 → 09:05',
+                capacity: 96, confirmed: 34, ticketed: 38, available: 58, load: '39.6%',
+                openForSale: false,
+                rbds: [
+                    { rbd:'M', cabin:'Y- Economy',         offer:96, confirmed:14, ticketed:16, available:80, nestGroup:1, nestType:'No Nesting', nestLevel:3, template:'JSR 2025', navs:'LA' },
+                    { rbd:'N', cabin:'Y- Economy Basic',   offer:96, confirmed:10, ticketed:12, available:84, nestGroup:2, nestType:'Horizontal', nestLevel:6, template:'DAC 2025', navs:'L5' },
+                    { rbd:'O', cabin:'Y- Economy Value',   offer:96, confirmed:6,  ticketed:7,  available:89, nestGroup:3, nestType:'Vertical',   nestLevel:9, template:'JSR 2025', navs:'L8' },
+                    { rbd:'P', cabin:'P- Premium Economy', offer:96, confirmed:4,  ticketed:3,  available:93, nestGroup:1, nestType:'No Nesting', nestLevel:4, template:'JSR 2025', navs:'L7' }
+                ]
+            }
+        ];
+
+        // RBD letter → cabin category mapping for cabin filter
+        const RBD_TO_CABIN = {
+            'Y':'Y - Economy','B':'Y - Economy','H':'Y - Economy','U':'Y - Economy',
+            'G':'Y - Economy','E':'Y - Economy','N':'Y - Economy',
+            'C':'C - Business','D':'D - Premium','T':'C - Business',
+            'F':'F - First Class','J':'F - First Class',
+            'A':'P - Premium Economy Class','P':'P - Premium Economy Class'
+        };
+
+        // ─── TOGGLE TABLE ─────────────────────────────────────────────────────────
+        function toggleTable(tableId) {
+            const tableContainer = document.getElementById(tableId);
+            const toggleIcon = tableContainer.previousElementSibling.querySelector('.toggle-icon');
+            if (tableContainer.classList.contains('expanded')) {
+                tableContainer.classList.remove('expanded');
+                toggleIcon.classList.remove('expanded');
+            } else {
+                tableContainer.classList.add('expanded');
+                toggleIcon.classList.add('expanded');
+            }
+        }
+
+        // ─── BUILD FLIGHT ROW HTML ────────────────────────────────────────────────
+        function buildFlightHTML(flights) {
+            if (flights.length === 0) {
+                return `<div style="text-align:center;padding:40px;color:#888;font-size:14px;">
+                    <i class="fa-solid fa-plane-slash" style="font-size:32px;margin-bottom:10px;display:block;color:#ccc;"></i>
+                    No flights match the selected filters.
+                </div>`;
+            }
+            return flights.map((f, idx) => {
+                const parity = idx % 2 === 0 ? 'flight-odd' : 'flight-even';
+                const cid = `dynTable_${f.id}`;
+                const rbdRows = f.rbds.map(r => `
+                    <tr>
+                        <td class="table-body-cell rbd-cabin-cell rbd-col" style="text-align:center;">${r.rbd}</td>
+                        <td class="table-body-cell rbd-cabin-cell cabin-col">${r.cabin}</td>
+                        <td class="table-body-cell numeric-col">${r.offer}</td>
+                        <td class="table-body-cell numeric-col confirmed-col">${r.confirmed}</td>
+                        <td class="table-body-cell numeric-col ticketed-col">${r.ticketed}</td>
+                        <td class="table-body-cell numeric-col available-col">${r.available}</td>
+                        <td class="table-body-cell config-col">${r.nestGroup}</td>
+                        <td class="table-body-cell config-col">${r.nestType}</td>
+                        <td class="table-body-cell config-col">${r.nestLevel}</td>
+                        <td class="table-body-cell config-col">${r.template}</td>
+                        <td class="table-body-cell config-col navs-cell">
+                            <span>${r.navs}</span>
+                            <i class="fas fa-info-circle navs-icon"></i>
+                            <div class="navs-tooltip">GDS RBD</div>
+                        </td>
+                    </tr>`).join('');
+
+                return `
+                <div class="flight-data-container ${parity}">
+                    <div class="flight-header-row">
+                        <div class="toggle-icon" onclick="toggleTable('${cid}')">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                        <div class="flight-number-title">${f.flightNumber}</div>
+                        <div class="flight-route-display">${f.departure} → ${f.arrival}</div>
+                        <div class="flight-time-info" style="font-size:12px;color:#666;margin-right:15px;">${f.timeInfo}</div>
+                        ${f.openForSale ? '<div class="status-btn-container"><button class="status-btn" style="background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7;">OPEN</button><div class="status-btn-tooltip">Open for sale - This flight ' + f.flightNumber + ' is available for booking</div></div>' : (f.id % 2 === 0 ? '<div class="status-btn-container"><button class="status-btn" style="background:#fce4ec;color:#b71c1c;border:1px solid #ef9a9a;">CLOSED</button><div class="status-btn-tooltip">DCS Closed - This flight ' + f.flightNumber + ' is closed by DCS</div></div>' : '<div class="status-btn-container"><button class="status-btn" style="background:#fff3e0;color:#e65100;border:1px solid #ffb74d;">DEACTIVATED</button><div class="status-btn-tooltip">Systematically Closed - This flight ' + f.flightNumber + ' is not operating</div></div>')}
+                        <div class="flight-metrics-container">
+                            <div class="flight-metric"><span class="metric-label">Capacity</span><span class="metric-value capacity-value">${f.capacity}</span></div>
+                            <div class="flight-metric"><span class="metric-label">Confirmed</span><span class="metric-value confirmed-value">${f.confirmed}</span></div>
+                            <div class="flight-metric"><span class="metric-label">Ticketed</span><span class="metric-value ticketed-value">${f.ticketed}</span></div>
+                            <div class="flight-metric"><span class="metric-label">Available</span><span class="metric-value available-value">${f.available}</span></div>
+                            <div class="flight-metric"><span class="metric-label">Load</span><span class="metric-value load-value">${f.load}</span></div>
+                        </div>
+                    </div>
+                    <div class="child-table-container" id="${cid}">
+                        <table class="table-container-main">
+                            <thead class="table-main-headers">
+                                <tr>
+                                    <th class="main-header-cell" colspan="2">RBD / Offer Info</th>
+                                    <th class="main-header-cell" colspan="4">Availability</th>
+                                    <th class="main-header-cell" colspan="5">Configuration</th>
+                                </tr>
+                            </thead>
+                            <thead class="table-sub-headers">
+                                <tr>
+                                    <th class="sub-header-cell" style="text-align:center;">RBD</th><th class="sub-header-cell">Cabin</th>
+                                    <th class="sub-header-cell">Offer</th><th class="sub-header-cell">Confirmed</th>
+                                    <th class="sub-header-cell">Ticketed</th><th class="sub-header-cell">Available</th>
+                                    <th class="sub-header-cell">Nesting Group</th><th class="sub-header-cell">Nesting Type</th>
+                                    <th class="sub-header-cell">Nesting Level</th><th class="sub-header-cell">Offer Template</th>
+                                    <th class="sub-header-cell">NAVS</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rbdRows}</tbody>
+                        </table>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // ─── APPLY FILTERS ────────────────────────────────────────────────────────
+        function applyFilters() {
+            const rbd           = document.getElementById('prbd').value;
+            const cabin         = document.getElementById('cabin').value;
+            const depAirport    = document.getElementById('departure-airport').value;
+            const arrAirport    = document.getElementById('arrival-airport').value;
+            const flightFrom    = document.getElementById('flight-from').value;
+            const flightTo      = document.getElementById('flight-to').value;
+            const airlineCode   = document.getElementById('airline-code').value.trim().toUpperCase();
+            const flightNumCode = document.getElementById('flight-number-code').value.trim();
+            const onlyOpen      = document.getElementById('only-flights-open').checked;
+            const onlyGds       = document.getElementById('only-gds-prbd').checked;
+            const nestingGroup  = document.getElementById('nesting-group').value;
+            const offerTemplate = document.getElementById('offer-template').value;
+            const selectedDays  = Array.from(document.querySelectorAll('.dow-chip.active'))
+                                       .map(c => c.dataset.dow);
+
+            const fullFlightNum = flightNumCode ? `${airlineCode}${flightNumCode}` : '';
+
+            let filtered = ALL_FLIGHTS.filter(f => {
+                // Flight number filter
+                if (fullFlightNum && !f.flightNumber.toLowerCase().includes(fullFlightNum.toLowerCase())) return false;
+                // Departure airport — empty = no filter
+                if (depAirport && f.departure !== depAirport) return false;
+                // Arrival airport — empty = no filter
+                if (arrAirport && f.arrival !== arrAirport) return false;
+                // Date from
+                if (flightFrom && f.date < flightFrom) return false;
+                // Date to
+                if (flightTo && f.date > flightTo) return false;
+                // Only open for sale
+                if (onlyOpen && !f.openForSale) return false;
+                // Days of operation — empty = no filter
+                if (selectedDays.length) {
+                    const [y, m, d] = f.date.split('-').map(Number);
+                    const dow = new Date(y, m - 1, d).getDay(); // 0=Sun … 6=Sat
+                    if (!selectedDays.includes(String(dow))) return false;
+                }
+                // RBD filter — empty or Nothing selected = no filter
+                if (rbd && rbd !== 'Nothing selected') {
+                    const rbdLetter = rbd.split(' - ')[0].trim();
+                    const hasRBD = f.rbds.some(r => r.rbd === rbdLetter);
+                    if (!hasRBD) return false;
+                }
+                // Cabin filter — empty or Nothing selected = no filter
+                if (cabin && cabin !== '') {
+                    const cabinCode = cabin.split(' - ')[0].trim();
+                    const hasCabin = f.rbds.some(r => r.cabin.startsWith(cabinCode + '-') || r.cabin.startsWith(cabinCode + ' '));
+                    if (!hasCabin) return false;
+                }
+                // GDS PRBD filter
+                if (onlyGds) {
+                    const hasGds = f.rbds.some(r => r.navs.startsWith('L'));
+                    if (!hasGds) return false;
+                }
+                // Nesting Group filter (numeric) — empty = no filter
+                if (nestingGroup) {
+                    const hasGroup = f.rbds.some(r => String(r.nestGroup) === nestingGroup);
+                    if (!hasGroup) return false;
+                }
+                // Offer Template filter — empty = no filter
+                if (offerTemplate) {
+                    const hasTemplate = f.rbds.some(r => r.template === offerTemplate);
+                    if (!hasTemplate) return false;
+                }
+                return true;
+            });
+
+            // If GDS only — filter child rows too
+            if (onlyGds) {
+                filtered = filtered.map(f => ({
+                    ...f,
+                    rbds: f.rbds.filter(r => r.navs.startsWith('L'))
+                }));
+            }
+
+            // If RBD filter active — filter child rows too
+            if (rbd && rbd !== 'Nothing selected') {
+                const rbdLetter = rbd.split(' - ')[0].trim();
+                filtered = filtered.map(f => ({
+                    ...f,
+                    rbds: f.rbds.filter(r => r.rbd === rbdLetter)
+                }));
+            }
+
+            // If Nesting Group filter active — filter child rows too
+            if (nestingGroup) {
+                filtered = filtered.map(f => ({
+                    ...f,
+                    rbds: f.rbds.filter(r => String(r.nestGroup) === nestingGroup)
+                }));
+            }
+
+            // If Offer Template filter active — filter child rows too
+            if (offerTemplate) {
+                filtered = filtered.map(f => ({
+                    ...f,
+                    rbds: f.rbds.filter(r => r.template === offerTemplate)
+                }));
+            }
+
+            const wrapper = document.querySelector('.flights-wrapper');
+            wrapper.innerHTML = buildFlightHTML(filtered);
+
+            // Show result count badge
+            const badge = document.getElementById('resultCount');
+            if (badge) {
+                badge.textContent = `${filtered.length} flight${filtered.length !== 1 ? 's' : ''} found`;
+                badge.style.display = 'inline-block';
+            }
+        }
+
+        // ─── POPULATE NESTING GROUP + OFFER TEMPLATE FILTERS ─────────────────────
+        // Offer template names mirror the seed list in Offer Templates/Offer_templates.html.
+        // Used as a fallback when that page has not yet saved its data to localStorage.
+        const OFFER_TEMPLATE_SEED = [
+            'BS321 INT DAC-CGP-MCT', 'CGP-Domestic BOEING', 'BS217 / 218 S2 AJD',
+            'BS307 DAC-SIN', 'BS308 SIN-DAC', 'BS201 INTL DAC CCU', 'CGP 2024',
+            'JSR 2024', 'BS334 DOH-CGP/DAC', 'MLE BS337', 'MLE-DAC BS338',
+            'BS-333 Domestic CGP', 'S2AJE AJF BS321 INTL DAC-CGP-MCT',
+            'S2-AJE/AJF BS346', 'S2-AJE/AJF BS201 Dhaka-Kolkata', 'DAC-CAN ALL ECO',
+            '307 E & F DAC-SIN 2023', 'DAC-DXB/SHJ/AUH A330',
+            'MLE BS337 S2-AJE/AJF-ADDITIONAL', 'AUH DAC/CGP-ALL ECO'
+        ];
+
+        function getOfferTemplateNames() {
+            // Prefer live data saved by the Offer Templates page.
+            try {
+                const saved = JSON.parse(localStorage.getItem('offerTemplatesData') || 'null');
+                if (Array.isArray(saved) && saved.length) {
+                    return saved.map(t => t.name).filter(Boolean);
+                }
+            } catch (e) { /* ignore corrupt storage, fall back to seed */ }
+            return OFFER_TEMPLATE_SEED.slice();
+        }
+
+        function populateFilterOptions() {
+            // Nesting Group — distinct numeric values pulled from the flight data.
+            const groups = [...new Set(ALL_FLIGHTS.flatMap(f => f.rbds.map(r => r.nestGroup)))]
+                .sort((a, b) => a - b);
+            const groupSel = document.getElementById('nesting-group');
+            groupSel.insertAdjacentHTML('beforeend',
+                groups.map(g => `<option value="${g}">${g}</option>`).join(''));
+
+            // Offer Template — names from the Offer Templates file (de-duplicated, sorted).
+            const templates = [...new Set(getOfferTemplateNames())].sort();
+            const tplSel = document.getElementById('offer-template');
+            tplSel.insertAdjacentHTML('beforeend',
+                templates.map(t => `<option value="${t}">${t}</option>`).join(''));
+        }
+
+        // ─── DAYS OF OPERATION PICKER ────────────────────────────────────────────
+        function updateDowCount() {
+            const active = document.querySelectorAll('.dow-chip.active').length;
+            const badge = document.getElementById('dow-count');
+            if (active === 0 || active === 7) {
+                badge.style.display = 'none';
+            } else {
+                badge.textContent = `${active} day${active !== 1 ? 's' : ''} selected`;
+                badge.style.display = 'inline-block';
+            }
+        }
+
+        function setupDaysOfOperation() {
+            const chips = document.querySelectorAll('.dow-chip');
+            chips.forEach(chip => chip.addEventListener('click', () => {
+                chip.classList.toggle('active');
+                updateDowCount();
+                applyFilters();
+            }));
+            document.getElementById('dow-all').addEventListener('click', () => {
+                chips.forEach(c => c.classList.add('active'));
+                updateDowCount();
+                applyFilters();
+            });
+            document.getElementById('dow-clear').addEventListener('click', () => {
+                chips.forEach(c => c.classList.remove('active'));
+                updateDowCount();
+                applyFilters();
+            });
+        }
+
+        // ─── DOM READY ────────────────────────────────────────────────────────────
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // Populate the new filter dropdowns before the first render
+            populateFilterOptions();
+            setupDaysOfOperation();
+
+            // Render initial data
+            applyFilters();
+
+            // Add result count badge next to title
+            const title = document.querySelector('.search-filter-title');
+            const badge = document.createElement('span');
+            badge.id = 'resultCount';
+            badge.style.cssText = 'margin-left:10px;font-size:12px;font-weight:600;background:#e8f0fe;color:#1565c0;border-radius:12px;padding:2px 10px;vertical-align:middle;display:none;';
+            title.appendChild(badge);
+            applyFilters(); // update badge
+
+            // ── Sidebar toggle
+            const sidebar = document.getElementById('sidebar');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            sidebarToggle.addEventListener('click', function(e) {
+                e.preventDefault(); e.stopPropagation();
+                sidebar.classList.toggle('collapsed');
+                const icon = this.querySelector('i');
+                if (sidebar.classList.contains('collapsed')) {
+                    icon.classList.replace('fa-chevron-left','fa-chevron-right');
+                } else {
+                    icon.classList.replace('fa-chevron-right','fa-chevron-left');
+                }
+                localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed'));
+            });
+            const savedState = localStorage.getItem('sidebarCollapsed');
+            if (savedState === 'true') {
+                sidebar.classList.add('collapsed');
+                sidebarToggle.querySelector('i').classList.replace('fa-chevron-left','fa-chevron-right');
+            }
+
+            // ── Ancillary submenu
+            const ancillaryTrigger = document.getElementById('ancillaryTrigger');
+            const expandIconBtn = document.getElementById('expandIconBtn');
+            const ancillarySubmenuItems = document.getElementById('ancillarySubmenuItems');
+            if (ancillaryTrigger && expandIconBtn && ancillarySubmenuItems) {
+                expandIconBtn.addEventListener('click', (e) => {
+                    e.preventDefault(); e.stopPropagation();
+                    const isExpanded = ancillaryTrigger.getAttribute('aria-expanded') === 'true';
+                    ancillaryTrigger.setAttribute('aria-expanded', !isExpanded);
+                    ancillarySubmenuItems.classList.toggle('expanded', !isExpanded);
+                });
+            }
+
+            // ── Module buttons
+            const moduleButtons = document.querySelectorAll('.module-btn');
+            const adminButton = document.getElementById('adminButton');
+            adminButton.addEventListener('click', () => { window.location.href = '../../PSS Admin Module/Homepage/Homepage.html'; });
+            moduleButtons.forEach(button => {
+                if (button === adminButton) return;
+                button.addEventListener('click', function() {
+                    moduleButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // ── Search button
+            document.querySelector('.search-btn-header').addEventListener('click', applyFilters);
+
+            // ── Reset button
+            document.querySelector('.reset-btn-header').addEventListener('click', function() {
+                document.getElementById('prbd').value = 'Nothing selected';
+                document.getElementById('cabin').value = '';
+                document.getElementById('departure-airport').value = '';
+                document.getElementById('flight-from').value = '';
+                document.getElementById('airline-code').value = 'BS';
+                document.getElementById('flight-number-code').value = '';
+                document.getElementById('aircraft').value = 'Nothing selected';
+                document.getElementById('arrival-airport').value = '';
+                document.getElementById('flight-to').value = '';
+                document.getElementById('only-flights-open').checked = false;
+                document.getElementById('only-gds-prbd').checked = false;
+                document.getElementById('nesting-group').value = '';
+                document.getElementById('offer-template').value = '';
+                document.querySelectorAll('.dow-chip.active').forEach(c => c.classList.remove('active'));
+                updateDowCount();
+                applyFilters();
+            });
+
+            // ── Live filter on select/date change
+            ['prbd','cabin','departure-airport','arrival-airport','flight-from','flight-to','nesting-group','offer-template'].forEach(id => {
+                document.getElementById(id).addEventListener('change', applyFilters);
+            });
+
+            // ── Checkboxes: instant filter
+            document.getElementById('only-flights-open').addEventListener('change', applyFilters);
+            document.getElementById('only-gds-prbd').addEventListener('change', applyFilters);
+
+            // ── Flight number live filter
+            document.getElementById('flight-number-code').addEventListener('input', function() {
+                this.value = this.value.replace(/[^0-9]/g, '').substring(0, 4);
+                applyFilters();
+            });
+            document.getElementById('airline-code').addEventListener('input', function() {
+                this.value = this.value.toUpperCase().substring(0, 2);
+                applyFilters();
+            });
+
+            // ── Export
+            const exportBtn = document.querySelector('.export-btn-header');
+            if (exportBtn) {
+                exportBtn.addEventListener('click', function() {
+                    alert('Exporting availability tracking data...');
+                });
+            }
+
+            // ── Highlight active sidebar link
+            const currentPage = window.location.href;
+            document.querySelectorAll('.feature-link, .submenu-item').forEach(link => {
+                link.classList.remove('active');
+                if (link.href && currentPage.includes(link.getAttribute('href').split('/').pop())) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+    <!-- COLOR CUSTOMIZER TOGGLE -->
+    <button class="color-customizer-toggle" id="customizerToggleBtn" title="Customize Theme">
+        <i class="fa-solid fa-palette"></i>
+        THEME
+    </button>
+
+    <!-- COLOR CUSTOMIZER PANEL -->
+    <div class="color-customizer-panel" id="customizerPanel">
+        <div class="customizer-header">
+            <h6><i class="fa-solid fa-palette"></i> Color Customizer</h6>
+            <button class="customizer-close" id="customizerClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="customizer-body">
+            <!-- Presets -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Theme Presets</div>
+                <div class="preset-swatches" id="presetSwatches">
+                    <div class="preset-swatch active" data-preset="navy" style="background:#00275e" title="Navy Blue (Default)"></div>
+                    <div class="preset-swatch" data-preset="teal" style="background:#0d6e6e" title="Teal"></div>
+                    <div class="preset-swatch" data-preset="slate" style="background:#1e293b" title="Dark Slate"></div>
+                    <div class="preset-swatch" data-preset="emerald" style="background:#065f46" title="Emerald"></div>
+                    <div class="preset-swatch" data-preset="crimson" style="background:#7f1d1d" title="Crimson"></div>
+                    <div class="preset-swatch" data-preset="purple" style="background:#4c1d95" title="Purple"></div>
+                    <div class="preset-swatch" data-preset="indigo" style="background:#312e81" title="Indigo"></div>
+                    <div class="preset-swatch" data-preset="orange" style="background:#7c2d12" title="Burnt Orange"></div>
+                    <div class="preset-swatch" data-preset="rose" style="background:#9f1239" title="Rose"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Sidebar</div>
+                <div class="color-row">
+                    <label>Sidebar Background</label>
+                    <input type="color" id="cc-sidebar-bg" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Header Highlight</label>
+                    <input type="color" id="cc-header-highlight" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Hover Border</label>
+                    <input type="color" id="cc-hover-border" value="#d32f2f">
+                </div>
+            </div>
+
+            <!-- Primary Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Primary Brand</div>
+                <div class="color-row">
+                    <label>Primary Color</label>
+                    <input type="color" id="cc-primary" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Primary Light</label>
+                    <input type="color" id="cc-primary-light" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Table Header</label>
+                    <input type="color" id="cc-table-header" value="#00275e">
+                </div>
+            </div>
+
+            <!-- Status Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Status Colors</div>
+                <div class="color-row">
+                    <label>Success</label>
+                    <input type="color" id="cc-success" value="#10b981">
+                </div>
+                <div class="color-row">
+                    <label>Warning</label>
+                    <input type="color" id="cc-warning" value="#f59e0b">
+                </div>
+                <div class="color-row">
+                    <label>Danger</label>
+                    <input type="color" id="cc-danger" value="#ef4444">
+                </div>
+            </div>
+
+            <!-- Page Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Page & Content</div>
+                <div class="color-row">
+                    <label>Page Background</label>
+                    <input type="color" id="cc-bg-body" value="#f4f7fa">
+                </div>
+                <div class="color-row">
+                    <label>Day Box Selected</label>
+                    <input type="color" id="cc-day-selected" value="#00275e">
+                </div>
+            </div>
+        </div>
+        <div class="customizer-footer">
+            <button class="customizer-btn reset" id="customizerReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <button class="customizer-btn apply" id="customizerApply"><i class="fa-solid fa-check"></i> Apply & Save</button>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        const COLOR_PREFS_KEY = 'colorPreferences';
+
+        const presetThemes = {
+            navy:    { sidebar: '#00275e', headerHL: '#1A3C7A', primary: '#00275e', primaryLight: '#1A3C7A', hoverBorder: '#d32f2f', tableHeader: '#00275e', daySelected: '#00275e' },
+            teal:    { sidebar: '#0d4d4d', headerHL: '#0d6e6e', primary: '#0d6e6e', primaryLight: '#0d9488', hoverBorder: '#f59e0b', tableHeader: '#0d4d4d', daySelected: '#0d6e6e' },
+            slate:   { sidebar: '#0f172a', headerHL: '#1e293b', primary: '#1e293b', primaryLight: '#334155', hoverBorder: '#3b82f6', tableHeader: '#0f172a', daySelected: '#1e293b' },
+            emerald: { sidebar: '#052e16', headerHL: '#065f46', primary: '#065f46', primaryLight: '#047857', hoverBorder: '#f59e0b', tableHeader: '#052e16', daySelected: '#065f46' },
+            crimson: { sidebar: '#450a0a', headerHL: '#7f1d1d', primary: '#7f1d1d', primaryLight: '#991b1b', hoverBorder: '#f59e0b', tableHeader: '#450a0a', daySelected: '#7f1d1d' },
+            purple:  { sidebar: '#2e1065', headerHL: '#4c1d95', primary: '#4c1d95', primaryLight: '#5b21b6', hoverBorder: '#f59e0b', tableHeader: '#2e1065', daySelected: '#4c1d95' },
+            indigo:  { sidebar: '#1e1b4b', headerHL: '#312e81', primary: '#312e81', primaryLight: '#3730a3', hoverBorder: '#f59e0b', tableHeader: '#1e1b4b', daySelected: '#312e81' },
+            orange:  { sidebar: '#431407', headerHL: '#7c2d12', primary: '#7c2d12', primaryLight: '#9a3412', hoverBorder: '#3b82f6', tableHeader: '#431407', daySelected: '#7c2d12' },
+            rose:     { sidebar: '#4c0519', headerHL: '#9f1239', primary: '#9f1239', primaryLight: '#be123c', hoverBorder: '#f59e0b', tableHeader: '#4c0519', daySelected: '#9f1239' }
+        };
+
+        function applyCSSVars(prefs) {
+            const root = document.documentElement;
+            if (prefs.sidebar)      root.style.setProperty('--sidebar-bg', prefs.sidebar);
+            if (prefs.headerHL)     root.style.setProperty('--header-highlight-bg', prefs.headerHL);
+            if (prefs.primary)      root.style.setProperty('--primary', prefs.primary);
+            if (prefs.primaryLight) root.style.setProperty('--primary-light', prefs.primaryLight);
+            if (prefs.hoverBorder)  root.style.setProperty('--hover-border', prefs.hoverBorder);
+            if (prefs.success)      root.style.setProperty('--success', prefs.success);
+            if (prefs.warning)      root.style.setProperty('--warning', prefs.warning);
+            if (prefs.danger)       root.style.setProperty('--danger', prefs.danger);
+            if (prefs.bgBody)       root.style.setProperty('--bg-body', prefs.bgBody);
+            if (prefs.daySelected)  root.style.setProperty('--day-box-selected', prefs.daySelected);
+            // Update table header gradient via CSS variable workaround
+            if (prefs.tableHeader) {
+                document.querySelectorAll('.table-custom thead th').forEach(th => {
+                    th.style.background = `linear-gradient(180deg, ${prefs.tableHeader} 0%, ${prefs.primary || prefs.tableHeader} 100%)`;
+                });
+            }
+        }
+
+        function syncInputsToPrefs(prefs) {
+            if (prefs.sidebar)      document.getElementById('cc-sidebar-bg').value = prefs.sidebar;
+            if (prefs.headerHL)     document.getElementById('cc-header-highlight').value = prefs.headerHL;
+            if (prefs.hoverBorder)  document.getElementById('cc-hover-border').value = prefs.hoverBorder;
+            if (prefs.primary)      document.getElementById('cc-primary').value = prefs.primary;
+            if (prefs.primaryLight) document.getElementById('cc-primary-light').value = prefs.primaryLight;
+            if (prefs.tableHeader)  document.getElementById('cc-table-header').value = prefs.tableHeader;
+            if (prefs.success)      document.getElementById('cc-success').value = prefs.success;
+            if (prefs.warning)      document.getElementById('cc-warning').value = prefs.warning;
+            if (prefs.danger)       document.getElementById('cc-danger').value = prefs.danger;
+            if (prefs.bgBody)       document.getElementById('cc-bg-body').value = prefs.bgBody;
+            if (prefs.daySelected)  document.getElementById('cc-day-selected').value = prefs.daySelected;
+        }
+
+        function getInputPrefs() {
+            return {
+                sidebar:      document.getElementById('cc-sidebar-bg').value,
+                headerHL:     document.getElementById('cc-header-highlight').value,
+                hoverBorder:  document.getElementById('cc-hover-border').value,
+                primary:      document.getElementById('cc-primary').value,
+                primaryLight: document.getElementById('cc-primary-light').value,
+                tableHeader:  document.getElementById('cc-table-header').value,
+                success:      document.getElementById('cc-success').value,
+                warning:      document.getElementById('cc-warning').value,
+                danger:       document.getElementById('cc-danger').value,
+                bgBody:       document.getElementById('cc-bg-body').value,
+                daySelected:  document.getElementById('cc-day-selected').value,
+            };
+        }
+
+        // Load saved color prefs
+        try {
+            const saved = localStorage.getItem(COLOR_PREFS_KEY);
+            if (saved) { const p = JSON.parse(saved); applyCSSVars(p); syncInputsToPrefs(p); }
+        } catch(e) {}
+
+        // Make the color customizer toggle draggable anywhere on the page.
+        // Docks (vertical tab) when dropped near the left/right edge, otherwise
+        // becomes a free-floating horizontal button wherever it's placed.
+        (function() {
+            const btn = document.getElementById('customizerToggleBtn');
+            const DRAG_POS_KEY = 'colorCustomizerTogglePos';
+            const EDGE_DOCK_THRESHOLD = 40;
+            let dragging = false, moved = false, startX = 0, startY = 0, startLeft = 0, startTop = 0;
+
+            function clamp(value, max) {
+                if (typeof value !== 'number' || !isFinite(value)) value = 0;
+                if (typeof max !== 'number' || !isFinite(max)) max = 0;
+                return Math.max(0, Math.min(value, max));
+            }
+
+            function isValidPos(pos) {
+                if (!pos || typeof pos !== 'object') return false;
+                if (pos.mode !== 'left' && pos.mode !== 'right' && pos.mode !== 'floating') return false;
+                if (typeof pos.top !== 'number' || !isFinite(pos.top)) return false;
+                if (pos.mode === 'floating' && (typeof pos.left !== 'number' || !isFinite(pos.left))) return false;
+                return true;
+            }
+
+            function applyPosition(pos) {
+                btn.classList.remove('docked-left', 'floating');
+                btn.style.transform = 'none';
+                const top = clamp(pos.top, window.innerHeight - btn.offsetHeight);
+                if (pos.mode === 'left') {
+                    btn.style.left = '0px';
+                    btn.style.right = 'auto';
+                    btn.style.top = top + 'px';
+                    btn.classList.add('docked-left');
+                } else if (pos.mode === 'right') {
+                    btn.style.right = '0px';
+                    btn.style.left = 'auto';
+                    btn.style.top = top + 'px';
+                } else {
+                    const left = clamp(pos.left, window.innerWidth - btn.offsetWidth);
+                    btn.style.left = left + 'px';
+                    btn.style.right = 'auto';
+                    btn.style.top = top + 'px';
+                    btn.classList.add('floating');
+                }
+            }
+
+            try {
+                const raw = localStorage.getItem(DRAG_POS_KEY);
+                if (raw) {
+                    const saved = JSON.parse(raw);
+                    if (isValidPos(saved)) {
+                        applyPosition(saved);
+                    } else {
+                        localStorage.removeItem(DRAG_POS_KEY);
+                    }
+                }
+            } catch (e) {
+                try { localStorage.removeItem(DRAG_POS_KEY); } catch (e2) {}
+            }
+
+            btn.addEventListener('mousedown', function(e) {
+                dragging = true;
+                moved = false;
+                const rect = btn.getBoundingClientRect();
+                startX = e.clientX;
+                startY = e.clientY;
+                startLeft = rect.left;
+                startTop = rect.top;
+                // Switch to free left/top positioning while dragging
+                btn.style.left = startLeft + 'px';
+                btn.style.right = 'auto';
+                btn.style.top = startTop + 'px';
+                btn.style.transform = 'none';
+                btn.style.transition = 'none';
+                btn.style.cursor = 'grabbing';
+                document.body.style.userSelect = 'none';
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', function(e) {
+                if (!dragging) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+                const newLeft = clamp(startLeft + dx, window.innerWidth - btn.offsetWidth);
+                const newTop = clamp(startTop + dy, window.innerHeight - btn.offsetHeight);
+                btn.style.left = newLeft + 'px';
+                btn.style.top = newTop + 'px';
+                // Live preview of the mode it will snap to on drop
+                if (newLeft <= EDGE_DOCK_THRESHOLD) {
+                    btn.classList.add('docked-left');
+                    btn.classList.remove('floating');
+                } else if (window.innerWidth - (newLeft + btn.offsetWidth) <= EDGE_DOCK_THRESHOLD) {
+                    btn.classList.remove('docked-left', 'floating');
+                } else {
+                    btn.classList.add('floating');
+                    btn.classList.remove('docked-left');
+                }
+            });
+
+            document.addEventListener('mouseup', function() {
+                if (!dragging) return;
+                dragging = false;
+                btn.style.transition = '';
+                btn.style.cursor = 'grab';
+                document.body.style.userSelect = '';
+                if (moved) {
+                    const rect = btn.getBoundingClientRect();
+                    let pos;
+                    if (rect.left <= EDGE_DOCK_THRESHOLD) {
+                        pos = { mode: 'left', top: rect.top };
+                    } else if (window.innerWidth - rect.right <= EDGE_DOCK_THRESHOLD) {
+                        pos = { mode: 'right', top: rect.top };
+                    } else {
+                        pos = { mode: 'floating', top: rect.top, left: rect.left };
+                    }
+                    applyPosition(pos);
+                    try { localStorage.setItem(DRAG_POS_KEY, JSON.stringify(pos)); } catch (e) {}
+                }
+            });
+
+            btn.addEventListener('click', function(e) {
+                if (moved) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    moved = false;
+                }
+            }, true);
+        })();
+
+        document.getElementById('customizerToggleBtn').addEventListener('click', () => {
+            document.getElementById('customizerPanel').classList.toggle('open');
+        });
+        document.getElementById('customizerClose').addEventListener('click', () => {
+            document.getElementById('customizerPanel').classList.remove('open');
+        });
+
+        // Preset swatches
+        document.querySelectorAll('.preset-swatch').forEach(swatch => {
+            swatch.addEventListener('click', function() {
+                document.querySelectorAll('.preset-swatch').forEach(s => s.classList.remove('active'));
+                this.classList.add('active');
+                const theme = presetThemes[this.dataset.preset];
+                if (theme) { applyCSSVars(theme); syncInputsToPrefs(theme); }
+            });
+        });
+
+        // Live preview on color input change
+        document.querySelectorAll('.customizer-body input[type="color"]').forEach(inp => {
+            inp.addEventListener('input', () => applyCSSVars(getInputPrefs()));
+        });
+
+        // Apply & Save
+        document.getElementById('customizerApply').addEventListener('click', () => {
+            const prefs = getInputPrefs();
+            applyCSSVars(prefs);
+            localStorage.setItem(COLOR_PREFS_KEY, JSON.stringify(prefs));
+            document.getElementById('customizerPanel').classList.remove('open');
+        });
+
+        // Reset
+        document.getElementById('customizerReset').addEventListener('click', () => {
+            localStorage.removeItem(COLOR_PREFS_KEY);
+            const defaults = presetThemes.navy;
+            applyCSSVars({ ...defaults, success: '#10b981', warning: '#f59e0b', danger: '#ef4444', bgBody: '#f4f7fa', daySelected: '#00275e' });
+            syncInputsToPrefs({ ...defaults, success: '#10b981', warning: '#f59e0b', danger: '#ef4444', bgBody: '#f4f7fa', daySelected: '#00275e' });
+            document.querySelectorAll('.preset-swatch').forEach(s => s.classList.remove('active'));
+            document.querySelector('[data-preset="navy"]').classList.add('active');
+        });
+    })();
+    </script>
+</body>
+</html>

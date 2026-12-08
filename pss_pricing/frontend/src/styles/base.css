@@ -1,0 +1,26 @@
+/* The prototypes style html/body themselves; here those rules live on #app_container (see src/design/css). */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+/* Module tabs centred in the prototype header (the header is position: fixed in every prototype page). */
+.dz-page .main_header .pss-module-nav {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+}
+
+/* Data tables scroll sideways as a whole; no column is pinned, so nothing (status colours, codes) is ever covered. */
+
+/* The sidebar's Dashboard entry is a link, not a group header. */
+.dz-page .main_sidebar a.menu_item {
+  text-decoration: none;
+}

@@ -1,0 +1,3434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RBD Configuration | US-Bangla Inventory</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* --- CORE VARIABLES --- */
+        :root {
+            --sidebar-bg: #00275e;
+            --header-highlight-bg: #1A3C7A;
+            --hover-bg: rgba(255, 255, 255, 0.1);
+            --hover-border: #d32f2f;
+            --sidebar-width: 260px;
+            --sidebar-collapsed-width: 60px;
+            --text-grey: #b0c4de;
+            --bg-body: #f4f7fa;
+            --card-bg: #ffffff;
+            --text-main: #333;
+            --border-color: #e2e8f0;
+            --input-bg: #f8fafc;
+            --topbar-bg: #ffffff;
+            --topbar-height: 70px;
+            --topbar-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            --module-hover-bg: #d2e3fc;
+            --module-inventory: #e8f5e9;
+            --module-pricing: #e3f2fd;
+            --module-sales: #fff3e0;
+            --module-postflight: #f3e5f5;
+            --module-reports: #eceff1;
+            --module-admin: #ffebee;
+            --module-inventory-text: #2e7d32;
+            --module-pricing-text: #1565c0;
+            --module-sales-text: #ef6c00;
+            --module-postflight-text: #7b1fa2;
+            --module-reports-text: #455a64;
+            --module-admin-text: #c62828;
+            --edit-btn: #4CAF50;
+            --delete-btn: #F44336;
+            --primary-color: #3b82f6;
+            --danger-color: #ef4444;
+            --success-color: #10b981;
+            --table-header-row1-bg: #e2e8f0;
+            --table-header-row2-bg: #f1f5f9;
+            --cancel-btn-color: #f59e0b;
+            --cancel-btn-hover: #d97706;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            min-height: 100vh;
+            transition: margin-left 0.3s ease;
+            overflow: hidden;
+        }
+
+        /* --- 1. SIDEBAR STYLES --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background-color: var(--sidebar-bg);
+            color: #ffffff;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.15);
+            z-index: 1000;
+            transition: width 0.3s ease, transform 0.3s ease;
+        }
+        .sidebar.collapsed { width: var(--sidebar-collapsed-width); }
+        .sidebar.collapsed .sidebar-brand-text { display: none; }
+        .sidebar.collapsed .feature-link span,
+        .sidebar.collapsed .submodule-header,
+        .sidebar.collapsed .submenu-item span,
+        .sidebar.collapsed .toggle-icon { display: none; }
+        .sidebar.collapsed .submenu-items { display: none !important; }
+        .sidebar.collapsed .feature-link { padding: 10px; justify-content: center; border-left: 3px solid transparent; }
+        .sidebar.collapsed .feature-link i { margin-right: 0; font-size: 15px; }
+        .sidebar.collapsed .feature-link:hover { padding-left: 10px; }
+        .sidebar-brand-link { text-decoration: none; color: inherit; }
+        .sidebar-brand {
+            padding: 14px 16px;
+            background-color: rgba(0,0,0,0.2);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 10px; min-height: 58px;
+        }
+        .brand-content { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+        .brand-icon { font-size: 20px; color: #ffffff; flex-shrink: 0; }
+        .sidebar-brand-text {
+            font-size: 20px; font-weight: 700; letter-spacing: -0.3px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            color: #ffffff; line-height: 1.2;
+        }
+        .sidebar-toggle {
+            background: transparent; border: none; color: white; font-size: 20px;
+            cursor: pointer; padding: 7px; border-radius: 4px; transition: background-color 0.2s ease;
+            display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; flex-shrink: 0;
+        }
+        .sidebar-toggle:hover { background-color: rgba(255, 255, 255, 0.1); }
+        .sidebar-menu { padding-bottom: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .submodule-header {
+            background-color: var(--header-highlight-bg); color: #fff; padding: 8px 16px;
+            font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+            margin-top: 10px; margin-bottom: 2px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: all 0.3s ease; white-space: nowrap; overflow: hidden;
+        }
+        .submodule-header:first-of-type { margin-top: 0; }
+        .feature-link {
+            display: flex; align-items: center; padding: 10px 12px 10px 22px;
+            color: var(--text-grey); text-decoration: none; font-size: 13.8px; font-weight: 500;
+            transition: all 0.2s ease; border-left: 3px solid transparent; white-space: nowrap; overflow: hidden;
+        }
+        .feature-link i { width: 17px; font-size: 13.8px; opacity: 0.7; transition: 0.2s; margin-right: 9px; flex-shrink: 0; }
+        .feature-link:hover { background-color: var(--hover-bg); color: #ffffff; padding-left: 24px; border-left-color: var(--hover-border); }
+        .feature-link:hover i { opacity: 1; color: #ffffff; }
+        .feature-link.active { background-color: var(--hover-bg); color: white; border-left-color: var(--hover-border); font-weight: 600; }
+        .feature-link.active i { opacity: 1; color: #ffffff; }
+        .submenu-trigger { justify-content: space-between; cursor: default; }
+        .submenu-trigger .link-content { display: flex; align-items: center; flex: 1; color: inherit; text-decoration: none; cursor: pointer; }
+        .submenu-trigger .link-content:hover { color: #fff; }
+        .toggle-icon { font-size: 13px; width: 24px; display: flex; align-items: center; justify-content: center; padding: 4px; border-radius: 4px; cursor: pointer; transition: transform 0.2s, background 0.2s; flex-shrink: 0; }
+        .toggle-icon:hover { background: rgba(255,255,255,0.15); }
+        .sidebar .toggle-icon i { margin-right: 0; pointer-events: none; width: auto; font-size: 13px; opacity: 1; color: #fff; }
+        .submenu-trigger[aria-expanded="true"] .toggle-icon { transform: rotate(90deg); }
+        .submenu-items { padding-left: 28px; margin: 0; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        .submenu-items.expanded { max-height: 200px; }
+        .submenu-item {
+            display: flex; align-items: center; padding: 7px 10px; color: var(--text-grey);
+            text-decoration: none; font-size: 13px; font-weight: 500; border-left: 3px solid transparent;
+            white-space: nowrap; overflow: hidden; cursor: pointer;
+            transition: background 0.2s, color 0.2s, padding-left 0.2s, border-color 0.2s;
+        }
+        .submenu-item i { width: 14px; font-size: 11px; margin-right: 8px; opacity: 0.6; }
+        .submenu-item:hover { background: var(--hover-bg); color: #fff; border-left-color: var(--hover-border); padding-left: 14px; }
+        .sidebar::-webkit-scrollbar { width: 5px; }
+        .sidebar::-webkit-scrollbar-track { background: transparent; }
+        .sidebar::-webkit-scrollbar-thumb { background: #3e5c9a; border-radius: 4px; }
+        .sidebar::-webkit-scrollbar-thumb:hover { background: #5a7ec4; }
+
+        /* --- TOP BAR STYLES --- */
+        .top-bar {
+            position: fixed;
+            left: var(--sidebar-width);
+            right: 0;
+            top: 0;
+            height: var(--topbar-height);
+            background-color: var(--topbar-bg);
+            box-shadow: var(--topbar-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            z-index: 999;
+            transition: left 0.3s ease;
+        }
+
+        .sidebar.collapsed + .top-bar {
+            left: var(--sidebar-collapsed-width);
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            margin-top: var(--topbar-height);
+            flex: 1;
+            padding: 20px;
+            width: calc(100% - var(--sidebar-width));
+            height: calc(100vh - var(--topbar-height));
+            background: rgba(248, 250, 252, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .sidebar.collapsed + .top-bar + .main-content {
+            margin-left: var(--sidebar-collapsed-width);
+            width: calc(100% - var(--sidebar-collapsed-width));
+        }
+
+        .split-view-container {
+            display: flex;
+            flex: 1;
+            gap: 20px;
+            overflow: hidden;
+            height: 100%;
+            display: none;
+        }
+
+        .split-view-container.active {
+            display: flex;
+        }
+
+        .left-panel {
+            flex: 0 0 50%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .right-panel {
+            flex: 0 0 50%;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            padding: 0;
+        }
+
+        .full-table-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            height: 100%;
+        }
+
+        /* Updated: Table Title Bar with consolidated actions */
+        .table-title-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 2px solid #e2e8f0;
+            background-color: #f8fafc;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .table-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #00275e;
+            margin: 0;
+        }
+
+        .title-actions-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .search-filter-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-add {
+            background-color: #00275e;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .btn-secondary {
+            background-color: #f8f9fa;
+            color: #495057;
+            border: 1px solid #dee2e6;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e9ecef;
+        }
+
+        .search-box {
+            position: relative;
+            width: 280px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 7px 30px 7px 10px;
+            border: 1px solid #00275e;
+            border-radius: 6px;
+            font-size: 13px;
+            background-color: var(--input-bg);
+            transition: all 0.3s;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #00275e;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .search-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 180px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            display: none;
+            margin-top: 5px;
+        }
+
+        .search-dropdown.active {
+            display: block;
+        }
+
+        .search-dropdown label {
+            display: block;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #475569;
+            transition: background-color 0.2s;
+        }
+
+        .status-filter {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .status-select {
+            padding: 7px 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 13px;
+            background-color: white;
+            min-width: 120px;
+            cursor: pointer;
+        }
+
+        .reset-btn {
+            background-color: #f8f9fa;
+            color: #6c757d;
+            border: 1px solid #dee2e6;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s;
+        }
+
+        .form-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            border-bottom: 2px solid #e2e8f0;
+            background-color: #f8fafc;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .form-panel-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #00275e;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-panel-title i {
+            color: #3b82f6;
+        }
+
+        .close-form-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: #94a3b8;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .close-form-btn:hover {
+            background-color: #f1f5f9;
+            color: #64748b;
+        }
+
+        .form-panel-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0;
+        }
+
+        .full-form-container {
+            padding: 20px;
+            height: 100%;
+        }
+
+        .full-form-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .full-section-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #334155;
+            margin: 0 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .full-section-title i {
+            color: #3b82f6;
+        }
+
+        .full-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .full-form-group {
+            margin-bottom: 15px;
+        }
+
+        .full-form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .full-form-label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #475569;
+            font-size: 13px;
+            position: relative;
+        }
+
+        .full-form-label.required:after {
+            content: " *";
+            color: #ef4444;
+        }
+
+        .full-form-label.with-info {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .full-form-info-icon {
+            color: #64748b;
+            font-size: 13px;
+            cursor: help;
+            transition: all 0.2s;
+        }
+
+        .full-form-info-icon:hover {
+            color: #3b82f6;
+        }
+
+        .full-form-control {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            background-color: white;
+            transition: all 0.3s;
+            box-sizing: border-box;
+        }
+
+        .full-form-control:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .full-form-control.select-placeholder {
+            color: #94a3b8;
+        }
+
+        .full-form-hint {
+            font-size: 11px;
+            color: #64748b;
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        .template-config-header {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .template-config-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .time-limit-toggle {
+            display: flex;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .tl-toggle-btn {
+            padding: 6px 14px;
+            border: none;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background-color: #f1f5f9;
+            color: #64748b;
+            transition: all 0.2s;
+        }
+        .tl-toggle-btn.tl-enable.active {
+            background-color: #10b981;
+            color: white;
+        }
+        .tl-toggle-btn.tl-disable.active {
+            background-color: #ef4444;
+            color: white;
+        }
+        .tl-toggle-btn:not(.active):hover {
+            background-color: #e2e8f0;
+        }
+
+        .template-config-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #334155;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .template-config-title i {
+            color: #3b82f6;
+        }
+
+        .template-channels-selection {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 0;
+            flex-wrap: wrap;
+        }
+
+        .template-channel-btn {
+            background-color: #f1f5f9;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+
+        .template-channel-btn:hover {
+            background-color: #e2e8f0;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .template-channel-btn.active {
+            background-color: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+            box-shadow: 0 2px 6px rgba(59, 130, 246, 0.2);
+        }
+
+        .current-channel-indicator {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 20px;
+            font-style: italic;
+            padding: 8px 10px;
+            background-color: #f8fafc;
+            border-radius: 6px;
+            border-left: 4px solid #3b82f6;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .copy-backoffice-btn {
+            background-color: #f1f5f9;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .copy-backoffice-btn:hover {
+            background-color: #e2e8f0;
+            border-color: #94a3b8;
+        }
+
+        .copy-backoffice-btn.available {
+            background-color: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        .combinability-header-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .combinability-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .combinability-header-left,
+        .combinability-header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .combinability-header h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .dropdown-container {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .dropdown-select {
+            padding: 7px 30px 7px 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            background-color: white;
+            font-size: 13px;
+            color: #334155;
+            cursor: pointer;
+            min-width: 160px;
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg fill="%23334155" height="14" viewBox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            transition: all 0.3s;
+        }
+
+        .templates-btn,
+        .history-btn {
+            background-color: #f1f5f9;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+            padding: 7px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .template-name-field {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .template-name-input-group {
+            flex: 1;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .template-name-input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 13px;
+            background-color: #f8fafc;
+            color: #334155;
+            font-weight: 600;
+        }
+
+        .edit-template-btn {
+            background-color: #f1f5f9;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .edit-template-btn.editing {
+            background-color: #ef4444;
+            color: white;
+            border-color: #ef4444;
+        }
+
+        .edit-channel-btn {
+            background-color: #3b82f6;
+            color: white;
+            border: 1px solid #3b82f6;
+            padding: 7px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .edit-channel-btn.edit-mode {
+            background-color: var(--cancel-btn-color);
+            border-color: var(--cancel-btn-color);
+        }
+
+        .save-channel-btn {
+            background-color: #10b981;
+            color: white;
+            border: 1px solid #10b981;
+            padding: 7px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .channel-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            align-items: center;
+        }
+
+        .delete-channel-btn {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+        }
+
+        .combinability-content {
+            display: none;
+        }
+
+        .combinability-content.active {
+            display: block;
+        }
+
+        .combined-table-container {
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 10px;
+            margin-bottom: 20px;
+        }
+
+        .combined-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            font-size: 13px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: white;
+        }
+
+        .combined-table thead tr:first-child th {
+            padding: 12px 10px;
+            text-align: center;
+            font-weight: 700;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+            background-color: var(--table-header-row1-bg) !important;
+        }
+
+        .combined-table thead tr:nth-child(2) th {
+            padding: 10px 8px;
+            text-align: center;
+            font-weight: 600;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+            background-color: var(--table-header-row2-bg) !important;
+        }
+
+        .combined-table td {
+            padding: 10px 8px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            vertical-align: middle;
+            background-color: white;
+            transition: background-color 0.2s;
+        }
+
+        .combined-table .action-cell {
+            width: 45px;
+            min-width: 45px;
+            background-color: white;
+            border-left: 1px solid #e2e8f0;
+        }
+
+        .combined-table input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            background-color: white;
+            transition: all 0.2s;
+            box-sizing: border-box;
+        }
+
+        .combined-table select {
+            width: 70px;
+            padding: 8px 25px 8px 8px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            background-color: white;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 6px center;
+            background-size: 10px;
+        }
+
+        .combined-table .value-cell > div {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .delete-icon-btn {
+            background: none;
+            border: none;
+            color: #ef4444;
+            font-size: 14px;
+            cursor: pointer;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .add-row-btn {
+            background-color: #f1f5f9;
+            border: 1px dashed #e2e8f0;
+            color: #475569;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s;
+            margin-top: 15px;
+            margin-bottom: 25px;
+            width: 100%;
+        }
+
+        .form-level-info-tooltip {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 320px;
+            background: #2a2a2a;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            padding: 15px;
+            z-index: 1000;
+            display: none;
+            font-size: 13px;
+            line-height: 1.4;
+            color: #ffffff;
+            text-align: left;
+            animation: fadeIn 0.2s ease;
+            border: 1px solid #444;
+            margin-top: 5px;
+        }
+
+        .form-level-info-tooltip.active {
+            display: block;
+        }
+
+        .form-actions-split {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            background-color: #f8fafc;
+            position: sticky;
+            bottom: 0;
+            z-index: 10;
+        }
+
+        .btn-save-split {
+            background-color: #00275e;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+        }
+
+        .btn-cancel-split {
+            background-color: #f8f9fa;
+            color: #495057;
+            border: 1px solid #dee2e6;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+        }
+
+        .table-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .module-buttons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 10px 0;
+            flex-grow: 1;
+            max-width: calc(100% - 200px);
+        }
+
+        .module-btn {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            padding: 0 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-width: 160px;
+            height: 48px;
+            text-align: left;
+        }
+
+        .module-btn.inventory {
+            background-color: var(--module-inventory);
+            color: var(--module-inventory-text);
+            border-left: 4px solid var(--module-inventory-text);
+        }
+
+        .module-btn.pricing {
+            background-color: var(--module-pricing);
+            color: var(--module-pricing-text);
+            border-left: 4px solid var(--module-pricing-text);
+        }
+
+        .module-btn.sales {
+            background-color: var(--module-sales);
+            color: var(--module-sales-text);
+            border-left: 4px solid var(--module-sales-text);
+        }
+
+        .module-btn.postflight {
+            background-color: var(--module-postflight);
+            color: var(--module-postflight-text);
+            border-left: 4px solid var(--module-postflight-text);
+        }
+
+        .module-btn.reports {
+            background-color: var(--module-reports);
+            color: var(--module-reports-text);
+            border-left: 4px solid var(--module-reports-text);
+        }
+
+        .module-btn.administration {
+            background-color: var(--module-admin);
+            color: var(--module-admin-text);
+            border-left: 4px solid var(--module-admin-text);
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .admin-login {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease;
+            min-width: 160px;
+            border: 1px solid #e0e0e0;
+            background-color: #f8f9fa;
+        }
+
+        .admin-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00275e 0%, #1A3C7A 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            box-shadow: 0 2px 5px rgba(0, 39, 94, 0.3);
+        }
+
+        .admin-info {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .admin-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #00275e;
+        }
+
+        .admin-status {
+            font-size: 12px;
+            color: #5f6368;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #34a853;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Removed old action-bar as requested - now consolidated into table-title-bar */
+
+        .table-responsive {
+            flex: 1;
+            overflow-y: auto;
+            border-radius: 0;
+            border: none;
+        }
+
+        .rbd-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .rbd-table thead {
+            position: sticky;
+            top: 0;
+            background-color: #00275e;
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .rbd-table th:first-child,
+        .rbd-table td:first-child {
+            text-align: left;
+            padding-left: 12px;
+        }
+
+        .rbd-table th {
+            padding: 8px 10px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 13px;
+            color: white;
+            border-bottom: 2px solid #e2e8f0;
+            white-space: nowrap;
+            position: relative;
+            background-color: #00275e;
+        }
+
+        .sortable-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            padding: 6px 8px;
+            transition: background-color 0.2s;
+        }
+
+        .rbd-table th:first-child .sortable-header {
+            justify-content: flex-start;
+        }
+
+        .sort-icons {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .sort-icon {
+            color: #cbd5e1;
+            font-size: 11px;
+            cursor: pointer;
+            transition: color 0.2s;
+            line-height: 1;
+            padding: 2px;
+            border-radius: 2px;
+        }
+
+        .sort-icon.active {
+            color: #ffffff;
+        }
+
+        .level-header {
+            position: relative;
+        }
+
+        .level-info-icon {
+            color: #cbd5e1;
+            font-size: 13px;
+            cursor: help;
+            transition: all 0.2s;
+            margin-right: 4px;
+        }
+        .level-info-icon:hover {
+            color: white;
+        }
+
+        .level-info-tooltip {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: 0 20px 35px -8px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.05);
+            padding: 0;
+            z-index: 9999;
+            display: none;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #1e293b;
+            text-align: left;
+            animation: fadeInTooltip 0.2s ease;
+            overflow: hidden;
+        }
+
+        .level-info-tooltip.active {
+            display: block;
+        }
+
+        .tooltip-header {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            padding: 14px 18px;
+            border-bottom: 1px solid #e2e8f0;
+            font-weight: 700;
+            font-size: 15px;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tooltip-header i {
+            color: #3b82f6;
+            font-size: 16px;
+        }
+
+        .tooltip-body {
+            padding: 18px;
+        }
+
+        .tooltip-section {
+            margin-bottom: 16px;
+        }
+        .tooltip-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .tooltip-section-title {
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 6px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .tooltip-grid {
+            background-color: #f8fafc;
+            border-radius: 8px;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .tooltip-grid-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .tooltip-grid-item:last-child {
+            margin-bottom: 0;
+        }
+        .tooltip-label {
+            font-weight: 600;
+            color: #475569;
+        }
+        .tooltip-value {
+            color: #0f172a;
+            font-weight: 500;
+        }
+
+        .tooltip-note {
+            background-color: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 12px 14px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: #1e3a8a;
+        }
+        .tooltip-note strong {
+            color: #1e40af;
+        }
+
+        @keyframes fadeInTooltip {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .rbd-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+            vertical-align: middle;
+            text-align: center;
+        }
+
+        .status-badge {
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+        }
+
+        .status-active {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-deactivated {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .broadcast-text {
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .broadcast-yes {
+            color: #10b981;
+        }
+
+        .broadcast-no {
+            color: #ef4444;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+        }
+
+        .table-btn {
+            padding: 3px 6px;
+            border-radius: 4px;
+            border: 1px solid #e2e8f0;
+            background-color: #f8fafc;
+            color: #333;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .table-btn.edit {
+            background-color: #e3f2fd;
+            color: #1565c0;
+            border-color: #bbdefb;
+        }
+
+        .table-btn.delete {
+            background-color: #ffebee;
+            color: #c62828;
+            border-color: #ffcdd2;
+        }
+
+        .pagination-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            padding: 12px 15px;
+            border-top: 2px solid #e2e8f0;
+            background-color: #f8fafc;
+            flex-wrap: wrap;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .pagination-info {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pagination-btn {
+            padding: 5px 10px;
+            border: 1px solid #e2e8f0;
+            background-color: white;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+        }
+
+        .pagination-numbers {
+            display: flex;
+            gap: 3px;
+        }
+
+        .page-number {
+            min-width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e2e8f0;
+            background-color: white;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #475569;
+        }
+
+        .page-number.active {
+            background-color: #00275e;
+            color: white;
+            border-color: #00275e;
+            font-weight: 600;
+        }
+
+        .page-input {
+            width: 50px;
+            padding: 5px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            max-width: 900px;
+            width: 95%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            transform: translateY(20px);
+            transition: transform 0.3s;
+        }
+
+        #deleteModal .modal-content {
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #eef2f6;
+        }
+
+        .modal-header .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-header .modal-title i {
+            color: #3b82f6;
+            font-size: 22px;
+        }
+
+        .modal-close {
+            background: #f1f5f9;
+            border: none;
+            font-size: 16px;
+            color: #475569;
+            cursor: pointer;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 16px;
+            margin: 20px 0 25px;
+        }
+
+        .template-card {
+            background: #ffffff;
+            border: 1px solid #e9eef2;
+            border-radius: 16px;
+            padding: 20px 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .template-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #3b82f6;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .template-card.selected {
+            border-color: #3b82f6;
+            background: #f5f9ff;
+            box-shadow: 0 12px 20px -8px rgba(59,130,246,0.3);
+        }
+
+        .template-card.selected::before {
+            opacity: 1;
+        }
+
+        .template-card:hover {
+            border-color: #a5c9ff;
+            transform: translateY(-2px);
+        }
+
+        .template-name {
+            font-weight: 700;
+            font-size: 16px;
+            color: #1e293b;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .template-name i {
+            color: #3b82f6;
+            font-size: 18px;
+        }
+
+        .template-meta {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 16px;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        .template-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .template-action-btn {
+            background: transparent;
+            border: 1px solid #e2e8f0;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .template-action-btn:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+
+        .template-action-btn.delete:hover {
+            background: #fee2e2;
+            color: #b91c1c;
+            border-color: #fecaca;
+        }
+
+        .new-template-section {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 18px 22px;
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .new-template-input {
+            flex: 1;
+            min-width: 220px;
+            padding: 12px 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 40px;
+            font-size: 14px;
+            background: white;
+            transition: 0.2s;
+        }
+
+        .new-template-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59,130,246,0.15);
+        }
+
+        .new-template-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .new-template-btn:hover {
+            background: #2563eb;
+            transform: scale(1.02);
+        }
+
+        .modal-footer-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 16px;
+            margin-top: 20px;
+            border-top: 1px solid #eef2f6;
+            padding-top: 20px;
+        }
+
+        .btn-modal {
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .btn-modal-primary {
+            background: #3b82f6;
+            color: white;
+        }
+        .btn-modal-primary:hover {
+            background: #2563eb;
+        }
+        .btn-modal-secondary {
+            background: #f1f5f9;
+            color: #334155;
+        }
+        .btn-modal-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        .history-filters {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            background: #f8fafc;
+            padding: 12px 18px;
+            border-radius: 40px;
+        }
+
+        .history-filters select, .history-filters input {
+            padding: 8px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 40px;
+            font-size: 13px;
+            background: white;
+            min-width: 150px;
+        }
+
+        .history-table-wrapper {
+            max-height: 380px;
+            overflow-y: auto;
+            border: 1px solid #eef2f6;
+            border-radius: 18px;
+            background: white;
+            margin-bottom: 16px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .history-table th {
+            background: #f8fafc;
+            padding: 14px 12px;
+            font-weight: 700;
+            color: #334155;
+            border-bottom: 2px solid #cbd5e1;
+            position: sticky;
+            top: 0;
+            background: #f1f5f9;
+            z-index: 5;
+            white-space: nowrap;
+        }
+
+        .history-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #1e293b;
+        }
+
+        .history-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .download-history-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            margin-left: auto;
+        }
+
+        .download-history-btn:hover {
+            background: #059669;
+        }
+
+        .modal-icon {
+            width: 35px;
+            height: 35px;
+            background-color: #fee2e2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #dc2626;
+            font-size: 18px;
+        }
+
+        .modal-message {
+            margin: 10px 0 20px;
+            font-size: 14px;
+        }
+
+        .btn-modal-cancel {
+            background-color: #f1f5f9;
+            color: #475569;
+        }
+
+        .btn-modal-delete {
+            background-color: #dc2626;
+            color: white;
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            padding: 12px 16px;
+            background-color: #10b981;
+            color: white;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1200;
+            animation: slideIn 0.3s ease;
+            font-weight: 500;
+            max-width: 300px;
+            font-size: 13px;
+        }
+
+        .notification.error {
+            background-color: #ef4444;
+        }
+
+        .notification.info {
+            background-color: #3b82f6;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .search-box {
+                width: 250px;
+            }
+            .level-info-tooltip {
+                width: 340px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .table-title-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+            .full-form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* ── ACTIVITY LOG MODAL (New Card Design) ── */
+        .al-modal-header {
+            background: linear-gradient(135deg, #1e3a6e 0%, #2d5a9e 60%, #3b6dbf 100%);
+            padding: 24px 28px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .al-modal-header::before {
+            content: '';
+            position: absolute;
+            top: -30px; right: -30px;
+            width: 150px; height: 150px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.06);
+            pointer-events: none;
+        }
+        .al-modal-header::after {
+            content: '';
+            position: absolute;
+            bottom: -40px; right: 60px;
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.04);
+            pointer-events: none;
+        }
+        .al-header-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+        .al-header-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .al-header-icon {
+            width: 42px; height: 42px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+        .al-header-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+            line-height: 1.2;
+        }
+        .al-header-sub {
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+            margin-top: 2px;
+        }
+        .al-close-btn {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            width: 32px; height: 32px;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .al-close-btn:hover { background: rgba(255,255,255,0.25); }
+        .al-summary-badges {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .al-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: default;
+        }
+        .al-badge-added { background: rgba(16,185,129,0.25); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.3); }
+        .al-badge-edited { background: rgba(59,130,246,0.25); color: #93c5fd; border: 1px solid rgba(59,130,246,0.3); }
+        .al-badge-deleted { background: rgba(239,68,68,0.25); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
+        .al-badge-export { background: rgba(245,158,11,0.25); color: #fcd34d; border: 1px solid rgba(245,158,11,0.3); }
+        .al-filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            border-bottom: 1px solid #e2e8f0;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .al-filter-tabs {
+            display: flex;
+            gap: 6px;
+        }
+        .al-filter-tab {
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            font-size: 13px;
+            font-weight: 500;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .al-filter-tab.active {
+            background: #1e3a6e;
+            color: white;
+            border-color: #1e3a6e;
+            font-weight: 600;
+        }
+        .al-filter-tab:not(.active):hover { background: #f1f5f9; }
+        .al-search-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 7px 12px;
+            background: #f8fafc;
+            min-width: 200px;
+        }
+        .al-search-box i { color: #94a3b8; font-size: 13px; }
+        .al-search-box input {
+            border: none;
+            background: transparent;
+            font-size: 13px;
+            color: #334155;
+            outline: none;
+            width: 100%;
+        }
+        .al-cards-list {
+            max-height: 380px;
+            overflow-y: auto;
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .al-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: white;
+            transition: background 0.15s;
+        }
+        .al-card:hover { background: #f8fafc; }
+        .al-card-icon {
+            width: 34px; height: 34px;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .al-card-icon.added { background: #d1fae5; color: #059669; }
+        .al-card-icon.updated { background: #dbeafe; color: #2563eb; }
+        .al-card-icon.deleted { background: #fee2e2; color: #dc2626; }
+        .al-card-icon.other { background: #f1f5f9; color: #64748b; }
+        .al-card-body { flex: 1; min-width: 0; }
+        .al-card-action-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .al-card-action-badge.added { background: #d1fae5; color: #065f46; }
+        .al-card-action-badge.updated { background: #dbeafe; color: #1e40af; }
+        .al-card-action-badge.deleted { background: #fee2e2; color: #991b1b; }
+        .al-card-action-badge.other { background: #f1f5f9; color: #475569; }
+        .al-card-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 3px;
+        }
+        .al-card-detail {
+            font-size: 12px;
+            color: #64748b;
+        }
+        .al-card-meta {
+            font-size: 11px;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .al-modal-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            border-top: 1px solid #e2e8f0;
+            background: #f8fafc;
+        }
+        .al-entry-count {
+            font-size: 13px;
+            color: #64748b;
+        }
+        .al-export-btn {
+            background: #1e3a6e;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            transition: background 0.2s;
+        }
+        .al-export-btn:hover { background: #00275e; }
+
+        /* ── HISTORY MODAL (Updated) ── */
+        .history-modal-header {
+            background: linear-gradient(135deg, #1e3a6e 0%, #2d5a9e 60%, #3b6dbf 100%);
+            padding: 20px 24px;
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .history-modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .history-modal-title i { font-size: 20px; }
+        .history-modal-close {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            width: 32px; height: 32px;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .history-modal-close:hover { background: rgba(255,255,255,0.25); }
+        .history-modal-body { padding: 20px 24px; }
+    </style>
+    <style>
+        /* ====== COLOR CUSTOMIZER PANEL (SHARED COMPONENT) ====== */
+        .color-customizer-toggle {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary, #00275e);
+            color: white;
+            border: none;
+            border-radius: 8px 0 0 8px;
+            padding: 10px 8px;
+            cursor: grab;
+            z-index: 1100;
+            box-shadow: -2px 2px 8px rgba(0,0,0,0.2);
+            writing-mode: vertical-lr;
+            text-orientation: mixed;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+        .color-customizer-toggle:hover { background: var(--primary-light, #1A3C7A); }
+        .color-customizer-toggle i { writing-mode: horizontal-tb; font-size: 13px; }
+
+        /* Docked to the left edge — mirror of the default right dock */
+        .color-customizer-toggle.docked-left {
+            border-radius: 0 8px 8px 0;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Dropped away from an edge — becomes a normal floating pill button */
+        .color-customizer-toggle.floating {
+            writing-mode: horizontal-tb;
+            text-orientation: initial;
+            border-radius: 8px;
+            padding: 10px 16px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+        }
+        .color-customizer-toggle.floating i { font-size: 14px; }
+
+        .color-customizer-panel {
+            position: fixed;
+            right: -380px;
+            top: 0;
+            width: 380px;
+            height: 100vh;
+            background: #fff;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+            z-index: 1200;
+            transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .color-customizer-panel.open { right: 0; }
+
+        .customizer-header {
+            background: linear-gradient(135deg, var(--primary, #00275e) 0%, var(--primary-light, #1A3C7A) 100%);
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .customizer-header h6 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .customizer-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .customizer-close:hover { background: rgba(255,255,255,0.35); }
+
+        .customizer-body {
+            padding: 16px 20px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+        .customizer-body::-webkit-scrollbar { width: 4px; }
+        .customizer-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        .customizer-section {
+            margin-bottom: 20px;
+        }
+        .customizer-section-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #64748b;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .color-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .color-row label {
+            font-size: 0.8rem;
+            color: #334155;
+            font-weight: 500;
+            flex: 1;
+        }
+        .color-row input[type="color"] {
+            width: 38px;
+            height: 28px;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 1px;
+            cursor: pointer;
+            background: none;
+        }
+
+        .customizer-preset-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+        .preset-swatches {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .preset-swatch {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.15s, border-color 0.15s;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }
+        .preset-swatch:hover { transform: scale(1.15); border-color: #64748b; }
+        .preset-swatch.active { border-color: #1e293b; transform: scale(1.1); }
+
+        .customizer-footer {
+            padding: 12px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+            background: #f8fafc;
+        }
+        .customizer-btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid;
+            transition: all 0.2s;
+        }
+        .customizer-btn.apply {
+            background: var(--primary, #00275e);
+            color: white;
+            border-color: var(--primary, #00275e);
+        }
+        .customizer-btn.apply:hover { background: var(--primary-light, #1A3C7A); }
+        .customizer-btn.reset {
+            background: white;
+            color: #64748b;
+            border-color: #cbd5e1;
+        }
+        .customizer-btn.reset:hover { background: #f1f5f9; color: #334155; }
+    </style>
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+        <a href="../Inventory Homepage/Inventory_Homepage.html" class="sidebar-brand-link">
+            <div class="sidebar-brand">
+                <div class="brand-content">
+                    <i class="fa-solid fa-plane-up brand-icon"></i>
+                    <span class="sidebar-brand-text">PSS-Inventory</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+        </a>
+
+        <div class="sidebar-menu">
+            <!-- Aircraft Manage -->
+            <div class="submodule-header">Aircraft Manage</div>
+            <a href="../Aircraft Cabins/Aircraft_cabins.html" class="feature-link"><i class="fa-solid fa-chair"></i><span>Aircraft Cabins</span></a>
+            <a href="../Aircraft Types/Aircraft_types.html" class="feature-link"><i class="fa-solid fa-plane"></i><span>Aircraft Types</span></a>
+            <a href="../Aircraft Configuration/Aircraft_Configuration.html" class="feature-link"><i class="fa-solid fa-jet-fighter-up"></i><span>Aircraft Configuration</span></a>
+            <a href="../Seat Mapping/Seat_Mapping.html" class="feature-link"><i class="fa-solid fa-map"></i><span>Seat Mapping</span></a>
+
+            <!-- Ancillary & SSR Groups (expandable) -->
+            <div class="submenu-container">
+                <div class="feature-link submenu-trigger" id="ancillaryTrigger" aria-expanded="false">
+                    <a class="link-content" href="../Ancillary & SSR Groups/Ancillary.html" id="ancillaryTextLink">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Ancillary &amp; SSR Groups</span>
+                    </a>
+                    <span class="toggle-icon" id="expandIconBtn">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </span>
+                </div>
+                <div class="submenu-items" id="ancillarySubmenuItems">
+                    <a href="../Ancillary & SSR Groups/Ancillary.html" class="submenu-item" id="ancillaryManagementLink">
+                        <i class="fa-solid fa-cube"></i><span>Ancillary Management</span>
+                    </a>
+                    <a href="../Ancillary & SSR Groups/SSR_Management.html" class="submenu-item" id="ssrManagementLink">
+                        <i class="fa-solid fa-tag"></i><span>SSR Management</span>
+                    </a>
+                </div>
+            </div>
+
+            <a href="../RBDs Setup/RBDs_setup.html" class="feature-link active"><i class="fa-solid fa-cube"></i><span>RBDs Setup</span></a>
+            <a href="../Offer Templates/Offer_templates.html" class="feature-link"><i class="fa-solid fa-file-contract"></i><span>Offer Template</span></a>
+
+            <!-- Airport Manage -->
+            <div class="submodule-header">Airport Manage</div>
+            <a href="../Operating Airports/Operating_airports.html" class="feature-link"><i class="fa-solid fa-building"></i><span>Operating Airports</span></a>
+            <a href="../DCS Airports/Dcs_airports.html" class="feature-link"><i class="fa-solid fa-terminal"></i><span>DCS Airports</span></a>
+            <a href="../City Pairs/City_pairs.html" class="feature-link"><i class="fa-solid fa-route"></i><span>City Pairs (Route)</span></a>
+            <a href="../Metropoliton City/Metropoliton_city.html" class="feature-link"><i class="fa-solid fa-city"></i><span>Metropoliton City</span></a>
+
+            <!-- Flight Schedule -->
+            <div class="submodule-header">Flight Schedule</div>
+            <a href="../Flight Schedules/Flight_schedules.html" class="feature-link"><i class="fa-solid fa-calendar-week"></i><span>Flight Schedules</span></a>
+            <a href="../Flight List/Flight_list.html" class="feature-link"><i class="fas fa-list"></i><span>Flight Lists</span></a>
+            <a href="../Connecting Flight/Connecting_flights.html" class="feature-link"><i class="fa-solid fa-link"></i><span>Connecting Flights</span></a>
+            <a href="../Flight Timetable/Flight_timetable.html" class="feature-link"><i class="fa-solid fa-calendar-alt"></i><span>Flight Timetable</span></a>
+            <a href="../Availabilities Tracking/Availabilities_tracking.html" class="feature-link"><i class="fa-solid fa-chart-line"></i><span>Availabilities Tracking</span></a>
+        </div>
+    </nav>
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <div class="module-buttons">
+            <button class="module-btn inventory active">
+                <i class="fa-solid fa-boxes-stacked"></i>Inventory
+            </button>
+            <button class="module-btn pricing">
+                <i class="fa-solid fa-dollar-sign"></i>Pricing
+            </button>
+            <button class="module-btn sales">
+                <i class="fa-solid fa-shopping-cart"></i>Sales
+            </button>
+            <button class="module-btn postflight">
+                <i class="fa-solid fa-plane-arrival"></i>Post Flight Management
+            </button>
+            <button class="module-btn reports">
+                <i class="fa-solid fa-chart-pie"></i>Reports
+            </button>
+            <button class="module-btn administration" id="adminButton">
+                <i class="fa-solid fa-cogs"></i>Administration
+            </button>
+        </div>
+        <div class="topbar-right">
+            <div class="admin-login">
+                <div class="admin-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div class="admin-info">
+                    <span class="admin-name">Admin User</span>
+                    <span class="admin-status">
+                        <span class="status-dot"></span>Online
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- DEFAULT VIEW: Consolidated header with Add button before search -->
+        <div class="full-table-container" id="fullTableContainer">
+            <div class="table-title-bar">
+                <h2 class="table-title">RBD Configuration</h2>
+                <div class="title-actions-group">
+                    <button class="btn-add" id="addRbdBtn">
+                        <i class="fas fa-plus"></i>Add New RBD
+                    </button>
+                    <div class="search-box" id="searchBoxContainer">
+                        <input type="text" id="searchInput" placeholder="Search by Name, RBD Code, RBD Level...">
+                        <i class="fas fa-search search-icon" id="searchToggle"></i>
+                        <div class="search-dropdown" id="searchDropdown">
+                            <label><input type="checkbox" id="searchByName" checked>Name</label>
+                            <label><input type="checkbox" id="searchByRBD" checked>RBD Code</label>
+                            <label><input type="checkbox" id="searchByLevel" checked>RBD Level</label>
+                        </div>
+                    </div>
+                    <div class="status-filter">
+                        <label for="statusFilter">Status:</label>
+                        <select id="statusFilter" class="status-select">
+                            <option value="all">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="deactivated">Deactivated</option>
+                        </select>
+                        <button class="reset-btn" id="resetBtn">
+                            <i class="fas fa-redo"></i>Reset
+                        </button>
+                    </div>
+                    <button class="btn-secondary" id="activityLogsBtn">
+                        <i class="fas fa-history"></i>Activity Logs
+                    </button>
+                    <button class="btn-secondary" id="exportDataBtn">
+                        <i class="fas fa-download"></i>Export Data
+                    </button>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="rbd-table">
+                    <thead>
+                        <tr>
+                            <th>
+                                <div class="sortable-header" data-sort="name">
+                                    RBD Name
+                                    <div class="sort-icons">
+                                        <i class="fas fa-caret-up sort-icon" data-direction="asc"></i>
+                                        <i class="fas fa-caret-down sort-icon" data-direction="desc"></i>
+                                    </div>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="sortable-header" data-sort="rbd">
+                                    RBD Code
+                                    <div class="sort-icons">
+                                        <i class="fas fa-caret-up sort-icon" data-direction="asc"></i>
+                                        <i class="fas fa-caret-down sort-icon" data-direction="desc"></i>
+                                    </div>
+                                </div>
+                            </th>
+                            <th class="level-header">
+                                <div class="sortable-header" data-sort="level">
+                                    <i class="fas fa-info-circle level-info-icon" id="levelInfoIcon"></i>
+                                    RBD Level
+                                    <div class="sort-icons">
+                                        <i class="fas fa-caret-up sort-icon" data-direction="asc"></i>
+                                        <i class="fas fa-caret-down sort-icon" data-direction="desc"></i>
+                                    </div>
+                                </div>
+                                <div class="level-info-tooltip" id="levelInfoTooltip">
+                                    <div class="tooltip-header">
+                                        <i class="fas fa-tag"></i> RBD Level Guide
+                                    </div>
+                                    <div class="tooltip-body">
+                                        <div class="tooltip-section">
+                                            <div class="tooltip-section-title">Pricing & Accessibility</div>
+                                            <div class="tooltip-grid">
+                                                <div class="tooltip-grid-item"><span class="tooltip-label">0 – 50</span><span class="tooltip-value">Public classes (BO, FO, Extranet)</span></div>
+                                                <div class="tooltip-grid-item"><span class="tooltip-label">51 – 85</span><span class="tooltip-value">Private for vendors (BO, EA)</span></div>
+                                                <div class="tooltip-grid-item"><span class="tooltip-label">86 – 99</span><span class="tooltip-value">Private for company only (BO)</span></div>
+                                                <div class="tooltip-grid-item"><span class="tooltip-label">100+</span><span class="tooltip-value">Private for specific users</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="tooltip-note">
+                                            <strong><i class="fas fa-star"></i> RBD (GDS):</strong> Level 1 = first position, level 2 = second, etc.
+                                        </div>
+                                    </div>
+                                </div>
+                            </th>
+                            <th>Broadcast to GDS</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+            <div class="pagination-container">
+                <div class="pagination-info" id="pageInfo">Showing 1 to 15 of 26 entries</div>
+                <div class="pagination-controls">
+                    <button class="pagination-btn" id="firstPage"><i class="fas fa-angle-double-left"></i></button>
+                    <button class="pagination-btn" id="prevPage"><i class="fas fa-angle-left"></i></button>
+                    <div class="pagination-numbers" id="pageNumbers"></div>
+                    <button class="pagination-btn" id="nextPage"><i class="fas fa-angle-right"></i></button>
+                    <button class="pagination-btn" id="lastPage"><i class="fas fa-angle-double-right"></i></button>
+                    <div><span>Go to:</span><input type="number" min="1" class="page-input" id="pageInput"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPLIT VIEW (same structure as before, but with updated header styling) -->
+        <div class="split-view-container" id="splitViewContainer">
+            <div class="left-panel">
+                <div class="table-container" id="tableContainer">
+                    <div class="table-title-bar">
+                        <h2 class="table-title">RBD Configuration</h2>
+                        <div class="title-actions-group">
+                            <button class="btn-add" id="addRbdBtnSplit">
+                                <i class="fas fa-plus"></i>Add New RBD
+                            </button>
+                            <div class="search-box" id="searchBoxContainerSplit">
+                                <input type="text" id="searchInputSplit" placeholder="Search by Name, RBD Code, RBD Level...">
+                                <i class="fas fa-search search-icon" id="searchToggleSplit"></i>
+                                <div class="search-dropdown" id="searchDropdownSplit">
+                                    <label><input type="checkbox" id="searchByNameSplit" checked>Name</label>
+                                    <label><input type="checkbox" id="searchByRBDSplit" checked>RBD Code</label>
+                                    <label><input type="checkbox" id="searchByLevelSplit" checked>RBD Level</label>
+                                </div>
+                            </div>
+                            <div class="status-filter">
+                                <label for="statusFilterSplit">Status:</label>
+                                <select id="statusFilterSplit" class="status-select">
+                                    <option value="all">All Status</option>
+                                    <option value="active">Active</option>
+                                    <option value="deactivated">Deactivated</option>
+                                </select>
+                                <button class="reset-btn" id="resetBtnSplit"><i class="fas fa-redo"></i>Reset</button>
+                            </div>
+                            <button class="btn-secondary" id="activityLogsBtnSplit"><i class="fas fa-history"></i>Activity Logs</button>
+                            <button class="btn-secondary" id="exportDataBtnSplit"><i class="fas fa-download"></i>Export Data</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="rbd-table">
+                            <thead>
+                                <tr>
+                                    <th><div class="sortable-header" data-sort="name">RBD Name<div class="sort-icons"><i class="fas fa-caret-up sort-icon"></i><i class="fas fa-caret-down sort-icon"></i></div></div></th>
+                                    <th><div class="sortable-header" data-sort="rbd">RBD Code<div class="sort-icons"><i class="fas fa-caret-up sort-icon"></i><i class="fas fa-caret-down sort-icon"></i></div></div></th>
+                                    <th class="level-header"><div class="sortable-header" data-sort="level"><i class="fas fa-info-circle level-info-icon"></i>RBD Level<div class="sort-icons"><i class="fas fa-caret-up sort-icon"></i><i class="fas fa-caret-down sort-icon"></i></div></div></th>
+                                    <th>Broadcast to GDS</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBodySplit"></tbody>
+                        </table>
+                    </div>
+                    <div class="pagination-container">
+                        <div class="pagination-info" id="pageInfoSplit">Showing 1 to 15 of 26 entries</div>
+                        <div class="pagination-controls">
+                            <button class="pagination-btn" id="firstPageSplit"><i class="fas fa-angle-double-left"></i></button>
+                            <button class="pagination-btn" id="prevPageSplit"><i class="fas fa-angle-left"></i></button>
+                            <div class="pagination-numbers" id="pageNumbersSplit"></div>
+                            <button class="pagination-btn" id="nextPageSplit"><i class="fas fa-angle-right"></i></button>
+                            <button class="pagination-btn" id="lastPageSplit"><i class="fas fa-angle-double-right"></i></button>
+                            <div><span>Go to:</span><input type="number" min="1" class="page-input" id="pageInputSplit"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="right-panel" id="rightPanel">
+                <div class="form-panel-header">
+                    <h2 class="form-panel-title" id="formPanelTitle"><i class="fas fa-plus-circle"></i>Add New RBD</h2>
+                    <button class="close-form-btn" id="closeFormBtn"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="form-panel-content">
+                    <div class="full-form-container">
+                        <form id="fullRbdForm">
+                            <div class="full-form-section">
+                                <h3 class="full-section-title"><i class="fas fa-edit"></i>Class Modification</h3>
+                                <div class="full-form-grid">
+                                    <div class="full-form-group"><label for="fullRbdName" class="full-form-label required">RBD Name</label><input type="text" id="fullRbdName" class="full-form-control" placeholder="e.g., Premium Economy" required><div class="full-form-hint">Full name of the RBD</div></div>
+                                    <div class="full-form-group"><label for="fullRbdCode" class="full-form-label required">RBD Code</label><input type="text" id="fullRbdCode" class="full-form-control" placeholder="e.g., A" required maxlength="1" style="text-transform: uppercase;"><div class="full-form-hint">Single letter code (A-Z)</div></div>
+                                    <div class="full-form-group"><label for="fullRbdLevel" class="full-form-label with-info required">RBD Level<i class="fas fa-info-circle full-form-info-icon" id="fullFormLevelInfoIcon"></i></label><input type="number" id="fullRbdLevel" class="full-form-control" placeholder="0-200" required min="0" max="200"><div class="full-form-hint">Level 0-200 (see info icon for details)</div><div class="form-level-info-tooltip" id="fullFormLevelInfoTooltip"><h4>Fare Basis:</h4><p><strong>Level:</strong> Pricing level. The level is used in order to define the accessibility degree for each booking class.</p><ul><li><strong>0-50:</strong> Public classes</li><li><strong>51-85:</strong> Private classes for vendors</li><li><strong>86-99:</strong> Private classes for company</li><li><strong>100+:</strong> Private classes for specific users</li></ul></div></div>
+                                    <div class="full-form-group"><label for="fullBroadcastGDS" class="full-form-label required">Broadcast to GDS</label><select id="fullBroadcastGDS" class="full-form-control" required><option value="" selected disabled>Yes / No</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+                                    <div class="full-form-group"><label for="fullStatus" class="full-form-label required">Status</label><select id="fullStatus" class="full-form-control" required><option value="" selected disabled>Active / Deactivated</option><option value="active">Active</option><option value="deactivated">Deactivated</option></select></div>
+                                    <div class="full-form-group"><label for="fullFfpClass" class="full-form-label required">FFP Class</label><select id="fullFfpClass" class="full-form-control" required><option value="" selected disabled>No FFP / FFP only</option><option value="No FFP">No FFP</option><option value="FFP only">FFP only</option></select></div>
+                                    <div class="full-form-group full-width"><label for="fullMaxAvailability" class="full-form-label">Maximum Availability Displayed in Booking Engine</label><input type="number" id="fullMaxAvailability" class="full-form-control" placeholder="Enter number" min="0"></div>
+                                </div>
+                            </div>
+                            <div class="full-form-section">
+                                <div class="combinability-header-section">
+                                    <div class="combinability-header">
+                                        <div class="combinability-header-left"><h3>Combinability Type:</h3><div class="dropdown-container"><select class="dropdown-select" id="fullCombinabilitySelect"><option>Not Applicable</option><option>Not Combinable</option><option>Fully Combinable</option><option>Partially Combinable</option><option>Combination Only</option></select></div></div>
+                                        <div class="combinability-header-right"><button type="button" class="templates-btn" id="fullTemplatesButton"><i class="fas fa-copy"></i>Templates</button><button type="button" class="history-btn" id="fullHistoryButton"><i class="fas fa-history"></i>History</button></div>
+                                    </div>
+                                </div>
+                                <div class="template-name-field"><div class="template-name-input-group"><input type="text" id="templateNameInput" class="template-name-input" placeholder="No template selected" readonly><button type="button" class="edit-template-btn" id="editTemplateBtn"><i class="fas fa-edit"></i>Edit Template</button></div></div>
+                                <div class="template-config-header"><div class="template-config-title-row"><h3 class="template-config-title"><i class="fas fa-clock"></i>Time Limit Template Configuration</h3><div class="time-limit-toggle"><button type="button" class="tl-toggle-btn tl-enable active" id="tlEnableBtn"><i class="fas fa-check-circle"></i>Enable</button><button type="button" class="tl-toggle-btn tl-disable" id="tlDisableBtn"><i class="fas fa-ban"></i>Disable</button></div></div><div class="template-channels-selection"><button type="button" class="template-channel-btn active" data-channel="backOffice"><i class="fas fa-building"></i>Back Office</button><button type="button" class="template-channel-btn" data-channel="frontOffice"><i class="fas fa-desktop"></i>Front Office</button><button type="button" class="template-channel-btn" data-channel="extranetAgency"><i class="fas fa-network-wired"></i>Extranet Agency</button><button type="button" class="template-channel-btn" data-channel="gds"><i class="fas fa-globe"></i>GDS</button></div></div>
+                                <div class="current-channel-indicator"><span>Currently editing: <strong id="currentChannelName">Back Office</strong> settings</span><button type="button" class="copy-backoffice-btn" id="copyBackOfficeBtn"><i class="fas fa-copy"></i>Copy from Back Office</button></div>
+                                <div id="backOfficeContent" class="combinability-content active"><div class="combined-table-container"><table class="combined-table" id="backOfficeCombinedTable"><thead><tr><th colspan="2">Booking Period Before Flight</th><th colspan="2">Time Limit</th><th></th></tr><tr><th>From</th><th>To</th><th>After Booking</th><th>Before Flight</th><th></th></tr></thead><tbody id="backOfficeTableBody"></tbody></table><button type="button" class="add-row-btn readonly" id="backOfficeAddRowBtn"><i class="fas fa-plus"></i>Add New Row</button></div><div class="channel-actions"><button type="button" class="delete-channel-btn readonly" id="backOfficeDeleteBtn"><i class="fas fa-trash"></i>Delete Back Office Data</button><button type="button" class="edit-channel-btn" id="backOfficeEditBtn" data-channel="backOffice"><i class="fas fa-edit"></i>Edit Back Office</button><button type="button" class="save-channel-btn readonly" id="backOfficeSaveBtn"><i class="fas fa-save"></i>Save Back Office</button></div></div>
+                                <div id="frontOfficeContent" class="combinability-content"><div class="combined-table-container"><table class="combined-table" id="frontOfficeCombinedTable"><thead><tr><th colspan="2">Booking Period Before Flight</th><th colspan="2">Time Limit</th><th></th></tr><tr><th>From</th><th>To</th><th>After Booking</th><th>Before Flight</th><th></th></tr></thead><tbody id="frontOfficeTableBody"></tbody></table><button type="button" class="add-row-btn readonly" id="frontOfficeAddRowBtn"><i class="fas fa-plus"></i>Add New Row</button></div><div class="channel-actions"><button type="button" class="delete-channel-btn readonly" id="frontOfficeDeleteBtn"><i class="fas fa-trash"></i>Delete Front Office Data</button><button type="button" class="edit-channel-btn" id="frontOfficeEditBtn" data-channel="frontOffice"><i class="fas fa-edit"></i>Edit Front Office</button><button type="button" class="save-channel-btn readonly" id="frontOfficeSaveBtn"><i class="fas fa-save"></i>Save Front Office</button></div></div>
+                                <div id="extranetAgencyContent" class="combinability-content"><div class="combined-table-container"><table class="combined-table" id="extranetAgencyCombinedTable"><thead><tr><th colspan="2">Booking Period Before Flight</th><th colspan="2">Time Limit</th><th></th></tr><tr><th>From</th><th>To</th><th>After Booking</th><th>Before Flight</th><th></th></tr></thead><tbody id="extranetAgencyTableBody"></tbody></table><button type="button" class="add-row-btn readonly" id="extranetAgencyAddRowBtn"><i class="fas fa-plus"></i>Add New Row</button></div><div class="channel-actions"><button type="button" class="delete-channel-btn readonly" id="extranetAgencyDeleteBtn"><i class="fas fa-trash"></i>Delete Extranet Agency Data</button><button type="button" class="edit-channel-btn" id="extranetAgencyEditBtn" data-channel="extranetAgency"><i class="fas fa-edit"></i>Edit Extranet Agency</button><button type="button" class="save-channel-btn readonly" id="extranetAgencySaveBtn"><i class="fas fa-save"></i>Save Extranet Agency</button></div></div>
+                                <div id="gdsContent" class="combinability-content"><div class="combined-table-container"><table class="combined-table" id="gdsCombinedTable"><thead><tr><th colspan="2">Booking Period Before Flight</th><th colspan="2">Time Limit</th><th></th></tr><tr><th>From</th><th>To</th><th>After Booking</th><th>Before Flight</th><th></th></tr></thead><tbody id="gdsTableBody"></tbody></table><button type="button" class="add-row-btn readonly" id="gdsAddRowBtn"><i class="fas fa-plus"></i>Add New Row</button></div><div class="channel-actions"><button type="button" class="delete-channel-btn readonly" id="gdsDeleteBtn"><i class="fas fa-trash"></i>Delete GDS Data</button><button type="button" class="edit-channel-btn" id="gdsEditBtn" data-channel="gds"><i class="fas fa-edit"></i>Edit GDS</button><button type="button" class="save-channel-btn readonly" id="gdsSaveBtn"><i class="fas fa-save"></i>Save GDS</button></div></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="form-actions-split"><button type="button" class="btn-cancel-split" id="fullCancelFormBtn"><i class="fas fa-times"></i>Cancel</button><button type="button" class="btn-save-split" id="fullSaveRbdBtn"><i class="fas fa-save"></i>Add RBD</button></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODALS -->
+    <div class="modal-overlay" id="deleteModal"><div class="modal-content"><div class="modal-header"><div class="modal-icon"><i class="fas fa-exclamation-triangle"></i></div><h3 class="modal-title">Confirm Deletion</h3><button class="modal-close" id="closeDeleteModal"><i class="fas fa-times"></i></button></div><p class="modal-message" id="modalMessage">Are you sure you want to delete this RBD? This action cannot be undone.</p><div class="modal-actions"><button class="btn-modal btn-modal-cancel" id="cancelDelete">Cancel</button><button class="btn-modal btn-modal-delete" id="confirmDelete">Delete</button></div></div></div>
+
+    <div class="modal-overlay" id="activityLogModal"><div class="modal-content" style="max-width: 860px; padding: 0; border-radius: 16px; overflow: hidden;">
+        <div class="al-modal-header">
+            <div class="al-header-top">
+                <div class="al-header-title-wrap">
+                    <div class="al-header-icon"><i class="fas fa-history"></i></div>
+                    <div>
+                        <div class="al-header-title">Activity Log</div>
+                        <div class="al-header-sub">Track all RBD configuration changes</div>
+                    </div>
+                </div>
+                <button class="al-close-btn" id="closeActivityLogModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="al-summary-badges">
+                <div class="al-badge al-badge-added"><i class="fas fa-plus"></i> Added <span id="alCountAdded">0</span></div>
+                <div class="al-badge al-badge-edited"><i class="fas fa-edit"></i> Edited <span id="alCountEdited">0</span></div>
+                <div class="al-badge al-badge-deleted"><i class="fas fa-trash"></i> Deleted <span id="alCountDeleted">0</span></div>
+                <div class="al-badge al-badge-export"><i class="fas fa-download"></i> Exports <span id="alCountExport">0</span></div>
+            </div>
+        </div>
+        <div class="al-filter-bar">
+            <div class="al-filter-tabs">
+                <button class="al-filter-tab active" data-filter="all">All</button>
+                <button class="al-filter-tab" data-filter="created">Added</button>
+                <button class="al-filter-tab" data-filter="updated">Edited</button>
+                <button class="al-filter-tab" data-filter="deleted">Deleted</button>
+                <button class="al-filter-tab" data-filter="export">Export</button>
+            </div>
+            <div class="al-search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="alSearchInput" placeholder="Search logs...">
+            </div>
+        </div>
+        <div class="al-cards-list" id="activityLogCardsList">
+            <div style="text-align:center; padding: 30px; color: #94a3b8;">Loading logs...</div>
+        </div>
+        <div class="al-modal-footer">
+            <span class="al-entry-count" id="alEntryCount">0 entries</span>
+            <button class="al-export-btn" id="downloadActivityLogBtn"><i class="fas fa-download"></i> Export Log</button>
+        </div>
+    </div></div>
+
+    <div class="modal-overlay history-modal" id="historyModal"><div class="modal-content" style="max-width: 1200px; padding: 0; border-radius: 16px; overflow: hidden;">
+        <div class="history-modal-header">
+            <div class="history-modal-title"><i class="fas fa-clock-rotate-left"></i> Time Limit History</div>
+            <button class="history-modal-close" id="closeHistoryModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="history-modal-body">
+            <div class="history-filters"><select id="historyChannelFilter"><option value="all">All channels</option><option value="BackOffice">Back Office</option><option value="FrontOffice">Front Office</option><option value="Extranet">Extranet</option><option value="GDS">GDS</option></select><input type="text" id="historySearchInput" placeholder="🔍 Search creator, modifier..."><span style="color:#64748b; font-size:13px;">Total entries: <span id="historyTotalCount">19</span></span></div>
+            <div class="history-table-wrapper"><table class="history-table"><thead><tr><th>DistributionChannel</th><th>TimeFrameFrom</th><th>TimeFrameTo</th><th>LimitBeforeFlight</th><th>LimitAfterBooking</th><th>Creator</th><th>Created</th><th>Modifier</th><th>Modified</th></tr></thead><tbody id="historyTableBody"></tbody></table></div>
+            <div style="display: flex; justify-content: flex-end; margin-top: 10px;"><button class="download-history-btn" id="downloadHistoryBtn"><i class="fas fa-download"></i> Download full history (Excel)</button></div>
+        </div>
+    </div></div>
+
+    <div class="modal-overlay templates-modal" id="templatesModal"><div class="modal-content" style="max-width: 800px;"><div class="modal-header"><h3 class="modal-title"><i class="fas fa-layer-group"></i> Template Management</h3><button class="modal-close" id="closeTemplatesModal"><i class="fas fa-times"></i></button></div><div class="new-template-section"><input type="text" id="newTemplateName" class="new-template-input" placeholder="e.g. Corporate Standard"><button type="button" id="createTemplateBtn" class="new-template-btn"><i class="fas fa-plus-circle"></i> Create Template</button></div><div class="templates-grid" id="templatesList"></div><div class="modal-footer-actions"><button class="btn-modal btn-modal-secondary" id="cancelTemplatesModal">Cancel</button><button class="btn-modal btn-modal-primary" id="selectTemplateBtn">Select Template</button></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+        // RBD Data with localStorage support
+        let rbdData = JSON.parse(localStorage.getItem('rbdData')) || [
+            { id: 1, name: "A - Premium Economy", rbd: "A", level: "8", status: "active", broadcast: "Yes", ffpClass: "No FFP", maxAvailability: "", combinability: "Fully Combinable" },
+            { id: 2, name: "B - Economy Flex", rbd: "B", level: "10", status: "active", broadcast: "No", ffpClass: "No FFP", maxAvailability: "", combinability: "Partially Combinable" },
+            { id: 3, name: "C - Business Saver", rbd: "C", level: "3", status: "deactivated", broadcast: "No", ffpClass: "FFP only", maxAvailability: "", combinability: "Not Combinable" },
+            { id: 4, name: "D - Business Saver", rbd: "D", level: "4", status: "active", broadcast: "Yes", ffpClass: "No FFP", maxAvailability: "", combinability: "Fully Combinable" },
+            { id: 5, name: "E - Economy Light", rbd: "E", level: "22", status: "active", broadcast: "No", ffpClass: "No FFP", maxAvailability: "", combinability: "Partially Combinable" },
+            { id: 6, name: "F - First Class", rbd: "F", level: "1", status: "deactivated", broadcast: "No", ffpClass: "FFP only", maxAvailability: "", combinability: "Not Combinable" },
+            { id: 7, name: "G - Economy Light", rbd: "G", level: "24", status: "active", broadcast: "Yes", ffpClass: "No FFP", maxAvailability: "", combinability: "Fully Combinable" },
+            { id: 8, name: "H - Economy Value", rbd: "H", level: "11", status: "active", broadcast: "Yes", ffpClass: "No FFP", maxAvailability: "", combinability: "Partially Combinable" },
+            { id: 9, name: "I - Econmoy Light", rbd: "I", level: "20", status: "deactivated", broadcast: "No", ffpClass: "FFP only", maxAvailability: "", combinability: "Not Combinable" },
+            { id: 10, name: "J - Business flex", rbd: "J", level: "2", status: "active", broadcast: "No", ffpClass: "No FFP", maxAvailability: "", combinability: "Fully Combinable" },
+            { id: 11, name: "K - Economy Light", rbd: "K", level: "21", status: "active", broadcast: "Yes", ffpClass: "No FFP", maxAvailability: "", combinability: "Partially Combinable" },
+            { id: 12, name: "L - Economy ID Class", rbd: "L", level: "25", status: "active", broadcast: "Yes", ffpClass: "No FFP", maxAvailability: "", combinability: "Fully Combinable" },
+            { id: 13, name: "M - Economy Value", rbd: "M", level: "12", status: "active", broadcast: "No", ffpClass: "FFP only", maxAvailability: "", combinability: "Not Combinable" },
+            { id: 14, name: "N - Economy Saver", rbd: "N", level: "15", status: "active", broadcast: "Yes", ffpClass: "No FFP", maxAvailability: "", combinability: "Partially Combinable" },
+            { id: 15, name: "O - Economy Saver", rbd: "O", level: "19", status: "active", broadcast: "Yes", ffpClass: "No FFP", maxAvailability: "", combinability: "Fully Combinable" },
+            { id: 16, name: "P - Business FFP Class", rbd: "P", level: "6", status: "active", broadcast: "Yes", ffpClass: "FFP only", maxAvailability: "", combinability: "Not Combinable" },
+            { id: 17, name: "Q - Economy FFP Class", rbd: "Q", level: "26", status: "active", broadcast: "No", ffpClass: "FFP only", maxAvailability: "", combinability: "Fully Combinable" },
+            { id: 18, name: "R - Economy Value", rbd: "R", level: "13", status: "active", broadcast: "Yes", ffpClass: "No FFP", maxAvailability: "", combinability: "Partially Combinable" },
+            { id: 19, name: "S - Economy Light", rbd: "S", level: "23", status: "deactivated", broadcast: "No", ffpClass: "FFP only", maxAvailability: "", combinability: "Not Combinable" },
+            { id: 20, name: "T - Economy Saver", rbd: "T", level: "18", status: "active", broadcast: "Yes", ffpClass: "No FFP", maxAvailability: "", combinability: "Fully Combinable" },
+            { id: 21, name: "U - Economy Value", rbd: "U", level: "14", status: "deactivated", broadcast: "No", ffpClass: "FFP only", maxAvailability: "", combinability: "Not Combinable" },
+            { id: 22, name: "V - Economy Saver", rbd: "V", level: "16", status: "active", broadcast: "No", ffpClass: "No FFP", maxAvailability: "", combinability: "Partially Combinable" },
+            { id: 23, name: "W - Premium Economy", rbd: "W", level: "7", status: "active", broadcast: "Yes", ffpClass: "No FFP", maxAvailability: "", combinability: "Fully Combinable" },
+            { id: 24, name: "X - Economy Saver", rbd: "X", level: "17", status: "active", broadcast: "Yes", ffpClass: "No FFP", maxAvailability: "", combinability: "Partially Combinable" },
+            { id: 25, name: "Y- Economy Flex", rbd: "Y", level: "9", status: "deactivated", broadcast: "No", ffpClass: "FFP only", maxAvailability: "", combinability: "Not Combinable" },
+            { id: 26, name: "Z- Business Saver", rbd: "Z", level: "5", status: "active", broadcast: "Yes", ffpClass: "No FFP", maxAvailability: "", combinability: "Fully Combinable" }
+        ];
+
+        let activityLogs = JSON.parse(localStorage.getItem('rbdActivityLogs')) || [];
+        function addActivityLog(action, rbdItem, user = "Admin User") {
+            const logEntry = { id: Date.now(), timestamp: new Date().toLocaleString(), action: action, rbdCode: rbdItem.rbd, rbdName: rbdItem.name, rbdLevel: rbdItem.level, broadcast: rbdItem.broadcast, status: rbdItem.status === 'active' ? 'Active' : 'Deactivated', user: user };
+            activityLogs.unshift(logEntry);
+            if (activityLogs.length > 200) activityLogs.pop();
+            localStorage.setItem('rbdActivityLogs', JSON.stringify(activityLogs));
+        }
+        if (activityLogs.length === 0 && rbdData.length > 0) { rbdData.forEach(r => addActivityLog('Initial Load', r, 'System')); }
+
+        let templates = JSON.parse(localStorage.getItem('rbdTemplates')) || [{ id: 1, name: "Standard Template", channels: {} }, { id: 2, name: "Premium Template", channels: {} }, { id: 3, name: "Economy Template", channels: {} }, { id: 4, name: "Business Template", channels: {} }, { id: 5, name: "Custom Template 1", channels: {} }];
+        let selectedTemplateId = null, selectedTemplateName = null;
+        let historyData = [{ DistributionChannel: "GDS (3)", TimeFrameFrom: "43200", TimeFrameTo: "21600", LimitBeforeFlight: "1440", LimitAfterBooking: "1440", Creator: "Faisal Ahmed (757)", Created: "2022-08-25 07:08:00", Modifier: "Faisal Ahmed (757)", Modified: "2022-08-25 07:08:00" },{ DistributionChannel: "GDS (3)", TimeFrameFrom: "21600", TimeFrameTo: "10080", LimitBeforeFlight: "480", LimitAfterBooking: "480", Creator: "Faisal Ahmed (757)", Created: "2022-08-25 07:08:00", Modifier: "Faisal Ahmed (757)", Modified: "2022-08-25 07:08:00" },{ DistributionChannel: "GDS (3)", TimeFrameFrom: "10080", TimeFrameTo: "2880", LimitBeforeFlight: "240", LimitAfterBooking: "240", Creator: "Faisal Ahmed (757)", Created: "2022-08-25 07:08:00", Modifier: "Faisal Ahmed (757)", Modified: "2022-08-25 07:08:00" },{ DistributionChannel: "GDS (3)", TimeFrameFrom: "2880", TimeFrameTo: "1440", LimitBeforeFlight: "120", LimitAfterBooking: "120", Creator: "Faisal Ahmed (757)", Created: "2022-08-25 07:08:00", Modifier: "Faisal Ahmed (757)", Modified: "2022-08-25 07:08:00" },{ DistributionChannel: "GDS (3)", TimeFrameFrom: "1440", TimeFrameTo: "0", LimitBeforeFlight: "0", LimitAfterBooking: "0", Creator: "Faisal Ahmed (757)", Created: "2022-08-25 07:08:00", Modifier: "Faisal Ahmed (757)", Modified: "2022-08-25 07:08:00" },{ DistributionChannel: "GDS (3)", TimeFrameFrom: "1440000", TimeFrameTo: "43200", LimitBeforeFlight: "2880", LimitAfterBooking: "2880", Creator: "Faisal Ahmed (757)", Created: "2022-08-25 07:08:00", Modifier: "Faisal Ahmed (757)", Modified: "2022-08-25 07:08:00" },{ DistributionChannel: "FrontOffice (1)", TimeFrameFrom: "10080", TimeFrameTo: "2880", LimitBeforeFlight: "30", LimitAfterBooking: "30", Creator: "Faisal Ahmed (757)", Created: "2022-08-25 07:08:00", Modifier: "Faisal Ahmed (757)", Modified: "2022-08-25 07:08:00" },{ DistributionChannel: "FrontOffice (1)", TimeFrameFrom: "2880", TimeFrameTo: "0", LimitBeforeFlight: "0", LimitAfterBooking: "0", Creator: "Faisal Ahmed (757)", Created: "2022-08-25 07:08:00", Modifier: "Faisal Ahmed (757)", Modified: "2022-08-25 07:08:00" },{ DistributionChannel: "FrontOffice (1)", TimeFrameFrom: "1440000", TimeFrameTo: "10080", LimitBeforeFlight: "60", LimitAfterBooking: "60", Creator: "Faisal Ahmed (757)", Created: "2022-08-25 07:08:00", Modifier: "Faisal Ahmed (757)", Modified: "2022-08-25 07:08:00" },{ DistributionChannel: "BackOffice (0)", TimeFrameFrom: "43200", TimeFrameTo: "21600", LimitBeforeFlight: "1440", LimitAfterBooking: "1440", Creator: "Faisal Ahmed (757)", Created: "2022-08-25 07:07:00", Modifier: "Faisal Ahmed (757)", Modified: "2022-08-25 07:07:00" },{ DistributionChannel: "BackOffice (0)", TimeFrameFrom: "21600", TimeFrameTo: "10080", LimitBeforeFlight: "480", LimitAfterBooking: "480", Creator: "Faisal Ahmed (757)", Created: "2022-08-25 07:07:00", Modifier: "Faisal Ahmed (757)", Modified: "2022-08-25 07:07:00" },{ DistributionChannel: "BackOffice (0)", TimeFrameFrom: "10080", TimeFrameTo: "2880", LimitBeforeFlight: "240", LimitAfterBooking: "240", Creator: "Faisal Ahmed (757)", Created: "2022-08-25 07:07:00", Modifier: "Faisal Ahmed (757)", Modified: "2022-08-25 07:07:00" },{ DistributionChannel: "BackOffice (0)", TimeFrameFrom: "2880", TimeFrameTo: "1440", LimitBeforeFlight: "120", LimitAfterBooking: "120", Creator: "Faisal Ahmed (757)", Created: "2022-08-25 07:07:00", Modifier: "Faisal Ahmed (757)", Modified: "2022-08-25 07:07:00" },{ DistributionChannel: "BackOffice (0)", TimeFrameFrom: "1440", TimeFrameTo: "0", LimitBeforeFlight: "0", LimitAfterBooking: "0", Creator: "Faisal Ahmed (757)", Created: "2022-08-25 07:07:00", Modifier: "Faisal Ahmed (757)", Modified: "2022-08-25 07:07:00" },{ DistributionChannel: "BackOffice (0)", TimeFrameFrom: "1440000", TimeFrameTo: "43200", LimitBeforeFlight: "2880", LimitAfterBooking: "2880", Creator: "Faisal Ahmed (757)", Created: "2022-08-25 07:07:00", Modifier: "Faisal Ahmed (757)", Modified: "2022-08-25 07:07:00" },{ DistributionChannel: "Extranet (2)", TimeFrameFrom: "43200", TimeFrameTo: "21600", LimitBeforeFlight: "1440", LimitAfterBooking: "1440", Creator: "Faisal Ahmed (757)", Created: "2022-08-25 07:07:00", Modifier: "Faisal Ahmed (757)", Modified: "2022-08-25 07:07:00" },{ DistributionChannel: "Extranet (2)", TimeFrameFrom: "21600", TimeFrameTo: "10080", LimitBeforeFlight: "480", LimitAfterBooking: "480", Creator: "Faisal Ahmed (757)", Created: "2022-08-25 07:07:00", Modifier: "Faisal Ahmed (757)", Modified: "2022-08-25 07:07:00" },{ DistributionChannel: "Extranet (2)", TimeFrameFrom: "10080", TimeFrameTo: "2880", LimitBeforeFlight: "240", LimitAfterBooking: "240", Creator: "Faisal Ahmed (757)", Created: "2022-08-25 07:07:00", Modifier: "Faisal Ahmed (757)", Modified: "2022-08-25 07:07:00" },{ DistributionChannel: "Extranet (2)", TimeFrameFrom: "2880", TimeFrameTo: "1440", LimitBeforeFlight: "120", LimitAfterBooking: "120", Creator: "Faisal Ahmed (757)", Created: "2022-08-25 07:07:00", Modifier: "Faisal Ahmed (757)", Modified: "2022-08-25 07:07:00" }];
+        let channelData = JSON.parse(localStorage.getItem('channelData')) || {
+            backOffice: { rows: [{ fromValue: "1000", fromUnit: "Days", toValue: "300", toUnit: "Days", afterValue: "30", afterUnit: "Days", beforeValue: "30", beforeUnit: "Days" },{ fromValue: "300", fromUnit: "Days", toValue: "30", toUnit: "Days", afterValue: "30", afterUnit: "Days", beforeValue: "30", beforeUnit: "Days" },{ fromValue: "30", fromUnit: "Days", toValue: "3", toUnit: "Days", afterValue: "30", afterUnit: "Days", beforeValue: "30", beforeUnit: "Days" },{ fromValue: "3", fromUnit: "Days", toValue: "0", toUnit: "Days", afterValue: "15", afterUnit: "Min", beforeValue: "0", beforeUnit: "Min" }], isEditing: false },
+            frontOffice: { rows: [{ fromValue: "500", fromUnit: "Days", toValue: "100", toUnit: "Days", afterValue: "15", afterUnit: "Days", beforeValue: "15", beforeUnit: "Days" },{ fromValue: "100", fromUnit: "Days", toValue: "10", toUnit: "Days", afterValue: "10", afterUnit: "Days", beforeValue: "10", beforeUnit: "Days" },{ fromValue: "10", fromUnit: "Days", toValue: "1", toUnit: "Days", afterValue: "2", afterUnit: "Hours", beforeValue: "2", beforeUnit: "Hours" }], isEditing: false },
+            extranetAgency: { rows: [{ fromValue: "800", fromUnit: "Days", toValue: "200", toUnit: "Days", afterValue: "45", afterUnit: "Days", beforeValue: "45", beforeUnit: "Days" },{ fromValue: "200", fromUnit: "Days", toValue: "50", toUnit: "Days", afterValue: "30", afterUnit: "Days", beforeValue: "30", beforeUnit: "Days" },{ fromValue: "50", fromUnit: "Days", toValue: "10", toUnit: "Days", afterValue: "20", afterUnit: "Days", beforeValue: "20", beforeUnit: "Days" },{ fromValue: "10", fromUnit: "Days", toValue: "2", toUnit: "Days", afterValue: "5", afterUnit: "Days", beforeValue: "5", beforeUnit: "Days" },{ fromValue: "2", fromUnit: "Days", toValue: "0", toUnit: "Days", afterValue: "30", afterUnit: "Min", beforeValue: "0", beforeUnit: "Min" }], isEditing: false },
+            gds: { rows: [{ fromValue: "600", fromUnit: "Days", toValue: "150", toUnit: "Days", afterValue: "20", afterUnit: "Days", beforeValue: "20", beforeUnit: "Days" },{ fromValue: "150", fromUnit: "Days", toValue: "30", toUnit: "Days", afterValue: "15", afterUnit: "Days", beforeValue: "15", beforeUnit: "Days" },{ fromValue: "30", fromUnit: "Days", toValue: "1", toUnit: "Days", afterValue: "24", afterUnit: "Hours", beforeValue: "24", beforeUnit: "Hours" }], isEditing: false }
+        };
+
+        let currentPage = 1, currentPageSplit = 1, rowsPerPage = 20;
+        let filteredData = [...rbdData], filteredDataSplit = [...rbdData];
+        let rbdToDelete = null;
+        let sortColumn = null, sortDirection = 'asc', sortColumnSplit = null, sortDirectionSplit = 'asc';
+        let isEditing = false, editId = null, nextId = rbdData.length > 0 ? Math.max(...rbdData.map(r => r.id)) + 1 : 27;
+        let isGlobalEditMode = false;
+
+        // DOM Elements
+        const tableBody = document.getElementById('tableBody'), searchInput = document.getElementById('searchInput'), statusFilter = document.getElementById('statusFilter'), resetBtn = document.getElementById('resetBtn'), pageInfo = document.getElementById('pageInfo'), pageNumbers = document.getElementById('pageNumbers'), firstPageBtn = document.getElementById('firstPage'), prevPageBtn = document.getElementById('prevPage'), nextPageBtn = document.getElementById('nextPage'), lastPageBtn = document.getElementById('lastPage'), pageInput = document.getElementById('pageInput'), deleteModalEl = document.getElementById('deleteModal'), cancelDeleteBtn = document.getElementById('cancelDelete'), confirmDeleteBtn = document.getElementById('confirmDelete'), closeDeleteModal = document.getElementById('closeDeleteModal'), modalMessage = document.getElementById('modalMessage'), exportDataBtn = document.getElementById('exportDataBtn'), addRbdBtn = document.getElementById('addRbdBtn'), activityLogsBtn = document.getElementById('activityLogsBtn'), activityLogModal = document.getElementById('activityLogModal'), closeActivityLogModal = document.getElementById('closeActivityLogModal'), downloadActivityLogBtn = document.getElementById('downloadActivityLogBtn'), levelInfoIcon = document.getElementById('levelInfoIcon'), levelInfoTooltip = document.getElementById('levelInfoTooltip'), fullTableContainer = document.getElementById('fullTableContainer'), splitViewContainer = document.getElementById('splitViewContainer'), closeFormBtn = document.getElementById('closeFormBtn'), formPanelTitle = document.getElementById('formPanelTitle'), fullCancelFormBtn = document.getElementById('fullCancelFormBtn'), fullSaveRbdBtn = document.getElementById('fullSaveRbdBtn'), tableBodySplit = document.getElementById('tableBodySplit'), searchInputSplit = document.getElementById('searchInputSplit'), statusFilterSplit = document.getElementById('statusFilterSplit'), resetBtnSplit = document.getElementById('resetBtnSplit'), pageInfoSplit = document.getElementById('pageInfoSplit'), pageNumbersSplit = document.getElementById('pageNumbersSplit'), firstPageBtnSplit = document.getElementById('firstPageSplit'), prevPageBtnSplit = document.getElementById('prevPageSplit'), nextPageBtnSplit = document.getElementById('nextPageSplit'), lastPageBtnSplit = document.getElementById('lastPageSplit'), pageInputSplit = document.getElementById('pageInputSplit'), fullRbdForm = document.getElementById('fullRbdForm'), fullRbdName = document.getElementById('fullRbdName'), fullRbdCode = document.getElementById('fullRbdCode'), fullRbdLevel = document.getElementById('fullRbdLevel'), fullBroadcastGDS = document.getElementById('fullBroadcastGDS'), fullStatus = document.getElementById('fullStatus'), fullFfpClass = document.getElementById('fullFfpClass'), fullMaxAvailability = document.getElementById('fullMaxAvailability'), fullCombinabilitySelect = document.getElementById('fullCombinabilitySelect'), fullHistoryButton = document.getElementById('fullHistoryButton'), fullTemplatesButton = document.getElementById('fullTemplatesButton'), fullFormLevelInfoIcon = document.getElementById('fullFormLevelInfoIcon'), fullFormLevelInfoTooltip = document.getElementById('fullFormLevelInfoTooltip'), templateNameInput = document.getElementById('templateNameInput'), editTemplateBtn = document.getElementById('editTemplateBtn'), currentChannelName = document.getElementById('currentChannelName'), copyBackOfficeBtn = document.getElementById('copyBackOfficeBtn'), channelBtns = document.querySelectorAll('.template-channel-btn'), channelContents = document.querySelectorAll('.combinability-content'), editChannelBtns = document.querySelectorAll('.edit-channel-btn'), templatesModal = document.getElementById('templatesModal'), closeTemplatesModal = document.getElementById('closeTemplatesModal'), cancelTemplatesModal = document.getElementById('cancelTemplatesModal'), selectTemplateBtn = document.getElementById('selectTemplateBtn'), templatesList = document.getElementById('templatesList'), newTemplateName = document.getElementById('newTemplateName'), createTemplateBtn = document.getElementById('createTemplateBtn'), historyModal = document.getElementById('historyModal'), closeHistoryModal = document.getElementById('closeHistoryModal'), historyTableBody = document.getElementById('historyTableBody'), downloadHistoryBtn = document.getElementById('downloadHistoryBtn'), searchByName = document.getElementById('searchByName'), searchByRBD = document.getElementById('searchByRBD'), searchByLevel = document.getElementById('searchByLevel'), searchByNameSplit = document.getElementById('searchByNameSplit'), searchByRBDSplit = document.getElementById('searchByRBDSplit'), searchByLevelSplit = document.getElementById('searchByLevelSplit'), searchToggle = document.getElementById('searchToggle'), searchDropdown = document.getElementById('searchDropdown'), searchToggleSplit = document.getElementById('searchToggleSplit'), searchDropdownSplit = document.getElementById('searchDropdownSplit'), historyChannelFilter = document.getElementById('historyChannelFilter'), historySearchInput = document.getElementById('historySearchInput'), historyTotalCount = document.getElementById('historyTotalCount');
+
+        function saveToLocalStorage() { localStorage.setItem('rbdData', JSON.stringify(rbdData)); localStorage.setItem('rbdTemplates', JSON.stringify(templates)); localStorage.setItem('channelData', JSON.stringify(channelData)); }
+        function showNotification(message, type) { const n = document.createElement('div'); n.className = `notification ${type}`; n.innerHTML = `<div style="display:flex;align-items:center;gap:8px;"><i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i><span>${message}</span></div>`; document.body.appendChild(n); setTimeout(() => { if (n.parentNode) n.parentNode.removeChild(n); }, 3000); }
+        let alCurrentFilter = 'all';
+        function showActivityLogModal() {
+            alCurrentFilter = 'all';
+            document.querySelectorAll('.al-filter-tab').forEach(t => { t.classList.toggle('active', t.dataset.filter === 'all'); });
+            const searchEl = document.getElementById('alSearchInput');
+            if (searchEl) searchEl.value = '';
+            renderActivityLogCards();
+            activityLogModal.classList.add('active');
+        }
+        function getActionType(action) {
+            const a = (action || '').toLowerCase();
+            if (a.includes('creat') || a.includes('add') || a.includes('initial')) return 'created';
+            if (a.includes('updat') || a.includes('edit')) return 'updated';
+            if (a.includes('delet') || a.includes('remov')) return 'deleted';
+            return 'other';
+        }
+        function renderActivityLogCards() {
+            const list = document.getElementById('activityLogCardsList');
+            const searchVal = (document.getElementById('alSearchInput')?.value || '').toLowerCase();
+            let filtered = activityLogs.filter(l => {
+                const type = getActionType(l.action);
+                const matchFilter = alCurrentFilter === 'all' || type === alCurrentFilter;
+                const matchSearch = !searchVal || l.rbdName?.toLowerCase().includes(searchVal) || l.rbdCode?.toLowerCase().includes(searchVal) || l.action?.toLowerCase().includes(searchVal) || l.user?.toLowerCase().includes(searchVal);
+                return matchFilter && matchSearch;
+            });
+            // Update badge counts
+            const allLogs = activityLogs;
+            document.getElementById('alCountAdded').textContent = allLogs.filter(l => getActionType(l.action) === 'created').length;
+            document.getElementById('alCountEdited').textContent = allLogs.filter(l => getActionType(l.action) === 'updated').length;
+            document.getElementById('alCountDeleted').textContent = allLogs.filter(l => getActionType(l.action) === 'deleted').length;
+            document.getElementById('alCountExport').textContent = 0;
+            document.getElementById('alEntryCount').textContent = filtered.length + ' entries';
+            if (!filtered.length) { list.innerHTML = '<div style="text-align:center;padding:30px;color:#94a3b8;">No activity logs found.</div>'; return; }
+            const iconMap = { created: '<i class="fas fa-plus"></i>', updated: '<i class="fas fa-edit"></i>', deleted: '<i class="fas fa-trash"></i>', other: '<i class="fas fa-info"></i>' };
+            list.innerHTML = filtered.slice(0, 50).map(l => {
+                const type = getActionType(l.action);
+                const rbdInfo = `${l.rbdCode} - ${l.rbdName} (Man: ${l.rbdLevel || 'N/A'}, Broadcast: ${l.broadcast}, Status: ${l.status})`;
+                return `<div class="al-card">
+                    <div class="al-card-icon ${type}">${iconMap[type]}</div>
+                    <div class="al-card-body">
+                        <span class="al-card-action-badge ${type}">${type.toUpperCase()}</span>
+                        <div class="al-card-title">RBD Configuration ${type.charAt(0).toUpperCase()+type.slice(1)}</div>
+                        <div class="al-card-detail">${rbdInfo}</div>
+                    </div>
+                    <div class="al-card-meta"><i class="fas fa-user-circle"></i> ${l.user}&nbsp;&nbsp;<i class="fas fa-clock"></i> ${l.timestamp}</div>
+                </div>`;
+            }).join('');
+        }
+        function closeActivityLogModalFunc() { activityLogModal.classList.remove('active'); }
+        function downloadActivityLogs() { try { XLSX.writeFile(XLSX.utils.book_new(XLSX.utils.book_append_sheet(XLSX.utils.book_new(), XLSX.utils.json_to_sheet(activityLogs.map(l => ({ Timestamp: l.timestamp, Action: l.action, 'RBD Code': l.rbdCode, 'RBD Name': l.rbdName, 'RBD Level': l.rbdLevel, 'Broadcast to GDS': l.broadcast, Status: l.status, User: l.user }))), 'RBD Activity Logs')), `RBD_Activity_Logs_${new Date().toISOString().slice(0,19).replace(/[:]/g,'-')}.xlsx`); showNotification('Activity logs exported successfully', 'success'); } catch(e) { showNotification('Export failed', 'error'); } }
+
+        function initSorting() { document.querySelectorAll('.sortable-header').forEach(h => { h.addEventListener('click', function(e) { e.stopPropagation(); let sk = this.dataset.sort; let isSplit = this.closest('.split-view-container') !== null; if (isSplit) { if (sortColumnSplit === sk) sortDirectionSplit = sortDirectionSplit === 'asc' ? 'desc' : 'asc'; else { sortColumnSplit = sk; sortDirectionSplit = 'asc'; } updateTableSplit(); } else { if (sortColumn === sk) sortDirection = sortDirection === 'asc' ? 'desc' : 'asc'; else { sortColumn = sk; sortDirection = 'asc'; } updateTable(); } }); }); }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sidebar JS (from Draft.html)
+        (function() {
+            const sidebar       = document.getElementById('sidebar');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const expandIconBtn = document.getElementById('expandIconBtn');
+            const ancillaryTrigger      = document.getElementById('ancillaryTrigger');
+            const ancillarySubmenuItems = document.getElementById('ancillarySubmenuItems');
+
+            /* Ancillary text click → navigate */
+            document.getElementById('ancillaryTextLink').addEventListener('click', function (e) {
+                e.stopPropagation();
+                document.querySelectorAll('.feature-link, .submenu-item').forEach(el => el.classList.remove('active'));
+                this.closest('.submenu-trigger').classList.add('active');
+            });
+
+            /* Toggle icon click → expand / collapse submenu */
+            expandIconBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const expanded = ancillaryTrigger.getAttribute('aria-expanded') === 'true';
+                ancillaryTrigger.setAttribute('aria-expanded', !expanded);
+                ancillarySubmenuItems.classList.toggle('expanded', !expanded);
+            });
+
+            /* Submenu item navigation */
+            ancillarySubmenuItems.addEventListener('click', function (e) {
+                const item = e.target.closest('.submenu-item');
+                if (!item) return;
+                e.preventDefault();
+                e.stopPropagation();
+                document.querySelectorAll('.feature-link, .submenu-item').forEach(el => el.classList.remove('active'));
+                item.classList.add('active');
+                window.location.href = item.getAttribute('href');
+            });
+
+            /* Sidebar collapse */
+            sidebarToggle.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const collapsed = sidebar.classList.toggle('collapsed');
+                const icon = this.querySelector('i');
+                icon.classList.toggle('fa-chevron-left', !collapsed);
+                icon.classList.toggle('fa-chevron-right', collapsed);
+                localStorage.setItem('sidebarCollapsed', collapsed);
+            });
+
+            /* Restore saved state */
+            if (localStorage.getItem('sidebarCollapsed') === 'true') {
+                sidebar.classList.add('collapsed');
+                const icon = sidebarToggle.querySelector('i');
+                icon.classList.replace('fa-chevron-left', 'fa-chevron-right');
+            }
+        })();
+            document.getElementById('adminButton').addEventListener('click', () => window.location.href = '../../PSS Admin Module/Homepage/Homepage.html');
+            activityLogsBtn.addEventListener('click', showActivityLogModal);
+            closeActivityLogModal.addEventListener('click', closeActivityLogModalFunc);
+            downloadActivityLogBtn.addEventListener('click', downloadActivityLogs);
+            // Activity Log filter tabs
+            document.querySelectorAll('.al-filter-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.al-filter-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    alCurrentFilter = this.dataset.filter;
+                    renderActivityLogCards();
+                });
+            });
+            // Activity Log search
+            document.addEventListener('input', function(e) {
+                if (e.target && e.target.id === 'alSearchInput') renderActivityLogCards();
+            });
+            // Close activity log when clicking outside
+            activityLogModal.addEventListener('click', function(e) { if (e.target === activityLogModal) closeActivityLogModalFunc(); });
+            addRbdBtn.addEventListener('click', () => { showSplitView(); resetFullForm(); isEditing = false; editId = null; formPanelTitle.innerHTML = '<i class="fas fa-plus-circle"></i> Add New RBD'; fullSaveRbdBtn.innerHTML = '<i class="fas fa-save"></i> Add RBD'; updateTableSplit(); });
+            document.getElementById('addRbdBtnSplit').addEventListener('click', () => { showSplitView(); resetFullForm(); isEditing = false; editId = null; formPanelTitle.innerHTML = '<i class="fas fa-plus-circle"></i> Add New RBD'; fullSaveRbdBtn.innerHTML = '<i class="fas fa-save"></i> Add RBD'; updateTableSplit(); });
+            closeFormBtn.addEventListener('click', hideSplitView); fullCancelFormBtn.addEventListener('click', () => { hideSplitView(); resetFullForm(); showNotification('Form cancelled.', 'info'); });
+            fullSaveRbdBtn.addEventListener('click', saveFullRBD); fullRbdCode.addEventListener('input', function() { this.value = this.value.toUpperCase(); });
+            fullFormLevelInfoIcon.addEventListener('mouseenter', () => fullFormLevelInfoTooltip.classList.add('active')); fullFormLevelInfoIcon.addEventListener('mouseleave', () => fullFormLevelInfoTooltip.classList.remove('active'));
+            fullHistoryButton.addEventListener('click', showHistoryModal);
+            fullTemplatesButton.addEventListener('click', () => { updateTemplatesList(); templatesModal.classList.add('active'); });
+            editTemplateBtn.addEventListener('click', () => toggleGlobalEditMode(!isGlobalEditMode));
+            copyBackOfficeBtn.addEventListener('click', function() { let c = getCurrentChannel(); if (c === 'backOffice') { showNotification("You are already in Back Office settings.", 'info'); return; } copyBackOfficeToChannel(c); });
+            levelInfoIcon.addEventListener('mouseenter', () => levelInfoTooltip.classList.add('active')); levelInfoIcon.addEventListener('mouseleave', () => levelInfoTooltip.classList.remove('active'));
+            resetBtn.addEventListener('click', () => { searchInput.value = ''; statusFilter.value = 'all'; searchByName.checked = searchByRBD.checked = searchByLevel.checked = true; sortColumn = null; sortDirection = 'asc'; currentPage = 1; updateTable(); });
+            resetBtnSplit.addEventListener('click', () => { searchInputSplit.value = ''; statusFilterSplit.value = 'all'; searchByNameSplit.checked = searchByRBDSplit.checked = searchByLevelSplit.checked = true; sortColumnSplit = null; sortDirectionSplit = 'asc'; currentPageSplit = 1; updateTableSplit(); });
+            searchToggle.addEventListener('click', (e) => { e.stopPropagation(); searchDropdown.classList.toggle('active'); });
+            searchToggleSplit.addEventListener('click', (e) => { e.stopPropagation(); searchDropdownSplit.classList.toggle('active'); });
+            searchInput.addEventListener('input', () => { currentPage = 1; updateTable(); }); statusFilter.addEventListener('change', () => { currentPage = 1; updateTable(); });
+            searchInputSplit.addEventListener('input', () => { currentPageSplit = 1; updateTableSplit(); }); statusFilterSplit.addEventListener('change', () => { currentPageSplit = 1; updateTableSplit(); });
+            firstPageBtn.addEventListener('click', () => { if (currentPage > 1) { currentPage = 1; updateTable(); } }); prevPageBtn.addEventListener('click', () => { if (currentPage > 1) { currentPage--; updateTable(); } }); nextPageBtn.addEventListener('click', () => { let tp = Math.ceil(filteredData.length / rowsPerPage); if (currentPage < tp) { currentPage++; updateTable(); } }); lastPageBtn.addEventListener('click', () => { let tp = Math.ceil(filteredData.length / rowsPerPage); if (currentPage < tp) { currentPage = tp; updateTable(); } }); pageInput.addEventListener('change', function() { let tp = Math.ceil(filteredData.length / rowsPerPage); let p = parseInt(this.value) || 1; currentPage = Math.min(Math.max(p, 1), tp); this.value = currentPage; updateTable(); });
+            firstPageBtnSplit.addEventListener('click', () => { if (currentPageSplit > 1) { currentPageSplit = 1; updateTableSplit(); } }); prevPageBtnSplit.addEventListener('click', () => { if (currentPageSplit > 1) { currentPageSplit--; updateTableSplit(); } }); nextPageBtnSplit.addEventListener('click', () => { let tp = Math.ceil(filteredDataSplit.length / rowsPerPage); if (currentPageSplit < tp) { currentPageSplit++; updateTableSplit(); } }); lastPageBtnSplit.addEventListener('click', () => { let tp = Math.ceil(filteredDataSplit.length / rowsPerPage); if (currentPageSplit < tp) { currentPageSplit = tp; updateTableSplit(); } }); pageInputSplit.addEventListener('change', function() { let tp = Math.ceil(filteredDataSplit.length / rowsPerPage); let p = parseInt(this.value) || 1; currentPageSplit = Math.min(Math.max(p, 1), tp); this.value = currentPageSplit; updateTableSplit(); });
+            cancelDeleteBtn.addEventListener('click', () => { deleteModalEl.classList.remove('active'); rbdToDelete = null; }); closeDeleteModal.addEventListener('click', () => { deleteModalEl.classList.remove('active'); rbdToDelete = null; }); confirmDeleteBtn.addEventListener('click', () => { if (rbdToDelete) { let i = rbdData.findIndex(r => r.id === rbdToDelete.id); if (i !== -1) { addActivityLog('Deleted', rbdToDelete); rbdData.splice(i, 1); saveToLocalStorage(); updateTable(); updateTableSplit(); } deleteModalEl.classList.remove('active'); rbdToDelete = null; } });
+            exportDataBtn.addEventListener('click', exportToExcel); document.getElementById('exportDataBtnSplit').addEventListener('click', exportToExcel);
+            closeTemplatesModal.addEventListener('click', () => templatesModal.classList.remove('active')); cancelTemplatesModal.addEventListener('click', () => templatesModal.classList.remove('active')); selectTemplateBtn.addEventListener('click', () => { if (selectedTemplateId) { let t = templates.find(t => t.id === selectedTemplateId); if (t) { selectedTemplateName = t.name; templateNameInput.value = t.name; if (t.channels && Object.keys(t.channels).length) { Object.keys(t.channels).forEach(c => { if (channelData[c] && t.channels[c]) channelData[c].rows = [...t.channels[c].rows]; }); ['backOffice', 'frontOffice', 'extranetAgency', 'gds'].forEach(c => { document.getElementById(c + 'TableBody').innerHTML = ''; channelData[c].rows.forEach(r => addFullCombinedRow(c, document.getElementById(c + 'TableBody'), r, !channelData[c].isEditing)); }); } } templatesModal.classList.remove('active'); } else showNotification('Please select a template first.', 'error'); });
+            createTemplateBtn.addEventListener('click', () => { let n = newTemplateName.value.trim(); if (n) { let nt = { id: templates.length ? Math.max(...templates.map(t => t.id)) + 1 : 1, name: n, channels: {} }; templates.push(nt); saveToLocalStorage(); newTemplateName.value = ''; updateTemplatesList(); selectedTemplateId = nt.id; updateTemplatesList(); } else showNotification('Please enter a template name.', 'error'); });
+            closeHistoryModal.addEventListener('click', () => historyModal.classList.remove('active')); 
+            historyModal.addEventListener('click', function(e) { if (e.target === historyModal) historyModal.classList.remove('active'); });
+            downloadHistoryBtn.addEventListener('click', downloadHistoryToExcel); if (historyChannelFilter) historyChannelFilter.addEventListener('change', filterHistory); if (historySearchInput) historySearchInput.addEventListener('input', filterHistory);
+            // Wire split-view activity log button
+            const activityLogsBtnSplit = document.getElementById('activityLogsBtnSplit');
+            if (activityLogsBtnSplit) activityLogsBtnSplit.addEventListener('click', showActivityLogModal);
+            initSorting(); updateTable(); initializeFullFormTables();
+        });
+
+        function filterData(v) { let s = v === 'split' ? searchInputSplit.value.toLowerCase() : searchInput.value.toLowerCase(); let st = v === 'split' ? statusFilterSplit.value : statusFilter.value; let sn = v === 'split' ? searchByNameSplit.checked : searchByName.checked; let sr = v === 'split' ? searchByRBDSplit.checked : searchByRBD.checked; let sl = v === 'split' ? searchByLevelSplit.checked : searchByLevel.checked; let res = rbdData.filter(r => { let ms = st === 'all' || r.status === st; if (!s) return ms; let m = false; if (sn && r.name.toLowerCase().includes(s)) m = true; if (sr && r.rbd.toLowerCase().includes(s)) m = true; if (sl && r.level.toLowerCase().includes(s)) m = true; return m && ms; }); if (v === 'split') res = sortData(res, sortColumnSplit, sortDirectionSplit); else res = sortData(res, sortColumn, sortDirection); return res; }
+        function sortData(d, c, dir) { if (!c) return d; return [...d].sort((a, b) => { let av = a[c], bv = b[c]; if (c === 'level') { av = parseInt(av); bv = parseInt(bv); } if (typeof av === 'string') { av = av.toLowerCase(); bv = bv.toLowerCase(); } return dir === 'asc' ? av > bv ? 1 : av < bv ? -1 : 0 : av < bv ? 1 : av > bv ? -1 : 0; }); }
+        function updateTable() { filteredData = filterData('default'); let s = (currentPage - 1) * rowsPerPage; let e = s + rowsPerPage; let pd = filteredData.slice(s, e); tableBody.innerHTML = ''; pd.forEach(r => { let bc = r.broadcast === 'Yes' ? 'broadcast-yes' : 'broadcast-no'; let row = document.createElement('tr'); row.innerHTML = `<td>${r.name}</td><td>${r.rbd}</td><td>${r.level}</td><td><span class="broadcast-text ${bc}">${r.broadcast}</span></td><td><span class="status-badge ${r.status === 'active' ? 'status-active' : 'status-deactivated'}">${r.status === 'active' ? 'Active' : 'Deactivated'}</span></td><td><div class="action-buttons"><button class="table-btn edit" data-id="${r.id}"><i class="fas fa-edit"></i> Edit</button><button class="table-btn delete" data-id="${r.id}"><i class="fas fa-trash"></i> Delete</button></div></td>`; row.querySelector('.table-btn.edit').addEventListener('click', () => { let ri = rbdData.find(rd => rd.id === r.id); if (ri) { showSplitView(); populateFullFormForEditing(ri); updateTableSplit(); } }); row.querySelector('.table-btn.delete').addEventListener('click', () => { rbdToDelete = r; modalMessage.textContent = `Delete RBD ${r.rbd} (${r.name})?`; deleteModalEl.classList.add('active'); }); tableBody.appendChild(row); }); updatePaginationInfo('default'); updatePageNumbers('default'); }
+        function updateTableSplit() { filteredDataSplit = filterData('split'); let s = (currentPageSplit - 1) * rowsPerPage; let e = s + rowsPerPage; let pd = filteredDataSplit.slice(s, e); tableBodySplit.innerHTML = ''; pd.forEach(r => { let bc = r.broadcast === 'Yes' ? 'broadcast-yes' : 'broadcast-no'; let row = document.createElement('tr'); row.innerHTML = `<td>${r.name}</td><td>${r.rbd}</td><td>${r.level}</td><td><span class="broadcast-text ${bc}">${r.broadcast}</span></td><td><span class="status-badge ${r.status === 'active' ? 'status-active' : 'status-deactivated'}">${r.status === 'active' ? 'Active' : 'Deactivated'}</span></td><td><div class="action-buttons"><button class="table-btn edit" data-id="${r.id}"><i class="fas fa-edit"></i> Edit</button><button class="table-btn delete" data-id="${r.id}"><i class="fas fa-trash"></i> Delete</button></div></td>`; row.querySelector('.table-btn.edit').addEventListener('click', () => { let ri = rbdData.find(rd => rd.id === r.id); if (ri) populateFullFormForEditing(ri); }); row.querySelector('.table-btn.delete').addEventListener('click', () => { rbdToDelete = r; modalMessage.textContent = `Delete RBD ${r.rbd} (${r.name})?`; deleteModalEl.classList.add('active'); }); tableBodySplit.appendChild(row); }); updatePaginationInfo('split'); updatePageNumbers('split'); }
+        function updatePaginationInfo(v) { let is = v === 'split'; let t = is ? filteredDataSplit.length : filteredData.length; let tp = Math.ceil(t / rowsPerPage); let cp = is ? currentPageSplit : currentPage; let si = t > 0 ? (cp - 1) * rowsPerPage + 1 : 0; let ei = Math.min(cp * rowsPerPage, t); if (is) { pageInfoSplit.textContent = `Showing ${si} to ${ei} of ${t} entries`; firstPageBtnSplit.disabled = cp === 1; prevPageBtnSplit.disabled = cp === 1; nextPageBtnSplit.disabled = cp === tp || tp === 0; lastPageBtnSplit.disabled = cp === tp || tp === 0; pageInputSplit.value = cp; } else { pageInfo.textContent = `Showing ${si} to ${ei} of ${t} entries`; firstPageBtn.disabled = cp === 1; prevPageBtn.disabled = cp === 1; nextPageBtn.disabled = cp === tp || tp === 0; lastPageBtn.disabled = cp === tp || tp === 0; pageInput.value = cp; } }
+        function updatePageNumbers(v) { let is = v === 'split'; let t = is ? filteredDataSplit.length : filteredData.length; let tp = Math.ceil(t / rowsPerPage); let cp = is ? currentPageSplit : currentPage; let pn = is ? pageNumbersSplit : pageNumbers; pn.innerHTML = ''; if (tp <= 1) { if (tp === 1) addPageNumber(1, v); return; } addPageNumber(1, v); let sp = Math.max(2, cp - 1); let ep = Math.min(tp - 1, cp + 1); if (sp > 2) pn.innerHTML += '<span class="page-number">...</span>'; for (let i = sp; i <= ep; i++) if (i !== 1 && i !== tp) addPageNumber(i, v); if (ep < tp - 1) pn.innerHTML += '<span class="page-number">...</span>'; if (tp > 1) addPageNumber(tp, v); }
+        function addPageNumber(p, v) { let is = v === 'split'; let pn = is ? pageNumbersSplit : pageNumbers; let cp = is ? currentPageSplit : currentPage; let pe = document.createElement('span'); pe.className = 'page-number'; if (p === cp) pe.classList.add('active'); pe.textContent = p; pe.addEventListener('click', () => { if (is) { currentPageSplit = p; updateTableSplit(); } else { currentPage = p; updateTable(); } }); pn.appendChild(pe); }
+        function exportToExcel() { try { let d = filteredData.map(r => ({ 'RBD Name': r.name, 'RBD Code': r.rbd, 'RBD Level': r.level, 'Broadcast to GDS': r.broadcast, 'Status': r.status === 'active' ? 'Active' : 'Deactivated', 'FFP Class': r.ffpClass || '', 'Max Availability': r.maxAvailability || '' })); XLSX.writeFile(XLSX.utils.book_new(XLSX.utils.book_append_sheet(XLSX.utils.book_new(), XLSX.utils.json_to_sheet(d), 'RBD List')), `RBD_List_${new Date().toISOString().slice(0, 19).replace(/[:]/g, '-')}.xlsx`); } catch (e) { showNotification('Export error', 'error'); } }
+        function showSplitView() { fullTableContainer.style.display = 'none'; splitViewContainer.classList.add('active'); splitViewContainer.style.display = 'flex'; }
+        function hideSplitView() { splitViewContainer.classList.remove('active'); splitViewContainer.style.display = 'none'; fullTableContainer.style.display = 'flex'; resetFullForm(); }
+        function resetFullForm() { fullRbdForm.reset(); fullBroadcastGDS.selectedIndex = 0; fullStatus.selectedIndex = 0; fullFfpClass.selectedIndex = 0; fullCombinabilitySelect.selectedIndex = 0; ['backOffice', 'frontOffice', 'extranetAgency', 'gds'].forEach(c => { channelData[c].isEditing = false; clearFullFormChannelData(c); toggleChannelEditMode(c, false); }); channelBtns.forEach(b => b.classList.remove('active')); document.querySelector('.template-channel-btn[data-channel="backOffice"]').classList.add('active'); channelContents.forEach(c => c.classList.remove('active')); document.getElementById('backOfficeContent').classList.add('active'); currentChannelName.textContent = 'Back Office'; selectedTemplateId = null; selectedTemplateName = null; templateNameInput.value = 'No template selected'; isGlobalEditMode = false; editTemplateBtn.innerHTML = '<i class="fas fa-edit"></i> Edit Template'; editTemplateBtn.classList.remove('editing'); updateCopyButtonState(); isEditing = false; editId = null; }
+        function validateFullForm() { if (!fullRbdName.value.trim()) { showNotification('RBD Name required', 'error'); return false; } if (!/^[A-Za-z]$/.test(fullRbdCode.value.trim())) { showNotification('RBD Code must be a single letter', 'error'); return false; } if (!isEditing && rbdData.find(r => r.rbd.toLowerCase() === fullRbdCode.value.trim().toLowerCase())) { showNotification('RBD Code already exists', 'error'); return false; } if (!fullRbdLevel.value || fullRbdLevel.value < 0 || fullRbdLevel.value > 200) { showNotification('RBD Level 0-200', 'error'); return false; } if (!fullBroadcastGDS.value || !fullStatus.value || !fullFfpClass.value || !fullCombinabilitySelect.value) { showNotification('All fields required', 'error'); return false; } return true; }
+        function saveFullRBD() { if (!validateFullForm()) return; ['backOffice', 'frontOffice', 'extranetAgency', 'gds'].forEach(updateFullFormChannelData); let r = { id: isEditing ? editId : nextId++, name: fullRbdName.value.trim(), rbd: fullRbdCode.value.trim().toUpperCase(), level: fullRbdLevel.value, status: fullStatus.value, broadcast: fullBroadcastGDS.value, ffpClass: fullFfpClass.value, maxAvailability: fullMaxAvailability.value || '', combinability: fullCombinabilitySelect.value, templateName: selectedTemplateName, channelData: JSON.parse(JSON.stringify(channelData)) }; if (isEditing) { let i = rbdData.findIndex(r => r.id === editId); if (i !== -1) { addActivityLog('Updated', rbdData[i]); rbdData[i] = r; addActivityLog('Updated', r); } } else { addActivityLog('Created', r); rbdData.unshift(r); } saveToLocalStorage(); currentPage = currentPageSplit = 1; updateTable(); updateTableSplit(); hideSplitView(); resetFullForm(); }
+        function populateFullFormForEditing(r) { fullRbdName.value = r.name; fullRbdCode.value = r.rbd; fullRbdLevel.value = r.level; fullBroadcastGDS.value = r.broadcast; fullStatus.value = r.status; fullFfpClass.value = r.ffpClass || ''; fullMaxAvailability.value = r.maxAvailability || ''; fullCombinabilitySelect.value = r.combinability || ''; if (r.templateName) { selectedTemplateName = r.templateName; templateNameInput.value = r.templateName; } if (r.channelData) { Object.keys(r.channelData).forEach(c => { if (channelData[c] && r.channelData[c]) { channelData[c].rows = [...r.channelData[c].rows]; channelData[c].isEditing = r.channelData[c].isEditing || false; } }); ['backOffice', 'frontOffice', 'extranetAgency', 'gds'].forEach(c => { let t = document.getElementById(c + 'TableBody'); t.innerHTML = ''; channelData[c].rows.forEach(r => addFullCombinedRow(c, t, r, !channelData[c].isEditing)); toggleChannelEditMode(c, channelData[c].isEditing); }); } formPanelTitle.innerHTML = `<i class="fas fa-edit"></i> Edit RBD: ${r.rbd}`; fullSaveRbdBtn.innerHTML = '<i class="fas fa-save"></i> Update RBD'; isEditing = true; editId = r.id; updateCopyButtonState(); if (!splitViewContainer.classList.contains('active')) showSplitView(); }
+        function initializeFullFormTables() { ['backOffice', 'frontOffice', 'extranetAgency', 'gds'].forEach(c => { let t = document.getElementById(c + 'TableBody'); t.innerHTML = ''; channelData[c].rows.forEach(r => addFullCombinedRow(c, t, r, !channelData[c].isEditing)); }); initializeFullFormChannelSwitching(); setupFullFormTableEventListeners(); initializeEditButtons(); updateCopyButtonState(); }
+        function initializeFullFormChannelSwitching() { channelBtns.forEach(b => { b.addEventListener('click', function() { let c = this.dataset.channel; channelBtns.forEach(b => b.classList.remove('active')); this.classList.add('active'); currentChannelName.textContent = getChannelDisplayName(c); updateCopyButtonState(); channelContents.forEach(con => con.classList.remove('active')); document.getElementById(c + 'Content').classList.add('active'); }); }); }
+        function getCurrentChannel() { let a = document.querySelector('.template-channel-btn.active'); return a ? a.dataset.channel : 'backOffice'; }
+        function getChannelDisplayName(c) { return { backOffice: 'Back Office', frontOffice: 'Front Office', extranetAgency: 'Extranet Agency', gds: 'GDS' }[c] || c; }
+        function updateCopyButtonState() { let c = getCurrentChannel(); if (c === 'backOffice') copyBackOfficeBtn.style.display = 'none'; else { copyBackOfficeBtn.style.display = 'flex'; copyBackOfficeBtn.innerHTML = channelData[c].rows.length ? '<i class="fas fa-copy"></i> Copy from Back Office (overwrite)' : '<i class="fas fa-copy"></i> Copy from Back Office'; } }
+        function copyBackOfficeToChannel(t) { if (!channelData.backOffice.rows.length) { showNotification('Back Office has no data to copy.', 'error'); return; } channelData[t].rows = JSON.parse(JSON.stringify(channelData.backOffice.rows)); document.getElementById(t + 'TableBody').innerHTML = ''; channelData[t].rows.forEach(r => addFullCombinedRow(t, document.getElementById(t + 'TableBody'), r, !channelData[t].isEditing)); saveToLocalStorage(); updateCopyButtonState(); }
+        function initializeEditButtons() { editChannelBtns.forEach(b => { b.addEventListener('click', function() { let c = this.dataset.channel; toggleChannelEditMode(c, !channelData[c].isEditing); }); }); }
+        function toggleChannelEditMode(c, e) { channelData[c].isEditing = e; let eb = document.getElementById(c + 'EditBtn'); if (e) { eb.innerHTML = '<i class="fas fa-times"></i> Cancel'; eb.classList.add('edit-mode'); } else { eb.innerHTML = '<i class="fas fa-edit"></i> Edit ' + getChannelDisplayName(c); eb.classList.remove('edit-mode'); } updateTableEditability(c, e); saveToLocalStorage(); }
+        function updateTableEditability(c, e) { let t = document.getElementById(c + 'TableBody'); let ar = document.getElementById(c + 'AddRowBtn'); let db = document.getElementById(c + 'DeleteBtn'); let sb = document.getElementById(c + 'SaveBtn'); t.querySelectorAll('input').forEach((i, idx) => { if (i.closest('td').cellIndex === 0) i.readOnly = true; else i.readOnly = !e; }); t.querySelectorAll('select').forEach(s => s.disabled = !e); t.querySelectorAll('.delete-icon-btn').forEach(d => { if (e) d.classList.remove('readonly'); else d.classList.add('readonly'); }); if (e) { ar.classList.remove('readonly'); db.classList.remove('readonly'); sb.classList.remove('readonly'); } else { ar.classList.add('readonly'); db.classList.add('readonly'); sb.classList.add('readonly'); } }
+        function addFullCombinedRow(c, t, r, ro) { let { fromValue: fv, fromUnit: fu, toValue: tv, toUnit: tu, afterValue: av, afterUnit: au, beforeValue: bv, beforeUnit: bu } = r; let row = document.createElement('tr'); row.innerHTML = `<td class="value-cell"><div><input type="number" value="${fv}" readonly class="readonly"><select ${ro ? 'disabled class="readonly"' : ''}><option value="Days" ${fu === 'Days' ? 'selected' : ''}>Days</option><option value="Hours" ${fu === 'Hours' ? 'selected' : ''}>Hours</option><option value="Minutes" ${fu === 'Minutes' ? 'selected' : ''}>Min</option></select></div></td><td class="value-cell"><div><input type="number" value="${tv}" ${ro ? 'readonly class="readonly"' : ''}><select ${ro ? 'disabled class="readonly"' : ''}><option value="Days" ${tu === 'Days' ? 'selected' : ''}>Days</option><option value="Hours" ${tu === 'Hours' ? 'selected' : ''}>Hours</option><option value="Minutes" ${tu === 'Minutes' ? 'selected' : ''}>Min</option></select></div></td><td class="value-cell"><div><input type="number" value="${av}" ${ro ? 'readonly class="readonly"' : ''}><select ${ro ? 'disabled class="readonly"' : ''}><option value="Days" ${au === 'Days' ? 'selected' : ''}>Days</option><option value="Hours" ${au === 'Hours' ? 'selected' : ''}>Hours</option><option value="Minutes" ${au === 'Minutes' ? 'selected' : ''}>Min</option></select></div></td><td class="value-cell"><div><input type="number" value="${bv}" ${ro ? 'readonly class="readonly"' : ''}><select ${ro ? 'disabled class="readonly"' : ''}><option value="Days" ${bu === 'Days' ? 'selected' : ''}>Days</option><option value="Hours" ${bu === 'Hours' ? 'selected' : ''}>Hours</option><option value="Minutes" ${bu === 'Minutes' ? 'selected' : ''}>Min</option></select></div></td><td class="action-cell"><button type="button" class="delete-icon-btn ${ro ? 'readonly' : ''}"><i class="fas fa-trash-alt"></i></button></td>`; t.appendChild(row); row.querySelector('.delete-icon-btn').addEventListener('click', function() { if (!this.classList.contains('readonly')) { let idx = Array.from(t.children).indexOf(row); row.remove(); channelData[c].rows.splice(idx, 1); updateCopyButtonState(); } }); }
+        function setupFullFormTableEventListeners() { ['backOffice', 'frontOffice', 'extranetAgency', 'gds'].forEach(c => { document.getElementById(c + 'AddRowBtn').addEventListener('click', function() { if (!this.classList.contains('readonly')) { let t = document.getElementById(c + 'TableBody'); let lr = t.lastElementChild; let lv = lr ? lr.querySelector('td:nth-child(2) input').value : "0"; addFullCombinedRow(c, t, { fromValue: lv, fromUnit: "Days", toValue: "", toUnit: "Days", afterValue: "", afterUnit: "Days", beforeValue: "", beforeUnit: "Days" }, !channelData[c].isEditing); } }); document.getElementById(c + 'DeleteBtn').addEventListener('click', function() { if (!this.classList.contains('readonly') && confirm(`Delete all ${c} data?`)) clearFullFormChannelData(c); }); document.getElementById(c + 'SaveBtn').addEventListener('click', function() { if (!this.classList.contains('readonly')) { updateFullFormChannelData(c); toggleChannelEditMode(c, false); } }); }); }
+        function clearFullFormChannelData(c) { document.getElementById(c + 'TableBody').innerHTML = ''; channelData[c].rows = []; saveToLocalStorage(); updateCopyButtonState(); }
+        function updateFullFormChannelData(c) { let t = document.getElementById(c + 'TableBody'); channelData[c].rows = []; t.querySelectorAll('tr').forEach(r => { channelData[c].rows.push({ fromValue: r.querySelector('td:nth-child(1) input').value, fromUnit: r.querySelector('td:nth-child(1) select').value, toValue: r.querySelector('td:nth-child(2) input').value, toUnit: r.querySelector('td:nth-child(2) select').value, afterValue: r.querySelector('td:nth-child(3) input').value, afterUnit: r.querySelector('td:nth-child(3) select').value, beforeValue: r.querySelector('td:nth-child(4) input').value, beforeUnit: r.querySelector('td:nth-child(4) select').value }); }); saveToLocalStorage(); }
+        function toggleGlobalEditMode(e) { isGlobalEditMode = e; if (e) { editTemplateBtn.innerHTML = '<i class="fas fa-times"></i> Cancel Editing'; editTemplateBtn.classList.add('editing'); ['backOffice', 'frontOffice', 'extranetAgency', 'gds'].forEach(c => toggleChannelEditMode(c, true)); } else { editTemplateBtn.innerHTML = '<i class="fas fa-edit"></i> Edit Template'; editTemplateBtn.classList.remove('editing'); ['backOffice', 'frontOffice', 'extranetAgency', 'gds'].forEach(c => toggleChannelEditMode(c, false)); } }
+        function updateTemplatesList() { templatesList.innerHTML = ''; templates.forEach(t => { let card = document.createElement('div'); card.className = `template-card ${t.id === selectedTemplateId ? 'selected' : ''}`; card.innerHTML = `<div class="template-name"><i class="fas fa-file-alt"></i> ${t.name}</div><div class="template-meta">ID: ${t.id} · ${t.channels ? Object.keys(t.channels).length : 0} channels</div><div class="template-actions"><button class="template-action-btn rename" data-id="${t.id}"><i class="fas fa-pencil"></i></button><button class="template-action-btn delete" data-id="${t.id}"><i class="fas fa-trash"></i></button></div>`; card.addEventListener('click', function(e) { if (!e.target.closest('.template-actions')) { selectedTemplateId = t.id; updateTemplatesList(); } }); card.querySelector('.rename').addEventListener('click', (e) => { e.stopPropagation(); let nn = prompt('Rename template:', t.name); if (nn && nn.trim()) { t.name = nn.trim(); saveToLocalStorage(); updateTemplatesList(); } }); card.querySelector('.delete').addEventListener('click', (e) => { e.stopPropagation(); if (confirm(`Delete "${t.name}"?`)) { let i = templates.findIndex(tm => tm.id === t.id); if (i !== -1) { templates.splice(i, 1); saveToLocalStorage(); if (selectedTemplateId === t.id) selectedTemplateId = null; updateTemplatesList(); } } }); templatesList.appendChild(card); }); }
+        function showHistoryModal() { filterHistory(); historyModal.classList.add('active'); }
+        function filterHistory() { let channel = historyChannelFilter?.value || 'all'; let search = historySearchInput?.value.toLowerCase() || ''; let filtered = historyData.filter(item => { if (channel !== 'all') { let ch = item.DistributionChannel.toLowerCase(); if (!ch.includes(channel.toLowerCase())) return false; } if (search) { return item.Creator.toLowerCase().includes(search) || item.Modifier.toLowerCase().includes(search); } return true; }); historyTotalCount.textContent = filtered.length; renderHistoryTable(filtered); }
+        function renderHistoryTable(data) { historyTableBody.innerHTML = ''; data.slice(0, 15).forEach(i => { historyTableBody.innerHTML += `<tr><td>${i.DistributionChannel}</td><td>${i.TimeFrameFrom}</td><td>${i.TimeFrameTo}</td><td>${i.LimitBeforeFlight}</td><td>${i.LimitAfterBooking}</td><td>${i.Creator}</td><td>${i.Created}</td><td>${i.Modifier}</td><td>${i.Modified}</td></tr>`; }); }
+        function downloadHistoryToExcel() { try { XLSX.writeFile(XLSX.utils.book_new(XLSX.utils.book_append_sheet(XLSX.utils.book_new(), XLSX.utils.json_to_sheet(historyData.map(i => ({ DistributionChannel: i.DistributionChannel, TimeFrameFrom: i.TimeFrameFrom, TimeFrameTo: i.TimeFrameTo, LimitBeforeFlight: i.LimitBeforeFlight, LimitAfterBooking: i.LimitAfterBooking, Creator: i.Creator, Created: i.Created, Modifier: i.Modifier, Modified: i.Modified }))), 'Time Limit History')), `TimeLimitHistory_${new Date().toISOString().slice(0, 19).replace(/[:]/g, '-')}.xlsx`); } catch (e) { showNotification('Export error', 'error'); } }
+        // Time Limit Template Enable/Disable toggle
+        (function() {
+            const enableBtn = document.getElementById('tlEnableBtn');
+            const disableBtn = document.getElementById('tlDisableBtn');
+            if (enableBtn && disableBtn) {
+                enableBtn.addEventListener('click', function() {
+                    enableBtn.classList.add('active');
+                    disableBtn.classList.remove('active');
+                });
+                disableBtn.addEventListener('click', function() {
+                    disableBtn.classList.add('active');
+                    enableBtn.classList.remove('active');
+                });
+            }
+        })();
+    </script>
+
+    <!-- COLOR CUSTOMIZER TOGGLE -->
+    <button class="color-customizer-toggle" id="customizerToggleBtn" title="Customize Theme">
+        <i class="fa-solid fa-palette"></i>
+        THEME
+    </button>
+
+    <!-- COLOR CUSTOMIZER PANEL -->
+    <div class="color-customizer-panel" id="customizerPanel">
+        <div class="customizer-header">
+            <h6><i class="fa-solid fa-palette"></i> Color Customizer</h6>
+            <button class="customizer-close" id="customizerClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="customizer-body">
+            <!-- Presets -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Theme Presets</div>
+                <div class="preset-swatches" id="presetSwatches">
+                    <div class="preset-swatch active" data-preset="navy" style="background:#00275e" title="Navy Blue (Default)"></div>
+                    <div class="preset-swatch" data-preset="teal" style="background:#0d6e6e" title="Teal"></div>
+                    <div class="preset-swatch" data-preset="slate" style="background:#1e293b" title="Dark Slate"></div>
+                    <div class="preset-swatch" data-preset="emerald" style="background:#065f46" title="Emerald"></div>
+                    <div class="preset-swatch" data-preset="crimson" style="background:#7f1d1d" title="Crimson"></div>
+                    <div class="preset-swatch" data-preset="purple" style="background:#4c1d95" title="Purple"></div>
+                    <div class="preset-swatch" data-preset="indigo" style="background:#312e81" title="Indigo"></div>
+                    <div class="preset-swatch" data-preset="orange" style="background:#7c2d12" title="Burnt Orange"></div>
+                    <div class="preset-swatch" data-preset="rose" style="background:#9f1239" title="Rose"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Sidebar</div>
+                <div class="color-row">
+                    <label>Sidebar Background</label>
+                    <input type="color" id="cc-sidebar-bg" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Header Highlight</label>
+                    <input type="color" id="cc-header-highlight" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Hover Border</label>
+                    <input type="color" id="cc-hover-border" value="#d32f2f">
+                </div>
+            </div>
+
+            <!-- Primary Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Primary Brand</div>
+                <div class="color-row">
+                    <label>Primary Color</label>
+                    <input type="color" id="cc-primary" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Primary Light</label>
+                    <input type="color" id="cc-primary-light" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Table Header</label>
+                    <input type="color" id="cc-table-header" value="#00275e">
+                </div>
+            </div>
+
+            <!-- Status Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Status Colors</div>
+                <div class="color-row">
+                    <label>Success</label>
+                    <input type="color" id="cc-success" value="#10b981">
+                </div>
+                <div class="color-row">
+                    <label>Warning</label>
+                    <input type="color" id="cc-warning" value="#f59e0b">
+                </div>
+                <div class="color-row">
+                    <label>Danger</label>
+                    <input type="color" id="cc-danger" value="#ef4444">
+                </div>
+            </div>
+
+            <!-- Page Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Page & Content</div>
+                <div class="color-row">
+                    <label>Page Background</label>
+                    <input type="color" id="cc-bg-body" value="#f4f7fa">
+                </div>
+                <div class="color-row">
+                    <label>Day Box Selected</label>
+                    <input type="color" id="cc-day-selected" value="#00275e">
+                </div>
+            </div>
+        </div>
+        <div class="customizer-footer">
+            <button class="customizer-btn reset" id="customizerReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <button class="customizer-btn apply" id="customizerApply"><i class="fa-solid fa-check"></i> Apply & Save</button>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        const COLOR_PREFS_KEY = 'colorPreferences';
+
+        const presetThemes = {
+            navy:    { sidebar: '#00275e', headerHL: '#1A3C7A', primary: '#00275e', primaryLight: '#1A3C7A', hoverBorder: '#d32f2f', tableHeader: '#00275e', daySelected: '#00275e' },
+            teal:    { sidebar: '#0d4d4d', headerHL: '#0d6e6e', primary: '#0d6e6e', primaryLight: '#0d9488', hoverBorder: '#f59e0b', tableHeader: '#0d4d4d', daySelected: '#0d6e6e' },
+            slate:   { sidebar: '#0f172a', headerHL: '#1e293b', primary: '#1e293b', primaryLight: '#334155', hoverBorder: '#3b82f6', tableHeader: '#0f172a', daySelected: '#1e293b' },
+            emerald: { sidebar: '#052e16', headerHL: '#065f46', primary: '#065f46', primaryLight: '#047857', hoverBorder: '#f59e0b', tableHeader: '#052e16', daySelected: '#065f46' },
+            crimson: { sidebar: '#450a0a', headerHL: '#7f1d1d', primary: '#7f1d1d', primaryLight: '#991b1b', hoverBorder: '#f59e0b', tableHeader: '#450a0a', daySelected: '#7f1d1d' },
+            purple:  { sidebar: '#2e1065', headerHL: '#4c1d95', primary: '#4c1d95', primaryLight: '#5b21b6', hoverBorder: '#f59e0b', tableHeader: '#2e1065', daySelected: '#4c1d95' },
+            indigo:  { sidebar: '#1e1b4b', headerHL: '#312e81', primary: '#312e81', primaryLight: '#3730a3', hoverBorder: '#f59e0b', tableHeader: '#1e1b4b', daySelected: '#312e81' },
+            orange:  { sidebar: '#431407', headerHL: '#7c2d12', primary: '#7c2d12', primaryLight: '#9a3412', hoverBorder: '#3b82f6', tableHeader: '#431407', daySelected: '#7c2d12' },
+            rose:     { sidebar: '#4c0519', headerHL: '#9f1239', primary: '#9f1239', primaryLight: '#be123c', hoverBorder: '#f59e0b', tableHeader: '#4c0519', daySelected: '#9f1239' }
+        };
+
+        function applyCSSVars(prefs) {
+            const root = document.documentElement;
+            if (prefs.sidebar)      root.style.setProperty('--sidebar-bg', prefs.sidebar);
+            if (prefs.headerHL)     root.style.setProperty('--header-highlight-bg', prefs.headerHL);
+            if (prefs.primary)      root.style.setProperty('--primary', prefs.primary);
+            if (prefs.primaryLight) root.style.setProperty('--primary-light', prefs.primaryLight);
+            if (prefs.hoverBorder)  root.style.setProperty('--hover-border', prefs.hoverBorder);
+            if (prefs.success)      root.style.setProperty('--success', prefs.success);
+            if (prefs.warning)      root.style.setProperty('--warning', prefs.warning);
+            if (prefs.danger)       root.style.setProperty('--danger', prefs.danger);
+            if (prefs.bgBody)       root.style.setProperty('--bg-body', prefs.bgBody);
+            if (prefs.daySelected)  root.style.setProperty('--day-box-selected', prefs.daySelected);
+            // Update table header gradient via CSS variable workaround
+            if (prefs.tableHeader) {
+                document.querySelectorAll('.table-custom thead th').forEach(th => {
+                    th.style.background = `linear-gradient(180deg, ${prefs.tableHeader} 0%, ${prefs.primary || prefs.tableHeader} 100%)`;
+                });
+            }
+        }
+
+        function syncInputsToPrefs(prefs) {
+            if (prefs.sidebar)      document.getElementById('cc-sidebar-bg').value = prefs.sidebar;
+            if (prefs.headerHL)     document.getElementById('cc-header-highlight').value = prefs.headerHL;
+            if (prefs.hoverBorder)  document.getElementById('cc-hover-border').value = prefs.hoverBorder;
+            if (prefs.primary)      document.getElementById('cc-primary').value = prefs.primary;
+            if (prefs.primaryLight) document.getElementById('cc-primary-light').value = prefs.primaryLight;
+            if (prefs.tableHeader)  document.getElementById('cc-table-header').value = prefs.tableHeader;
+            if (prefs.success)      document.getElementById('cc-success').value = prefs.success;
+            if (prefs.warning)      document.getElementById('cc-warning').value = prefs.warning;
+            if (prefs.danger)       document.getElementById('cc-danger').value = prefs.danger;
+            if (prefs.bgBody)       document.getElementById('cc-bg-body').value = prefs.bgBody;
+            if (prefs.daySelected)  document.getElementById('cc-day-selected').value = prefs.daySelected;
+        }
+
+        function getInputPrefs() {
+            return {
+                sidebar:      document.getElementById('cc-sidebar-bg').value,
+                headerHL:     document.getElementById('cc-header-highlight').value,
+                hoverBorder:  document.getElementById('cc-hover-border').value,
+                primary:      document.getElementById('cc-primary').value,
+                primaryLight: document.getElementById('cc-primary-light').value,
+                tableHeader:  document.getElementById('cc-table-header').value,
+                success:      document.getElementById('cc-success').value,
+                warning:      document.getElementById('cc-warning').value,
+                danger:       document.getElementById('cc-danger').value,
+                bgBody:       document.getElementById('cc-bg-body').value,
+                daySelected:  document.getElementById('cc-day-selected').value,
+            };
+        }
+
+        // Load saved color prefs
+        try {
+            const saved = localStorage.getItem(COLOR_PREFS_KEY);
+            if (saved) { const p = JSON.parse(saved); applyCSSVars(p); syncInputsToPrefs(p); }
+        } catch(e) {}
+
+        // Make the color customizer toggle draggable anywhere on the page.
+        // Docks (vertical tab) when dropped near the left/right edge, otherwise
+        // becomes a free-floating horizontal button wherever it's placed.
+        (function() {
+            const btn = document.getElementById('customizerToggleBtn');
+            const DRAG_POS_KEY = 'colorCustomizerTogglePos';
+            const EDGE_DOCK_THRESHOLD = 40;
+            let dragging = false, moved = false, startX = 0, startY = 0, startLeft = 0, startTop = 0;
+
+            function clamp(value, max) {
+                if (typeof value !== 'number' || !isFinite(value)) value = 0;
+                if (typeof max !== 'number' || !isFinite(max)) max = 0;
+                return Math.max(0, Math.min(value, max));
+            }
+
+            function isValidPos(pos) {
+                if (!pos || typeof pos !== 'object') return false;
+                if (pos.mode !== 'left' && pos.mode !== 'right' && pos.mode !== 'floating') return false;
+                if (typeof pos.top !== 'number' || !isFinite(pos.top)) return false;
+                if (pos.mode === 'floating' && (typeof pos.left !== 'number' || !isFinite(pos.left))) return false;
+                return true;
+            }
+
+            function applyPosition(pos) {
+                btn.classList.remove('docked-left', 'floating');
+                btn.style.transform = 'none';
+                const top = clamp(pos.top, window.innerHeight - btn.offsetHeight);
+                if (pos.mode === 'left') {
+                    btn.style.left = '0px';
+                    btn.style.right = 'auto';
+                    btn.style.top = top + 'px';
+                    btn.classList.add('docked-left');
+                } else if (pos.mode === 'right') {
+                    btn.style.right = '0px';
+                    btn.style.left = 'auto';
+                    btn.style.top = top + 'px';
+                } else {
+                    const left = clamp(pos.left, window.innerWidth - btn.offsetWidth);
+                    btn.style.left = left + 'px';
+                    btn.style.right = 'auto';
+                    btn.style.top = top + 'px';
+                    btn.classList.add('floating');
+                }
+            }
+
+            try {
+                const raw = localStorage.getItem(DRAG_POS_KEY);
+                if (raw) {
+                    const saved = JSON.parse(raw);
+                    if (isValidPos(saved)) {
+                        applyPosition(saved);
+                    } else {
+                        localStorage.removeItem(DRAG_POS_KEY);
+                    }
+                }
+            } catch (e) {
+                try { localStorage.removeItem(DRAG_POS_KEY); } catch (e2) {}
+            }
+
+            btn.addEventListener('mousedown', function(e) {
+                dragging = true;
+                moved = false;
+                const rect = btn.getBoundingClientRect();
+                startX = e.clientX;
+                startY = e.clientY;
+                startLeft = rect.left;
+                startTop = rect.top;
+                // Switch to free left/top positioning while dragging
+                btn.style.left = startLeft + 'px';
+                btn.style.right = 'auto';
+                btn.style.top = startTop + 'px';
+                btn.style.transform = 'none';
+                btn.style.transition = 'none';
+                btn.style.cursor = 'grabbing';
+                document.body.style.userSelect = 'none';
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', function(e) {
+                if (!dragging) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+                const newLeft = clamp(startLeft + dx, window.innerWidth - btn.offsetWidth);
+                const newTop = clamp(startTop + dy, window.innerHeight - btn.offsetHeight);
+                btn.style.left = newLeft + 'px';
+                btn.style.top = newTop + 'px';
+                // Live preview of the mode it will snap to on drop
+                if (newLeft <= EDGE_DOCK_THRESHOLD) {
+                    btn.classList.add('docked-left');
+                    btn.classList.remove('floating');
+                } else if (window.innerWidth - (newLeft + btn.offsetWidth) <= EDGE_DOCK_THRESHOLD) {
+                    btn.classList.remove('docked-left', 'floating');
+                } else {
+                    btn.classList.add('floating');
+                    btn.classList.remove('docked-left');
+                }
+            });
+
+            document.addEventListener('mouseup', function() {
+                if (!dragging) return;
+                dragging = false;
+                btn.style.transition = '';
+                btn.style.cursor = 'grab';
+                document.body.style.userSelect = '';
+                if (moved) {
+                    const rect = btn.getBoundingClientRect();
+                    let pos;
+                    if (rect.left <= EDGE_DOCK_THRESHOLD) {
+                        pos = { mode: 'left', top: rect.top };
+                    } else if (window.innerWidth - rect.right <= EDGE_DOCK_THRESHOLD) {
+                        pos = { mode: 'right', top: rect.top };
+                    } else {
+                        pos = { mode: 'floating', top: rect.top, left: rect.left };
+                    }
+                    applyPosition(pos);
+                    try { localStorage.setItem(DRAG_POS_KEY, JSON.stringify(pos)); } catch (e) {}
+                }
+            });
+
+            btn.addEventListener('click', function(e) {
+                if (moved) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    moved = false;
+                }
+            }, true);
+        })();
+
+        document.getElementById('customizerToggleBtn').addEventListener('click', () => {
+            document.getElementById('customizerPanel').classList.toggle('open');
+        });
+        document.getElementById('customizerClose').addEventListener('click', () => {
+            document.getElementById('customizerPanel').classList.remove('open');
+        });
+
+        // Preset swatches
+        document.querySelectorAll('.preset-swatch').forEach(swatch => {
+            swatch.addEventListener('click', function() {
+                document.querySelectorAll('.preset-swatch').forEach(s => s.classList.remove('active'));
+                this.classList.add('active');
+                const theme = presetThemes[this.dataset.preset];
+                if (theme) { applyCSSVars(theme); syncInputsToPrefs(theme); }
+            });
+        });
+
+        // Live preview on color input change
+        document.querySelectorAll('.customizer-body input[type="color"]').forEach(inp => {
+            inp.addEventListener('input', () => applyCSSVars(getInputPrefs()));
+        });
+
+        // Apply & Save
+        document.getElementById('customizerApply').addEventListener('click', () => {
+            const prefs = getInputPrefs();
+            applyCSSVars(prefs);
+            localStorage.setItem(COLOR_PREFS_KEY, JSON.stringify(prefs));
+            document.getElementById('customizerPanel').classList.remove('open');
+        });
+
+        // Reset
+        document.getElementById('customizerReset').addEventListener('click', () => {
+            localStorage.removeItem(COLOR_PREFS_KEY);
+            const defaults = presetThemes.navy;
+            applyCSSVars({ ...defaults, success: '#10b981', warning: '#f59e0b', danger: '#ef4444', bgBody: '#f4f7fa', daySelected: '#00275e' });
+            syncInputsToPrefs({ ...defaults, success: '#10b981', warning: '#f59e0b', danger: '#ef4444', bgBody: '#f4f7fa', daySelected: '#00275e' });
+            document.querySelectorAll('.preset-swatch').forEach(s => s.classList.remove('active'));
+            document.querySelector('[data-preset="navy"]').classList.add('active');
+        });
+    })();
+    </script>
+</body>
+</html>

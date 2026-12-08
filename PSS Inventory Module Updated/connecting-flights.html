@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <title>Connecting Flights | US-Bangla Inventory</title>
+    <link rel="stylesheet" href="css/connecting-flights.css">
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+        <a href="index.html" class="sidebar-brand-link">
+            <div class="sidebar-brand">
+                <div class="brand-content">
+                    <i class="fa-solid fa-plane-up brand-icon"></i>
+                    <span class="sidebar-brand-text">PSS-Inventory</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+        </a>
+        <div class="sidebar-menu">
+            <!-- Aircraft Manage -->
+            <div class="submodule-header">Aircraft Manage</div>
+            <a href="aircraft-cabins.html" class="feature-link"><i class="fa-solid fa-chair"></i><span>Aircraft Cabins</span></a>
+            <a href="aircraft-types.html" class="feature-link"><i class="fa-solid fa-plane"></i><span>Aircraft Types</span></a>
+            <a href="aircraft-configuration.html" class="feature-link"><i class="fa-solid fa-jet-fighter-up"></i><span>Aircraft Configuration</span></a>
+            <a href="seat-mapping.html" class="feature-link"><i class="fa-solid fa-map"></i><span>Seat Mapping</span></a>
+
+            <!-- Ancillary & SSR Groups (expandable) -->
+            <div class="submenu-container">
+                <div class="feature-link submenu-trigger" id="ancillaryTrigger" aria-expanded="false">
+                    <a class="link-content" href="ancillary-management.html" id="ancillaryTextLink">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Ancillary &amp; SSR Groups</span>
+                    </a>
+                    <span class="toggle-icon" id="expandIconBtn">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </span>
+                </div>
+                <div class="submenu-items" id="ancillarySubmenuItems">
+                    <a href="ancillary-management.html" class="submenu-item">
+                        <i class="fa-solid fa-cube"></i><span>Ancillary Management</span>
+                    </a>
+                    <a href="ssr-management.html" class="submenu-item">
+                        <i class="fa-solid fa-tag"></i><span>SSR Management</span>
+                    </a>
+                </div>
+            </div>
+
+            <a href="rbds-setup.html" class="feature-link"><i class="fa-solid fa-cube"></i><span>RBDs Setup</span></a>
+            <a href="offer-template.html" class="feature-link"><i class="fa-solid fa-file-contract"></i><span>Offer Template</span></a>
+
+            <!-- Airport Manage -->
+            <div class="submodule-header">Airport Manage</div>
+            <a href="operating-airports.html" class="feature-link"><i class="fa-solid fa-building"></i><span>Operating Airports</span></a>
+            <a href="dcs-airports.html" class="feature-link"><i class="fa-solid fa-terminal"></i><span>DCS Airports</span></a>
+            <a href="city-pairs.html" class="feature-link"><i class="fa-solid fa-route"></i><span>City Pairs (Route)</span></a>
+            <a href="metropoliton-city.html" class="feature-link"><i class="fa-solid fa-city"></i><span>Metropoliton City</span></a>
+
+            <!-- Flight Schedule -->
+            <div class="submodule-header">Flight Schedule</div>
+            <a href="flight-schedules.html" class="feature-link"><i class="fa-solid fa-calendar-week"></i><span>Flight Schedules</span></a>
+            <a href="flight-lists.html" class="feature-link"><i class="fas fa-list"></i><span>Flight Lists</span></a>
+            <a href="connecting-flights.html" class="feature-link active"><i class="fa-solid fa-link"></i><span>Connecting Flights</span></a>
+            <a href="flight-timetable.html" class="feature-link"><i class="fa-solid fa-calendar-alt"></i><span>Flight Timetable</span></a>
+            <a href="availabilities-tracking.html" class="feature-link"><i class="fa-solid fa-chart-line"></i><span>Availabilities Tracking</span></a>
+        </div>
+    </nav>
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <div class="module-buttons">
+            <button class="module-btn inventory active">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                Inventory
+            </button>
+            <button class="module-btn pricing">
+                <i class="fa-solid fa-dollar-sign"></i>
+                Pricing
+            </button>
+            <button class="module-btn sales">
+                <i class="fa-solid fa-shopping-cart"></i>
+                Sales
+            </button>
+            <button class="module-btn postflight">
+                <i class="fa-solid fa-plane-arrival"></i>
+                Post Flight Management
+            </button>
+            <button class="module-btn reports">
+                <i class="fa-solid fa-chart-pie"></i>
+                Reports
+            </button>
+            <button class="module-btn administration" id="adminButton">
+                <i class="fa-solid fa-cogs"></i>
+                Administration
+            </button>
+        </div>
+
+        <div class="topbar-right">
+            <div class="admin-login">
+                <div class="admin-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div class="admin-info">
+                    <span class="admin-name">Admin User</span>
+                    <span class="admin-status">
+                        <span class="status-dot"></span>
+                        Online
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- Fixed Header and Search Panel -->
+        <div class="page-header">
+            <div class="page-title">
+                <i class="fa-solid fa-link" style="font-size:1rem; color:var(--primary);"></i>
+                Connecting Flights
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-primary-custom" id="addFlightBtn">
+                    <i class="fa-solid fa-plus"></i> Generate Connecting Flights
+                </button>
+                <button class="btn btn-outline-custom" id="activityLogsBtn">
+                    <i class="fa-regular fa-clock"></i> Activity Logs
+                </button>
+                <button class="btn btn-outline-custom" id="exportDataBtn">
+                    <i class="fa-solid fa-download"></i> Export Data
+                </button>
+            </div>
+        </div>
+
+        <!-- Search and Filter -->
+        <section class="cf-filter collapsed" id="cfFilter">
+            <div class="cf-fh">
+                <button type="button" class="cf-toggle" id="cfToggle" aria-expanded="false" aria-controls="cfBody" title="Show or hide the filter fields"><i class="fa-solid fa-chevron-down"></i><span>Expand Filters</span></button>
+                <div class="cf-ft"><i class="fa-solid fa-filter"></i> <span>Search and Filter</span> <span class="cf-active" id="cfActive" style="display:none;"></span></div>
+                <div class="cf-search"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="cfQuery" placeholder="Search anything: ID, flight, route, airport, date, status..." autocomplete="off" aria-label="Search connecting flights"><button type="button" id="cfQueryClear" title="Clear search" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button></div>
+                <div class="cf-fbtns">
+                    <button type="button" class="cf-btn prim" id="cfSearch"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+                    <button type="button" class="cf-btn ghost" id="cfReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                </div>
+            </div>
+            <div class="cf-fb" id="cfBody">
+                <div class="cf-g12">
+                    <div class="cf-f s2"><label for="cfDep">Departure Airport</label><select id="cfDep" class="cf-in"></select></div>
+                    <div class="cf-f s2"><label for="cfArr">Arrival Airport</label><select id="cfArr" class="cf-in"></select></div>
+                    <div class="cf-f s2"><label for="cfFrom">From <em>(GMT)</em></label><input type="text" id="cfFrom" class="cf-in" placeholder="DD-MM-YYYY"></div>
+                    <div class="cf-f s2"><label for="cfTo">To <em>(GMT)</em></label><input type="text" id="cfTo" class="cf-in" placeholder="DD-MM-YYYY"></div>
+                    <div class="cf-f s1"><label for="cfAirline">Airline</label><input type="text" id="cfAirline" class="cf-in" maxlength="3" placeholder="BS" style="text-transform:uppercase" title="Airline designator"></div>
+                    <div class="cf-f s1"><label for="cfFlightNo">Flight No.</label><input type="text" id="cfFlightNo" class="cf-in" maxlength="5" placeholder="301" title="Flight number"></div>
+                    <div class="cf-f s2"><label for="cfTransit">Transit Airport</label><select id="cfTransit" class="cf-in"></select></div>
+                </div>
+                <div class="cf-g12">
+                    <div class="cf-f s2"><label>Days of operation</label><div class="cf-days" id="cfDays"><button type="button" data-d="0">Mo</button><button type="button" data-d="1">Tu</button><button type="button" data-d="2">We</button><button type="button" data-d="3">Th</button><button type="button" data-d="4">Fr</button><button type="button" data-d="5">Sa</button><button type="button" data-d="6">Su</button></div></div>
+                    <div class="cf-f s3"><label>Connecting flights status</label>
+                        <div class="cf-seg"><label><input type="radio" name="cfStatus" value="all" checked><span>All</span></label><label><input type="radio" name="cfStatus" value="pub"><span>Published</span></label><label><input type="radio" name="cfStatus" value="non"><span>Non published</span></label></div></div>
+                    <div class="cf-f s3"><label>Routes generation mode</label>
+                        <div class="cf-seg"><label><input type="radio" name="cfMode" value="all" checked><span>All</span></label><label><input type="radio" name="cfMode" value="manual"><span>Manual</span></label><label><input type="radio" name="cfMode" value="auto"><span>Automatic</span></label></div></div>
+                    <div class="cf-f s2"><label>Connection time <em>(mins)</em></label>
+                        <div class="cf-range"><input type="number" id="cfMinConn" class="cf-in" min="0" value="30" aria-label="Minimum connection time"><span>to</span><input type="number" id="cfMaxConn" class="cf-in" min="0" value="120" aria-label="Maximum connection time"></div></div>
+                    <div class="cf-f s2"><label>Generation limit <em>(mins)</em></label>
+                        <div class="cf-range"><input type="number" id="cfGenMin" class="cf-in" min="0" value="10" aria-label="Generation minimum connection time"><span>to</span><input type="number" id="cfGenMax" class="cf-in" min="0" value="300" aria-label="Generation maximum connection time"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Split View Container (Only for Table and Form) -->
+        <div class="split-view-container" id="splitViewContainer">
+            <!-- Table Section -->
+            <div class="table-section" id="tableSection">
+                <!-- Data Table Card -->
+                <div class="data-table-card">
+                    <!-- Table Toolbar Header -->
+                    <div class="table-toolbar">
+                        <div class="table-toolbar-left">
+                            <span class="table-toolbar-title">Connecting Flights</span>
+                            <span class="table-toolbar-count"><strong id="entriesCount">50</strong> records</span>
+                        </div>
+                        <div class="table-toolbar-right">
+                            <!-- Search Box -->
+                            <div class="toolbar-search-wrap">
+                                <i class="fa-solid fa-magnifying-glass toolbar-search-icon"></i>
+                                <input type="text" class="toolbar-search-input" id="generalSearch" placeholder="Search ID, Flight, Route, Transit…">
+                            </div>
+                            <div class="toolbar-divider"></div>
+                            <!-- Date Filter -->
+                            <span class="toolbar-filter-label"><i class="fa-solid fa-calendar-days" style="margin-right:3px;"></i>Date</span>
+                            <select class="toolbar-select" id="dateFilter">
+                                <option value="">All Dates</option>
+                                <option value="today">Today</option>
+                                <option value="yesterday">Yesterday</option>
+                                <option value="last7days">Last 7 Days</option>
+                                <option value="thisMonth">This Month</option>
+                                <option value="lastMonth">Last Month</option>
+                                <option value="thisYear">This Year</option>
+                                <option value="lastYear">Last Year</option>
+                                <option value="custom">Custom Range…</option>
+                            </select>
+                            <!-- Custom Date Range (hidden by default) -->
+                            <div id="customDateRange" class="toolbar-date-range" style="display:none;">
+                                <span class="toolbar-date-range-label">From</span>
+                                <input type="text" class="toolbar-date-input" id="dateFrom" placeholder="DD-MM-YYYY" readonly>
+                                <span class="toolbar-date-sep">→</span>
+                                <span class="toolbar-date-range-label">To</span>
+                                <input type="text" class="toolbar-date-input" id="dateTo" placeholder="DD-MM-YYYY" readonly>
+                            </div>
+                            <div class="toolbar-divider"></div>
+                            <!-- Show Published -->
+                            <label class="toolbar-checkbox-label">
+                                <input type="checkbox" id="showPublishedFilter" checked>
+                                <span>Published</span>
+                            </label>
+                            <!-- Clear Button -->
+                            <button class="toolbar-btn toolbar-btn-clear" id="clearFiltersBtn" title="Clear all filters">
+                                <i class="fa-solid fa-rotate-left"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="table table-custom" id="flightsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID No</th>
+                                    <th>Flight Details</th>
+                                    <th>Times of Operation</th>
+                                    <th>Transit Time</th>
+                                    <th>Fare Assignment</th>
+                                    <th>Days of Operation</th>
+                                    <th>Validity Dates</th>
+                                    <th>Published</th>
+                                    <th>Action</th>
+                                    <th>History</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                <!-- Data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer">
+                        <div class="page-info-left" id="pageInfo">
+                            Showing 1 to 25 of 50 entries
+                        </div>
+                        <div class="pagination-controls">
+                            <button class="pagination-btn disabled" id="firstPage">
+                                <i class="fas fa-angle-double-left"></i>
+                            </button>
+                            <button class="pagination-btn disabled" id="prevPage">
+                                <i class="fas fa-angle-left"></i>
+                            </button>
+                            <div class="pagination-numbers" id="pageNumbers">
+                                <span class="page-number active">1</span>
+                            </div>
+                            <button class="pagination-btn disabled" id="nextPage">
+                                <i class="fas fa-angle-right"></i>
+                            </button>
+                            <button class="pagination-btn disabled" id="lastPage">
+                                <i class="fas fa-angle-double-right"></i>
+                            </button>
+                            <div>
+                                <span style="font-size: 0.8rem;">Go to:</span>
+                                <input type="number" min="1" class="page-input" id="pageInput" value="1" disabled>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Section (Hidden by default) -->
+            <div class="form-section" id="formSection">
+                <div class="form-card">
+                    <div class="form-header">
+                        <h6><i class="fa-solid fa-pen-to-square"></i> <span id="formTitle">Add New Connecting Flight</span></h6>
+                        <div class="form-header-actions">
+                            <button type="button" class="form-header-btn cancel" id="cancelFormBtn">Cancel</button>
+                            <button type="button" class="form-header-btn save" id="saveFormBtn">Save Changes</button>
+                        </div>
+                    </div>
+                    <div class="form-content">
+                        <form id="connectingFlightForm">
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <div class="form-group">
+                                        <label for="flightId">ID No</label>
+                                        <input type="text" id="flightId" class="form-input" readonly>
+                                    </div>
+                                </div>
+                                <div class="form-col">
+                                    <div class="form-group">
+                                        <label for="maxSegments">Maximum number of flight schedules</label>
+                                        <input type="number" id="maxSegments" class="form-input" min="2" max="6" step="1" value="2" inputmode="numeric">
+                                        <div class="seg-hint" id="segHint"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group seg-block seg-1">
+                                <label><span class="seg-badge">1</span> Flight Segment 1</label>
+                                <div class="form-row">
+                                    <div class="form-col">
+                                        <input type="text" id="segment1Flight" class="form-input" placeholder="Flight Number (e.g., BS 350)">
+                                    </div>
+                                    <div class="form-col">
+                                        <select id="segment1Origin" class="form-select">
+                                            <option value="">Departure Airport</option>
+                                            <option value="DAC">DAC</option>
+                                            <option value="BZL">BZL</option>
+                                            <option value="CGP">CGP</option>
+                                            <option value="CXB">CXB</option>
+                                            <option value="JSR">JSR</option>
+                                            <option value="RJH">RJH</option>
+                                            <option value="SPD">SPD</option>
+                                            <option value="ZYL">ZYL</option>
+                                            <option value="BKK">BKK</option>
+                                            <option value="CAN">CAN</option>
+                                            <option value="CCU">CCU</option>
+                                            <option value="DEL">DEL</option>
+                                            <option value="DOH">DOH</option>
+                                            <option value="DXB">DXB</option>
+                                            <option value="JED">JED</option>
+                                            <option value="KTM">KTM</option>
+                                            <option value="KUL">KUL</option>
+                                            <option value="MAA">MAA</option>
+                                            <option value="MCT">MCT</option>
+                                            <option value="SIN">SIN</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-col">
+                                        <select id="segment1Destination" class="form-select">
+                                            <option value="">Arrival Airport</option>
+                                            <option value="DAC">DAC</option>
+                                            <option value="BZL">BZL</option>
+                                            <option value="CGP">CGP</option>
+                                            <option value="CXB">CXB</option>
+                                            <option value="JSR">JSR</option>
+                                            <option value="RJH">RJH</option>
+                                            <option value="SPD">SPD</option>
+                                            <option value="ZYL">ZYL</option>
+                                            <option value="BKK">BKK</option>
+                                            <option value="CAN">CAN</option>
+                                            <option value="CCU">CCU</option>
+                                            <option value="DEL">DEL</option>
+                                            <option value="DOH">DOH</option>
+                                            <option value="DXB">DXB</option>
+                                            <option value="JED">JED</option>
+                                            <option value="KTM">KTM</option>
+                                            <option value="KUL">KUL</option>
+                                            <option value="MAA">MAA</option>
+                                            <option value="MCT">MCT</option>
+                                            <option value="SIN">SIN</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-col">
+                                        <input type="text" id="segment1Time1" class="form-input" placeholder="Time 1 (e.g., 22:10 06:45LT)">
+                                    </div>
+                                    <div class="form-col">
+                                        <input type="text" id="segment1Time2" class="form-input" placeholder="Time 2 (e.g., 15:10 2025)">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group seg-block seg-2">
+                                <label><span class="seg-badge">2</span> Flight Segment 2</label>
+                                <div class="form-row">
+                                    <div class="form-col">
+                                        <input type="text" id="segment2Flight" class="form-input" placeholder="Flight Number (e.g., BS 143)">
+                                    </div>
+                                    <div class="form-col">
+                                        <select id="segment2Origin" class="form-select">
+                                            <option value="">Departure Airport</option>
+                                            <option value="DAC">DAC</option>
+                                            <option value="BZL">BZL</option>
+                                            <option value="CGP">CGP</option>
+                                            <option value="CXB">CXB</option>
+                                            <option value="JSR">JSR</option>
+                                            <option value="RJH">RJH</option>
+                                            <option value="SPD">SPD</option>
+                                            <option value="ZYL">ZYL</option>
+                                            <option value="BKK">BKK</option>
+                                            <option value="CAN">CAN</option>
+                                            <option value="CCU">CCU</option>
+                                            <option value="DEL">DEL</option>
+                                            <option value="DOH">DOH</option>
+                                            <option value="DXB">DXB</option>
+                                            <option value="JED">JED</option>
+                                            <option value="KTM">KTM</option>
+                                            <option value="KUL">KUL</option>
+                                            <option value="MAA">MAA</option>
+                                            <option value="MCT">MCT</option>
+                                            <option value="SIN">SIN</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-col">
+                                        <select id="segment2Destination" class="form-select">
+                                            <option value="">Arrival Airport</option>
+                                            <option value="DAC">DAC</option>
+                                            <option value="BZL">BZL</option>
+                                            <option value="CGP">CGP</option>
+                                            <option value="CXB">CXB</option>
+                                            <option value="JSR">JSR</option>
+                                            <option value="RJH">RJH</option>
+                                            <option value="SPD">SPD</option>
+                                            <option value="ZYL">ZYL</option>
+                                            <option value="BKK">BKK</option>
+                                            <option value="CAN">CAN</option>
+                                            <option value="CCU">CCU</option>
+                                            <option value="DEL">DEL</option>
+                                            <option value="DOH">DOH</option>
+                                            <option value="DXB">DXB</option>
+                                            <option value="JED">JED</option>
+                                            <option value="KTM">KTM</option>
+                                            <option value="KUL">KUL</option>
+                                            <option value="MAA">MAA</option>
+                                            <option value="MCT">MCT</option>
+                                            <option value="SIN">SIN</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-col">
+                                        <input type="text" id="segment2Time1" class="form-input" placeholder="Time 1 (e.g., 08:30 09:20LT)">
+                                    </div>
+                                    <div class="form-col">
+                                        <input type="text" id="segment2Time2" class="form-input" placeholder="Time 2 (e.g., 12:45 13:50LT)">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="extraSegments"></div>
+                            <div class="seg-actions"><button type="button" class="seg-add-btn" id="addSegmentBtn"><i class="fa-solid fa-plus"></i> Add flight segment</button></div>
+
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <div class="form-group">
+                                        <label for="transitTime">Transit Time</label>
+                                        <input type="text" id="transitTime" class="form-input" placeholder="e.g., 45 mins" data-auto="1">
+                                        <div class="seg-hint" id="transitHint">Select the airports to see the allowed transit time</div>
+                                    </div>
+                                </div>
+                                <div class="form-col">
+                                    <div class="form-group">
+                                        <label class="published-checkbox-container" for="published"><input type="checkbox" id="published" checked><span class="pub-yn">Published</span><i class="pub-bx"></i></label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group fare-group">
+                                <label>Fare Assignment <span class="fare-note">shared by distance &middot; always totals 100%</span></label>
+                                <div id="fareBox"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Days of Operation</label>
+                                <div class="days-container">
+                                    <input type="checkbox" id="dayMo" class="day-checkbox" value="Mo">
+                                    <label for="dayMo" class="day-checkbox-label">Mo</label>
+                                    
+                                    <input type="checkbox" id="dayTu" class="day-checkbox" value="Tu">
+                                    <label for="dayTu" class="day-checkbox-label">Tu</label>
+                                    
+                                    <input type="checkbox" id="dayWe" class="day-checkbox" value="We">
+                                    <label for="dayWe" class="day-checkbox-label">We</label>
+                                    
+                                    <input type="checkbox" id="dayTh" class="day-checkbox" value="Th">
+                                    <label for="dayTh" class="day-checkbox-label">Th</label>
+                                    
+                                    <input type="checkbox" id="dayFr" class="day-checkbox" value="Fr">
+                                    <label for="dayFr" class="day-checkbox-label">Fr</label>
+                                    
+                                    <input type="checkbox" id="daySa" class="day-checkbox" value="Sa">
+                                    <label for="daySa" class="day-checkbox-label">Sa</label>
+                                    
+                                    <input type="checkbox" id="daySu" class="day-checkbox" value="Su">
+                                    <label for="daySu" class="day-checkbox-label">Su</label>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <div class="form-group">
+                                        <label for="validityFrom">Validity From</label>
+                                        <input type="text" id="validityFrom" class="form-input" placeholder="DD-MM-YYYY">
+                                    </div>
+                                </div>
+                                <div class="form-col">
+                                    <div class="form-group">
+                                        <label for="validityTo">Validity To</label>
+                                        <input type="text" id="validityTo" class="form-input" placeholder="DD-MM-YYYY">
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirm Delete</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to delete this connecting flight?</p>
+                    <p><strong>ID:</strong> <span id="deleteFlightId"></span></p>
+                    <p><strong>Route:</strong> <span id="deleteFlightRoute"></span></p>
+                    <p class="text-danger"><i class="fas fa-exclamation-triangle"></i> This action cannot be undone.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Modal (al-* timeline design) -->
+    <div class="modal fade" id="historyModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <!-- Header -->
+                    <div class="al-header">
+                        <div class="al-header-top">
+                            <div class="al-header-left">
+                                <div class="al-header-icon"><i class="fas fa-history"></i></div>
+                                <div class="al-header-text">
+                                    <h2>Change History</h2>
+                                    <p id="historyModalSubtitle">Connecting flight change history</p>
+                                </div>
+                            </div>
+                            <button type="button" class="al-close-btn" data-bs-dismiss="modal"><i class="fas fa-times" style="pointer-events:none;"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Timeline -->
+                    <div class="al-body">
+                        <div class="al-timeline" id="cfHistoryTimeline"></div>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="al-footer">
+                        <span class="al-count-text" id="cfHistoryCount">0 entries</span>
+                        <button type="button" class="al-export-btn" data-bs-dismiss="modal" style="background:#64748b"><i class="fas fa-times"></i> Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Activity Logs Modal (al-* timeline design) -->
+    <div class="modal fade" id="activityLogsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <!-- Header -->
+                    <div class="al-header">
+                        <div class="al-header-top">
+                            <div class="al-header-left">
+                                <div class="al-header-icon"><i class="fas fa-history"></i></div>
+                                <div class="al-header-text">
+                                    <h2>Activity Logs</h2>
+                                    <p>Track all connecting flight changes</p>
+                                </div>
+                            </div>
+                            <button type="button" class="al-close-btn" data-bs-dismiss="modal"><i class="fas fa-times" style="pointer-events:none;"></i></button>
+                        </div>
+                        <div class="al-stats-bar">
+                            <div class="al-stat"><i class="fas fa-plus-circle al-stat-icon added"></i><span class="al-stat-label">Added</span><span class="al-stat-count" id="cfAlStatAdded">0</span></div>
+                            <div class="al-stat"><i class="fas fa-edit al-stat-icon edited"></i><span class="al-stat-label">Edited</span><span class="al-stat-count" id="cfAlStatEdited">0</span></div>
+                            <div class="al-stat"><i class="fas fa-trash al-stat-icon deleted"></i><span class="al-stat-label">Deleted</span><span class="al-stat-count" id="cfAlStatDeleted">0</span></div>
+                            <div class="al-stat"><i class="fas fa-download al-stat-icon export"></i><span class="al-stat-label">Exports</span><span class="al-stat-count" id="cfAlStatExport">0</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Toolbar -->
+                    <div class="al-toolbar">
+                        <div class="al-filter-tabs" id="cfAlFilterTabs">
+                            <button type="button" class="al-filter-tab f-all" data-filter="all">All</button>
+                            <button type="button" class="al-filter-tab"       data-filter="added">Added</button>
+                            <button type="button" class="al-filter-tab"       data-filter="edited">Edited</button>
+                            <button type="button" class="al-filter-tab"       data-filter="deleted">Deleted</button>
+                        </div>
+                        <div class="al-search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="cfAlSearch" placeholder="Search logs…">
+                        </div>
+                    </div>
+
+                    <!-- Timeline -->
+                    <div class="al-body">
+                        <div class="al-timeline" id="cfAlTimeline"></div>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="al-footer">
+                        <span class="al-count-text" id="cfAlCount">0 entries</span>
+                        <button type="button" class="al-export-btn" id="cfAlExport"><i class="fas fa-download"></i> Export Log</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- COLOR CUSTOMIZER TOGGLE -->
+    <button class="color-customizer-toggle" id="customizerToggleBtn" title="Customize Theme">
+        <i class="fa-solid fa-palette"></i>
+        THEME
+    </button>
+
+    <!-- COLOR CUSTOMIZER PANEL -->
+    <div class="color-customizer-panel" id="customizerPanel">
+        <div class="customizer-header">
+            <h6><i class="fa-solid fa-palette"></i> Color Customizer</h6>
+            <button class="customizer-close" id="customizerClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="customizer-body">
+            <!-- Presets -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Theme Presets</div>
+                <div class="preset-swatches" id="presetSwatches">
+                    <div class="preset-swatch active" data-preset="navy" style="background:#00275e" title="Navy Blue (Default)"></div>
+                    <div class="preset-swatch" data-preset="teal" style="background:#0d6e6e" title="Teal"></div>
+                    <div class="preset-swatch" data-preset="slate" style="background:#1e293b" title="Dark Slate"></div>
+                    <div class="preset-swatch" data-preset="emerald" style="background:#065f46" title="Emerald"></div>
+                    <div class="preset-swatch" data-preset="crimson" style="background:#7f1d1d" title="Crimson"></div>
+                    <div class="preset-swatch" data-preset="purple" style="background:#4c1d95" title="Purple"></div>
+                    <div class="preset-swatch" data-preset="indigo" style="background:#312e81" title="Indigo"></div>
+                    <div class="preset-swatch" data-preset="orange" style="background:#7c2d12" title="Burnt Orange"></div>
+                    <div class="preset-swatch" data-preset="rose" style="background:#9f1239" title="Rose"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Sidebar</div>
+                <div class="color-row">
+                    <label>Sidebar Background</label>
+                    <input type="color" id="cc-sidebar-bg" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Header Highlight</label>
+                    <input type="color" id="cc-header-highlight" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Hover Border</label>
+                    <input type="color" id="cc-hover-border" value="#d32f2f">
+                </div>
+            </div>
+
+            <!-- Primary Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Primary Brand</div>
+                <div class="color-row">
+                    <label>Primary Color</label>
+                    <input type="color" id="cc-primary" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Primary Light</label>
+                    <input type="color" id="cc-primary-light" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Table Header</label>
+                    <input type="color" id="cc-table-header" value="#00275e">
+                </div>
+            </div>
+
+            <!-- Status Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Status Colors</div>
+                <div class="color-row">
+                    <label>Success</label>
+                    <input type="color" id="cc-success" value="#10b981">
+                </div>
+                <div class="color-row">
+                    <label>Warning</label>
+                    <input type="color" id="cc-warning" value="#f59e0b">
+                </div>
+                <div class="color-row">
+                    <label>Danger</label>
+                    <input type="color" id="cc-danger" value="#ef4444">
+                </div>
+            </div>
+
+            <!-- Page Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Page & Content</div>
+                <div class="color-row">
+                    <label>Page Background</label>
+                    <input type="color" id="cc-bg-body" value="#f4f7fa">
+                </div>
+                <div class="color-row">
+                    <label>Day Box Selected</label>
+                    <input type="color" id="cc-day-selected" value="#00275e">
+                </div>
+            </div>
+        </div>
+        <div class="customizer-footer">
+            <button class="customizer-btn reset" id="customizerReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <button class="customizer-btn apply" id="customizerApply"><i class="fa-solid fa-check"></i> Apply & Save</button>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    
+    
+    <!-- Flatpickr for date range picker -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="js/connecting-flights.js"></script>
+</body>
+</html>

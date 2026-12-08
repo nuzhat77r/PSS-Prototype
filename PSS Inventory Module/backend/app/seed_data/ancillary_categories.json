@@ -1,0 +1,168 @@
+[
+ {
+  "code": "seat",
+  "name": "Seat Selection",
+  "icon": "fa-chair",
+  "groupLabel": "Seating Options",
+  "description": "Preferred seats with extra comfort and legroom",
+  "kind": "seat",
+  "subcategories": [],
+  "status": "active",
+  "system": true,
+  "sortOrder": 1
+ },
+ {
+  "code": "baggage",
+  "name": "Additional Prepaid Baggage",
+  "icon": "fa-suitcase-rolling",
+  "groupLabel": "Baggage Services",
+  "description": "Extra weight allowances per passenger, per route",
+  "kind": "baggage",
+  "subcategories": [],
+  "status": "active",
+  "system": true,
+  "sortOrder": 2
+ },
+ {
+  "code": "meals",
+  "name": "In-Flight Food",
+  "icon": "fa-utensils",
+  "groupLabel": "Catering Services",
+  "description": "Pre-order meals and beverages for your journey",
+  "kind": "meal",
+  "subcategories": [
+   {
+    "code": "STD",
+    "label": "Standard Meal"
+   },
+   {
+    "code": "SPML",
+    "label": "Special Meal"
+   },
+   {
+    "code": "VGML",
+    "label": "Vegetarian"
+   },
+   {
+    "code": "NVML",
+    "label": "Non-Vegetarian"
+   },
+   {
+    "code": "CHML",
+    "label": "Child Meal"
+   },
+   {
+    "code": "INML",
+    "label": "Infant Meal"
+   },
+   {
+    "code": "MDML",
+    "label": "Medical Meal"
+   },
+   {
+    "code": "RLML",
+    "label": "Religious Meal"
+   },
+   {
+    "code": "DTML",
+    "label": "Diet Meal"
+   }
+  ],
+  "status": "active",
+  "system": true,
+  "sortOrder": 3
+ },
+ {
+  "code": "retail",
+  "name": "Gifts & Retail",
+  "icon": "fa-gift",
+  "groupLabel": "Sky Retail",
+  "description": "Curated gifts, duty-free and in-flight retail",
+  "kind": "retail",
+  "subcategories": [
+   {
+    "code": "DUTYFREE",
+    "label": "Duty-Free"
+   },
+   {
+    "code": "CONFECT",
+    "label": "Chocolates & Sweets"
+   },
+   {
+    "code": "PERFUME",
+    "label": "Perfumes"
+   },
+   {
+    "code": "FLOWERS",
+    "label": "Flowers"
+   },
+   {
+    "code": "CELEBRATE",
+    "label": "Celebrations"
+   },
+   {
+    "code": "SOUVENIR",
+    "label": "Souvenirs"
+   },
+   {
+    "code": "BOOKENT",
+    "label": "Books & Entertainment"
+   },
+   {
+    "code": "WELLNESS",
+    "label": "Wellness & Comfort"
+   }
+  ],
+  "status": "active",
+  "system": true,
+  "sortOrder": 4
+ },
+ {
+  "code": "priority",
+  "name": "Priority Services",
+  "icon": "fa-crown",
+  "groupLabel": "Priority & Fast-Track",
+  "description": "Skip queues at check-in, boarding & immigration",
+  "kind": "priority",
+  "subcategories": [],
+  "status": "active",
+  "system": true,
+  "sortOrder": 5
+ },
+ {
+  "code": "wifi",
+  "name": "Wi-Fi",
+  "icon": "fa-wifi",
+  "groupLabel": "Connectivity",
+  "description": "Onboard internet passes",
+  "kind": "wifi",
+  "subcategories": [],
+  "status": "active",
+  "system": true,
+  "sortOrder": 6
+ },
+ {
+  "code": "lounge",
+  "name": "Lounge Access",
+  "icon": "fa-martini-glass",
+  "groupLabel": "Airport Lounges",
+  "description": "Relax before your flight",
+  "kind": "lounge",
+  "subcategories": [],
+  "status": "active",
+  "system": true,
+  "sortOrder": 7
+ },
+ {
+  "code": "insurance",
+  "name": "Travel Insurance",
+  "icon": "fa-shield-halved",
+  "groupLabel": "Protection",
+  "description": "Cover for medical, delays and baggage",
+  "kind": "insurance",
+  "subcategories": [],
+  "status": "active",
+  "system": true,
+  "sortOrder": 8
+ }
+]

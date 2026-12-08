@@ -1,0 +1,2435 @@
+[
+ {
+  "categoryId": 2,
+  "code": "XBAG05",
+  "name": "5 kg Additional Baggage",
+  "description": "Add an extra 5 kg to your checked baggage allowance. Ideal for short domestic trips.",
+  "subcategory": null,
+  "tags": [
+   "Economy",
+   "Domestic"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80",
+  "price": 1200,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 3,
+  "attributes": {
+   "weightKg": 5,
+   "maxPieces": 1,
+   "routeType": "DOMESTIC"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 2,
+  "code": "XBAG10",
+  "name": "10 kg Additional Baggage",
+  "description": "Add an extra 10 kg to your checked baggage allowance. Suitable for weekend travelers.",
+  "subcategory": null,
+  "tags": [
+   "Economy"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1565026057447-bc90a3dceb87?w=600&q=80",
+  "price": 2200,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 3,
+  "attributes": {
+   "weightKg": 10,
+   "maxPieces": 1,
+   "routeType": "ALL"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 2,
+  "code": "XBAG15",
+  "name": "15 kg Additional Baggage",
+  "description": "Add an extra 15 kg to your checked baggage allowance. Great for medium-haul and family trips.",
+  "subcategory": null,
+  "tags": [
+   "Economy",
+   "All Routes"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1547949003-9792a18a2601?w=600&q=80",
+  "price": 3000,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 3,
+  "attributes": {
+   "weightKg": 15,
+   "maxPieces": 1,
+   "routeType": "ALL"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 2,
+  "code": "XBAG20",
+  "name": "20 kg Additional Baggage",
+  "description": "Add an extra 20 kg to your checked baggage allowance. Valid on all US-Bangla operated routes.",
+  "subcategory": null,
+  "tags": [
+   "Popular",
+   "Economy",
+   "Business"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1622260614153-03223fb72052?w=600&q=80",
+  "price": 3800,
+  "currency": "BDT",
+  "status": "active",
+  "featured": true,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 3,
+  "attributes": {
+   "weightKg": 20,
+   "maxPieces": 1,
+   "routeType": "ALL"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 2,
+  "code": "XBAG25",
+  "name": "25 kg Additional Baggage",
+  "description": "Add an extra 25 kg allowance. Ideal for extended travel on international routes.",
+  "subcategory": null,
+  "tags": [
+   "International"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1530521954074-e64f6810b32d?w=600&q=80",
+  "price": 4500,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 3,
+  "attributes": {
+   "weightKg": 25,
+   "maxPieces": 1,
+   "routeType": "INTERNATIONAL"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "STD-CHK",
+  "name": "Classic Chicken Meal",
+  "description": "Tender grilled chicken with steamed rice, mixed vegetables and a rich gravy. A timeless classic.",
+  "subcategory": "STD",
+  "tags": [
+   "STD",
+   "Hot Meal",
+   "Popular"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600&q=80",
+  "price": 900,
+  "currency": "BDT",
+  "status": "active",
+  "featured": true,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "STD-BEF",
+  "name": "Beef Rice Plate",
+  "description": "Slow-cooked beef with fragrant basmati rice, roasted potatoes and seasonal salad.",
+  "subcategory": "STD",
+  "tags": [
+   "STD",
+   "Hot Meal"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600&q=80",
+  "price": 1200,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "STD-FSH",
+  "name": "Fish & Pasta",
+  "description": "Grilled white fish fillet served with penne pasta in a light tomato herb sauce.",
+  "subcategory": "STD",
+  "tags": [
+   "STD",
+   "Pasta"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=80",
+  "price": 850,
+  "currency": "BDT",
+  "status": "inactive",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "STD-PAD",
+  "name": "Prawn Pad Thai",
+  "description": "Stir-fried rice noodles with succulent prawns, bean sprouts, peanuts and a tangy tamarind sauce.",
+  "subcategory": "STD",
+  "tags": [
+   "STD",
+   "Noodles"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1559314809-0d155014e29e?w=600&q=80",
+  "price": 750,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "STD-PAE",
+  "name": "Seafood Paella",
+  "description": "Saffron-infused rice cooked with mixed seafood, peppers and herbs, finished with a wedge of lemon.",
+  "subcategory": "STD",
+  "tags": [
+   "STD",
+   "Hot Meal",
+   "Popular"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80",
+  "price": 550,
+  "currency": "BDT",
+  "status": "active",
+  "featured": true,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "SPML-GLF",
+  "name": "Gluten-Free Meal",
+  "description": "Specially prepared gluten-free meal using certified ingredients. Available on all routes.",
+  "subcategory": "SPML",
+  "tags": [
+   "SPML",
+   "Gluten-Free"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80",
+  "price": 1050,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "SPML-LSO",
+  "name": "Low-Sodium Meal",
+  "description": "Heart-healthy low-sodium meal for passengers requiring a salt-restricted diet.",
+  "subcategory": "SPML",
+  "tags": [
+   "SPML",
+   "Low Sodium"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80",
+  "price": 550,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "SPML-DRF",
+  "name": "Dairy-Free Meal",
+  "description": "No dairy ingredients — suitable for lactose-intolerant passengers and dairy allergies.",
+  "subcategory": "SPML",
+  "tags": [
+   "SPML",
+   "Dairy-Free"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=600&q=80",
+  "price": 950,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "VGML-KHI",
+  "name": "Vegetable Khichuri",
+  "description": "Comforting lentil and rice porridge with seasonal vegetables, cumin and turmeric.",
+  "subcategory": "VGML",
+  "tags": [
+   "VGML",
+   "Hot Meal"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80",
+  "price": 650,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "VGML-PNR",
+  "name": "Paneer Tikka Masala",
+  "description": "Soft paneer cubes in a rich spiced tomato-cream gravy, served with naan and steamed rice.",
+  "subcategory": "VGML",
+  "tags": [
+   "VGML",
+   "Popular"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80",
+  "price": 650,
+  "currency": "BDT",
+  "status": "active",
+  "featured": true,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "VGML-PST",
+  "name": "Veg Pasta Primavera",
+  "description": "Penne pasta tossed with seasonal garden vegetables in a fresh herb tomato sauce.",
+  "subcategory": "VGML",
+  "tags": [
+   "VGML",
+   "Pasta"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600&q=80",
+  "price": 600,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "NVML-BRY",
+  "name": "Chicken Biryani",
+  "description": "Aromatic basmati rice slow-cooked with tender chicken, herbs, and fragrant spices. A classic South Asian delight.",
+  "subcategory": "NVML",
+  "tags": [
+   "NVML",
+   "Hot Meal",
+   "Popular"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=600&q=80",
+  "price": 1150,
+  "currency": "BDT",
+  "status": "active",
+  "featured": true,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "NVML-MUT",
+  "name": "Mutton Curry & Rice",
+  "description": "Slow-cooked mutton in a rich spice gravy, paired with steamed basmati rice.",
+  "subcategory": "NVML",
+  "tags": [
+   "NVML",
+   "Hot Meal"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1574484284002-952d92456975?w=600&q=80",
+  "price": 1150,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "NVML-SND",
+  "name": "Grilled Chicken Sandwich",
+  "description": "Grilled chicken breast with lettuce, tomato and mustard on wholegrain bread.",
+  "subcategory": "NVML",
+  "tags": [
+   "NVML",
+   "Cold Meal",
+   "Sandwich"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1521390188846-e2a3a97453a0?w=600&q=80",
+  "price": 1200,
+  "currency": "BDT",
+  "status": "inactive",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "COLD",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "CHML-SNK",
+  "name": "Child Snack Box",
+  "description": "A fun and nutritious snack box for young travelers — sandwiches, fruit, juice and a surprise.",
+  "subcategory": "CHML",
+  "tags": [
+   "CHML",
+   "Kids"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1590301157890-4810ed352733?w=600&q=80",
+  "price": 750,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "SNACK",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": "CHD"
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "CHML-NGT",
+  "name": "Kids Chicken Nuggets",
+  "description": "Golden chicken nuggets with sweet potato mash, peas and a small fruit juice.",
+  "subcategory": "CHML",
+  "tags": [
+   "CHML",
+   "Kids",
+   "Hot"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1562967914-608f82629710?w=600&q=80",
+  "price": 900,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": "CHD"
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "CHML-PNC",
+  "name": "Mini Pancake Breakfast",
+  "description": "Fluffy mini pancakes with maple syrup, fresh fruit and a glass of warm milk for little ones.",
+  "subcategory": "CHML",
+  "tags": [
+   "CHML",
+   "Breakfast"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=600&q=80",
+  "price": 550,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": "CHD"
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "INML-VGP",
+  "name": "Infant Puréed Vegetables",
+  "description": "Smooth puréed seasonal vegetables, appropriate for infants 6 months and older.",
+  "subcategory": "INML",
+  "tags": [
+   "INML",
+   "Infant"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1555243896-c709bfa0b564?w=600&q=80",
+  "price": 1000,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": "INF"
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "INML-RCE",
+  "name": "Infant Rice Cereal",
+  "description": "Iron-fortified smooth rice cereal for infants, prepared with warm water or formula.",
+  "subcategory": "INML",
+  "tags": [
+   "INML",
+   "Infant",
+   "Cereal"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1609167830220-7164aa360951?w=600&q=80",
+  "price": 1250,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": "INF"
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "INML-FRP",
+  "name": "Infant Fruit Purée",
+  "description": "Sweet and smooth apple-banana purée, naturally prepared with no added sugar or preservatives.",
+  "subcategory": "INML",
+  "tags": [
+   "INML",
+   "Infant",
+   "Fruit"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1582284540020-8acbe03f4924?w=600&q=80",
+  "price": 900,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": "INF"
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "MDML-DIA",
+  "name": "Diabetic Meal",
+  "description": "Low-sugar, nutritionally balanced meal designed for passengers with diabetes. Doctor-approved.",
+  "subcategory": "MDML",
+  "tags": [
+   "MDML",
+   "Low Sugar"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600&q=80",
+  "price": 750,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "MDML-LFC",
+  "name": "Low-Fat Cardiac Meal",
+  "description": "Low-fat, low-cholesterol meal recommended for passengers with cardiovascular conditions.",
+  "subcategory": "MDML",
+  "tags": [
+   "MDML",
+   "Low Fat"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80",
+  "price": 700,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "MDML-BSM",
+  "name": "Bland Soft Meal",
+  "description": "Easy-to-digest, lightly seasoned soft meal for passengers with gastrointestinal conditions.",
+  "subcategory": "MDML",
+  "tags": [
+   "MDML",
+   "Bland"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=80",
+  "price": 600,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "RLML-HLL",
+  "name": "Halal Meal",
+  "description": "Certified Halal meal prepared according to Islamic dietary requirements, available on all routes.",
+  "subcategory": "RLML",
+  "tags": [
+   "RLML",
+   "Halal"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&q=80",
+  "price": 950,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "RLML-KSH",
+  "name": "Kosher Meal",
+  "description": "Strictly prepared Kosher-certified meal conforming to Jewish dietary laws.",
+  "subcategory": "RLML",
+  "tags": [
+   "RLML",
+   "Kosher"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80",
+  "price": 1150,
+  "currency": "BDT",
+  "status": "inactive",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "RLML-HND",
+  "name": "Hindu Meal",
+  "description": "Vegetarian meal prepared in accordance with Hindu dietary traditions — no beef or pork.",
+  "subcategory": "RLML",
+  "tags": [
+   "RLML",
+   "Hindu"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=600&q=80",
+  "price": 1050,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "DTML-CAL",
+  "name": "Calorie-Controlled Meal",
+  "description": "Nutritionally balanced meal under 600 kcal, ideal for calorie-conscious passengers.",
+  "subcategory": "DTML",
+  "tags": [
+   "DTML",
+   "Diet"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=600&q=80",
+  "price": 1050,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "DTML-HIP",
+  "name": "High-Protein Meal",
+  "description": "Protein-rich meal with grilled chicken or fish, quinoa and roasted vegetables.",
+  "subcategory": "DTML",
+  "tags": [
+   "DTML",
+   "High Protein"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=600&q=80",
+  "price": 1200,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 3,
+  "code": "DTML-VSB",
+  "name": "Vegan Raw Salad Bowl",
+  "description": "Fresh mixed greens, chickpeas, avocado and a lemon-tahini dressing. Entirely plant-based.",
+  "subcategory": "DTML",
+  "tags": [
+   "DTML",
+   "Vegan",
+   "Low Cal"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80",
+  "price": 1050,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 24,
+  "attributes": {
+   "mealType": "HOT",
+   "allergens": "",
+   "calories": null
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 1,
+  "code": "SEAT-LEG",
+  "name": "Extra Legroom Seat",
+  "description": "Exit row and front-of-cabin seats offering significantly more legroom than standard seating.",
+  "subcategory": null,
+  "tags": [
+   "Legroom",
+   "Economy",
+   "Popular"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&q=80",
+  "price": 1500,
+  "currency": "BDT",
+  "status": "active",
+  "featured": true,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": null,
+  "attributes": {
+   "seatType": "EXTRA_LEGROOM"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 1,
+  "code": "SEAT-QZN",
+  "name": "Quiet Zone Seat",
+  "description": "Front cabin quiet zone seats away from galleys and lavatories for a peaceful flight.",
+  "subcategory": null,
+  "tags": [
+   "Quiet",
+   "Front Cabin"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?w=600&q=80",
+  "price": 800,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": null,
+  "attributes": {
+   "seatType": "QUIET_ZONE"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 1,
+  "code": "SEAT-WIN",
+  "name": "Window Seat",
+  "description": "Guaranteed window seat for scenic views and a wall to lean on during long flights.",
+  "subcategory": null,
+  "tags": [
+   "Window",
+   "Scenic"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1474302770737-173ee21bab63?w=600&q=80",
+  "price": 500,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": null,
+  "attributes": {
+   "seatType": "WINDOW"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 5,
+  "code": "PRI-CHK",
+  "name": "Priority Check-in",
+  "description": "Dedicated priority check-in counter — bypass standard queues and check in within 3 minutes.",
+  "subcategory": null,
+  "tags": [
+   "Check-in",
+   "Fast Track"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80",
+  "price": 1000,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 2,
+  "attributes": {
+   "serviceType": "CHECK_IN",
+   "airports": []
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 5,
+  "code": "PRI-BRD",
+  "name": "Priority Boarding",
+  "description": "Zone 1 priority boarding — be among the first passengers on board every flight.",
+  "subcategory": null,
+  "tags": [
+   "Boarding",
+   "Zone 1"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&q=80",
+  "price": 800,
+  "currency": "BDT",
+  "status": "active",
+  "featured": true,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 2,
+  "attributes": {
+   "serviceType": "BOARDING",
+   "airports": []
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 5,
+  "code": "PRI-IMM",
+  "name": "Fast-Track Immigration",
+  "description": "Exclusive fast-track immigration lane at participating international airports. Under 5 minutes.",
+  "subcategory": null,
+  "tags": [
+   "Immigration",
+   "International"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?w=600&q=80",
+  "price": 2500,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 2,
+  "attributes": {
+   "serviceType": "FAST_TRACK_IMMIGRATION",
+   "airports": []
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 5,
+  "code": "PRI-BND",
+  "name": "Full Priority Bundle",
+  "description": "Complete priority package: dedicated check-in, Zone 1 boarding, and fast-track immigration.",
+  "subcategory": null,
+  "tags": [
+   "Bundle",
+   "Best Value"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1542296332-2e4473faf563?w=600&q=80",
+  "price": 3500,
+  "currency": "BDT",
+  "status": "inactive",
+  "featured": true,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 2,
+  "attributes": {
+   "serviceType": "BUNDLE",
+   "airports": []
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 6,
+  "code": "WIFI-1H",
+  "name": "1-Hour Wi-Fi Pass",
+  "description": "Stay connected for one hour with high-speed internet. Ideal for quick messages and browsing.",
+  "subcategory": null,
+  "tags": [
+   "Wi-Fi",
+   "1 Hour"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80",
+  "price": 400,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": null,
+  "attributes": {
+   "wifiDuration": "ONE_HOUR",
+   "dataLimit": "",
+   "speedTier": "STANDARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 6,
+  "code": "WIFI-FF",
+  "name": "Full-Flight Wi-Fi",
+  "description": "Unlimited high-speed internet for the entire duration of your flight. Stream, work and connect.",
+  "subcategory": null,
+  "tags": [
+   "Wi-Fi",
+   "Unlimited",
+   "Streaming"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&q=80",
+  "price": 1200,
+  "currency": "BDT",
+  "status": "active",
+  "featured": true,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": null,
+  "attributes": {
+   "wifiDuration": "FULL_FLIGHT",
+   "dataLimit": "Unlimited",
+   "speedTier": "PREMIUM"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 8,
+  "code": "INS-BSC",
+  "name": "Basic Travel Cover",
+  "description": "Essential travel protection including trip delay, lost baggage and emergency medical coverage.",
+  "subcategory": null,
+  "tags": [
+   "Basic",
+   "Medical"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=80",
+  "price": 600,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": null,
+  "attributes": {
+   "coverageType": "BASIC",
+   "coverageScope": "WORLDWIDE"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 8,
+  "code": "INS-COM",
+  "name": "Comprehensive Cover",
+  "description": "Full insurance: cancellation protection, medical evacuation, lost items and 24/7 assistance.",
+  "subcategory": null,
+  "tags": [
+   "Comprehensive",
+   "Best Cover"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&q=80",
+  "price": 1800,
+  "currency": "BDT",
+  "status": "active",
+  "featured": true,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": null,
+  "attributes": {
+   "coverageType": "COMPREHENSIVE",
+   "coverageScope": "WORLDWIDE"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-SNG",
+  "name": "Designer Sunglasses",
+  "description": "Premium designer sunglasses from top global brands, available at exclusive duty-free prices onboard.",
+  "subcategory": "DUTYFREE",
+  "tags": [
+   "Duty-Free",
+   "Fashion"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80",
+  "price": 6200,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-SKN",
+  "name": "Premium Skincare Set",
+  "description": "Travel-sized luxury skincare collection — moisturiser, serum and eye cream, all duty-free.",
+  "subcategory": "DUTYFREE",
+  "tags": [
+   "Duty-Free",
+   "Beauty"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&q=80",
+  "price": 7600,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-WTC",
+  "name": "Premium Swiss Watch",
+  "description": "Exclusive Swiss and international timepieces from prestigious brands at duty-free prices.",
+  "subcategory": "DUTYFREE",
+  "tags": [
+   "Duty-Free",
+   "Luxury",
+   "Watch"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80",
+  "price": 7300,
+  "currency": "BDT",
+  "status": "active",
+  "featured": true,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-HBG",
+  "name": "Luxury Handbag",
+  "description": "Curated selection of designer handbags and clutches available at exclusive duty-free prices.",
+  "subcategory": "DUTYFREE",
+  "tags": [
+   "Duty-Free",
+   "Fashion",
+   "Luxury"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80",
+  "price": 2800,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-SCF",
+  "name": "Premium Silk Scarf",
+  "description": "Elegant hand-crafted silk scarves from renowned fashion houses — a timeless duty-free gift.",
+  "subcategory": "DUTYFREE",
+  "tags": [
+   "Duty-Free",
+   "Fashion",
+   "Silk"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=600&q=80",
+  "price": 5600,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-CHC",
+  "name": "Premium Chocolate Box",
+  "description": "Premium assorted chocolates from world-renowned confectioners, beautifully gift-wrapped.",
+  "subcategory": "CONFECT",
+  "tags": [
+   "Chocolate",
+   "Gift",
+   "Duty-Free"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=600&q=80",
+  "price": 6200,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-TRF",
+  "name": "Belgian Truffle Collection",
+  "description": "Hand-crafted Belgian truffles in an elegant keepsake box — dark, milk and white varieties.",
+  "subcategory": "CONFECT",
+  "tags": [
+   "Chocolate",
+   "Belgian"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=600&q=80",
+  "price": 11300,
+  "currency": "BDT",
+  "status": "inactive",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-NUT",
+  "name": "Mixed Nuts & Dried Fruits",
+  "description": "Artisanal mixed nuts, seeds and premium dried fruits in a beautifully packaged tin.",
+  "subcategory": "CONFECT",
+  "tags": [
+   "Snack",
+   "Healthy",
+   "Gift"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1599599810694-b5b37304c041?w=600&q=80",
+  "price": 7900,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-CKI",
+  "name": "Artisan Cookie Selection",
+  "description": "Selection of handmade artisan cookies — buttery shortbread, chocolate chip and almond varieties.",
+  "subcategory": "CONFECT",
+  "tags": [
+   "Cookies",
+   "Artisan",
+   "Gift"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80",
+  "price": 11900,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-CN5",
+  "name": "Chanel No.5 EDP",
+  "description": "The world-famous Chanel No.5 Eau de Parfum — an iconic floral aldehyde fragrance for women.",
+  "subcategory": "PERFUME",
+  "tags": [
+   "Perfume",
+   "Luxury",
+   "Classic"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1543422655-ac1c6ca993ed?w=600&q=80",
+  "price": 4100,
+  "currency": "BDT",
+  "status": "active",
+  "featured": true,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-DSV",
+  "name": "Dior Sauvage EDT",
+  "description": "Dior Sauvage — a powerful, fresh and woody fragrance for men with notes of bergamot and ambroxan.",
+  "subcategory": "PERFUME",
+  "tags": [
+   "Perfume",
+   "Men",
+   "Fresh"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=600&q=80",
+  "price": 9300,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-VER",
+  "name": "Versace Eros EDP",
+  "description": "Versace Eros — a bold, intense fragrance for men featuring mint, green apple and tonka bean.",
+  "subcategory": "PERFUME",
+  "tags": [
+   "Perfume",
+   "Men",
+   "Bold"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600&q=80",
+  "price": 11700,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-JML",
+  "name": "Jo Malone London Set",
+  "description": "Elegant Jo Malone London fragrance collection — combining, layering and discovering new scents.",
+  "subcategory": "PERFUME",
+  "tags": [
+   "Perfume",
+   "Unisex",
+   "Luxury"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1563170351-be82bc888aa4?w=600&q=80",
+  "price": 4100,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-GCB",
+  "name": "Gucci Bloom EDP",
+  "description": "Gucci Bloom — a rich and enveloping floral fragrance for women with white floral tuberose notes.",
+  "subcategory": "PERFUME",
+  "tags": [
+   "Perfume",
+   "Women",
+   "Floral"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=600&q=80",
+  "price": 8500,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-RSB",
+  "name": "Premium Rose Bouquet",
+  "description": "A stunning bouquet of premium red and pink roses, elegantly wrapped and delivered to your seat.",
+  "subcategory": "FLOWERS",
+  "tags": [
+   "Flowers",
+   "Roses",
+   "Romance"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=600&q=80",
+  "price": 8900,
+  "currency": "BDT",
+  "status": "active",
+  "featured": true,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-MFA",
+  "name": "Mixed Floral Arrangement",
+  "description": "A vibrant mixed arrangement of seasonal flowers — lilies, gerberas and tulips, beautifully presented.",
+  "subcategory": "FLOWERS",
+  "tags": [
+   "Flowers",
+   "Mixed",
+   "Colorful"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=600&q=80",
+  "price": 9000,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-WLB",
+  "name": "White Lily Bouquet",
+  "description": "Pure white lilies symbolising elegance and purity — perfect for celebrations or condolences.",
+  "subcategory": "FLOWERS",
+  "tags": [
+   "Flowers",
+   "Lily",
+   "Elegant"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1542768651-5d7354d0b782?w=600&q=80",
+  "price": 5000,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-SFB",
+  "name": "Sunflower Surprise Box",
+  "description": "Bright and cheerful sunflowers in a keepsake box — bring sunshine to someone special onboard.",
+  "subcategory": "FLOWERS",
+  "tags": [
+   "Flowers",
+   "Sunflower",
+   "Cheerful"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?w=600&q=80",
+  "price": 2100,
+  "currency": "BDT",
+  "status": "inactive",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-ORC",
+  "name": "Orchid Luxury Gift",
+  "description": "Exotic orchids in a premium presentation box — a long-lasting, luxurious floral gift.",
+  "subcategory": "FLOWERS",
+  "tags": [
+   "Flowers",
+   "Orchid",
+   "Luxury"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1534885320675-b08aa131cc5e?w=600&q=80",
+  "price": 6400,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-BDY",
+  "name": "Birthday Hamper",
+  "description": "A surprise birthday treat — cake, chocolates, a card and special ribbon for your loved ones.",
+  "subcategory": "CELEBRATE",
+  "tags": [
+   "Birthday",
+   "Celebration"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&q=80",
+  "price": 7100,
+  "currency": "BDT",
+  "status": "active",
+  "featured": true,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-ANN",
+  "name": "Anniversary Surprise Box",
+  "description": "Roses, chocolates and a personalised card — make your anniversary unforgettable at altitude.",
+  "subcategory": "CELEBRATE",
+  "tags": [
+   "Anniversary",
+   "Romance"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1516589091380-5d8e87df6999?w=600&q=80",
+  "price": 2900,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-HON",
+  "name": "Honeymoon Special Package",
+  "description": "Sparkling wine, macarons and rose petals — celebrate the start of your journey together.",
+  "subcategory": "CELEBRATE",
+  "tags": [
+   "Honeymoon",
+   "Romance"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80",
+  "price": 2400,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-BBY",
+  "name": "Baby Welcome Set",
+  "description": "A warm welcome set for newborns — soft toy, baby blanket, congratulations card and treats.",
+  "subcategory": "CELEBRATE",
+  "tags": [
+   "Baby",
+   "Newborn",
+   "Gift"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=600&q=80",
+  "price": 8600,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-KCH",
+  "name": "Airlines Branded Keychain",
+  "description": "Collectable airline-branded metal keychain — a perfect memory of your flight.",
+  "subcategory": "SOUVENIR",
+  "tags": [
+   "Souvenir",
+   "Branded"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80",
+  "price": 6500,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-MDL",
+  "name": "Model Aircraft",
+  "description": "Die-cast model aircraft in airline livery — a premium collectible for aviation enthusiasts.",
+  "subcategory": "SOUVENIR",
+  "tags": [
+   "Souvenir",
+   "Model",
+   "Aviation"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&q=80",
+  "price": 6600,
+  "currency": "BDT",
+  "status": "active",
+  "featured": true,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-MUG",
+  "name": "Travel Mug & Tumbler",
+  "description": "Branded stainless steel travel mug — keeps drinks hot or cold for 12 hours.",
+  "subcategory": "SOUVENIR",
+  "tags": [
+   "Souvenir",
+   "Drinkware"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=600&q=80",
+  "price": 6900,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-TOT",
+  "name": "Branded Tote Bag",
+  "description": "Eco-friendly canvas tote bag with airline branding. Stylish, spacious and sustainable.",
+  "subcategory": "SOUVENIR",
+  "tags": [
+   "Souvenir",
+   "Bag",
+   "Eco"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?w=600&q=80",
+  "price": 6000,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-BKN",
+  "name": "Bestseller Novel",
+  "description": "Curated bestselling fiction novels from top international authors for your reading pleasure.",
+  "subcategory": "BOOKENT",
+  "tags": [
+   "Book",
+   "Fiction",
+   "Reading"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600&q=80",
+  "price": 7000,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-BKT",
+  "name": "Travel & Culture Guide",
+  "description": "Illustrated travel guides for top destinations — history, culture, food and hidden gems.",
+  "subcategory": "BOOKENT",
+  "tags": [
+   "Book",
+   "Travel",
+   "Guide"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&q=80",
+  "price": 4300,
+  "currency": "BDT",
+  "status": "inactive",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-BKC",
+  "name": "Kids Activity Book",
+  "description": "Fun-filled activity books with colouring pages, puzzles and games for young passengers.",
+  "subcategory": "BOOKENT",
+  "tags": [
+   "Book",
+   "Kids",
+   "Activity"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80",
+  "price": 4900,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-PZL",
+  "name": "Puzzle & Brain Teasers Set",
+  "description": "Premium travel puzzle and brain teaser set — Sudoku, crosswords and logic challenges.",
+  "subcategory": "BOOKENT",
+  "tags": [
+   "Puzzle",
+   "Games",
+   "Gift"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1611996575749-79a3a250f948?w=600&q=80",
+  "price": 4300,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-SLP",
+  "name": "Premium Sleep Kit",
+  "description": "Luxury sleep kit with memory foam eye mask, ear plugs, lavender mist and lip balm.",
+  "subcategory": "WELLNESS",
+  "tags": [
+   "Comfort",
+   "Sleep",
+   "Wellness"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&q=80",
+  "price": 5500,
+  "currency": "BDT",
+  "status": "active",
+  "featured": true,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-ARO",
+  "name": "Aromatherapy Travel Set",
+  "description": "Essential oil roller, lavender mist spray and calming balm for a relaxing flight experience.",
+  "subcategory": "WELLNESS",
+  "tags": [
+   "Wellness",
+   "Aromatherapy"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=600&q=80",
+  "price": 6800,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-VIT",
+  "name": "Vitamin & Supplement Pack",
+  "description": "Immunity booster, vitamin C and melatonin tablets to keep you healthy and rested on long hauls.",
+  "subcategory": "WELLNESS",
+  "tags": [
+   "Health",
+   "Vitamins",
+   "Wellness"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80",
+  "price": 5500,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ },
+ {
+  "categoryId": 4,
+  "code": "GFT-CMP",
+  "name": "Compression Socks Set",
+  "description": "Medical-grade graduated compression socks for long-haul flights — prevent swelling and DVT.",
+  "subcategory": "WELLNESS",
+  "tags": [
+   "Comfort",
+   "Medical",
+   "Wellness"
+  ],
+  "imageUrl": "https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=600&q=80",
+  "price": 7400,
+  "currency": "BDT",
+  "status": "active",
+  "featured": false,
+  "allowPartialBooking": false,
+  "bookingCutoffHours": 12,
+  "attributes": {
+   "deliveryType": "ONBOARD"
+  },
+  "applicability": {
+   "cityPairIds": [],
+   "passengerType": ""
+  },
+  "tierDiscount": {
+   "tier": "",
+   "pct": null
+  }
+ }
+]

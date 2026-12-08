@@ -1,0 +1,4223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restrictions | US-Bangla Inventory</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* --- CORE VARIABLES --- */
+        :root {
+            /* Sidebar Colors */
+            --sidebar-bg: #00275e;
+            --header-highlight-bg: #1A3C7A;
+            --hover-bg: rgba(255, 255, 255, 0.1);
+            --hover-border: #d32f2f;
+            --sidebar-width: 260px;
+            --sidebar-collapsed-width: 60px;
+            --text-grey: #b0c4de;
+            
+            /* Page Colors */
+            --bg-body: #f4f7fa;
+            --card-bg: #ffffff;
+            --text-main: #333;
+            --border-color: #e2e8f0;
+            --input-bg: #f8fafc;
+            
+            /* Top Bar Colors */
+            --topbar-bg: #ffffff;
+            --topbar-height: 64px;
+            --topbar-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            --module-hover-bg: #d2e3fc;
+            
+            /* Module Button Colors - Light versions */
+            --module-inventory: #e8f5e9;
+            --module-pricing: #e3f2fd;
+            --module-sales: #fff3e0;
+            --module-postflight: #f3e5f5;
+            --module-reports: #eceff1;
+            --module-admin: #ffebee;
+            
+            /* Module Text Colors */
+            --module-inventory-text: #2e7d32;
+            --module-pricing-text: #1565c0;
+            --module-sales-text: #ef6c00;
+            --module-postflight-text: #7b1fa2;
+            --module-reports-text: #455a64;
+            --module-admin-text: #c62828;
+
+            /* Custom colors for this page */
+            --primary-blue: #1a73e8;
+            --light-blue: #e8f0fe;
+            --success-green: #0d9d58;
+            --warning-orange: #f9ab00;
+            --danger-red: #d93025;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            margin: 0;
+            padding: 0;
+            display: flex; 
+            min-height: 100vh;
+            transition: margin-left 0.3s ease;
+            overflow: hidden; /* Prevent page scrolling */
+        }
+
+        /* --- 1. SIDEBAR STYLES (from Combine.html) --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background-color: var(--sidebar-bg);
+            color: #ffffff;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.15);
+            z-index: 1000;
+            transition: width 0.3s ease, transform 0.3s ease;
+        }
+
+        .sidebar.collapsed {
+            width: var(--sidebar-collapsed-width);
+        }
+
+        .sidebar.collapsed .sidebar-brand-text {
+            display: none;
+        }
+
+        .sidebar.collapsed .feature-link span,
+        .sidebar.collapsed .submodule-header,
+        .sidebar.collapsed .submenu-item span,
+        .sidebar.collapsed .toggle-icon { display: none; }
+        .sidebar.collapsed .submenu-items { display: none !important; }
+
+        .sidebar.collapsed .feature-link {
+            padding: 10px;
+            justify-content: center;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar.collapsed .feature-link i {
+            margin-right: 0;
+            font-size: 15px;
+        }
+
+        .sidebar.collapsed .feature-link:hover {
+            padding-left: 10px;
+        }
+
+        .sidebar-brand-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .sidebar-brand {
+            padding: 14px 16px;
+            background-color: rgba(0,0,0,0.2);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            min-height: 58px;
+        }
+
+        .brand-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .brand-icon {
+            font-size: 20px;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .sidebar-brand-text {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .sidebar-toggle {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 7px;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-menu {
+            padding-bottom: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Sub-Module Headers */
+        .submodule-header {
+            background-color: var(--header-highlight-bg);
+            color: #fff;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+            margin-bottom: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .submodule-header:first-of-type {
+            margin-top: 0;
+        }
+
+        /* Feature Links */
+        .feature-link {
+            display: flex;
+            align-items: center;
+            padding: 10px 12px 10px 22px;
+            color: var(--text-grey);
+            text-decoration: none;
+            font-size: 13.8px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .feature-link i {
+            width: 17px;
+            font-size: 13.8px;
+            opacity: 0.7;
+            transition: 0.2s;
+            margin-right: 9px;
+            flex-shrink: 0;
+        }
+
+        .feature-link:hover {
+            background-color: var(--hover-bg);
+            color: #ffffff;
+            padding-left: 24px;
+            border-left-color: var(--hover-border);
+        }
+
+        .feature-link:hover i {
+            opacity: 1;
+            color: #ffffff;
+        }
+
+        .feature-link.active {
+            background-color: var(--hover-bg);
+            color: white;
+            border-left-color: var(--hover-border);
+            font-weight: 600;
+        }
+        .feature-link.active i { opacity: 1; color: #ffffff; }
+
+        /* Submenu */
+        .submenu-trigger { justify-content: space-between; cursor: default; }
+        .submenu-trigger .link-content {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .submenu-trigger .link-content:hover { color: #fff; }
+        .toggle-icon {
+            font-size: 13px;
+            width: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            flex-shrink: 0;
+        }
+        .toggle-icon:hover { background: rgba(255,255,255,0.15); }
+        .sidebar .toggle-icon i { margin-right: 0; pointer-events: none; width: auto; font-size: 13px; opacity: 1; color: #fff; }
+        .submenu-trigger[aria-expanded="true"] .toggle-icon { transform: rotate(90deg); }
+
+        .submenu-items {
+            padding-left: 28px;
+            margin: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .submenu-items.expanded { max-height: 200px; }
+
+        .submenu-item {
+            display: flex;
+            align-items: center;
+            padding: 7px 10px;
+            color: var(--text-grey);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+            white-space: nowrap;
+            overflow: hidden;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, padding-left 0.2s, border-color 0.2s;
+        }
+        .submenu-item i { width: 14px; font-size: 11px; margin-right: 8px; opacity: 0.6; }
+        .submenu-item:hover {
+            background: var(--hover-bg);
+            color: #fff;
+            border-left-color: var(--hover-border);
+            padding-left: 14px;
+        }
+
+        /* Scrollbar for Sidebar */
+        .sidebar::-webkit-scrollbar { width: 5px; }
+        .sidebar::-webkit-scrollbar-track { background: transparent; }
+        .sidebar::-webkit-scrollbar-thumb { background: #3e5c9a; border-radius: 4px; }
+        .sidebar::-webkit-scrollbar-thumb:hover { background: #5a7ec4; }
+
+        /* --- 2. TOP BAR STYLES --- */
+        .top-bar {
+            position: fixed;
+            left: var(--sidebar-width);
+            right: 0;
+            top: 0;
+            height: var(--topbar-height);
+            background-color: var(--topbar-bg);
+            box-shadow: var(--topbar-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            z-index: 999;
+            transition: left 0.3s ease;
+        }
+
+        .sidebar.collapsed + .top-bar {
+            left: var(--sidebar-collapsed-width);
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            margin-top: var(--topbar-height);
+            flex-grow: 1;
+            padding: 20px;
+            background-color: var(--bg-body);
+            transition: margin-left 0.3s ease;
+            height: calc(100vh - var(--topbar-height));
+            overflow: auto; /* Allow scrolling only within main content if needed */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar.collapsed + .top-bar + .main-content {
+            margin-left: var(--sidebar-collapsed-width);
+        }
+
+        /* Module Buttons Section */
+        .module-buttons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 10px 0;
+            flex-grow: 1;
+            max-width: calc(100% - 200px);
+        }
+
+        /* Hide scrollbar but keep functionality */
+        .module-buttons::-webkit-scrollbar {
+            height: 4px;
+        }
+        
+        .module-buttons::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 2px;
+        }
+        
+        .module-buttons::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 2px;
+        }
+        
+        .module-buttons::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+
+        .module-btn {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            padding: 0 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-width: 160px;
+            height: 48px;
+            text-align: left;
+        }
+
+        .module-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .module-btn i {
+            font-size: 16px;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Inventory Button */
+        .module-btn.inventory {
+            background-color: var(--module-inventory);
+            color: var(--module-inventory-text);
+            border-left: 4px solid var(--module-inventory-text);
+        }
+
+        .module-btn.inventory.active {
+            background-color: #c8e6c9;
+            font-weight: 700;
+        }
+
+        /* Pricing Button */
+        .module-btn.pricing {
+            background-color: var(--module-pricing);
+            color: var(--module-pricing-text);
+            border-left: 4px solid var(--module-pricing-text);
+        }
+
+        .module-btn.pricing.active {
+            background-color: #bbdefb;
+            font-weight: 700;
+        }
+
+        /* Sales Button */
+        .module-btn.sales {
+            background-color: var(--module-sales);
+            color: var(--module-sales-text);
+            border-left: 4px solid var(--module-sales-text);
+        }
+
+        .module-btn.sales.active {
+            background-color: #ffe0b2;
+            font-weight: 700;
+        }
+
+        /* Post Flight Button */
+        .module-btn.postflight {
+            background-color: var(--module-postflight);
+            color: var(--module-postflight-text);
+            border-left: 4px solid var(--module-postflight-text);
+        }
+
+        .module-btn.postflight.active {
+            background-color: #e1bee7;
+            font-weight: 700;
+        }
+
+        /* Reports Button */
+        .module-btn.reports {
+            background-color: var(--module-reports);
+            color: var(--module-reports-text);
+            border-left: 4px solid var(--module-reports-text);
+        }
+
+        .module-btn.reports.active {
+            background-color: #cfd8dc;
+            font-weight: 700;
+        }
+
+        /* Administration Button */
+        .module-btn.administration {
+            background-color: var(--module-admin);
+            color: var(--module-admin-text);
+            border-left: 4px solid var(--module-admin-text);
+        }
+
+        .module-btn.administration.active {
+            background-color: #ffcdd2;
+            font-weight: 700;
+        }
+
+        /* Right Section with Admin Login */
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .admin-login {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease;
+            min-width: 160px;
+            border: 1px solid #e0e0e0;
+            background-color: #f8f9fa;
+        }
+
+        .admin-login:hover {
+            background-color: #e9ecef;
+        }
+
+        .admin-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00275e 0%, #1A3C7A 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            box-shadow: 0 2px 5px rgba(0, 39, 94, 0.3);
+        }
+
+        .admin-info {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .admin-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #00275e;
+        }
+
+        .admin-status {
+            font-size: 12px;
+            color: #5f6368;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #34a853;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* --- MAIN CONTENT STYLES --- */
+        .page-header {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--sidebar-bg);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-title i {
+            color: var(--primary-blue);
+        }
+
+        .template-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .template-code {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+            background-color: var(--light-blue);
+            padding: 8px 16px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-action {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #0d62d9;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #f1f3f4;
+            color: #4a5568;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e8eaed;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background-color: var(--warning-orange);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background-color: #e89c00;
+            transform: translateY(-2px);
+        }
+
+        .content-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            height: calc(100vh - var(--topbar-height) - 200px); /* Increased by 5% (was 280px) */
+            min-height: 0;
+        }
+
+        /* New grid for three columns in the second row */
+        .three-column-row {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin-top: 0;
+            height: 100%;
+            min-height: 0;
+        }
+
+        .restriction-section {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            min-height: 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--sidebar-bg);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--primary-blue);
+        }
+
+        .section-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        /* Search box */
+        .search-box {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: white;
+            font-size: 13px;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.2s ease;
+            min-width: 180px;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+        }
+
+        .search-box::placeholder {
+            color: #9ca3af;
+        }
+
+        /* Status filter dropdown */
+        .status-filter {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: white;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            outline: none;
+            transition: all 0.2s ease;
+            min-width: 120px;
+        }
+
+        .status-filter:hover {
+            border-color: var(--primary-blue);
+        }
+
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--input-bg);
+            color: #5f6368;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-icon:hover {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+        }
+
+        .btn-delete {
+            color: var(--danger-red);
+        }
+
+        .btn-delete:hover {
+            background-color: #ffebee;
+            color: var(--danger-red);
+        }
+
+        .items-container {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 5px;
+            min-height: 0;
+        }
+
+        .items-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .items-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+        
+        .items-container::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+        
+        .items-container::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+
+        .item-card {
+            background-color: var(--input-bg);
+            border-radius: 8px;
+            padding: 8px 15px;
+            margin-bottom: 8px;
+            border-left: 4px solid var(--success-green);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 45px;
+        }
+
+        .item-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            background-color: #f0f7ff;
+        }
+
+        .item-card.unauthorized {
+            border-left-color: var(--danger-red);
+        }
+
+        /* For flight numbers - no hover effect or cursor */
+        .item-card.flight-number {
+            cursor: default;
+            border-left-color: #f9ab00;
+        }
+
+        .item-card.flight-number:hover {
+            transform: none;
+            box-shadow: none;
+            background-color: var(--input-bg);
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: var(--sidebar-bg);
+            font-size: 14px;
+            flex: 1;
+            padding-right: 10px;
+        }
+
+        .item-status {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+            min-width: 85px;
+            text-align: center;
+        }
+
+        .status-authorized {
+            background-color: #e8f5e9;
+            color: var(--success-green);
+        }
+
+        .status-unauthorized {
+            background-color: #ffebee;
+            color: var(--danger-red);
+        }
+
+        /* New styles for edit icon with square border */
+        .item-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-left: 10px;
+        }
+
+        .item-edit {
+            color: var(--primary-blue);
+            font-size: 14px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            background-color: white;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .item-edit:hover {
+            background-color: var(--light-blue);
+            border-color: var(--primary-blue);
+            transform: scale(1.05);
+        }
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #a0a0a0;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .btn-add {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-add:hover {
+            background-color: #0d62d9;
+        }
+
+        /* Quick Stats */
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-shrink: 0;
+        }
+
+        .stat-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .stat-info {
+            flex: 1;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #5f6368;
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--sidebar-bg);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .add-modal, .delete-modal {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 500px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .add-modal .modal-header {
+            background-color: #e8f0fe;
+        }
+
+        .delete-modal .modal-header {
+            background-color: #ffebee;
+            border-bottom: 1px solid #ffcdd2;
+        }
+
+        .modal-header i {
+            font-size: 24px;
+        }
+
+        .add-modal .modal-header i {
+            color: var(--primary-blue);
+        }
+
+        .delete-modal .modal-header i {
+            color: var(--danger-red);
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .add-modal .modal-header h3 {
+            color: var(--primary-blue);
+        }
+
+        .delete-modal .modal-header h3 {
+            color: var(--danger-red);
+        }
+
+        .modal-body {
+            padding: 24px;
+            font-size: 15px;
+            line-height: 1.5;
+            color: var(--text-main);
+        }
+
+        .add-modal .modal-body {
+            max-height: calc(90vh - 150px);
+            overflow-y: auto;
+        }
+
+        .modal-body strong {
+            color: var(--sidebar-bg);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--sidebar-bg);
+            font-size: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: white;
+            font-size: 14px;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: white;
+            font-size: 14px;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        .form-select:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: white;
+            font-size: 14px;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.2s ease;
+            resize: vertical;
+            min-height: 100px;
+            box-sizing: border-box;
+        }
+
+        .form-textarea:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 8px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"] {
+            margin: 0;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .radio-label {
+            font-size: 14px;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .status-radio {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: white;
+        }
+
+        .status-radio.authorized {
+            border-color: var(--success-green);
+            background-color: #e8f5e9;
+        }
+
+        .status-radio.unauthorized {
+            border-color: var(--danger-red);
+            background-color: #ffebee;
+        }
+
+        .status-radio input[type="radio"]:checked + .radio-label {
+            font-weight: 600;
+        }
+
+        .status-radio.authorized input[type="radio"]:checked + .radio-label {
+            color: var(--success-green);
+        }
+
+        .status-radio.unauthorized input[type="radio"]:checked + .radio-label {
+            color: var(--danger-red);
+        }
+
+        .modal-footer {
+            padding: 16px 24px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            border-top: 1px solid var(--border-color);
+            background-color: #f8f9fa;
+        }
+
+        .modal-btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-width: 100px;
+        }
+
+        .modal-btn-cancel {
+            background-color: #f1f3f4;
+            color: #5f6368;
+        }
+
+        .modal-btn-cancel:hover {
+            background-color: #e8eaed;
+        }
+
+        .modal-btn-submit {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .modal-btn-submit:hover {
+            background-color: #0d62d9;
+        }
+
+        .modal-btn-delete {
+            background-color: var(--danger-red);
+            color: white;
+        }
+
+        .modal-btn-delete:hover {
+            background-color: #c5221f;
+        }
+
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background-color: #0d9d58;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 10000;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+            }
+        }
+
+        /* Hidden items */
+        .item-hidden {
+            display: none !important;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1400px) {
+            .content-container {
+                grid-template-columns: 1fr;
+                height: calc(100vh - var(--topbar-height) - 250px); /* Increased by 5% */
+                max-height: none;
+            }
+            
+            .three-column-row {
+                grid-template-columns: 1fr;
+                margin-top: 20px;
+            }
+            
+            .quick-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .section-actions {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+            
+            .search-box {
+                min-width: 150px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .template-info {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .action-buttons {
+                width: 100%;
+                justify-content: flex-end;
+            }
+            
+            .section-actions {
+                flex-wrap: wrap;
+            }
+            
+            .content-container {
+                height: auto;
+                max-height: calc(100vh - var(--topbar-height) - 270px); /* Increased by 5% */
+            }
+            
+            .search-box {
+                min-width: 120px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section-actions {
+                width: 100%;
+                justify-content: space-between;
+                margin-top: 10px;
+            }
+            
+            .search-box {
+                flex-grow: 1;
+                min-width: 0;
+            }
+            
+            .radio-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+    <style>
+        /* ====== COLOR CUSTOMIZER PANEL (SHARED COMPONENT) ====== */
+        .color-customizer-toggle {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary, #00275e);
+            color: white;
+            border: none;
+            border-radius: 8px 0 0 8px;
+            padding: 10px 8px;
+            cursor: grab;
+            z-index: 1100;
+            box-shadow: -2px 2px 8px rgba(0,0,0,0.2);
+            writing-mode: vertical-lr;
+            text-orientation: mixed;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+        .color-customizer-toggle:hover { background: var(--primary-light, #1A3C7A); }
+        .color-customizer-toggle i { writing-mode: horizontal-tb; font-size: 13px; }
+
+        /* Docked to the left edge — mirror of the default right dock */
+        .color-customizer-toggle.docked-left {
+            border-radius: 0 8px 8px 0;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Dropped away from an edge — becomes a normal floating pill button */
+        .color-customizer-toggle.floating {
+            writing-mode: horizontal-tb;
+            text-orientation: initial;
+            border-radius: 8px;
+            padding: 10px 16px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+        }
+        .color-customizer-toggle.floating i { font-size: 14px; }
+
+        .color-customizer-panel {
+            position: fixed;
+            right: -380px;
+            top: 0;
+            width: 380px;
+            height: 100vh;
+            background: #fff;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+            z-index: 1200;
+            transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .color-customizer-panel.open { right: 0; }
+
+        .customizer-header {
+            background: linear-gradient(135deg, var(--primary, #00275e) 0%, var(--primary-light, #1A3C7A) 100%);
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .customizer-header h6 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .customizer-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .customizer-close:hover { background: rgba(255,255,255,0.35); }
+
+        .customizer-body {
+            padding: 16px 20px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+        .customizer-body::-webkit-scrollbar { width: 4px; }
+        .customizer-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        .customizer-section {
+            margin-bottom: 20px;
+        }
+        .customizer-section-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #64748b;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .color-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .color-row label {
+            font-size: 0.8rem;
+            color: #334155;
+            font-weight: 500;
+            flex: 1;
+        }
+        .color-row input[type="color"] {
+            width: 38px;
+            height: 28px;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 1px;
+            cursor: pointer;
+            background: none;
+        }
+
+        .customizer-preset-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+        .preset-swatches {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .preset-swatch {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.15s, border-color 0.15s;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }
+        .preset-swatch:hover { transform: scale(1.15); border-color: #64748b; }
+        .preset-swatch.active { border-color: #1e293b; transform: scale(1.1); }
+
+        .customizer-footer {
+            padding: 12px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+            background: #f8fafc;
+        }
+        .customizer-btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid;
+            transition: all 0.2s;
+        }
+        .customizer-btn.apply {
+            background: var(--primary, #00275e);
+            color: white;
+            border-color: var(--primary, #00275e);
+        }
+        .customizer-btn.apply:hover { background: var(--primary-light, #1A3C7A); }
+        .customizer-btn.reset {
+            background: white;
+            color: #64748b;
+            border-color: #cbd5e1;
+        }
+        .customizer-btn.reset:hover { background: #f1f5f9; color: #334155; }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR (from Combine.html) -->
+    <nav class="sidebar" id="sidebar">
+        <a href="../Inventory Homepage/Inventory_Homepage.html" class="sidebar-brand-link">
+            <div class="sidebar-brand">
+                <div class="brand-content">
+                    <i class="fa-solid fa-plane-up brand-icon"></i>
+                    <span class="sidebar-brand-text">PSS-Inventory</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+        </a>
+        <div class="sidebar-menu">
+            <!-- Aircraft Manage -->
+            <div class="submodule-header">Aircraft Manage</div>
+            <a href="../Aircraft Cabins/Aircraft_cabins.html" class="feature-link"><i class="fa-solid fa-chair"></i><span>Aircraft Cabins</span></a>
+            <a href="../Aircraft Types/Aircraft_types.html" class="feature-link"><i class="fa-solid fa-plane"></i><span>Aircraft Types</span></a>
+            <a href="../Aircraft Configuration/Aircraft_Configuration.html" class="feature-link"><i class="fa-solid fa-jet-fighter-up"></i><span>Aircraft Configuration</span></a>
+            <a href="../Seat Mapping/Seat_Mapping.html" class="feature-link"><i class="fa-solid fa-map"></i><span>Seat Mapping</span></a>
+
+            <!-- Ancillary & SSR Groups (expandable) -->
+            <div class="submenu-container">
+                <div class="feature-link submenu-trigger" id="ancillaryTrigger" aria-expanded="false">
+                    <a class="link-content" href="../Ancillary & SSR Groups/Ancillary.html" id="ancillaryTextLink">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Ancillary &amp; SSR Groups</span>
+                    </a>
+                    <span class="toggle-icon" id="expandIconBtn">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </span>
+                </div>
+                <div class="submenu-items" id="ancillarySubmenuItems">
+                    <a href="../Ancillary & SSR Groups/Ancillary.html" class="submenu-item">
+                        <i class="fa-solid fa-cube"></i><span>Ancillary Management</span>
+                    </a>
+                    <a href="../Ancillary & SSR Groups/SSR_Management.html" class="submenu-item">
+                        <i class="fa-solid fa-tag"></i><span>SSR Management</span>
+                    </a>
+                </div>
+            </div>
+
+            <a href="../RBDs Setup/RBDs_setup.html" class="feature-link"><i class="fa-solid fa-cube"></i><span>RBDs Setup</span></a>
+            <a href="../Offer Templates/Offer_templates.html" class="feature-link active"><i class="fa-solid fa-file-contract"></i><span>Offer Template</span></a>
+
+            <!-- Airport Manage -->
+            <div class="submodule-header">Airport Manage</div>
+            <a href="../Operating Airports/Operating_airports.html" class="feature-link"><i class="fa-solid fa-building"></i><span>Operating Airports</span></a>
+            <a href="../DCS Airports/Dcs_airports.html" class="feature-link"><i class="fa-solid fa-terminal"></i><span>DCS Airports</span></a>
+            <a href="../City Pairs/City_pairs.html" class="feature-link"><i class="fa-solid fa-route"></i><span>City Pairs (Route)</span></a>
+            <a href="../Metropoliton City/Metropoliton_city.html" class="feature-link"><i class="fa-solid fa-city"></i><span>Metropoliton City</span></a>
+
+            <!-- Flight Schedule -->
+            <div class="submodule-header">Flight Schedule</div>
+            <a href="../Flight Schedules/Flight_schedules.html" class="feature-link"><i class="fa-solid fa-calendar-week"></i><span>Flight Schedules</span></a>
+            <a href="../Flight List/Flight_list.html" class="feature-link"><i class="fas fa-list"></i><span>Flight Lists</span></a>
+            <a href="../Connecting Flight/Connecting_flights.html" class="feature-link"><i class="fa-solid fa-link"></i><span>Connecting Flights</span></a>
+            <a href="../Flight Timetable/Flight_timetable.html" class="feature-link"><i class="fa-solid fa-calendar-alt"></i><span>Flight Timetable</span></a>
+            <a href="../Availabilities Tracking/Availabilities_tracking.html" class="feature-link"><i class="fa-solid fa-chart-line"></i><span>Availabilities Tracking</span></a>
+        </div>
+    </nav>
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <!-- Module Buttons -->
+        <div class="module-buttons">
+            <button class="module-btn inventory active">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                Inventory
+            </button>
+            <button class="module-btn pricing">
+                <i class="fa-solid fa-dollar-sign"></i>
+                Pricing
+            </button>
+            <button class="module-btn sales">
+                <i class="fa-solid fa-shopping-cart"></i>
+                Sales
+            </button>
+            <button class="module-btn postflight">
+                <i class="fa-solid fa-plane-arrival"></i>
+                Post Flight Management
+            </button>
+            <button class="module-btn reports">
+                <i class="fa-solid fa-chart-pie"></i>
+                Reports
+            </button>
+            <button class="module-btn administration" id="adminButton">
+                <i class="fa-solid fa-cogs"></i>
+                Administration
+            </button>
+        </div>
+
+        <!-- Right: Admin Login Section -->
+        <div class="topbar-right">
+            <!-- Admin Login Info -->
+            <div class="admin-login">
+                <div class="admin-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div class="admin-info">
+                    <span class="admin-name">Admin User</span>
+                    <span class="admin-status">
+                        <span class="status-dot"></span>
+                        Online
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-title">
+                <i class="fa-solid fa-file-contract"></i>
+                <span id="offerTitle">Loading...</span>
+            </div>       
+            
+            <div class="action-buttons">
+                <button class="btn-action btn-secondary" id="backToTemplateBtn">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Template
+                </button>
+                <button class="btn-action btn-warning" id="resetPageBtn">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Reset
+                </button>
+                <button class="btn-action btn-primary" id="saveAllChanges">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save Changes
+                </button>
+            </div>
+        </div>
+        
+        <!-- Quick Stats -->
+        <div class="quick-stats">
+            <div class="stat-card">
+                <div class="stat-icon" style="background-color: #e8f0fe; color: #1a73e8;">
+                    <i class="fa-solid fa-plane"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-label">Aircraft Types</div>
+                    <div class="stat-value" id="statAircraft">0</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon" style="background-color: #e6f4ea; color: #0d9d58;">
+                    <i class="fa-solid fa-route"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-label">City Pairs</div>
+                    <div class="stat-value" id="statCityPairs">0</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon" style="background-color: #fef7e0; color: #f9ab00;">
+                    <i class="fa-solid fa-hashtag"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-label">Flight Numbers</div>
+                    <div class="stat-value" id="statFlightNumbers">0</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon" style="background-color: #fce8e6; color: #d93025;">
+                    <i class="fa-solid fa-handshake"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-label">Partners</div>
+                    <div class="stat-value" id="statPartners">0</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Content Container -->
+        <div class="content-container">
+            <!-- Left Column -->
+            <div class="restriction-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <i class="fa-solid fa-plane"></i>
+                        <span>Aircraft Types</span>
+                    </div>
+                    <div class="section-actions">
+                        <input type="text" class="search-box" id="aircraftSearch" placeholder="Search aircraft...">
+                        <select class="status-filter" id="aircraftStatusFilter">
+                            <option value="authorized">Authorized</option>
+                            <option value="unauthorized">Unauthorized</option>
+                            <option value="all">All</option>
+                        </select>
+                        <button class="btn-icon" title="Add Aircraft Type" id="addAircraftBtn">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <button class="btn-icon btn-delete" title="Clear All" id="clearAircraftBtn">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="items-container" id="aircraftTypesContainer">
+                    <!-- Items will be loaded dynamically based on template ID -->
+                </div>
+            </div>
+            
+            <!-- Right Column -->
+            <div class="restriction-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <i class="fa-solid fa-route"></i>
+                        <span>City Pairs</span>
+                    </div>
+                    <div class="section-actions">
+                        <input type="text" class="search-box" id="citySearch" placeholder="Search city pairs...">
+                        <select class="status-filter" id="cityStatusFilter">
+                            <option value="authorized">Authorized</option>
+                            <option value="unauthorized">Unauthorized</option>
+                            <option value="all">All</option>
+                        </select>
+                        <button class="btn-icon" title="Add City Pair" id="addCityPairBtn">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <button class="btn-icon btn-delete" title="Clear All" id="clearCityPairsBtn">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="items-container" id="cityPairsContainer">
+                    <!-- Items will be loaded dynamically based on template ID -->
+                </div>
+            </div>
+            
+            <!-- New Three Column Row -->
+            <div class="three-column-row">
+                <!-- Flight Numbers -->
+                <div class="restriction-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <i class="fa-solid fa-hashtag"></i>
+                            <span>Allowed Flight Numbers</span>
+                        </div>
+                        <div class="section-actions">
+                            <input type="text" class="search-box" id="flightSearch" placeholder="Search flight numbers...">
+                            <button class="btn-icon" title="Add Flight Number" id="addFlightNumberBtn">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                            <button class="btn-icon btn-delete" title="Clear All" id="clearFlightNumbersBtn">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="items-container" id="flightNumbersContainer">
+                        <!-- Items will be loaded dynamically based on template ID -->
+                    </div>
+                </div>
+                
+                <!-- Partners -->
+                <div class="restriction-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <i class="fa-solid fa-handshake"></i>
+                            <span>Partners</span>
+                        </div>
+                        <div class="section-actions">
+                            <!-- Removed search box from here -->
+                            <select class="status-filter" id="partnerStatusFilter">
+                                <option value="authorized">Authorized</option>
+                                <option value="unauthorized">Unauthorized</option>
+                                <option value="all">All</option>
+                            </select>
+                            <button class="btn-icon" title="Add Partner" id="addPartnerBtn">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                            <button class="btn-icon btn-delete" title="Clear All" id="clearPartnersBtn">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="items-container" id="partnersContainer">
+                        <!-- Items will be loaded dynamically based on template ID -->
+                    </div>
+                </div>
+                
+                <!-- CodeShare Types -->
+                <div class="restriction-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <i class="fa-solid fa-code-branch"></i>
+                            <span>CodeShare Types</span>
+                        </div>
+                        <div class="section-actions">
+                            <!-- Removed search box from here -->
+                            <select class="status-filter" id="codeShareStatusFilter">
+                                <option value="authorized">Authorized</option>
+                                <option value="unauthorized">Unauthorized</option>
+                                <option value="all">All</option>
+                            </select>
+                            <button class="btn-icon" title="Add CodeShare Type" id="addCodeShareBtn">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                            <button class="btn-icon btn-delete" title="Clear All" id="clearCodeShareBtn">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="items-container" id="codeShareContainer">
+                        <!-- Items will be loaded dynamically based on template ID -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Item Modal -->
+    <div class="modal-overlay" id="addModal">
+        <div class="add-modal">
+            <div class="modal-header">
+                <i class="fa-solid fa-plus"></i>
+                <h3 id="modalTitle">Add New Item</h3>
+            </div>
+            <div class="modal-body">
+                <form id="addItemForm">
+                    <div class="form-group">
+                        <label class="form-label" id="itemNameLabel">Name</label>
+                        <input type="text" class="form-input" id="itemName" placeholder="Enter item name" required style="display: none;">
+                        <select class="form-select" id="aircraftDropdown" style="display: none;">
+                            <option value="">Select Aircraft Type</option>
+                            <option value="Airbus A300-600 Freighter">Airbus A300-600 Freighter</option>
+                            <option value="Airbus A310-200 Passenger">Airbus A310-200 Passenger</option>
+                            <option value="Airbus A330-300">Airbus A330-300</option>
+                            <option value="Airbus A380-800 Passenger">Airbus A380-800 Passenger</option>
+                            <option value="ATR 72-600">ATR 72-600</option>
+                            <option value="Cessna 172/207">Cessna 172/207</option>
+                            <option value="DHC8-Q400">DHC8-Q400</option>
+                            <option value="Boeing 737-800">Boeing 737-800</option>
+                            <option value="Boeing 777-300ER">Boeing 777-300ER</option>
+                            <option value="Boeing 787-9 Dreamliner">Boeing 787-9 Dreamliner</option>
+                            <option value="Airbus A320neo">Airbus A320neo</option>
+                            <option value="Airbus A350-900">Airbus A350-900</option>
+                        </select>
+                        <input type="text" class="form-input" id="itemCode" placeholder="Enter item code" style="display: none;">
+                        
+                        <!-- City Pair Form Fields -->
+                        <div id="cityPairFields" style="display: none;">
+                            <div class="form-group">
+                                <label class="form-label">Departure Airport</label>
+                                <select class="form-select" id="departureAirport">
+                                    <option value="">Select Departure Airport</option>
+                                    <option value="DAC">DAC - Hazrat Shahjalal International Airport</option>
+                                    <option value="CGP">CGP - Shah Amanat International Airport</option>
+                                    <option value="ZYL">ZYL - Osmani International Airport</option>
+                                    <option value="JSR">JSR - Jessore Airport</option>
+                                    <option value="BZL">BZL - Barisal Airport</option>
+                                    <option value="CXB">CXB - Cox's Bazar Airport</option>
+                                    <option value="RJH">RJH - Shah Makhdum Airport</option>
+                                    <option value="SPD">SPD - Saidpur Airport</option>
+                                    <option value="DXB">DXB - Dubai International Airport</option>
+                                    <option value="MCT">MCT - Muscat International Airport</option>
+                                    <option value="KUL">KUL - Kuala Lumpur International Airport</option>
+                                    <option value="SIN">SIN - Singapore Changi Airport</option>
+                                    <option value="BKK">BKK - Suvarnabhumi Airport</option>
+                                    <option value="KTM">KTM - Tribhuvan International Airport</option>
+                                    <option value="CCU">CCU - Netaji Subhas Chandra Bose International Airport</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Arrival Airport</label>
+                                <select class="form-select" id="arrivalAirport">
+                                    <option value="">Select Arrival Airport</option>
+                                    <option value="DAC">DAC - Hazrat Shahjalal International Airport</option>
+                                    <option value="CGP">CGP - Shah Amanat International Airport</option>
+                                    <option value="ZYL">ZYL - Osmani International Airport</option>
+                                    <option value="JSR">JSR - Jessore Airport</option>
+                                    <option value="BZL">BZL - Barisal Airport</option>
+                                    <option value="CXB">CXB - Cox's Bazar Airport</option>
+                                    <option value="RJH">RJH - Shah Makhdum Airport</option>
+                                    <option value="SPD">SPD - Saidpur Airport</option>
+                                    <option value="DXB">DXB - Dubai International Airport</option>
+                                    <option value="MCT">MCT - Muscat International Airport</option>
+                                    <option value="KUL">KUL - Kuala Lumpur International Airport</option>
+                                    <option value="SIN">SIN - Singapore Changi Airport</option>
+                                    <option value="BKK">BKK - Suvarnabhumi Airport</option>
+                                    <option value="KTM">KTM - Tribhuvan International Airport</option>
+                                    <option value="CCU">CCU - Netaji Subhas Chandra Bose International Airport</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Flight Number Form Fields -->
+                        <div id="flightNumberFields" style="display: none;">
+                            <div class="form-group">
+                                <label class="form-label">Flight Number</label>
+                                <input type="text" class="form-input" id="flightNumberInput" placeholder="Enter flight number (e.g., BS321)">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Departure Airport</label>
+                                <select class="form-select" id="flightDepartureAirport">
+                                    <option value="">Select Departure Airport</option>
+                                    <option value="DAC">DAC - Hazrat Shahjalal International Airport</option>
+                                    <option value="CGP">CGP - Shah Amanat International Airport</option>
+                                    <option value="ZYL">ZYL - Osmani International Airport</option>
+                                    <option value="JSR">JSR - Jessore Airport</option>
+                                    <option value="BZL">BZL - Barisal Airport</option>
+                                    <option value="CXB">CXB - Cox's Bazar Airport</option>
+                                    <option value="RJH">RJH - Shah Makhdum Airport</option>
+                                    <option value="SPD">SPD - Saidpur Airport</option>
+                                    <option value="DXB">DXB - Dubai International Airport</option>
+                                    <option value="MCT">MCT - Muscat International Airport</option>
+                                    <option value="KUL">KUL - Kuala Lumpur International Airport</option>
+                                    <option value="SIN">SIN - Singapore Changi Airport</option>
+                                    <option value="BKK">BKK - Suvarnabhumi Airport</option>
+                                    <option value="KTM">KTM - Tribhuvan International Airport</option>
+                                    <option value="CCU">CCU - Netaji Subhas Chandra Bose International Airport</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Connecting Airport (Optional)</label>
+                                <select class="form-select" id="flightConnectingAirport">
+                                    <option value="">None (Direct Flight)</option>
+                                    <option value="CGP">CGP - Shah Amanat International Airport</option>
+                                    <option value="ZYL">ZYL - Osmani International Airport</option>
+                                    <option value="JSR">JSR - Jessore Airport</option>
+                                    <option value="BZL">BZL - Barisal Airport</option>
+                                    <option value="CXB">CXB - Cox's Bazar Airport</option>
+                                    <option value="RJH">RJH - Shah Makhdum Airport</option>
+                                    <option value="SPD">SPD - Saidpur Airport</option>
+                                    <option value="DXB">DXB - Dubai International Airport</option>
+                                    <option value="MCT">MCT - Muscat International Airport</option>
+                                    <option value="KUL">KUL - Kuala Lumpur International Airport</option>
+                                    <option value="SIN">SIN - Singapore Changi Airport</option>
+                                    <option value="BKK">BKK - Suvarnabhumi Airport</option>
+                                    <option value="KTM">KTM - Tribhuvan International Airport</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Arrival Airport</label>
+                                <select class="form-select" id="flightArrivalAirport">
+                                    <option value="">Select Arrival Airport</option>
+                                    <option value="DAC">DAC - Hazrat Shahjalal International Airport</option>
+                                    <option value="CGP">CGP - Shah Amanat International Airport</option>
+                                    <option value="ZYL">ZYL - Osmani International Airport</option>
+                                    <option value="JSR">JSR - Jessore Airport</option>
+                                    <option value="BZL">BZL - Barisal Airport</option>
+                                    <option value="CXB">CXB - Cox's Bazar Airport</option>
+                                    <option value="RJH">RJH - Shah Makhdum Airport</option>
+                                    <option value="SPD">SPD - Saidpur Airport</option>
+                                    <option value="DXB">DXB - Dubai International Airport</option>
+                                    <option value="MCT">MCT - Muscat International Airport</option>
+                                    <option value="KUL">KUL - Kuala Lumpur International Airport</option>
+                                    <option value="SIN">SIN - Singapore Changi Airport</option>
+                                    <option value="BKK">BKK - Suvarnabhumi Airport</option>
+                                    <option value="KTM">KTM - Tribhuvan International Airport</option>
+                                    <option value="CCU">CCU - Netaji Subhas Chandra Bose International Airport</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="statusField">
+                        <label class="form-label">Status</label>
+                        <div class="radio-group">
+                            <div class="status-radio authorized">
+                                <input type="radio" id="statusAuthorized" name="itemStatus" value="authorized" checked>
+                                <label class="radio-label" for="statusAuthorized">Authorized</label>
+                            </div>
+                            <div class="status-radio unauthorized">
+                                <input type="radio" id="statusUnauthorized" name="itemStatus" value="unauthorized">
+                                <label class="radio-label" for="statusUnauthorized">Unauthorized</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="descriptionField" style="display: none;">
+                        <label class="form-label" for="itemDescription">Description (Optional)</label>
+                        <textarea class="form-textarea" id="itemDescription" placeholder="Enter description"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn modal-btn-cancel" id="cancelAdd">Cancel</button>
+                <button class="modal-btn modal-btn-submit" id="submitAdd">Add Item</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Item Modal -->
+    <div class="modal-overlay" id="editModal">
+        <div class="add-modal">
+            <div class="modal-header">
+                <i class="fa-solid fa-pen"></i>
+                <h3 id="editModalTitle">Edit Item</h3>
+            </div>
+            <div class="modal-body">
+                <form id="editItemForm">
+                    <div class="form-group">
+                        <label class="form-label" id="editItemNameLabel">Name</label>
+                        <input type="text" class="form-input" id="editItemName" placeholder="Enter item name" required style="display: none;">
+                        <select class="form-select" id="editAircraftDropdown" style="display: none;">
+                            <option value="">Select Aircraft Type</option>
+                            <option value="Airbus A300-600 Freighter">Airbus A300-600 Freighter</option>
+                            <option value="Airbus A310-200 Passenger">Airbus A310-200 Passenger</option>
+                            <option value="Airbus A330-300">Airbus A330-300</option>
+                            <option value="Airbus A380-800 Passenger">Airbus A380-800 Passenger</option>
+                            <option value="ATR 72-600">ATR 72-600</option>
+                            <option value="Cessna 172/207">Cessna 172/207</option>
+                            <option value="DHC8-Q400">DHC8-Q400</option>
+                            <option value="Boeing 737-800">Boeing 737-800</option>
+                            <option value="Boeing 777-300ER">Boeing 777-300ER</option>
+                            <option value="Boeing 787-9 Dreamliner">Boeing 787-9 Dreamliner</option>
+                            <option value="Airbus A320neo">Airbus A320neo</option>
+                            <option value="Airbus A350-900">Airbus A350-900</option>
+                        </select>
+                        <input type="text" class="form-input" id="editItemCode" placeholder="Enter item code" style="display: none;">
+                        
+                        <!-- Edit City Pair Form Fields -->
+                        <div id="editCityPairFields" style="display: none;">
+                            <div class="form-group">
+                                <label class="form-label">Departure Airport</label>
+                                <select class="form-select" id="editDepartureAirport">
+                                    <option value="">Select Departure Airport</option>
+                                    <option value="DAC">DAC - Hazrat Shahjalal International Airport</option>
+                                    <option value="CGP">CGP - Shah Amanat International Airport</option>
+                                    <option value="ZYL">ZYL - Osmani International Airport</option>
+                                    <option value="JSR">JSR - Jessore Airport</option>
+                                    <option value="BZL">BZL - Barisal Airport</option>
+                                    <option value="CXB">CXB - Cox's Bazar Airport</option>
+                                    <option value="RJH">RJH - Shah Makhdum Airport</option>
+                                    <option value="SPD">SPD - Saidpur Airport</option>
+                                    <option value="DXB">DXB - Dubai International Airport</option>
+                                    <option value="MCT">MCT - Muscat International Airport</option>
+                                    <option value="KUL">KUL - Kuala Lumpur International Airport</option>
+                                    <option value="SIN">SIN - Singapore Changi Airport</option>
+                                    <option value="BKK">BKK - Suvarnabhumi Airport</option>
+                                    <option value="KTM">KTM - Tribhuvan International Airport</option>
+                                    <option value="CCU">CCU - Netaji Subhas Chandra Bose International Airport</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Arrival Airport</label>
+                                <select class="form-select" id="editArrivalAirport">
+                                    <option value="">Select Arrival Airport</option>
+                                    <option value="DAC">DAC - Hazrat Shahjalal International Airport</option>
+                                    <option value="CGP">CGP - Shah Amanat International Airport</option>
+                                    <option value="ZYL">ZYL - Osmani International Airport</option>
+                                    <option value="JSR">JSR - Jessore Airport</option>
+                                    <option value="BZL">BZL - Barisal Airport</option>
+                                    <option value="CXB">CXB - Cox's Bazar Airport</option>
+                                    <option value="RJH">RJH - Shah Makhdum Airport</option>
+                                    <option value="SPD">SPD - Saidpur Airport</option>
+                                    <option value="DXB">DXB - Dubai International Airport</option>
+                                    <option value="MCT">MCT - Muscat International Airport</option>
+                                    <option value="KUL">KUL - Kuala Lumpur International Airport</option>
+                                    <option value="SIN">SIN - Singapore Changi Airport</option>
+                                    <option value="BKK">BKK - Suvarnabhumi Airport</option>
+                                    <option value="KTM">KTM - Tribhuvan International Airport</option>
+                                    <option value="CCU">CCU - Netaji Subhas Chandra Bose International Airport</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Edit Flight Number Form Fields -->
+                        <div id="editFlightNumberFields" style="display: none;">
+                            <div class="form-group">
+                                <label class="form-label">Flight Number</label>
+                                <input type="text" class="form-input" id="editFlightNumberInput" placeholder="Enter flight number (e.g., BS321)">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Departure Airport</label>
+                                <select class="form-select" id="editFlightDepartureAirport">
+                                    <option value="">Select Departure Airport</option>
+                                    <option value="DAC">DAC - Hazrat Shahjalal International Airport</option>
+                                    <option value="CGP">CGP - Shah Amanat International Airport</option>
+                                    <option value="ZYL">ZYL - Osmani International Airport</option>
+                                    <option value="JSR">JSR - Jessore Airport</option>
+                                    <option value="BZL">BZL - Barisal Airport</option>
+                                    <option value="CXB">CXB - Cox's Bazar Airport</option>
+                                    <option value="RJH">RJH - Shah Makhdum Airport</option>
+                                    <option value="SPD">SPD - Saidpur Airport</option>
+                                    <option value="DXB">DXB - Dubai International Airport</option>
+                                    <option value="MCT">MCT - Muscat International Airport</option>
+                                    <option value="KUL">KUL - Kuala Lumpur International Airport</option>
+                                    <option value="SIN">SIN - Singapore Changi Airport</option>
+                                    <option value="BKK">BKK - Suvarnabhumi Airport</option>
+                                    <option value="KTM">KTM - Tribhuvan International Airport</option>
+                                    <option value="CCU">CCU - Netaji Subhas Chandra Bose International Airport</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Connecting Airport (Optional)</label>
+                                <select class="form-select" id="editFlightConnectingAirport">
+                                    <option value="">None (Direct Flight)</option>
+                                    <option value="CGP">CGP - Shah Amanat International Airport</option>
+                                    <option value="ZYL">ZYL - Osmani International Airport</option>
+                                    <option value="JSR">JSR - Jessore Airport</option>
+                                    <option value="BZL">BZL - Barisal Airport</option>
+                                    <option value="CXB">CXB - Cox's Bazar Airport</option>
+                                    <option value="RJH">RJH - Shah Makhdum Airport</option>
+                                    <option value="SPD">SPD - Saidpur Airport</option>
+                                    <option value="DXB">DXB - Dubai International Airport</option>
+                                    <option value="MCT">MCT - Muscat International Airport</option>
+                                    <option value="KUL">KUL - Kuala Lumpur International Airport</option>
+                                    <option value="SIN">SIN - Singapore Changi Airport</option>
+                                    <option value="BKK">BKK - Suvarnabhumi Airport</option>
+                                    <option value="KTM">KTM - Tribhuvan International Airport</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Arrival Airport</label>
+                                <select class="form-select" id="editFlightArrivalAirport">
+                                    <option value="">Select Arrival Airport</option>
+                                    <option value="DAC">DAC - Hazrat Shahjalal International Airport</option>
+                                    <option value="CGP">CGP - Shah Amanat International Airport</option>
+                                    <option value="ZYL">ZYL - Osmani International Airport</option>
+                                    <option value="JSR">JSR - Jessore Airport</option>
+                                    <option value="BZL">BZL - Barisal Airport</option>
+                                    <option value="CXB">CXB - Cox's Bazar Airport</option>
+                                    <option value="RJH">RJH - Shah Makhdum Airport</option>
+                                    <option value="SPD">SPD - Saidpur Airport</option>
+                                    <option value="DXB">DXB - Dubai International Airport</option>
+                                    <option value="MCT">MCT - Muscat International Airport</option>
+                                    <option value="KUL">KUL - Kuala Lumpur International Airport</option>
+                                    <option value="SIN">SIN - Singapore Changi Airport</option>
+                                    <option value="BKK">BKK - Suvarnabhumi Airport</option>
+                                    <option value="KTM">KTM - Tribhuvan International Airport</option>
+                                    <option value="CCU">CCU - Netaji Subhas Chandra Bose International Airport</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="editStatusField">
+                        <label class="form-label">Status</label>
+                        <div class="radio-group">
+                            <div class="status-radio authorized">
+                                <input type="radio" id="editStatusAuthorized" name="editItemStatus" value="authorized">
+                                <label class="radio-label" for="editStatusAuthorized">Authorized</label>
+                            </div>
+                            <div class="status-radio unauthorized">
+                                <input type="radio" id="editStatusUnauthorized" name="editItemStatus" value="unauthorized">
+                                <label class="radio-label" for="editStatusUnauthorized">Unauthorized</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="editDescriptionField" style="display: none;">
+                        <label class="form-label" for="editItemDescription">Description (Optional)</label>
+                        <textarea class="form-textarea" id="editItemDescription" placeholder="Enter description"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn modal-btn-cancel" id="cancelEdit">Cancel</button>
+                <button class="modal-btn modal-btn-submit" id="submitEdit">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="delete-modal">
+            <div class="modal-header">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <h3 id="deleteModalTitle">Confirm Delete</h3>
+            </div>
+            <div class="modal-body">
+                <p id="deleteModalMessage">Are you sure you want to delete this item? This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn modal-btn-cancel" id="cancelDelete">Cancel</button>
+                <button class="modal-btn modal-btn-delete" id="confirmDelete">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables to track context
+        let currentContext = {
+            type: null, // 'add' or 'edit' or 'delete'
+            itemType: null, // 'aircraft', 'city', 'partner', 'codeshare', 'flight'
+            itemId: null,
+            itemName: null,
+            containerId: null,
+            editingItem: null // Reference to item being edited
+        };
+
+        // Template data
+        let currentTemplateId = null;
+        let currentTemplateName = null;
+
+        // US-Bangla operating airports
+        const airports = [
+            { code: "DAC", name: "Hazrat Shahjalal International Airport" },
+            { code: "CGP", name: "Shah Amanat International Airport" },
+            { code: "ZYL", name: "Osmani International Airport" },
+            { code: "JSR", name: "Jessore Airport" },
+            { code: "BZL", name: "Barisal Airport" },
+            { code: "CXB", name: "Cox's Bazar Airport" },
+            { code: "RJH", name: "Shah Makhdum Airport" },
+            { code: "SPD", name: "Saidpur Airport" },
+            { code: "DXB", name: "Dubai International Airport" },
+            { code: "MCT", name: "Muscat International Airport" },
+            { code: "KUL", name: "Kuala Lumpur International Airport" },
+            { code: "SIN", name: "Singapore Changi Airport" },
+            { code: "BKK", name: "Suvarnabhumi Airport" },
+            { code: "KTM", name: "Tribhuvan International Airport" },
+            { code: "CCU", name: "Netaji Subhas Chandra Bose International Airport" }
+        ];
+
+        // Available aircraft types for dropdown
+        const aircraftTypes = [
+            "Airbus A300-600 Freighter",
+            "Airbus A310-200 Passenger",
+            "Airbus A330-300",
+            "Airbus A380-800 Passenger",
+            "ATR 72-600",
+            "Cessna 172/207",
+            "DHC8-Q400",
+            "Boeing 737-800",
+            "Boeing 777-300ER",
+            "Boeing 787-9 Dreamliner",
+            "Airbus A320neo",
+            "Airbus A350-900"
+        ];
+
+        // Default data for new templates
+        const defaultData = {
+            aircraft: [
+                { id: 1, name: "Airbus A300-600 Freighter", status: "unauthorized" },
+                { id: 2, name: "Airbus A310-200 Passenger", status: "unauthorized" },
+                { id: 3, name: "Airbus A330-300", status: "unauthorized" },
+                { id: 4, name: "Airbus A380-800 Passenger", status: "unauthorized" },
+                { id: 5, name: "ATR 72-600", status: "authorized" },
+                { id: 6, name: "Cessna 172/207", status: "unauthorized" },
+                { id: 7, name: "DHC8-Q400", status: "unauthorized" }
+            ],
+            cityPairs: [
+                { id: 1, name: "DAC → CGP", status: "authorized" },
+                { id: 2, name: "DAC → MCT", status: "authorized" },
+                { id: 3, name: "CGP → MCT", status: "authorized" },
+                { id: 4, name: "DAC → DXB", status: "authorized" },
+                { id: 5, name: "DAC → JFK", status: "unauthorized" },
+                { id: 6, name: "CGP → DXB", status: "authorized" }
+            ],
+            flightNumbers: [
+                { id: 1, name: "BS321 - DAC-CGP-MCT", flightNumber: "BS321", departure: "DAC", connecting: "CGP", arrival: "MCT" },
+                { id: 2, name: "BS322 - MCT-CGP-DAC", flightNumber: "BS322", departure: "MCT", connecting: "CGP", arrival: "DAC" },
+                { id: 3, name: "BS501 - DAC-DXB", flightNumber: "BS501", departure: "DAC", connecting: "", arrival: "DXB" },
+                { id: 4, name: "BS502 - DXB-DAC", flightNumber: "BS502", departure: "DXB", connecting: "", arrival: "DAC" },
+                { id: 5, name: "BS601 - DAC-KUL", flightNumber: "BS601", departure: "DAC", connecting: "", arrival: "KUL" },
+                { id: 6, name: "BS602 - KUL-DAC", flightNumber: "BS602", departure: "KUL", connecting: "", arrival: "DAC" }
+            ],
+            partners: [
+                { id: 1, name: "QR - Qatar Airways", status: "authorized" },
+                { id: 2, name: "EK - Emirates", status: "authorized" },
+                { id: 3, name: "GF - Gulf Air", status: "unauthorized" },
+                { id: 4, name: "SV - Saudia", status: "unauthorized" },
+                { id: 5, name: "TK - Turkish Airlines", status: "authorized" },
+                { id: 6, name: "AA - American Airlines", status: "authorized" }
+            ],
+            codeshare: [
+                { id: 1, name: "Code share marketing block seat", status: "authorized" },
+                { id: 2, name: "Code share marketing free flow", status: "authorized" },
+                { id: 3, name: "Code share operating block seat", status: "authorized" },
+                { id: 4, name: "Code share operating free flow", status: "authorized" },
+                { id: 5, name: "Wet Lease", status: "unauthorized" }
+            ]
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get template info from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            currentTemplateId = urlParams.get('id');
+            currentTemplateName = urlParams.get('name');
+            
+            // Update page title with template name
+            if (currentTemplateName) {
+                document.getElementById('offerTitle').textContent = decodeURIComponent(currentTemplateName) + ' Restrictions';
+                document.title = decodeURIComponent(currentTemplateName) + ' Restrictions | US-Bangla Inventory';
+            } else {
+                document.getElementById('offerTitle').textContent = 'Offer Template Restrictions';
+            }
+            
+            // Handle sidebar toggle
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            if (sidebarToggle) {
+                sidebarToggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const sidebar = document.getElementById('sidebar');
+                    sidebar.classList.toggle('collapsed');
+                    
+                    // Update toggle icon
+                    const icon = this.querySelector('i');
+                    if (sidebar.classList.contains('collapsed')) {
+                        icon.classList.remove('fa-chevron-left');
+                        icon.classList.add('fa-chevron-right');
+                    } else {
+                        icon.classList.remove('fa-chevron-right');
+                        icon.classList.add('fa-chevron-left');
+                    }
+                });
+            }
+
+            // Admin nav
+            document.getElementById('adminButton')?.addEventListener('click', () => window.location.href = '../../PSS Admin Module/Homepage/Homepage.html');
+
+            // Submenu toggle for Ancillary & SSR Groups
+            const ancillaryTrigger = document.getElementById('ancillaryTrigger');
+            const expandIconBtn = document.getElementById('expandIconBtn');
+            const ancillarySubmenuItems = document.getElementById('ancillarySubmenuItems');
+            if (ancillaryTrigger && expandIconBtn && ancillarySubmenuItems) {
+                expandIconBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const isExpanded = ancillaryTrigger.getAttribute('aria-expanded') === 'true';
+                    ancillaryTrigger.setAttribute('aria-expanded', !isExpanded);
+                    ancillarySubmenuItems.classList.toggle('expanded', !isExpanded);
+                });
+            }
+            
+            // Load saved data from localStorage for this template
+            loadSavedData();
+            
+            // Setup click handlers for item status toggle
+            setupItemClickHandlers();
+            
+            // Setup search boxes (only for sections that need them)
+            setupSearchBoxes();
+            
+            // Setup status filters
+            setupStatusFilters();
+            
+            // Setup add buttons
+            setupAddButtons();
+            
+            // Setup edit buttons
+            setupEditButtons();
+            
+            // Setup delete buttons
+            setupDeleteButtons();
+            
+            // Setup clear all buttons
+            setupClearAllButtons();
+            
+            // Setup modal event listeners
+            setupModalEvents();
+            
+            // Setup save all changes button
+            document.getElementById('saveAllChanges').addEventListener('click', function() {
+                saveAllData();
+                showNotification('All changes have been saved successfully!');
+            });
+            
+            // Setup reset page button
+            document.getElementById('resetPageBtn').addEventListener('click', function() {
+                resetPage();
+            });
+            
+            // Setup back to template button
+            document.getElementById('backToTemplateBtn').addEventListener('click', function() {
+                // Close this tab and return to the previous (Offer Template) tab.
+                // Fall back to navigation if the tab can't be closed.
+                window.close();
+                setTimeout(function() { window.location.href = '../Offer Templates/Offer_templates.html'; }, 150);
+            });
+            
+            // Apply initial status filters
+            applyStatusFilters();
+        });
+        
+        function loadSavedData() {
+            if (!currentTemplateId) {
+                // If no template ID, load default data
+                loadDefaultData();
+                return;
+            }
+            
+            // Try to load saved data from localStorage for this template
+            const savedAircraft = localStorage.getItem(`offerTemplate_${currentTemplateId}_aircraft`);
+            const savedCityPairs = localStorage.getItem(`offerTemplate_${currentTemplateId}_cityPairs`);
+            const savedFlightNumbers = localStorage.getItem(`offerTemplate_${currentTemplateId}_flightNumbers`);
+            const savedPartners = localStorage.getItem(`offerTemplate_${currentTemplateId}_partners`);
+            const savedCodeShare = localStorage.getItem(`offerTemplate_${currentTemplateId}_codeShare`);
+            
+            // Load aircraft data if available
+            if (savedAircraft) {
+                const aircraftData = JSON.parse(savedAircraft);
+                loadAircraftData(aircraftData);
+            } else {
+                loadDefaultAircraftData();
+            }
+            
+            // Load city pairs data if available
+            if (savedCityPairs) {
+                const cityData = JSON.parse(savedCityPairs);
+                loadCityData(cityData);
+            } else {
+                loadDefaultCityData();
+            }
+            
+            // Load flight numbers data if available
+            if (savedFlightNumbers) {
+                const flightData = JSON.parse(savedFlightNumbers);
+                loadFlightData(flightData);
+            } else {
+                loadDefaultFlightData();
+            }
+            
+            // Load partners data if available
+            if (savedPartners) {
+                const partnerData = JSON.parse(savedPartners);
+                loadPartnerData(partnerData);
+            } else {
+                loadDefaultPartnerData();
+            }
+            
+            // Load codeshare data if available
+            if (savedCodeShare) {
+                const codeshareData = JSON.parse(savedCodeShare);
+                loadCodeShareData(codeshareData);
+            } else {
+                loadDefaultCodeShareData();
+            }
+        }
+        
+        function loadDefaultData() {
+            loadDefaultAircraftData();
+            loadDefaultCityData();
+            loadDefaultFlightData();
+            loadDefaultPartnerData();
+            loadDefaultCodeShareData();
+        }
+        
+        function loadDefaultAircraftData() {
+            const container = document.getElementById('aircraftTypesContainer');
+            container.innerHTML = '';
+            
+            defaultData.aircraft.forEach(item => {
+                const itemCard = createAircraftCard(item);
+                container.appendChild(itemCard);
+            });
+        }
+        
+        function loadDefaultCityData() {
+            const container = document.getElementById('cityPairsContainer');
+            container.innerHTML = '';
+            
+            defaultData.cityPairs.forEach(item => {
+                const itemCard = createCityCard(item);
+                container.appendChild(itemCard);
+            });
+        }
+        
+        function loadDefaultFlightData() {
+            const container = document.getElementById('flightNumbersContainer');
+            container.innerHTML = '';
+            
+            defaultData.flightNumbers.forEach(item => {
+                const itemCard = createFlightCard(item);
+                container.appendChild(itemCard);
+            });
+        }
+        
+        function loadDefaultPartnerData() {
+            const container = document.getElementById('partnersContainer');
+            container.innerHTML = '';
+            
+            defaultData.partners.forEach(item => {
+                const itemCard = createPartnerCard(item);
+                container.appendChild(itemCard);
+            });
+        }
+        
+        function loadDefaultCodeShareData() {
+            const container = document.getElementById('codeShareContainer');
+            container.innerHTML = '';
+            
+            defaultData.codeshare.forEach(item => {
+                const itemCard = createCodeShareCard(item);
+                container.appendChild(itemCard);
+            });
+        }
+        
+        function loadAircraftData(data) {
+            const container = document.getElementById('aircraftTypesContainer');
+            container.innerHTML = '';
+            
+            data.forEach(item => {
+                const itemCard = createAircraftCard(item);
+                container.appendChild(itemCard);
+            });
+        }
+        
+        function loadCityData(data) {
+            const container = document.getElementById('cityPairsContainer');
+            container.innerHTML = '';
+            
+            data.forEach(item => {
+                const itemCard = createCityCard(item);
+                container.appendChild(itemCard);
+            });
+        }
+        
+        function loadFlightData(data) {
+            const container = document.getElementById('flightNumbersContainer');
+            container.innerHTML = '';
+            
+            data.forEach(item => {
+                const itemCard = createFlightCard(item);
+                container.appendChild(itemCard);
+            });
+        }
+        
+        function loadPartnerData(data) {
+            const container = document.getElementById('partnersContainer');
+            container.innerHTML = '';
+            
+            data.forEach(item => {
+                const itemCard = createPartnerCard(item);
+                container.appendChild(itemCard);
+            });
+        }
+        
+        function loadCodeShareData(data) {
+            const container = document.getElementById('codeShareContainer');
+            container.innerHTML = '';
+            
+            data.forEach(item => {
+                const itemCard = createCodeShareCard(item);
+                container.appendChild(itemCard);
+            });
+        }
+        
+        function saveAllData() {
+            if (!currentTemplateId) return;
+            
+            // Save aircraft data
+            const aircraftItems = document.querySelectorAll('#aircraftTypesContainer .item-card');
+            const aircraftData = [];
+            aircraftItems.forEach(item => {
+                aircraftData.push({
+                    id: item.getAttribute('data-id'),
+                    name: item.getAttribute('data-name'),
+                    status: item.getAttribute('data-status'),
+                    type: item.getAttribute('data-type')
+                });
+            });
+            localStorage.setItem(`offerTemplate_${currentTemplateId}_aircraft`, JSON.stringify(aircraftData));
+            
+            // Save city pairs data
+            const cityItems = document.querySelectorAll('#cityPairsContainer .item-card');
+            const cityData = [];
+            cityItems.forEach(item => {
+                cityData.push({
+                    id: item.getAttribute('data-id'),
+                    name: item.getAttribute('data-name'),
+                    status: item.getAttribute('data-status'),
+                    type: item.getAttribute('data-type')
+                });
+            });
+            localStorage.setItem(`offerTemplate_${currentTemplateId}_cityPairs`, JSON.stringify(cityData));
+            
+            // Save flight numbers data
+            const flightItems = document.querySelectorAll('#flightNumbersContainer .item-card');
+            const flightData = [];
+            flightItems.forEach(item => {
+                flightData.push({
+                    id: item.getAttribute('data-id'),
+                    name: item.getAttribute('data-name'),
+                    flightNumber: item.getAttribute('data-flight-number'),
+                    departure: item.getAttribute('data-departure'),
+                    connecting: item.getAttribute('data-connecting'),
+                    arrival: item.getAttribute('data-arrival')
+                });
+            });
+            localStorage.setItem(`offerTemplate_${currentTemplateId}_flightNumbers`, JSON.stringify(flightData));
+            
+            // Save partners data
+            const partnerItems = document.querySelectorAll('#partnersContainer .item-card');
+            const partnerData = [];
+            partnerItems.forEach(item => {
+                partnerData.push({
+                    id: item.getAttribute('data-id'),
+                    name: item.getAttribute('data-name'),
+                    status: item.getAttribute('data-status'),
+                    type: item.getAttribute('data-type')
+                });
+            });
+            localStorage.setItem(`offerTemplate_${currentTemplateId}_partners`, JSON.stringify(partnerData));
+            
+            // Save codeshare data
+            const codeshareItems = document.querySelectorAll('#codeShareContainer .item-card');
+            const codeshareData = [];
+            codeshareItems.forEach(item => {
+                codeshareData.push({
+                    id: item.getAttribute('data-id'),
+                    name: item.getAttribute('data-name'),
+                    status: item.getAttribute('data-status'),
+                    type: item.getAttribute('data-type')
+                });
+            });
+            localStorage.setItem(`offerTemplate_${currentTemplateId}_codeShare`, JSON.stringify(codeshareData));
+            
+            // Update stats
+            updateStats();
+        }
+        
+        function resetPage() {
+            if (confirm('Are you sure you want to reset the page? This will reload the default data and all unsaved changes will be lost.')) {
+                // Clear localStorage for this template
+                if (currentTemplateId) {
+                    localStorage.removeItem(`offerTemplate_${currentTemplateId}_aircraft`);
+                    localStorage.removeItem(`offerTemplate_${currentTemplateId}_cityPairs`);
+                    localStorage.removeItem(`offerTemplate_${currentTemplateId}_flightNumbers`);
+                    localStorage.removeItem(`offerTemplate_${currentTemplateId}_partners`);
+                    localStorage.removeItem(`offerTemplate_${currentTemplateId}_codeShare`);
+                }
+                
+                // Reload the page
+                location.reload();
+            }
+        }
+        
+        function setupSearchBoxes() {
+            // Aircraft search
+            document.getElementById('aircraftSearch').addEventListener('input', function() {
+                filterItems('aircraftTypesContainer', this.value);
+            });
+            
+            // City pairs search
+            document.getElementById('citySearch').addEventListener('input', function() {
+                filterItems('cityPairsContainer', this.value);
+            });
+            
+            // Flight numbers search
+            document.getElementById('flightSearch').addEventListener('input', function() {
+                filterItems('flightNumbersContainer', this.value);
+            });
+            
+            // Removed search box setup for Partners and CodeShare Types
+        }
+        
+        function setupStatusFilters() {
+            // Aircraft status filter
+            document.getElementById('aircraftStatusFilter').addEventListener('change', function() {
+                filterByStatus('aircraftTypesContainer', this.value);
+            });
+            
+            // City pairs status filter
+            document.getElementById('cityStatusFilter').addEventListener('change', function() {
+                filterByStatus('cityPairsContainer', this.value);
+            });
+            
+            // Partners status filter
+            document.getElementById('partnerStatusFilter').addEventListener('change', function() {
+                filterByStatus('partnersContainer', this.value);
+            });
+            
+            // CodeShare status filter
+            document.getElementById('codeShareStatusFilter').addEventListener('change', function() {
+                filterByStatus('codeShareContainer', this.value);
+            });
+        }
+        
+        function applyStatusFilters() {
+            // Apply initial status filters (show authorized by default)
+            filterByStatus('aircraftTypesContainer', 'authorized');
+            filterByStatus('cityPairsContainer', 'authorized');
+            filterByStatus('partnersContainer', 'authorized');
+            filterByStatus('codeShareContainer', 'authorized');
+        }
+        
+        function filterItems(containerId, searchTerm) {
+            const container = document.getElementById(containerId);
+            const items = container.querySelectorAll('.item-card');
+            const searchLower = searchTerm.toLowerCase();
+            
+            items.forEach(item => {
+                const itemName = item.querySelector('.item-name').textContent.toLowerCase();
+                const itemStatus = item.getAttribute('data-status');
+                
+                // Check if item matches search term
+                const matchesSearch = !searchTerm || itemName.includes(searchLower);
+                
+                // Check if item matches current status filter
+                let matchesStatus = true;
+                const statusFilter = document.querySelector(`#${containerId.replace('Container', 'StatusFilter')}`);
+                if (statusFilter && statusFilter.value !== 'all') {
+                    matchesStatus = itemStatus === statusFilter.value;
+                }
+                
+                // Show/hide based on both filters
+                if (matchesSearch && matchesStatus) {
+                    item.classList.remove('item-hidden');
+                } else {
+                    item.classList.add('item-hidden');
+                }
+            });
+        }
+        
+        function filterByStatus(containerId, status) {
+            const container = document.getElementById(containerId);
+            const items = container.querySelectorAll('.item-card');
+            const searchBox = document.querySelector(`#${containerId.replace('Container', 'Search')}`);
+            const searchTerm = searchBox ? searchBox.value.toLowerCase() : '';
+            
+            items.forEach(item => {
+                const itemName = item.querySelector('.item-name').textContent.toLowerCase();
+                const itemStatus = item.getAttribute('data-status');
+                
+                // Check if item matches status filter
+                const matchesStatus = status === 'all' || itemStatus === status;
+                
+                // Check if item matches search term
+                const matchesSearch = !searchTerm || itemName.includes(searchTerm);
+                
+                // Show/hide based on both filters
+                if (matchesStatus && matchesSearch) {
+                    item.classList.remove('item-hidden');
+                } else {
+                    item.classList.add('item-hidden');
+                }
+            });
+        }
+        
+        function setupItemClickHandlers() {
+            // Add click handlers for all status-toggleable items
+            const allItems = document.querySelectorAll('.item-card[data-status]');
+            allItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    // Don't do anything if clicking on edit icon
+                    if (e.target.closest('.item-edit')) {
+                        return;
+                    }
+                    
+                    toggleItemStatus(this);
+                });
+            });
+        }
+        
+        function toggleItemStatus(item) {
+            const statusDiv = item.querySelector('.item-status');
+            const isUnauthorized = statusDiv.classList.contains('status-unauthorized');
+            
+            // Update data attribute
+            const newStatus = isUnauthorized ? 'authorized' : 'unauthorized';
+            item.setAttribute('data-status', newStatus);
+            
+            if (isUnauthorized) {
+                statusDiv.textContent = 'Authorized';
+                statusDiv.classList.remove('status-unauthorized');
+                statusDiv.classList.add('status-authorized');
+                item.classList.remove('unauthorized');
+                item.style.borderLeftColor = 'var(--success-green)';
+            } else {
+                statusDiv.textContent = 'Unauthorized';
+                statusDiv.classList.remove('status-authorized');
+                statusDiv.classList.add('status-unauthorized');
+                item.classList.add('unauthorized');
+                item.style.borderLeftColor = 'var(--danger-red)';
+            }
+            
+            // Get container ID and status filter
+            const containerId = item.closest('.items-container').id;
+            const statusFilter = document.querySelector(`#${containerId.replace('Container', 'StatusFilter')}`);
+            
+            // INSTANTLY MOVE ITEM TO CORRECT STATUS LIST
+            if (statusFilter && statusFilter.value !== 'all') {
+                if (statusFilter.value !== newStatus) {
+                    // Hide item if it doesn't match current filter
+                    item.classList.add('item-hidden');
+                } else {
+                    // Show item if it matches current filter
+                    item.classList.remove('item-hidden');
+                }
+            }
+            
+            // Save data
+            saveAllData();
+            
+            // Show notification
+            const itemName = item.querySelector('.item-name').textContent;
+            showNotification(`"${itemName}" status updated to ${isUnauthorized ? 'Authorized' : 'Unauthorized'}`);
+        }
+        
+        function setupAddButtons() {
+            // Aircraft add button
+            document.getElementById('addAircraftBtn').addEventListener('click', function() {
+                currentContext.type = 'add';
+                currentContext.itemType = 'aircraft';
+                
+                showAddModal('Add New Aircraft Type', 'aircraft');
+            });
+            
+            // City Pair add button
+            document.getElementById('addCityPairBtn').addEventListener('click', function() {
+                currentContext.type = 'add';
+                currentContext.itemType = 'city';
+                
+                showAddModal('Add New City Pair', 'city');
+            });
+            
+            // Flight Number add button
+            document.getElementById('addFlightNumberBtn').addEventListener('click', function() {
+                currentContext.type = 'add';
+                currentContext.itemType = 'flight';
+                
+                showAddModal('Add New Flight Number', 'flight');
+            });
+            
+            // Partner add button
+            document.getElementById('addPartnerBtn').addEventListener('click', function() {
+                currentContext.type = 'add';
+                currentContext.itemType = 'partner';
+                
+                showAddModal('Add New Partner', 'partner');
+            });
+            
+            // CodeShare add button
+            document.getElementById('addCodeShareBtn').addEventListener('click', function() {
+                currentContext.type = 'add';
+                currentContext.itemType = 'codeshare';
+                
+                showAddModal('Add New CodeShare Type', 'codeshare');
+            });
+        }
+        
+        function setupEditButtons() {
+            // Add click event to all edit icons in item actions
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('item-edit')) {
+                    e.stopPropagation();
+                    
+                    const itemCard = e.target.closest('.item-card');
+                    if (!itemCard) return;
+                    
+                    currentContext.type = 'edit';
+                    currentContext.itemType = itemCard.getAttribute('data-type');
+                    currentContext.itemId = itemCard.getAttribute('data-id');
+                    currentContext.itemName = itemCard.getAttribute('data-name') || itemCard.querySelector('.item-name').textContent;
+                    currentContext.editingItem = itemCard;
+                    
+                    // Determine container ID
+                    if (itemCard.closest('#aircraftTypesContainer')) {
+                        currentContext.containerId = 'aircraftTypesContainer';
+                    } else if (itemCard.closest('#cityPairsContainer')) {
+                        currentContext.containerId = 'cityPairsContainer';
+                    } else if (itemCard.closest('#flightNumbersContainer')) {
+                        currentContext.containerId = 'flightNumbersContainer';
+                    } else if (itemCard.closest('#partnersContainer')) {
+                        currentContext.containerId = 'partnersContainer';
+                    } else if (itemCard.closest('#codeShareContainer')) {
+                        currentContext.containerId = 'codeShareContainer';
+                    }
+                    
+                    // Show edit modal with current data
+                    showEditModal();
+                }
+            });
+        }
+        
+        function setupDeleteButtons() {
+            // Clear all buttons already set up in previous code
+            // Individual delete buttons are now edit buttons
+        }
+        
+        function setupClearAllButtons() {
+            // Aircraft clear all
+            document.getElementById('clearAircraftBtn').addEventListener('click', function() {
+                currentContext.type = 'delete';
+                currentContext.itemType = 'aircraft';
+                currentContext.containerId = 'aircraftTypesContainer';
+                
+                const itemCount = document.querySelectorAll('#aircraftTypesContainer .item-card').length;
+                showDeleteModal(
+                    'Clear All Aircraft Types', 
+                    `Are you sure you want to delete all <strong>${itemCount} aircraft types</strong>? This will remove all aircraft from this template and cannot be undone.`
+                );
+            });
+            
+            // City Pairs clear all
+            document.getElementById('clearCityPairsBtn').addEventListener('click', function() {
+                currentContext.type = 'delete';
+                currentContext.itemType = 'city';
+                currentContext.containerId = 'cityPairsContainer';
+                
+                const itemCount = document.querySelectorAll('#cityPairsContainer .item-card').length;
+                showDeleteModal(
+                    'Clear All City Pairs', 
+                    `Are you sure you want to delete all <strong>${itemCount} city pairs</strong>? This will remove all city pairs from this template and cannot be undone.`
+                );
+            });
+            
+            // Flight Numbers clear all
+            document.getElementById('clearFlightNumbersBtn').addEventListener('click', function() {
+                currentContext.type = 'delete';
+                currentContext.itemType = 'flight';
+                currentContext.containerId = 'flightNumbersContainer';
+                
+                const itemCount = document.querySelectorAll('#flightNumbersContainer .item-card').length;
+                showDeleteModal(
+                    'Clear All Flight Numbers', 
+                    `Are you sure you want to delete all <strong>${itemCount} flight numbers</strong>? This will remove all flight numbers from this template and cannot be undone.`
+                );
+            });
+            
+            // Partners clear all
+            document.getElementById('clearPartnersBtn').addEventListener('click', function() {
+                currentContext.type = 'delete';
+                currentContext.itemType = 'partner';
+                currentContext.containerId = 'partnersContainer';
+                
+                const itemCount = document.querySelectorAll('#partnersContainer .item-card').length;
+                showDeleteModal(
+                    'Clear All Partners', 
+                    `Are you sure you want to delete all <strong>${itemCount} partners</strong>? This will remove all partners from this template and cannot be undone.`
+                );
+            });
+            
+            // CodeShare clear all
+            document.getElementById('clearCodeShareBtn').addEventListener('click', function() {
+                currentContext.type = 'delete';
+                currentContext.itemType = 'codeshare';
+                currentContext.containerId = 'codeShareContainer';
+                
+                const itemCount = document.querySelectorAll('#codeShareContainer .item-card').length;
+                showDeleteModal(
+                    'Clear All CodeShare Types', 
+                    `Are you sure you want to delete all <strong>${itemCount} codeshare types</strong>? This will remove all codeshare types from this template and cannot be undone.`
+                );
+            });
+        }
+        
+        function setupModalEvents() {
+            // Add modal events
+            const addModal = document.getElementById('addModal');
+            const cancelAddBtn = document.getElementById('cancelAdd');
+            const submitAddBtn = document.getElementById('submitAdd');
+            const addItemForm = document.getElementById('addItemForm');
+            
+            cancelAddBtn.addEventListener('click', function() {
+                addModal.classList.remove('active');
+                resetAddForm();
+            });
+            
+            submitAddBtn.addEventListener('click', function() {
+                if (validateAddForm()) {
+                    addNewItem();
+                    addModal.classList.remove('active');
+                    resetAddForm();
+                }
+            });
+            
+            // Edit modal events
+            const editModal = document.getElementById('editModal');
+            const cancelEditBtn = document.getElementById('cancelEdit');
+            const submitEditBtn = document.getElementById('submitEdit');
+            
+            cancelEditBtn.addEventListener('click', function() {
+                editModal.classList.remove('active');
+                resetEditForm();
+            });
+            
+            submitEditBtn.addEventListener('click', function() {
+                if (validateEditForm()) {
+                    updateItem();
+                    editModal.classList.remove('active');
+                    resetEditForm();
+                }
+            });
+            
+            // Delete modal events
+            const deleteModal = document.getElementById('deleteModal');
+            const cancelDeleteBtn = document.getElementById('cancelDelete');
+            const confirmDeleteBtn = document.getElementById('confirmDelete');
+            
+            cancelDeleteBtn.addEventListener('click', function() {
+                deleteModal.classList.remove('active');
+            });
+            
+            confirmDeleteBtn.addEventListener('click', function() {
+                deleteAllItems();
+                deleteModal.classList.remove('active');
+            });
+            
+            // Close modals when clicking outside
+            [addModal, editModal, deleteModal].forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        modal.classList.remove('active');
+                        if (modal === addModal) resetAddForm();
+                        if (modal === editModal) resetEditForm();
+                    }
+                });
+            });
+        }
+        
+        function showAddModal(title, itemType) {
+            document.getElementById('modalTitle').textContent = title;
+            
+            // Reset form and show appropriate input based on item type
+            resetAddForm();
+            
+            // Show/hide appropriate input field
+            const nameInput = document.getElementById('itemName');
+            const aircraftDropdown = document.getElementById('aircraftDropdown');
+            const codeInput = document.getElementById('itemCode');
+            const nameLabel = document.getElementById('itemNameLabel');
+            const descriptionField = document.getElementById('descriptionField');
+            const statusField = document.getElementById('statusField');
+            const cityPairFields = document.getElementById('cityPairFields');
+            const flightNumberFields = document.getElementById('flightNumberFields');
+            
+            // Hide all inputs first
+            nameInput.style.display = 'none';
+            aircraftDropdown.style.display = 'none';
+            codeInput.style.display = 'none';
+            descriptionField.style.display = 'none';
+            cityPairFields.style.display = 'none';
+            flightNumberFields.style.display = 'none';
+            statusField.style.display = 'block';
+            
+            if (itemType === 'aircraft') {
+                nameLabel.textContent = 'Aircraft Type';
+                aircraftDropdown.style.display = 'block';
+                aircraftDropdown.required = true;
+                
+                // Remove already added aircraft from dropdown
+                const container = document.getElementById('aircraftTypesContainer');
+                const existingItems = container.querySelectorAll('.item-card');
+                const existingNames = Array.from(existingItems).map(item => item.getAttribute('data-name'));
+                
+                // Filter dropdown options
+                const options = aircraftDropdown.querySelectorAll('option');
+                options.forEach(option => {
+                    if (option.value && existingNames.includes(option.value)) {
+                        option.style.display = 'none';
+                        option.disabled = true;
+                    } else {
+                        option.style.display = 'block';
+                        option.disabled = false;
+                    }
+                });
+            } else if (itemType === 'city') {
+                nameLabel.textContent = 'City Pair';
+                cityPairFields.style.display = 'block';
+                
+                // Set default status to authorized
+                document.getElementById('statusAuthorized').checked = true;
+            } else if (itemType === 'flight') {
+                nameLabel.textContent = 'Flight Number Details';
+                flightNumberFields.style.display = 'block';
+                statusField.style.display = 'none'; // No status field for flight numbers
+            } else if (itemType === 'partner') {
+                nameLabel.textContent = 'Partner Name';
+                nameInput.placeholder = 'Enter partner name (e.g., QR - Qatar Airways)';
+                nameInput.style.display = 'block';
+                nameInput.required = true;
+                descriptionField.style.display = 'block';
+            } else if (itemType === 'codeshare') {
+                nameLabel.textContent = 'CodeShare Type';
+                nameInput.placeholder = 'Enter codeshare type name';
+                nameInput.style.display = 'block';
+                nameInput.required = true;
+                descriptionField.style.display = 'block';
+            }
+            
+            // Set default status to authorized
+            document.getElementById('statusAuthorized').checked = true;
+            
+            document.getElementById('addModal').classList.add('active');
+            
+            // Focus on first visible input
+            if (itemType === 'aircraft') {
+                aircraftDropdown.focus();
+            } else if (itemType === 'city') {
+                document.getElementById('departureAirport').focus();
+            } else if (itemType === 'flight') {
+                document.getElementById('flightNumberInput').focus();
+            } else {
+                nameInput.focus();
+            }
+        }
+        
+        function showEditModal() {
+            const item = currentContext.editingItem;
+            const itemName = item.getAttribute('data-name') || item.querySelector('.item-name').textContent;
+            const itemStatus = item.getAttribute('data-status') || 'authorized';
+            
+            document.getElementById('editModalTitle').textContent = `Edit ${currentContext.itemType}`;
+            
+            // Reset form and show appropriate input based on item type
+            resetEditForm();
+            
+            // Show/hide appropriate input field
+            const nameInput = document.getElementById('editItemName');
+            const aircraftDropdown = document.getElementById('editAircraftDropdown');
+            const codeInput = document.getElementById('editItemCode');
+            const nameLabel = document.getElementById('editItemNameLabel');
+            const descriptionField = document.getElementById('editDescriptionField');
+            const statusField = document.getElementById('editStatusField');
+            const cityPairFields = document.getElementById('editCityPairFields');
+            const flightNumberFields = document.getElementById('editFlightNumberFields');
+            
+            // Hide all inputs first
+            nameInput.style.display = 'none';
+            aircraftDropdown.style.display = 'none';
+            codeInput.style.display = 'none';
+            descriptionField.style.display = 'none';
+            cityPairFields.style.display = 'none';
+            flightNumberFields.style.display = 'none';
+            statusField.style.display = 'block';
+            
+            if (currentContext.itemType === 'aircraft') {
+                nameLabel.textContent = 'Aircraft Type';
+                aircraftDropdown.style.display = 'block';
+                aircraftDropdown.value = itemName;
+                aircraftDropdown.required = true;
+                
+                // Remove already added aircraft from dropdown (except current one)
+                const container = document.getElementById('aircraftTypesContainer');
+                const existingItems = container.querySelectorAll('.item-card');
+                const existingNames = Array.from(existingItems)
+                    .map(item => item.getAttribute('data-name'))
+                    .filter(name => name !== itemName); // Exclude current item
+                
+                // Filter dropdown options
+                const options = aircraftDropdown.querySelectorAll('option');
+                options.forEach(option => {
+                    if (option.value && existingNames.includes(option.value)) {
+                        option.style.display = 'none';
+                        option.disabled = true;
+                    } else {
+                        option.style.display = 'block';
+                        option.disabled = false;
+                    }
+                });
+            } else if (currentContext.itemType === 'city') {
+                nameLabel.textContent = 'City Pair';
+                cityPairFields.style.display = 'block';
+                
+                // Parse current city pair
+                const currentName = item.getAttribute('data-name');
+                if (currentName && currentName.includes('→')) {
+                    const parts = currentName.split('→').map(part => part.trim());
+                    if (parts.length === 2) {
+                        document.getElementById('editDepartureAirport').value = parts[0];
+                        document.getElementById('editArrivalAirport').value = parts[1];
+                    }
+                }
+            } else if (currentContext.itemType === 'flight') {
+                nameLabel.textContent = 'Flight Number Details';
+                flightNumberFields.style.display = 'block';
+                statusField.style.display = 'none'; // No status field for flight numbers
+                
+                // Populate flight number fields
+                document.getElementById('editFlightNumberInput').value = item.getAttribute('data-flight-number') || '';
+                document.getElementById('editFlightDepartureAirport').value = item.getAttribute('data-departure') || '';
+                document.getElementById('editFlightConnectingAirport').value = item.getAttribute('data-connecting') || '';
+                document.getElementById('editFlightArrivalAirport').value = item.getAttribute('data-arrival') || '';
+            } else {
+                nameLabel.textContent = 'Name';
+                nameInput.value = itemName;
+                nameInput.style.display = 'block';
+                nameInput.required = true;
+                
+                if (currentContext.itemType === 'partner' || currentContext.itemType === 'codeshare') {
+                    descriptionField.style.display = 'block';
+                }
+            }
+            
+            // Set status
+            if (itemStatus === 'authorized') {
+                document.getElementById('editStatusAuthorized').checked = true;
+            } else {
+                document.getElementById('editStatusUnauthorized').checked = true;
+            }
+            
+            document.getElementById('editModal').classList.add('active');
+            
+            // Focus on first visible input
+            if (currentContext.itemType === 'aircraft') {
+                aircraftDropdown.focus();
+            } else if (currentContext.itemType === 'city') {
+                document.getElementById('editDepartureAirport').focus();
+            } else if (currentContext.itemType === 'flight') {
+                document.getElementById('editFlightNumberInput').focus();
+            } else {
+                nameInput.focus();
+            }
+        }
+        
+        function resetAddForm() {
+            const form = document.getElementById('addItemForm');
+            form.reset();
+            
+            // Reset all fields to default state
+            document.getElementById('itemName').style.display = 'none';
+            document.getElementById('aircraftDropdown').style.display = 'none';
+            document.getElementById('itemCode').style.display = 'none';
+            document.getElementById('descriptionField').style.display = 'none';
+            document.getElementById('cityPairFields').style.display = 'none';
+            document.getElementById('flightNumberFields').style.display = 'none';
+            document.getElementById('statusField').style.display = 'block';
+            
+            // Reset dropdown options
+            const aircraftOptions = document.querySelectorAll('#aircraftDropdown option');
+            aircraftOptions.forEach(option => {
+                option.style.display = 'block';
+                option.disabled = false;
+            });
+        }
+        
+        function resetEditForm() {
+            const form = document.getElementById('editItemForm');
+            form.reset();
+            
+            // Reset all fields to default state
+            document.getElementById('editItemName').style.display = 'none';
+            document.getElementById('editAircraftDropdown').style.display = 'none';
+            document.getElementById('editItemCode').style.display = 'none';
+            document.getElementById('editDescriptionField').style.display = 'none';
+            document.getElementById('editCityPairFields').style.display = 'none';
+            document.getElementById('editFlightNumberFields').style.display = 'none';
+            document.getElementById('editStatusField').style.display = 'block';
+            
+            // Reset dropdown options
+            const aircraftOptions = document.querySelectorAll('#editAircraftDropdown option');
+            aircraftOptions.forEach(option => {
+                option.style.display = 'block';
+                option.disabled = false;
+            });
+        }
+        
+        function validateAddForm() {
+            if (currentContext.itemType === 'aircraft') {
+                const aircraftDropdown = document.getElementById('aircraftDropdown');
+                if (!aircraftDropdown.value) {
+                    alert('Please select an aircraft type');
+                    aircraftDropdown.focus();
+                    return false;
+                }
+            } else if (currentContext.itemType === 'city') {
+                const departureAirport = document.getElementById('departureAirport');
+                const arrivalAirport = document.getElementById('arrivalAirport');
+                
+                if (!departureAirport.value) {
+                    alert('Please select departure airport');
+                    departureAirport.focus();
+                    return false;
+                }
+                
+                if (!arrivalAirport.value) {
+                    alert('Please select arrival airport');
+                    arrivalAirport.focus();
+                    return false;
+                }
+                
+                if (departureAirport.value === arrivalAirport.value) {
+                    alert('Departure and arrival airports cannot be the same');
+                    departureAirport.focus();
+                    return false;
+                }
+            } else if (currentContext.itemType === 'flight') {
+                const flightNumber = document.getElementById('flightNumberInput');
+                const departureAirport = document.getElementById('flightDepartureAirport');
+                const arrivalAirport = document.getElementById('flightArrivalAirport');
+                
+                if (!flightNumber.value.trim()) {
+                    alert('Please enter flight number');
+                    flightNumber.focus();
+                    return false;
+                }
+                
+                if (!departureAirport.value) {
+                    alert('Please select departure airport');
+                    departureAirport.focus();
+                    return false;
+                }
+                
+                if (!arrivalAirport.value) {
+                    alert('Please select arrival airport');
+                    arrivalAirport.focus();
+                    return false;
+                }
+                
+                if (departureAirport.value === arrivalAirport.value) {
+                    alert('Departure and arrival airports cannot be the same');
+                    departureAirport.focus();
+                    return false;
+                }
+                
+                const connectingAirport = document.getElementById('flightConnectingAirport').value;
+                if (connectingAirport && (connectingAirport === departureAirport.value || connectingAirport === arrivalAirport.value)) {
+                    alert('Connecting airport must be different from departure and arrival airports');
+                    return false;
+                }
+            } else {
+                const nameInput = document.getElementById('itemName');
+                if (!nameInput.value.trim()) {
+                    alert('Please enter a name');
+                    nameInput.focus();
+                    return false;
+                }
+            }
+            return true;
+        }
+        
+        function validateEditForm() {
+            if (currentContext.itemType === 'aircraft') {
+                const aircraftDropdown = document.getElementById('editAircraftDropdown');
+                if (!aircraftDropdown.value) {
+                    alert('Please select an aircraft type');
+                    aircraftDropdown.focus();
+                    return false;
+                }
+            } else if (currentContext.itemType === 'city') {
+                const departureAirport = document.getElementById('editDepartureAirport');
+                const arrivalAirport = document.getElementById('editArrivalAirport');
+                
+                if (!departureAirport.value) {
+                    alert('Please select departure airport');
+                    departureAirport.focus();
+                    return false;
+                }
+                
+                if (!arrivalAirport.value) {
+                    alert('Please select arrival airport');
+                    arrivalAirport.focus();
+                    return false;
+                }
+                
+                if (departureAirport.value === arrivalAirport.value) {
+                    alert('Departure and arrival airports cannot be the same');
+                    departureAirport.focus();
+                    return false;
+                }
+            } else if (currentContext.itemType === 'flight') {
+                const flightNumber = document.getElementById('editFlightNumberInput');
+                const departureAirport = document.getElementById('editFlightDepartureAirport');
+                const arrivalAirport = document.getElementById('editFlightArrivalAirport');
+                
+                if (!flightNumber.value.trim()) {
+                    alert('Please enter flight number');
+                    flightNumber.focus();
+                    return false;
+                }
+                
+                if (!departureAirport.value) {
+                    alert('Please select departure airport');
+                    departureAirport.focus();
+                    return false;
+                }
+                
+                if (!arrivalAirport.value) {
+                    alert('Please select arrival airport');
+                    arrivalAirport.focus();
+                    return false;
+                }
+                
+                if (departureAirport.value === arrivalAirport.value) {
+                    alert('Departure and arrival airports cannot be the same');
+                    departureAirport.focus();
+                    return false;
+                }
+                
+                const connectingAirport = document.getElementById('editFlightConnectingAirport').value;
+                if (connectingAirport && (connectingAirport === departureAirport.value || connectingAirport === arrivalAirport.value)) {
+                    alert('Connecting airport must be different from departure and arrival airports');
+                    return false;
+                }
+            } else {
+                const nameInput = document.getElementById('editItemName');
+                if (!nameInput.value.trim()) {
+                    alert('Please enter a name');
+                    nameInput.focus();
+                    return false;
+                }
+            }
+            return true;
+        }
+        
+        function showDeleteModal(title, message) {
+            document.getElementById('deleteModalTitle').textContent = title;
+            document.getElementById('deleteModalMessage').innerHTML = message;
+            document.getElementById('deleteModal').classList.add('active');
+        }
+        
+        function addNewItem() {
+            let itemName, itemStatus;
+            
+            if (currentContext.itemType === 'aircraft') {
+                itemName = document.getElementById('aircraftDropdown').value;
+                itemStatus = document.querySelector('input[name="itemStatus"]:checked').value;
+            } else if (currentContext.itemType === 'city') {
+                const departure = document.getElementById('departureAirport').value;
+                const arrival = document.getElementById('arrivalAirport').value;
+                itemName = `${departure} → ${arrival}`;
+                itemStatus = document.querySelector('input[name="itemStatus"]:checked').value;
+            } else if (currentContext.itemType === 'flight') {
+                const flightNumber = document.getElementById('flightNumberInput').value.trim();
+                const departure = document.getElementById('flightDepartureAirport').value;
+                const connecting = document.getElementById('flightConnectingAirport').value;
+                const arrival = document.getElementById('flightArrivalAirport').value;
+                
+                // Build display name
+                if (connecting) {
+                    itemName = `${flightNumber} - ${departure}-${connecting}-${arrival}`;
+                } else {
+                    itemName = `${flightNumber} - ${departure}-${arrival}`;
+                }
+                itemStatus = null; // No status for flight numbers
+            } else {
+                itemName = document.getElementById('itemName').value;
+                itemStatus = document.querySelector('input[name="itemStatus"]:checked').value;
+            }
+            
+            // Generate unique ID
+            const itemId = Date.now();
+            
+            // Determine container based on item type
+            let containerId;
+            switch(currentContext.itemType) {
+                case 'aircraft':
+                    containerId = 'aircraftTypesContainer';
+                    break;
+                case 'city':
+                    containerId = 'cityPairsContainer';
+                    break;
+                case 'flight':
+                    containerId = 'flightNumbersContainer';
+                    break;
+                case 'partner':
+                    containerId = 'partnersContainer';
+                    break;
+                case 'codeshare':
+                    containerId = 'codeShareContainer';
+                    break;
+                default:
+                    return;
+            }
+            
+            const container = document.getElementById(containerId);
+            
+            // Create new item card
+            let itemCard;
+            if (currentContext.itemType === 'flight') {
+                const flightNumber = document.getElementById('flightNumberInput').value.trim();
+                const departure = document.getElementById('flightDepartureAirport').value;
+                const connecting = document.getElementById('flightConnectingAirport').value;
+                const arrival = document.getElementById('flightArrivalAirport').value;
+                
+                itemCard = createFlightCard({
+                    id: itemId, 
+                    name: itemName,
+                    flightNumber: flightNumber,
+                    departure: departure,
+                    connecting: connecting,
+                    arrival: arrival
+                });
+            } else if (currentContext.itemType === 'aircraft') {
+                itemCard = createAircraftCard({id: itemId, name: itemName, status: itemStatus});
+            } else if (currentContext.itemType === 'city') {
+                const departure = document.getElementById('departureAirport').value;
+                const arrival = document.getElementById('arrivalAirport').value;
+                
+                itemCard = createCityCard({
+                    id: itemId, 
+                    name: itemName, 
+                    status: itemStatus,
+                    departure: departure,
+                    arrival: arrival
+                });
+            } else if (currentContext.itemType === 'partner') {
+                itemCard = createPartnerCard({id: itemId, name: itemName, status: itemStatus});
+            } else if (currentContext.itemType === 'codeshare') {
+                itemCard = createCodeShareCard({id: itemId, name: itemName, status: itemStatus});
+            }
+            
+            // Add animation
+            itemCard.style.opacity = '0';
+            itemCard.style.transform = 'translateY(-10px)';
+            
+            // Add to container
+            container.appendChild(itemCard);
+            
+            // Animate in
+            setTimeout(() => {
+                itemCard.style.transition = 'all 0.3s ease';
+                itemCard.style.opacity = '1';
+                itemCard.style.transform = 'translateY(0)';
+            }, 10);
+            
+            // Apply current filters
+            const searchBox = document.querySelector(`#${containerId.replace('Container', 'Search')}`);
+            const statusFilter = document.querySelector(`#${containerId.replace('Container', 'StatusFilter')}`);
+            
+            if (searchBox && searchBox.value) {
+                filterItems(containerId, searchBox.value);
+            }
+            if (statusFilter) {
+                filterByStatus(containerId, statusFilter.value);
+            }
+            
+            // Update stats
+            updateStats();
+            
+            // Save data
+            saveAllData();
+            
+            // Show notification
+            showNotification(`"${itemName}" has been added successfully!`);
+        }
+        
+        function updateItem() {
+            const item = currentContext.editingItem;
+            let newName;
+            
+            if (currentContext.itemType === 'aircraft') {
+                newName = document.getElementById('editAircraftDropdown').value;
+            } else if (currentContext.itemType === 'city') {
+                const departure = document.getElementById('editDepartureAirport').value;
+                const arrival = document.getElementById('editArrivalAirport').value;
+                newName = `${departure} → ${arrival}`;
+            } else if (currentContext.itemType === 'flight') {
+                const flightNumber = document.getElementById('editFlightNumberInput').value.trim();
+                const departure = document.getElementById('editFlightDepartureAirport').value;
+                const connecting = document.getElementById('editFlightConnectingAirport').value;
+                const arrival = document.getElementById('editFlightArrivalAirport').value;
+                
+                // Build display name
+                if (connecting) {
+                    newName = `${flightNumber} - ${departure}-${connecting}-${arrival}`;
+                } else {
+                    newName = `${flightNumber} - ${departure}-${arrival}`;
+                }
+            } else {
+                newName = document.getElementById('editItemName').value;
+            }
+            
+            const newStatus = document.querySelector('input[name="editItemStatus"]:checked')?.value;
+            
+            // Update data attributes
+            item.setAttribute('data-name', newName);
+            if (newStatus) {
+                item.setAttribute('data-status', newStatus);
+            }
+            
+            // Update flight specific attributes
+            if (currentContext.itemType === 'flight') {
+                const flightNumber = document.getElementById('editFlightNumberInput').value.trim();
+                const departure = document.getElementById('editFlightDepartureAirport').value;
+                const connecting = document.getElementById('editFlightConnectingAirport').value;
+                const arrival = document.getElementById('editFlightArrivalAirport').value;
+                
+                item.setAttribute('data-flight-number', flightNumber);
+                item.setAttribute('data-departure', departure);
+                item.setAttribute('data-connecting', connecting || '');
+                item.setAttribute('data-arrival', arrival);
+            }
+            
+            // Update display
+            const itemNameElement = item.querySelector('.item-name');
+            itemNameElement.textContent = newName;
+            
+            // Update status badge if item has one
+            const statusBadge = item.querySelector('.item-status');
+            if (statusBadge && newStatus) {
+                if (newStatus === 'authorized') {
+                    statusBadge.textContent = 'Authorized';
+                    statusBadge.classList.remove('status-unauthorized');
+                    statusBadge.classList.add('status-authorized');
+                    item.classList.remove('unauthorized');
+                    item.style.borderLeftColor = 'var(--success-green)';
+                } else {
+                    statusBadge.textContent = 'Unauthorized';
+                    statusBadge.classList.remove('status-authorized');
+                    statusBadge.classList.add('status-unauthorized');
+                    item.classList.add('unauthorized');
+                    item.style.borderLeftColor = 'var(--danger-red)';
+                }
+            }
+            
+            // Apply current filters
+            const containerId = currentContext.containerId;
+            const searchBox = document.querySelector(`#${containerId.replace('Container', 'Search')}`);
+            const statusFilter = document.querySelector(`#${containerId.replace('Container', 'StatusFilter')}`);
+            
+            if (searchBox && searchBox.value) {
+                filterItems(containerId, searchBox.value);
+            }
+            if (statusFilter) {
+                filterByStatus(containerId, statusFilter.value);
+            }
+            
+            // Save data
+            saveAllData();
+            
+            // Show notification
+            showNotification(`"${newName}" has been updated successfully!`);
+        }
+        
+        function deleteAllItems() {
+            if (!currentContext.containerId) return;
+            
+            const container = document.getElementById(currentContext.containerId);
+            const items = container.querySelectorAll('.item-card');
+            const itemType = currentContext.itemType;
+            
+            if (items.length === 0) {
+                showNotification(`No ${itemType} items to delete.`);
+                return;
+            }
+            
+            // Add animation effect to each item
+            items.forEach((item, index) => {
+                item.style.transition = 'all 0.3s ease';
+                item.style.opacity = '0';
+                item.style.transform = 'translateX(-20px)';
+                item.style.transitionDelay = `${index * 50}ms`;
+            });
+            
+            // Remove all after animation
+            setTimeout(() => {
+                items.forEach(item => item.remove());
+                updateStats();
+                saveAllData();
+                showNotification(`All ${itemType} items have been deleted.`);
+            }, 300 + (items.length * 50));
+        }
+        
+        function createAircraftCard(data) {
+            const itemCard = document.createElement('div');
+            itemCard.className = `item-card ${data.status === 'unauthorized' ? 'unauthorized' : ''}`;
+            itemCard.setAttribute('data-id', data.id);
+            itemCard.setAttribute('data-type', 'aircraft');
+            itemCard.setAttribute('data-name', data.name);
+            itemCard.setAttribute('data-status', data.status);
+            
+            const statusClass = data.status === 'authorized' ? 'status-authorized' : 'status-unauthorized';
+            const statusText = data.status === 'authorized' ? 'Authorized' : 'Unauthorized';
+            
+            itemCard.innerHTML = `
+                <div class="item-name">${data.name}</div>
+                <div class="item-actions">
+                    <div class="item-status ${statusClass}">${statusText}</div>
+                    <i class="fa-solid fa-pen item-edit" title="Edit Aircraft Type"></i>
+                </div>
+            `;
+            
+            // Add click handler for status toggle
+            itemCard.addEventListener('click', function(e) {
+                if (!e.target.closest('.item-edit')) {
+                    toggleItemStatus(this);
+                    saveAllData();
+                }
+            });
+            
+            return itemCard;
+        }
+        
+        function createCityCard(data) {
+            const itemCard = document.createElement('div');
+            itemCard.className = `item-card ${data.status === 'unauthorized' ? 'unauthorized' : ''}`;
+            itemCard.setAttribute('data-id', data.id);
+            itemCard.setAttribute('data-type', 'city');
+            itemCard.setAttribute('data-name', data.name);
+            itemCard.setAttribute('data-status', data.status);
+            
+            const statusClass = data.status === 'authorized' ? 'status-authorized' : 'status-unauthorized';
+            const statusText = data.status === 'authorized' ? 'Authorized' : 'Unauthorized';
+            
+            itemCard.innerHTML = `
+                <div class="item-name">${data.name}</div>
+                <div class="item-actions">
+                    <div class="item-status ${statusClass}">${statusText}</div>
+                    <i class="fa-solid fa-pen item-edit" title="Edit City Pair"></i>
+                </div>
+            `;
+            
+            // Add click handler for status toggle
+            itemCard.addEventListener('click', function(e) {
+                if (!e.target.closest('.item-edit')) {
+                    toggleItemStatus(this);
+                    saveAllData();
+                }
+            });
+            
+            return itemCard;
+        }
+        
+        function createFlightCard(data) {
+            const itemCard = document.createElement('div');
+            itemCard.className = 'item-card flight-number';
+            itemCard.setAttribute('data-id', data.id);
+            itemCard.setAttribute('data-name', data.name);
+            itemCard.setAttribute('data-flight-number', data.flightNumber || '');
+            itemCard.setAttribute('data-departure', data.departure || '');
+            itemCard.setAttribute('data-connecting', data.connecting || '');
+            itemCard.setAttribute('data-arrival', data.arrival || '');
+            
+            itemCard.innerHTML = `
+                <div class="item-name">${data.name}</div>
+                <div class="item-actions">
+                    <i class="fa-solid fa-pen item-edit" title="Edit Flight Number"></i>
+                </div>
+            `;
+            
+            return itemCard;
+        }
+        
+        function createPartnerCard(data) {
+            const itemCard = document.createElement('div');
+            itemCard.className = `item-card ${data.status === 'unauthorized' ? 'unauthorized' : ''}`;
+            itemCard.setAttribute('data-id', data.id);
+            itemCard.setAttribute('data-type', 'partner');
+            itemCard.setAttribute('data-name', data.name);
+            itemCard.setAttribute('data-status', data.status);
+            
+            const statusClass = data.status === 'authorized' ? 'status-authorized' : 'status-unauthorized';
+            const statusText = data.status === 'authorized' ? 'Authorized' : 'Unauthorized';
+            
+            itemCard.innerHTML = `
+                <div class="item-name">${data.name}</div>
+                <div class="item-actions">
+                    <div class="item-status ${statusClass}">${statusText}</div>
+                    <i class="fa-solid fa-pen item-edit" title="Edit Partner"></i>
+                </div>
+            `;
+            
+            // Add click handler for status toggle
+            itemCard.addEventListener('click', function(e) {
+                if (!e.target.closest('.item-edit')) {
+                    toggleItemStatus(this);
+                    saveAllData();
+                }
+            });
+            
+            return itemCard;
+        }
+        
+        function createCodeShareCard(data) {
+            const itemCard = document.createElement('div');
+            itemCard.className = `item-card ${data.status === 'unauthorized' ? 'unauthorized' : ''}`;
+            itemCard.setAttribute('data-id', data.id);
+            itemCard.setAttribute('data-type', 'codeshare');
+            itemCard.setAttribute('data-name', data.name);
+            itemCard.setAttribute('data-status', data.status);
+            
+            const statusClass = data.status === 'authorized' ? 'status-authorized' : 'status-unauthorized';
+            const statusText = data.status === 'authorized' ? 'Authorized' : 'Unauthorized';
+            
+            itemCard.innerHTML = `
+                <div class="item-name">${data.name}</div>
+                <div class="item-actions">
+                    <div class="item-status ${statusClass}">${statusText}</div>
+                    <i class="fa-solid fa-pen item-edit" title="Edit CodeShare Type"></i>
+                </div>
+            `;
+            
+            // Add click handler for status toggle
+            itemCard.addEventListener('click', function(e) {
+                if (!e.target.closest('.item-edit')) {
+                    toggleItemStatus(this);
+                    saveAllData();
+                }
+            });
+            
+            return itemCard;
+        }
+        
+        function updateStats() {
+            // Update quick stats
+            const aircraftCount = document.querySelectorAll('#aircraftTypesContainer .item-card').length;
+            const cityPairsCount = document.querySelectorAll('#cityPairsContainer .item-card').length;
+            const flightNumbersCount = document.querySelectorAll('#flightNumbersContainer .item-card').length;
+            const partnersCount = document.querySelectorAll('#partnersContainer .item-card').length;
+            
+            // Update stat values
+            document.getElementById('statAircraft').textContent = aircraftCount;
+            document.getElementById('statCityPairs').textContent = cityPairsCount;
+            document.getElementById('statFlightNumbers').textContent = flightNumbersCount;
+            document.getElementById('statPartners').textContent = partnersCount;
+        }
+        
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `
+                <i class="fa-solid fa-circle-check"></i>
+                ${message}
+            `;
+            
+            // Add to body
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+    </script>
+
+    <!-- COLOR CUSTOMIZER TOGGLE -->
+    <button class="color-customizer-toggle" id="customizerToggleBtn" title="Customize Theme">
+        <i class="fa-solid fa-palette"></i>
+        THEME
+    </button>
+
+    <!-- COLOR CUSTOMIZER PANEL -->
+    <div class="color-customizer-panel" id="customizerPanel">
+        <div class="customizer-header">
+            <h6><i class="fa-solid fa-palette"></i> Color Customizer</h6>
+            <button class="customizer-close" id="customizerClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="customizer-body">
+            <!-- Presets -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Theme Presets</div>
+                <div class="preset-swatches" id="presetSwatches">
+                    <div class="preset-swatch active" data-preset="navy" style="background:#00275e" title="Navy Blue (Default)"></div>
+                    <div class="preset-swatch" data-preset="teal" style="background:#0d6e6e" title="Teal"></div>
+                    <div class="preset-swatch" data-preset="slate" style="background:#1e293b" title="Dark Slate"></div>
+                    <div class="preset-swatch" data-preset="emerald" style="background:#065f46" title="Emerald"></div>
+                    <div class="preset-swatch" data-preset="crimson" style="background:#7f1d1d" title="Crimson"></div>
+                    <div class="preset-swatch" data-preset="purple" style="background:#4c1d95" title="Purple"></div>
+                    <div class="preset-swatch" data-preset="indigo" style="background:#312e81" title="Indigo"></div>
+                    <div class="preset-swatch" data-preset="orange" style="background:#7c2d12" title="Burnt Orange"></div>
+                    <div class="preset-swatch" data-preset="rose" style="background:#9f1239" title="Rose"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Sidebar</div>
+                <div class="color-row">
+                    <label>Sidebar Background</label>
+                    <input type="color" id="cc-sidebar-bg" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Header Highlight</label>
+                    <input type="color" id="cc-header-highlight" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Hover Border</label>
+                    <input type="color" id="cc-hover-border" value="#d32f2f">
+                </div>
+            </div>
+
+            <!-- Primary Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Primary Brand</div>
+                <div class="color-row">
+                    <label>Primary Color</label>
+                    <input type="color" id="cc-primary" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Primary Light</label>
+                    <input type="color" id="cc-primary-light" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Table Header</label>
+                    <input type="color" id="cc-table-header" value="#00275e">
+                </div>
+            </div>
+
+            <!-- Status Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Status Colors</div>
+                <div class="color-row">
+                    <label>Success</label>
+                    <input type="color" id="cc-success" value="#10b981">
+                </div>
+                <div class="color-row">
+                    <label>Warning</label>
+                    <input type="color" id="cc-warning" value="#f59e0b">
+                </div>
+                <div class="color-row">
+                    <label>Danger</label>
+                    <input type="color" id="cc-danger" value="#ef4444">
+                </div>
+            </div>
+
+            <!-- Page Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Page & Content</div>
+                <div class="color-row">
+                    <label>Page Background</label>
+                    <input type="color" id="cc-bg-body" value="#f4f7fa">
+                </div>
+                <div class="color-row">
+                    <label>Day Box Selected</label>
+                    <input type="color" id="cc-day-selected" value="#00275e">
+                </div>
+            </div>
+        </div>
+        <div class="customizer-footer">
+            <button class="customizer-btn reset" id="customizerReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <button class="customizer-btn apply" id="customizerApply"><i class="fa-solid fa-check"></i> Apply & Save</button>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        const COLOR_PREFS_KEY = 'colorPreferences';
+
+        const presetThemes = {
+            navy:    { sidebar: '#00275e', headerHL: '#1A3C7A', primary: '#00275e', primaryLight: '#1A3C7A', hoverBorder: '#d32f2f', tableHeader: '#00275e', daySelected: '#00275e' },
+            teal:    { sidebar: '#0d4d4d', headerHL: '#0d6e6e', primary: '#0d6e6e', primaryLight: '#0d9488', hoverBorder: '#f59e0b', tableHeader: '#0d4d4d', daySelected: '#0d6e6e' },
+            slate:   { sidebar: '#0f172a', headerHL: '#1e293b', primary: '#1e293b', primaryLight: '#334155', hoverBorder: '#3b82f6', tableHeader: '#0f172a', daySelected: '#1e293b' },
+            emerald: { sidebar: '#052e16', headerHL: '#065f46', primary: '#065f46', primaryLight: '#047857', hoverBorder: '#f59e0b', tableHeader: '#052e16', daySelected: '#065f46' },
+            crimson: { sidebar: '#450a0a', headerHL: '#7f1d1d', primary: '#7f1d1d', primaryLight: '#991b1b', hoverBorder: '#f59e0b', tableHeader: '#450a0a', daySelected: '#7f1d1d' },
+            purple:  { sidebar: '#2e1065', headerHL: '#4c1d95', primary: '#4c1d95', primaryLight: '#5b21b6', hoverBorder: '#f59e0b', tableHeader: '#2e1065', daySelected: '#4c1d95' },
+            indigo:  { sidebar: '#1e1b4b', headerHL: '#312e81', primary: '#312e81', primaryLight: '#3730a3', hoverBorder: '#f59e0b', tableHeader: '#1e1b4b', daySelected: '#312e81' },
+            orange:  { sidebar: '#431407', headerHL: '#7c2d12', primary: '#7c2d12', primaryLight: '#9a3412', hoverBorder: '#3b82f6', tableHeader: '#431407', daySelected: '#7c2d12' },
+            rose:     { sidebar: '#4c0519', headerHL: '#9f1239', primary: '#9f1239', primaryLight: '#be123c', hoverBorder: '#f59e0b', tableHeader: '#4c0519', daySelected: '#9f1239' }
+        };
+
+        function applyCSSVars(prefs) {
+            const root = document.documentElement;
+            if (prefs.sidebar)      root.style.setProperty('--sidebar-bg', prefs.sidebar);
+            if (prefs.headerHL)     root.style.setProperty('--header-highlight-bg', prefs.headerHL);
+            if (prefs.primary)      root.style.setProperty('--primary', prefs.primary);
+            if (prefs.primaryLight) root.style.setProperty('--primary-light', prefs.primaryLight);
+            if (prefs.hoverBorder)  root.style.setProperty('--hover-border', prefs.hoverBorder);
+            if (prefs.success)      root.style.setProperty('--success', prefs.success);
+            if (prefs.warning)      root.style.setProperty('--warning', prefs.warning);
+            if (prefs.danger)       root.style.setProperty('--danger', prefs.danger);
+            if (prefs.bgBody)       root.style.setProperty('--bg-body', prefs.bgBody);
+            if (prefs.daySelected)  root.style.setProperty('--day-box-selected', prefs.daySelected);
+            // Update table header gradient via CSS variable workaround
+            if (prefs.tableHeader) {
+                document.querySelectorAll('.table-custom thead th').forEach(th => {
+                    th.style.background = `linear-gradient(180deg, ${prefs.tableHeader} 0%, ${prefs.primary || prefs.tableHeader} 100%)`;
+                });
+            }
+        }
+
+        function syncInputsToPrefs(prefs) {
+            if (prefs.sidebar)      document.getElementById('cc-sidebar-bg').value = prefs.sidebar;
+            if (prefs.headerHL)     document.getElementById('cc-header-highlight').value = prefs.headerHL;
+            if (prefs.hoverBorder)  document.getElementById('cc-hover-border').value = prefs.hoverBorder;
+            if (prefs.primary)      document.getElementById('cc-primary').value = prefs.primary;
+            if (prefs.primaryLight) document.getElementById('cc-primary-light').value = prefs.primaryLight;
+            if (prefs.tableHeader)  document.getElementById('cc-table-header').value = prefs.tableHeader;
+            if (prefs.success)      document.getElementById('cc-success').value = prefs.success;
+            if (prefs.warning)      document.getElementById('cc-warning').value = prefs.warning;
+            if (prefs.danger)       document.getElementById('cc-danger').value = prefs.danger;
+            if (prefs.bgBody)       document.getElementById('cc-bg-body').value = prefs.bgBody;
+            if (prefs.daySelected)  document.getElementById('cc-day-selected').value = prefs.daySelected;
+        }
+
+        function getInputPrefs() {
+            return {
+                sidebar:      document.getElementById('cc-sidebar-bg').value,
+                headerHL:     document.getElementById('cc-header-highlight').value,
+                hoverBorder:  document.getElementById('cc-hover-border').value,
+                primary:      document.getElementById('cc-primary').value,
+                primaryLight: document.getElementById('cc-primary-light').value,
+                tableHeader:  document.getElementById('cc-table-header').value,
+                success:      document.getElementById('cc-success').value,
+                warning:      document.getElementById('cc-warning').value,
+                danger:       document.getElementById('cc-danger').value,
+                bgBody:       document.getElementById('cc-bg-body').value,
+                daySelected:  document.getElementById('cc-day-selected').value,
+            };
+        }
+
+        // Load saved color prefs
+        try {
+            const saved = localStorage.getItem(COLOR_PREFS_KEY);
+            if (saved) { const p = JSON.parse(saved); applyCSSVars(p); syncInputsToPrefs(p); }
+        } catch(e) {}
+
+        // Make the color customizer toggle draggable anywhere on the page.
+        // Docks (vertical tab) when dropped near the left/right edge, otherwise
+        // becomes a free-floating horizontal button wherever it's placed.
+        (function() {
+            const btn = document.getElementById('customizerToggleBtn');
+            const DRAG_POS_KEY = 'colorCustomizerTogglePos';
+            const EDGE_DOCK_THRESHOLD = 40;
+            let dragging = false, moved = false, startX = 0, startY = 0, startLeft = 0, startTop = 0;
+
+            function clamp(value, max) {
+                if (typeof value !== 'number' || !isFinite(value)) value = 0;
+                if (typeof max !== 'number' || !isFinite(max)) max = 0;
+                return Math.max(0, Math.min(value, max));
+            }
+
+            function isValidPos(pos) {
+                if (!pos || typeof pos !== 'object') return false;
+                if (pos.mode !== 'left' && pos.mode !== 'right' && pos.mode !== 'floating') return false;
+                if (typeof pos.top !== 'number' || !isFinite(pos.top)) return false;
+                if (pos.mode === 'floating' && (typeof pos.left !== 'number' || !isFinite(pos.left))) return false;
+                return true;
+            }
+
+            function applyPosition(pos) {
+                btn.classList.remove('docked-left', 'floating');
+                btn.style.transform = 'none';
+                const top = clamp(pos.top, window.innerHeight - btn.offsetHeight);
+                if (pos.mode === 'left') {
+                    btn.style.left = '0px';
+                    btn.style.right = 'auto';
+                    btn.style.top = top + 'px';
+                    btn.classList.add('docked-left');
+                } else if (pos.mode === 'right') {
+                    btn.style.right = '0px';
+                    btn.style.left = 'auto';
+                    btn.style.top = top + 'px';
+                } else {
+                    const left = clamp(pos.left, window.innerWidth - btn.offsetWidth);
+                    btn.style.left = left + 'px';
+                    btn.style.right = 'auto';
+                    btn.style.top = top + 'px';
+                    btn.classList.add('floating');
+                }
+            }
+
+            try {
+                const raw = localStorage.getItem(DRAG_POS_KEY);
+                if (raw) {
+                    const saved = JSON.parse(raw);
+                    if (isValidPos(saved)) {
+                        applyPosition(saved);
+                    } else {
+                        localStorage.removeItem(DRAG_POS_KEY);
+                    }
+                }
+            } catch (e) {
+                try { localStorage.removeItem(DRAG_POS_KEY); } catch (e2) {}
+            }
+
+            btn.addEventListener('mousedown', function(e) {
+                dragging = true;
+                moved = false;
+                const rect = btn.getBoundingClientRect();
+                startX = e.clientX;
+                startY = e.clientY;
+                startLeft = rect.left;
+                startTop = rect.top;
+                // Switch to free left/top positioning while dragging
+                btn.style.left = startLeft + 'px';
+                btn.style.right = 'auto';
+                btn.style.top = startTop + 'px';
+                btn.style.transform = 'none';
+                btn.style.transition = 'none';
+                btn.style.cursor = 'grabbing';
+                document.body.style.userSelect = 'none';
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', function(e) {
+                if (!dragging) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+                const newLeft = clamp(startLeft + dx, window.innerWidth - btn.offsetWidth);
+                const newTop = clamp(startTop + dy, window.innerHeight - btn.offsetHeight);
+                btn.style.left = newLeft + 'px';
+                btn.style.top = newTop + 'px';
+                // Live preview of the mode it will snap to on drop
+                if (newLeft <= EDGE_DOCK_THRESHOLD) {
+                    btn.classList.add('docked-left');
+                    btn.classList.remove('floating');
+                } else if (window.innerWidth - (newLeft + btn.offsetWidth) <= EDGE_DOCK_THRESHOLD) {
+                    btn.classList.remove('docked-left', 'floating');
+                } else {
+                    btn.classList.add('floating');
+                    btn.classList.remove('docked-left');
+                }
+            });
+
+            document.addEventListener('mouseup', function() {
+                if (!dragging) return;
+                dragging = false;
+                btn.style.transition = '';
+                btn.style.cursor = 'grab';
+                document.body.style.userSelect = '';
+                if (moved) {
+                    const rect = btn.getBoundingClientRect();
+                    let pos;
+                    if (rect.left <= EDGE_DOCK_THRESHOLD) {
+                        pos = { mode: 'left', top: rect.top };
+                    } else if (window.innerWidth - rect.right <= EDGE_DOCK_THRESHOLD) {
+                        pos = { mode: 'right', top: rect.top };
+                    } else {
+                        pos = { mode: 'floating', top: rect.top, left: rect.left };
+                    }
+                    applyPosition(pos);
+                    try { localStorage.setItem(DRAG_POS_KEY, JSON.stringify(pos)); } catch (e) {}
+                }
+            });
+
+            btn.addEventListener('click', function(e) {
+                if (moved) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    moved = false;
+                }
+            }, true);
+        })();
+
+        document.getElementById('customizerToggleBtn').addEventListener('click', () => {
+            document.getElementById('customizerPanel').classList.toggle('open');
+        });
+        document.getElementById('customizerClose').addEventListener('click', () => {
+            document.getElementById('customizerPanel').classList.remove('open');
+        });
+
+        // Preset swatches
+        document.querySelectorAll('.preset-swatch').forEach(swatch => {
+            swatch.addEventListener('click', function() {
+                document.querySelectorAll('.preset-swatch').forEach(s => s.classList.remove('active'));
+                this.classList.add('active');
+                const theme = presetThemes[this.dataset.preset];
+                if (theme) { applyCSSVars(theme); syncInputsToPrefs(theme); }
+            });
+        });
+
+        // Live preview on color input change
+        document.querySelectorAll('.customizer-body input[type="color"]').forEach(inp => {
+            inp.addEventListener('input', () => applyCSSVars(getInputPrefs()));
+        });
+
+        // Apply & Save
+        document.getElementById('customizerApply').addEventListener('click', () => {
+            const prefs = getInputPrefs();
+            applyCSSVars(prefs);
+            localStorage.setItem(COLOR_PREFS_KEY, JSON.stringify(prefs));
+            document.getElementById('customizerPanel').classList.remove('open');
+        });
+
+        // Reset
+        document.getElementById('customizerReset').addEventListener('click', () => {
+            localStorage.removeItem(COLOR_PREFS_KEY);
+            const defaults = presetThemes.navy;
+            applyCSSVars({ ...defaults, success: '#10b981', warning: '#f59e0b', danger: '#ef4444', bgBody: '#f4f7fa', daySelected: '#00275e' });
+            syncInputsToPrefs({ ...defaults, success: '#10b981', warning: '#f59e0b', danger: '#ef4444', bgBody: '#f4f7fa', daySelected: '#00275e' });
+            document.querySelectorAll('.preset-swatch').forEach(s => s.classList.remove('active'));
+            document.querySelector('[data-preset="navy"]').classList.add('active');
+        });
+    })();
+    </script>
+</body>
+</html>

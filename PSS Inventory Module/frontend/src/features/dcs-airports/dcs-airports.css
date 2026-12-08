@@ -1,0 +1,40 @@
+.dcs-tabs { margin: -4px -4px 14px; }
+.dcs-tabs .tl-tab { padding: 6px 10px; }
+.dcs-tabs .tl-tab.has-error i { color: #b91c1c; }
+.conn-table td { padding: 6px 8px; }
+.conn-table .input-unit { max-width: 150px; }
+
+.dcs-timeline { position: relative; height: 62px; margin: 0 0 14px; padding-top: 4px; border-radius: 6px; background: var(--gray-50); border: 1px solid var(--gray-200); }
+.dcs-tl-bar { position: absolute; height: 18px; padding: 0 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 600; line-height: 18px; color: #fff; white-space: nowrap; overflow: hidden; }
+.dcs-tl-bar.checkin { top: 6px; background: #2a78d6; }
+.dcs-tl-bar.boarding { top: 28px; background: #1c5cab; }
+.dcs-tl-axis { position: absolute; left: 6px; right: 6px; bottom: 2px; display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--gray-500); }
+
+/* Show / Hide columns popover: anchored right under its button. */
+.col-menu { position: relative; }
+.col-hidden-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; margin-left: 4px; padding: 0 5px; border-radius: 9px; background: var(--primary); color: #fff; font-size: 0.7rem; }
+.col-popover { position: absolute; top: calc(100% + 6px); right: 0; z-index: 50; width: 320px; max-width: calc(100vw - 32px); background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); }
+.col-popover-head { display: flex; flex-direction: column; padding: 10px 14px; border-bottom: 1px solid var(--gray-200); }
+.col-popover-head b { color: var(--primary); }
+.col-popover-head span { font-size: 0.78rem; color: var(--gray-500); }
+.col-popover-hint { padding: 8px 14px 0; font-size: 0.8rem; color: var(--gray-600); }
+.col-popover-list { list-style: none; margin: 0; padding: 6px 8px; max-height: 280px; overflow-y: auto; }
+.col-popover-item { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 5px; cursor: pointer; font-size: 0.84rem; }
+.col-popover-item:hover { background: var(--gray-50); }
+.col-popover-name { flex: 1; }
+.col-popover-state { font-size: 0.75rem; color: var(--gray-500); }
+.col-popover-state.off { color: #b91c1c; }
+.col-popover-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--gray-200); }
+
+/* Compact grid: 15 columns must fit without pushing History/Actions off-screen. */
+.dcs-table .table-app { font-size: 0.78rem; }
+.dcs-table .table-app thead th { padding: 8px 5px; letter-spacing: 0; font-size: 0.64rem; white-space: nowrap; text-align: left; }
+.dcs-table .table-app thead th.text-center { text-align: center; }
+.dcs-table .table-app tbody td { padding: 6px 5px; }
+.dcs-table .th-sort { gap: 2px; text-align: left; }
+.dcs-table .th-sort i { font-size: 0.6rem; }
+.dcs-table .table-app tbody td:nth-child(1) { min-width: 110px; max-width: 150px; }
+.dcs-table .table-app tbody td:nth-child(4) { white-space: nowrap; }
+.dcs-table .table-app tbody td:nth-child(12) { white-space: nowrap; }
+.dcs-table .status-badge { padding: 2px 8px; font-size: 0.66rem; }
+.search-panel:has(.col-popover) { position: relative; z-index: 30; overflow: visible; }

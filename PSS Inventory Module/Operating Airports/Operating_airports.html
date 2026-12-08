@@ -1,0 +1,4093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airport Lists | US-Bangla Inventory</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <style>
+        /* --- CORE VARIABLES --- */
+        :root {
+            /* Sidebar Colors */
+            --sidebar-bg: #00275e;
+            --header-highlight-bg: #1A3C7A;
+            --hover-bg: rgba(255, 255, 255, 0.1);
+            --hover-border: #d32f2f;
+            --sidebar-width: 260px;
+            --sidebar-collapsed-width: 60px;
+            --text-grey: #b0c4de;
+            
+            /* Page Colors */
+            --bg-body: #f4f7fa;
+            --card-bg: #ffffff;
+            --text-main: #333;
+            --border-color: #e2e8f0;
+            --input-bg: #f8fafc;
+            
+            /* Top Bar Colors */
+            --topbar-bg: #ffffff;
+            --topbar-height: 70px;
+            --topbar-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            --module-hover-bg: #d2e3fc;
+            
+            /* Module Button Colors - Light versions */
+            --module-inventory: #e8f5e9;
+            --module-pricing: #e3f2fd;
+            --module-sales: #fff3e0;
+            --module-postflight: #f3e5f5;
+            --module-reports: #eceff1;
+            --module-admin: #ffebee;
+            
+            /* Module Text Colors */
+            --module-inventory-text: #2e7d32;
+            --module-pricing-text: #1565c0;
+            --module-sales-text: #ef6c00;
+            --module-postflight-text: #7b1fa2;
+            --module-reports-text: #455a64;
+            --module-admin-text: #c62828;
+            
+            /* Status Colors */
+            --status-active: #28a745;
+            --status-deactivated: #dc3545;
+            --status-bg-active: #d4edda;
+            --status-bg-deactivated: #f8d7da;
+            
+            /* Action Button Colors */
+            --edit-btn: #4CAF50;
+            --delete-btn: #F44336;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- 1. SIDEBAR STYLES --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background-color: var(--sidebar-bg);
+            color: #ffffff;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.15);
+            z-index: 1000;
+            transition: width 0.3s ease, transform 0.3s ease;
+        }
+        .sidebar.collapsed { width: var(--sidebar-collapsed-width); }
+        .sidebar.collapsed .sidebar-brand-text { display: none; }
+        .sidebar.collapsed .feature-link span,
+        .sidebar.collapsed .submodule-header,
+        .sidebar.collapsed .submenu-item span,
+        .sidebar.collapsed .toggle-icon { display: none; }
+        .sidebar.collapsed .submenu-items { display: none !important; }
+        .sidebar.collapsed .feature-link { padding: 10px; justify-content: center; border-left: 3px solid transparent; }
+        .sidebar.collapsed .feature-link i { margin-right: 0; font-size: 15px; }
+        .sidebar.collapsed .feature-link:hover { padding-left: 10px; }
+        .sidebar-brand-link { text-decoration: none; color: inherit; }
+        .sidebar-brand {
+            padding: 14px 16px;
+            background-color: rgba(0,0,0,0.2);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 10px; min-height: 58px;
+        }
+        .brand-content { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+        .brand-icon { font-size: 20px; color: #ffffff; flex-shrink: 0; }
+        .sidebar-brand-text {
+            font-size: 20px; font-weight: 700; letter-spacing: -0.3px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            color: #ffffff; line-height: 1.2;
+        }
+        .sidebar-toggle {
+            background: transparent; border: none; color: white; font-size: 20px;
+            cursor: pointer; padding: 7px; border-radius: 4px; transition: background-color 0.2s ease;
+            display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; flex-shrink: 0;
+        }
+        .sidebar-toggle:hover { background-color: rgba(255, 255, 255, 0.1); }
+        .sidebar-menu { padding-bottom: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .submodule-header {
+            background-color: var(--header-highlight-bg); color: #fff; padding: 8px 16px;
+            font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+            margin-top: 10px; margin-bottom: 2px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: all 0.3s ease; white-space: nowrap; overflow: hidden;
+        }
+        .submodule-header:first-of-type { margin-top: 0; }
+        .feature-link {
+            display: flex; align-items: center; padding: 10px 12px 10px 22px;
+            color: var(--text-grey); text-decoration: none; font-size: 13.8px; font-weight: 500;
+            transition: all 0.2s ease; border-left: 3px solid transparent; white-space: nowrap; overflow: hidden;
+        }
+        .feature-link i { width: 17px; font-size: 13.8px; opacity: 0.7; transition: 0.2s; margin-right: 9px; flex-shrink: 0; }
+        .feature-link:hover { background-color: var(--hover-bg); color: #ffffff; padding-left: 24px; border-left-color: var(--hover-border); }
+        .feature-link:hover i { opacity: 1; color: #ffffff; }
+        .feature-link.active { background-color: var(--hover-bg); color: white; border-left-color: var(--hover-border); font-weight: 600; }
+        .feature-link.active i { opacity: 1; color: #ffffff; }
+        .submenu-trigger { justify-content: space-between; cursor: default; }
+        .submenu-trigger .link-content { display: flex; align-items: center; flex: 1; color: inherit; text-decoration: none; cursor: pointer; }
+        .submenu-trigger .link-content:hover { color: #fff; }
+        .toggle-icon { font-size: 13px; width: 24px; display: flex; align-items: center; justify-content: center; padding: 4px; border-radius: 4px; cursor: pointer; transition: transform 0.2s, background 0.2s; flex-shrink: 0; }
+        .toggle-icon:hover { background: rgba(255,255,255,0.15); }
+        .sidebar .toggle-icon i { margin-right: 0; pointer-events: none; width: auto; font-size: 13px; opacity: 1; color: #fff; }
+        .submenu-trigger[aria-expanded="true"] .toggle-icon { transform: rotate(90deg); }
+        .submenu-items { padding-left: 28px; margin: 0; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        .submenu-items.expanded { max-height: 200px; }
+        .submenu-item {
+            display: flex; align-items: center; padding: 7px 10px; color: var(--text-grey);
+            text-decoration: none; font-size: 13px; font-weight: 500; border-left: 3px solid transparent;
+            white-space: nowrap; overflow: hidden; cursor: pointer;
+            transition: background 0.2s, color 0.2s, padding-left 0.2s, border-color 0.2s;
+        }
+        .submenu-item i { width: 14px; font-size: 11px; margin-right: 8px; opacity: 0.6; }
+        .submenu-item:hover { background: var(--hover-bg); color: #fff; border-left-color: var(--hover-border); padding-left: 14px; }
+        .sidebar::-webkit-scrollbar { width: 5px; }
+        .sidebar::-webkit-scrollbar-track { background: transparent; }
+        .sidebar::-webkit-scrollbar-thumb { background: #3e5c9a; border-radius: 4px; }
+        .sidebar::-webkit-scrollbar-thumb:hover { background: #5a7ec4; }
+
+        /* --- 2. TOP BAR STYLES --- */
+        .top-bar {
+            position: fixed;
+            left: var(--sidebar-width);
+            right: 0;
+            top: 0;
+            height: var(--topbar-height);
+            background-color: var(--topbar-bg);
+            box-shadow: var(--topbar-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            z-index: 999;
+            transition: left 0.3s ease;
+        }
+
+        .sidebar.collapsed + .top-bar {
+            left: var(--sidebar-collapsed-width);
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            margin-top: var(--topbar-height);
+            padding: 20px;
+            width: calc(100% - var(--sidebar-width));
+            height: calc(100vh - var(--topbar-height));
+            overflow: hidden;
+            background: rgba(248, 250, 252, 0.95);
+            transition: margin-left 0.3s ease, width 0.3s ease;
+        }
+
+        .sidebar.collapsed ~ .main-content {
+            margin-left: var(--sidebar-collapsed-width);
+            width: calc(100% - var(--sidebar-collapsed-width));
+        }
+
+        /* Module Buttons Section */
+        .module-buttons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 10px 0;
+            flex-grow: 1;
+            max-width: calc(100% - 200px);
+        }
+
+        /* Hide scrollbar but keep functionality */
+        .module-buttons::-webkit-scrollbar {
+            height: 4px;
+        }
+        
+        .module-buttons::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 2px;
+        }
+        
+        .module-buttons::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 2px;
+        }
+        
+        .module-buttons::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+
+        .module-btn {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            padding: 0 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-width: 160px;
+            height: 48px;
+            text-align: left;
+            background-color: #f8f9fa;
+        }
+
+        .module-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .module-btn i {
+            font-size: 16px;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Inventory Button */
+        .module-btn.inventory {
+            background-color: var(--module-inventory);
+            color: var(--module-inventory-text);
+            border-left: 4px solid var(--module-inventory-text);
+        }
+
+        .module-btn.inventory.active {
+            background-color: #c8e6c9;
+            font-weight: 700;
+        }
+
+        /* Pricing Button */
+        .module-btn.pricing {
+            background-color: var(--module-pricing);
+            color: var(--module-pricing-text);
+            border-left: 4px solid var(--module-pricing-text);
+        }
+
+        .module-btn.pricing.active {
+            background-color: #bbdefb;
+            font-weight: 700;
+        }
+
+        /* Sales Button */
+        .module-btn.sales {
+            background-color: var(--module-sales);
+            color: var(--module-sales-text);
+            border-left: 4px solid var(--module-sales-text);
+        }
+
+        .module-btn.sales.active {
+            background-color: #ffe0b2;
+            font-weight: 700;
+        }
+
+        /* Post Flight Button */
+        .module-btn.postflight {
+            background-color: var(--module-postflight);
+            color: var(--module-postflight-text);
+            border-left: 4px solid var(--module-postflight-text);
+        }
+
+        .module-btn.postflight.active {
+            background-color: #e1bee7;
+            font-weight: 700;
+        }
+
+        /* Reports Button */
+        .module-btn.reports {
+            background-color: var(--module-reports);
+            color: var(--module-reports-text);
+            border-left: 4px solid var(--module-reports-text);
+        }
+
+        .module-btn.reports.active {
+            background-color: #cfd8dc;
+            font-weight: 700;
+        }
+
+        /* Administration Button */
+        .module-btn.administration {
+            background-color: var(--module-admin);
+            color: var(--module-admin-text);
+            border-left: 4px solid var(--module-admin-text);
+        }
+
+        .module-btn.administration.active {
+            background-color: #ffcdd2;
+            font-weight: 700;
+        }
+
+        /* Right Section with Admin Login */
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .admin-login {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease;
+            min-width: 160px;
+            border: 1px solid #e0e0e0;
+            background-color: #f8f9fa;
+        }
+
+        .admin-login:hover {
+            background-color: #e9ecef;
+        }
+
+        .admin-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00275e 0%, #1A3C7A 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            box-shadow: 0 2px 5px rgba(0, 39, 94, 0.3);
+        }
+
+        .admin-info {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .admin-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #00275e;
+        }
+
+        .admin-status {
+            font-size: 12px;
+            color: #5f6368;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #34a853;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* --- ACTION BAR STYLES --- */
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* UPDATED: Page title removed - hidden as per request */
+        .page-title {
+            display: none;
+        }
+
+        .action-buttons-group {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        /* Updated Activity Log Button with light color */
+        .btn-activity-log {
+            background-color: #e3f2fd;
+            color: #1565c0;
+            border: 1px solid #bbdefb;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-activity-log:hover {
+            background-color: #bbdefb;
+            color: #0d47a1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(21, 101, 192, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: #f8f9fa;
+            color: #495057;
+            border: 1px solid #dee2e6;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e9ecef;
+            border-color: #adb5bd;
+        }
+
+        /* Export Data Button */
+        .btn-export-data {
+            background-color: #00275e;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-export-data:hover {
+            background-color: #1A3C7A;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 39, 94, 0.2);
+        }
+
+        /* --- MAIN CONTENT LAYOUT --- */
+        /* Full width table container (default state) */
+        .full-table-container {
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            height: calc(100vh - var(--topbar-height) - 40px);
+            max-height: calc(100vh - var(--topbar-height) - 40px);
+            width: 100%;
+        }
+
+        /* Split layout for table and details - 50/50 ratio (when details is open) */
+        .split-container {
+            display: none;
+            gap: 16px;
+            height: calc(100vh - var(--topbar-height) - 40px);
+            max-height: calc(100vh - var(--topbar-height) - 40px);
+        }
+
+        .split-container.active {
+            display: flex;
+        }
+
+        .split-table-container {
+            flex: 0 0 50%;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .split-details-container {
+            flex: 0 0 50%;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            height: 100%;
+        }
+
+        /* Updated Table Header with title on left, search on right */
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            background-color: #f8fafc;
+        }
+
+        /* UPDATED: Table title font size 24 and bold 700 left alignment */
+        .table-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #00275e;
+            margin: 0;
+            text-align: left;
+        }
+
+        .search-filter-container {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            width: 280px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 8px 35px 8px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+            background-color: var(--input-bg);
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #00275e;
+            box-shadow: 0 0 0 3px rgba(0, 39, 94, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .status-filter {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .status-filter label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #475569;
+            white-space: nowrap;
+        }
+
+        .status-select {
+            padding: 8px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+            background-color: white;
+            min-width: 130px;
+            cursor: pointer;
+        }
+
+        .status-select:focus {
+            outline: none;
+            border-color: #00275e;
+        }
+
+        /* --- TABLE STYLES --- */
+        .table-responsive {
+            flex: 1;
+            overflow-y: auto;
+            border-radius: 0;
+            border: none;
+        }
+
+        .airport-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .airport-table thead {
+            position: sticky;
+            top: 0;
+            background-color: #00275e;
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* UPDATED: Airport Name column header left-aligned */
+        .airport-table th:first-child {
+            text-align: left;
+            padding-left: 15px;
+        }
+
+        /* Middle alignment for other table headers */
+        .airport-table th {
+            padding: 12px 15px;
+            text-align: center;
+            font-weight: 600;
+            color: white;
+            border-bottom: 2px solid #e2e8f0;
+            white-space: nowrap;
+        }
+
+        /* UPDATED: Airport Name column left-aligned with thicker font */
+        .airport-table td:first-child {
+            padding: 10px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+            vertical-align: middle;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        /* Middle alignment for other table cells */
+        .airport-table td {
+            padding: 10px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+            vertical-align: middle;
+            text-align: center;
+        }
+
+        .airport-table tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .airport-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Status badges — matched to Aircraft Configuration page */
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .status-active { background-color: #d1fae5; color: #065f46; }
+        .status-deactivated { background-color: #fee2e2; color: #991b1b; }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        /* Updated Edit/Delete button styles to match Aircraft_types.html */
+        .table-btn {
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid #e2e8f0;
+            background-color: #f8fafc;
+            color: #333;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .table-btn:hover {
+            background-color: #e2e8f0;
+        }
+
+        .table-btn.view {
+            background-color: #e3f2fd;
+            color: #1565c0;
+            border-color: #bbdefb;
+        }
+
+        .table-btn.view:hover {
+            background-color: #bbdefb;
+        }
+
+        /* Pagination Styles - Matching Aircraft_lists.html */
+        .pagination-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding: 15px 20px;
+            border-top: 2px solid #e2e8f0;
+            background-color: #f8fafc;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .pagination-info {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pagination-btn {
+            padding: 6px 12px;
+            border: 1px solid #e2e8f0;
+            background-color: white;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination-numbers {
+            display: flex;
+            gap: 4px;
+        }
+
+        .page-number {
+            min-width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e2e8f0;
+            background-color: white;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #475569;
+        }
+
+        .page-number:hover {
+            background-color: #f1f5f9;
+        }
+
+        .page-number.active {
+            background-color: #00275e;
+            color: white;
+            border-color: #00275e;
+            font-weight: 600;
+        }
+
+        .page-input {
+            width: 60px;
+            padding: 6px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .page-input:focus {
+            outline: none;
+            border-color: #00275e;
+        }
+
+        /* --- DETAILS PANEL STYLES --- */
+        .details-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 25px 15px 25px;
+            border-bottom: 1px solid #e2e8f0;
+            background-color: #f8fafc;
+        }
+
+        .details-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #00275e;
+            margin: 0;
+        }
+
+        .details-subtitle {
+            font-size: 14px;
+            color: #64748b;
+            margin-top: 5px;
+        }
+
+        .close-details-btn {
+            background: none;
+            border: none;
+            color: #666;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+        }
+
+        .close-details-btn:hover {
+            background-color: #f8fafc;
+            color: #00275e;
+        }
+
+        .details-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 25px;
+        }
+
+        /* UPDATED: Info card styling */
+        .info-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #00275e;
+        }
+
+        .info-card h4 {
+            color: #00275e;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .info-card p {
+            margin: 0;
+            color: #495057;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .detail-section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        /* UPDATED: Field name and data box in same line - two column layout */
+        .detail-row {
+            display: flex;
+            margin-bottom: 15px;
+            gap: 15px;
+        }
+
+        .detail-item {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #475569;
+            font-size: 13px;
+            min-width: 180px;
+            white-space: nowrap;
+        }
+
+        .detail-value-box {
+            background-color: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-size: 14px;
+            color: #334155;
+            min-height: 38px;
+            display: flex;
+            align-items: center;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .detail-value-box .status-badge {
+            margin: 0;
+        }
+
+        /* Single row layout */
+        .detail-row-single {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        .detail-item-single {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .detail-label-single {
+            font-weight: 600;
+            color: #475569;
+            font-size: 13px;
+            min-width: 180px;
+            white-space: nowrap;
+        }
+
+        .detail-value-box-single {
+            background-color: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-size: 14px;
+            color: #334155;
+            min-height: 38px;
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        /* Section divider */
+        .section-divider {
+            height: 1px;
+            background-color: #e9ecef;
+            margin: 25px 0;
+        }
+
+        /* Timezone table */
+        .timezone-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .timezone-table th {
+            background-color: #f8f9fa;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            color: #495057;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .timezone-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e9ecef;
+            font-size: 14px;
+            color: #212529;
+        }
+
+        .timezone-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* No daylight saving time box */
+        .no-daylight-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #6c757d;
+        }
+
+        .no-daylight-text {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 10px;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: translateY(20px);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .modal-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #fee2e2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #dc2626;
+            font-size: 20px;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #94a3b8;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 4px;
+        }
+
+        .modal-close:hover {
+            background-color: #f1f5f9;
+            color: #64748b;
+        }
+
+        .modal-message {
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* UPDATED: Modal actions with more space above */
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn-modal {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-modal-cancel {
+            background-color: #f1f5f9;
+            color: #475569;
+        }
+
+        .btn-modal-cancel:hover {
+            background-color: #e2e8f0;
+        }
+
+        .btn-modal-confirm {
+            background-color: #00275e;
+            color: white;
+        }
+
+        .btn-modal-confirm:hover {
+            background-color: #1A3C7A;
+        }
+
+        /* Status Change Preview */
+        .status-preview {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .status-preview-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .status-preview-item {
+            text-align: center;
+        }
+
+        .status-preview-label {
+            font-size: 12px;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+
+        .status-arrow {
+            color: #6c757d;
+            font-size: 20px;
+        }
+
+        /* Activity Log Modal */
+        .log-modal .modal-content {
+            max-width: 700px;
+        }
+
+        .log-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .log-table th {
+            background-color: #f8fafc;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #475569;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .log-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+        }
+
+        .log-table tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .log-timestamp {
+            color: #64748b;
+            font-size: 12px;
+            font-family: monospace;
+        }
+
+        /* ===== Activity Log (ported from Aircraft Types) ===== */
+        #activityModal .al-modal-content{max-width:880px;width:94%;padding:0;border-radius:16px;overflow:hidden;box-shadow:0 28px 64px rgba(0,0,0,0.22);max-height:90vh;}
+        .al-header{background:linear-gradient(135deg,#00275e 0%,#1a3c7a 55%,#0d4fa8 100%);padding:24px 28px 20px;position:relative;overflow:hidden}
+        .al-header::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;background:rgba(255,255,255,0.05);border-radius:50%;pointer-events:none;z-index:0}
+        .al-header::after{content:'';position:absolute;bottom:-70px;right:100px;width:240px;height:240px;background:rgba(255,255,255,0.04);border-radius:50%;pointer-events:none;z-index:0}
+        .al-header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;position:relative;z-index:2}
+        .al-header-left{display:flex;align-items:center;gap:14px}
+        .al-header-icon{width:46px;height:46px;background:rgba(255,255,255,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;backdrop-filter:blur(6px);flex-shrink:0}
+        .al-header-text h2{font-size:20px;font-weight:700;color:#fff;margin:0 0 2px}
+        .al-header-text p{font-size:13px;color:rgba(255,255,255,0.6);margin:0}
+        .al-close-btn{background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.22);color:#fff;width:36px;height:36px;border-radius:9px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:background 0.2s;flex-shrink:0;position:relative;z-index:10}
+        .al-close-btn:hover{background:rgba(255,255,255,0.26)}
+        .al-stats-bar{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:2}
+        .al-stat{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.16);border-radius:10px;padding:8px 16px;display:flex;align-items:center;gap:8px;backdrop-filter:blur(4px)}
+        .al-stat-icon{font-size:13px}
+        .al-stat-icon.added{color:#6ee7b7}
+        .al-stat-icon.edited{color:#93c5fd}
+        .al-stat-icon.deleted{color:#fca5a5}
+        .al-stat-icon.export{color:#fde68a}
+        .al-stat-label{font-size:12px;color:rgba(255,255,255,0.6)}
+        .al-stat-count{font-size:15px;font-weight:700;color:#fff}
+        .al-toolbar{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid #e2e8f0;background:#f8fafc;gap:12px;flex-wrap:wrap}
+        .al-filter-tabs{display:flex;gap:6px;flex-wrap:wrap}
+        .al-filter-tab{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;border:1.5px solid #e2e8f0;cursor:pointer;transition:all 0.18s;background:#fff;color:#64748b}
+        .al-filter-tab:hover{background:#f1f5f9;border-color:#cbd5e1}
+        .al-filter-tab.f-all{background:#00275e;color:#fff;border-color:#00275e}
+        .al-filter-tab.f-added{background:#d1fae5;color:#065f46;border-color:#6ee7b7}
+        .al-filter-tab.f-edited{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+        .al-filter-tab.f-deleted{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+        .al-filter-tab.f-export{background:#fef3c7;color:#92400e;border-color:#fde68a}
+        .al-search-box{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #e2e8f0;border-radius:8px;padding:7px 12px;transition:border-color 0.2s}
+        .al-search-box:focus-within{border-color:#00275e}
+        .al-search-box i{color:#94a3b8;font-size:13px}
+        .al-search-box input{border:none;outline:none;background:transparent;font-size:13px;color:#334155;width:155px}
+        .al-body{max-height:380px;overflow-y:auto}
+        .al-body::-webkit-scrollbar{width:5px}
+        .al-body::-webkit-scrollbar-track{background:#f1f5f9}
+        .al-body::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:10px}
+        .al-timeline{padding:14px 22px;display:flex;flex-direction:column;gap:9px}
+        @keyframes alEntryIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+        .al-entry{display:flex;align-items:flex-start;gap:14px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:13px 15px;transition:box-shadow 0.18s,border-color 0.18s;animation:alEntryIn 0.28s ease both}
+        .al-entry:hover{box-shadow:0 4px 16px rgba(0,0,0,0.07);border-color:#cbd5e1}
+        .al-entry-icon{width:36px;height:36px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px}
+        .al-entry-icon.added{background:#d1fae5;color:#059669}
+        .al-entry-icon.edited{background:#dbeafe;color:#2563eb}
+        .al-entry-icon.deleted{background:#fee2e2;color:#dc2626}
+        .al-entry-icon.export{background:#fef3c7;color:#d97706}
+        .al-entry-body{flex:1;min-width:0}
+        .al-entry-top{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
+        .al-badge{padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:0.4px;flex-shrink:0}
+        .al-badge.added{background:#d1fae5;color:#065f46}
+        .al-badge.edited{background:#dbeafe;color:#1e40af}
+        .al-badge.deleted{background:#fee2e2;color:#991b1b}
+        .al-badge.export{background:#fef3c7;color:#92400e}
+        .al-entry-detail{font-size:12px;color:#64748b;line-height:1.55}
+        .al-entry-meta{display:flex;align-items:center;gap:14px;margin-top:6px}
+        .al-meta-item{display:flex;align-items:center;gap:5px;font-size:11px;color:#94a3b8}
+        .al-meta-item i{font-size:10px}
+        .al-empty{text-align:center;padding:48px 24px;color:#94a3b8}
+        .al-empty i{font-size:36px;margin-bottom:12px;display:block;color:#cbd5e1}
+        .al-empty p{font-size:14px;margin:0}
+        .al-footer{display:flex;align-items:center;justify-content:space-between;padding:13px 22px;border-top:1px solid #e2e8f0;background:#f8fafc}
+        .al-count-text{font-size:12px;color:#94a3b8}
+        .al-export-btn{display:flex;align-items:center;gap:7px;padding:7px 16px;background:#00275e;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;transition:background 0.2s}
+        .al-export-btn:hover{background:#1a3c7a}
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .split-container {
+                flex-direction: column;
+            }
+            
+            .split-table-container, .split-details-container {
+                flex: 0 0 100%;
+                width: 100%;
+            }
+            
+            .search-box {
+                width: 250px;
+            }
+            
+            .detail-item {
+                gap: 10px;
+            }
+            
+            .detail-label {
+                min-width: 150px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .table-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .search-filter-container {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            
+            .search-box {
+                flex: 1;
+                min-width: 200px;
+            }
+            
+            .action-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .action-buttons-group {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .table-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .pagination-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .pagination-controls {
+                justify-content: center;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .detail-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .detail-item {
+                width: 100%;
+            }
+            
+            .detail-label {
+                min-width: 140px;
+            }
+            
+            .module-btn {
+                min-width: 140px;
+            }
+            
+            .admin-login {
+                min-width: 140px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .top-bar {
+                padding: 0 15px;
+            }
+            
+            .main-content {
+                padding: 15px;
+            }
+            
+            .module-btn {
+                min-width: 120px;
+                padding: 0 12px;
+                font-size: 13px;
+            }
+            
+            .admin-login {
+                min-width: auto;
+                padding: 8px 12px;
+            }
+            
+            .admin-info {
+                display: none;
+            }
+        }
+    </style>
+    <style>
+        /* ====== COLOR CUSTOMIZER PANEL (SHARED COMPONENT) ====== */
+        .color-customizer-toggle {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary, #00275e);
+            color: white;
+            border: none;
+            border-radius: 8px 0 0 8px;
+            padding: 10px 8px;
+            cursor: grab;
+            z-index: 1100;
+            box-shadow: -2px 2px 8px rgba(0,0,0,0.2);
+            writing-mode: vertical-lr;
+            text-orientation: mixed;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+        .color-customizer-toggle:hover { background: var(--primary-light, #1A3C7A); }
+        .color-customizer-toggle i { writing-mode: horizontal-tb; font-size: 13px; }
+
+        /* Docked to the left edge — mirror of the default right dock */
+        .color-customizer-toggle.docked-left {
+            border-radius: 0 8px 8px 0;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Dropped away from an edge — becomes a normal floating pill button */
+        .color-customizer-toggle.floating {
+            writing-mode: horizontal-tb;
+            text-orientation: initial;
+            border-radius: 8px;
+            padding: 10px 16px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+        }
+        .color-customizer-toggle.floating i { font-size: 14px; }
+
+        .color-customizer-panel {
+            position: fixed;
+            right: -380px;
+            top: 0;
+            width: 380px;
+            height: 100vh;
+            background: #fff;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+            z-index: 1200;
+            transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .color-customizer-panel.open { right: 0; }
+
+        .customizer-header {
+            background: linear-gradient(135deg, var(--primary, #00275e) 0%, var(--primary-light, #1A3C7A) 100%);
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .customizer-header h6 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .customizer-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .customizer-close:hover { background: rgba(255,255,255,0.35); }
+
+        .customizer-body {
+            padding: 16px 20px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+        .customizer-body::-webkit-scrollbar { width: 4px; }
+        .customizer-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        .customizer-section {
+            margin-bottom: 20px;
+        }
+        .customizer-section-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #64748b;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .color-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .color-row label {
+            font-size: 0.8rem;
+            color: #334155;
+            font-weight: 500;
+            flex: 1;
+        }
+        .color-row input[type="color"] {
+            width: 38px;
+            height: 28px;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 1px;
+            cursor: pointer;
+            background: none;
+        }
+
+        .customizer-preset-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+        .preset-swatches {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .preset-swatch {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.15s, border-color 0.15s;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }
+        .preset-swatch:hover { transform: scale(1.15); border-color: #64748b; }
+        .preset-swatch.active { border-color: #1e293b; transform: scale(1.1); }
+
+        .customizer-footer {
+            padding: 12px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+            background: #f8fafc;
+        }
+        .customizer-btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid;
+            transition: all 0.2s;
+        }
+        .customizer-btn.apply {
+            background: var(--primary, #00275e);
+            color: white;
+            border-color: var(--primary, #00275e);
+        }
+        .customizer-btn.apply:hover { background: var(--primary-light, #1A3C7A); }
+        .customizer-btn.reset {
+            background: white;
+            color: #64748b;
+            border-color: #cbd5e1;
+        }
+        .customizer-btn.reset:hover { background: #f1f5f9; color: #334155; }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+        <a href="../Inventory Homepage/Inventory_Homepage.html" class="sidebar-brand-link">
+            <div class="sidebar-brand">
+                <div class="brand-content">
+                    <i class="fa-solid fa-plane-up brand-icon"></i>
+                    <span class="sidebar-brand-text">PSS-Inventory</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+        </a>
+        <div class="sidebar-menu">
+            <!-- Aircraft Manage -->
+            <div class="submodule-header">Aircraft Manage</div>
+            <a href="../Aircraft Cabins/Aircraft_cabins.html" class="feature-link"><i class="fa-solid fa-chair"></i><span>Aircraft Cabins</span></a>
+            <a href="../Aircraft Types/Aircraft_types.html" class="feature-link"><i class="fa-solid fa-plane"></i><span>Aircraft Types</span></a>
+            <a href="../Aircraft Configuration/Aircraft_Configuration.html" class="feature-link"><i class="fa-solid fa-jet-fighter-up"></i><span>Aircraft Configuration</span></a>
+            <a href="../Seat Mapping/Seat_Mapping.html" class="feature-link"><i class="fa-solid fa-map"></i><span>Seat Mapping</span></a>
+
+            <!-- Ancillary & SSR Groups (expandable) -->
+            <div class="submenu-container">
+                <div class="feature-link submenu-trigger" id="ancillaryTrigger" aria-expanded="false">
+                    <a class="link-content" href="../Ancillary & SSR Groups/Ancillary.html" id="ancillaryTextLink">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Ancillary &amp; SSR Groups</span>
+                    </a>
+                    <span class="toggle-icon" id="expandIconBtn">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </span>
+                </div>
+                <div class="submenu-items" id="ancillarySubmenuItems">
+                    <a href="../Ancillary & SSR Groups/Ancillary.html" class="submenu-item">
+                        <i class="fa-solid fa-cube"></i><span>Ancillary Management</span>
+                    </a>
+                    <a href="../Ancillary & SSR Groups/SSR_Management.html" class="submenu-item">
+                        <i class="fa-solid fa-tag"></i><span>SSR Management</span>
+                    </a>
+                </div>
+            </div>
+
+            <a href="../RBDs Setup/RBDs_setup.html" class="feature-link"><i class="fa-solid fa-cube"></i><span>RBDs Setup</span></a>
+            <a href="../Offer Templates/Offer_templates.html" class="feature-link"><i class="fa-solid fa-file-contract"></i><span>Offer Template</span></a>
+
+            <!-- Airport Manage -->
+            <div class="submodule-header">Airport Manage</div>
+            <a href="../Operating Airports/Operating_airports.html" class="feature-link active"><i class="fa-solid fa-building"></i><span>Operating Airports</span></a>
+            <a href="../DCS Airports/Dcs_airports.html" class="feature-link"><i class="fa-solid fa-terminal"></i><span>DCS Airports</span></a>
+            <a href="../City Pairs/City_pairs.html" class="feature-link"><i class="fa-solid fa-route"></i><span>City Pairs (Route)</span></a>
+            <a href="../Metropoliton City/Metropoliton_city.html" class="feature-link"><i class="fa-solid fa-city"></i><span>Metropoliton City</span></a>
+
+            <!-- Flight Schedule -->
+            <div class="submodule-header">Flight Schedule</div>
+            <a href="../Flight Schedules/Flight_schedules.html" class="feature-link"><i class="fa-solid fa-calendar-week"></i><span>Flight Schedules</span></a>
+            <a href="../Flight List/Flight_list.html" class="feature-link"><i class="fas fa-list"></i><span>Flight Lists</span></a>
+            <a href="../Connecting Flight/Connecting_flights.html" class="feature-link"><i class="fa-solid fa-link"></i><span>Connecting Flights</span></a>
+            <a href="../Flight Timetable/Flight_timetable.html" class="feature-link"><i class="fa-solid fa-calendar-alt"></i><span>Flight Timetable</span></a>
+            <a href="../Availabilities Tracking/Availabilities_tracking.html" class="feature-link"><i class="fa-solid fa-chart-line"></i><span>Availabilities Tracking</span></a>
+        </div>
+    </nav>
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <!-- Module Buttons -->
+        <div class="module-buttons">
+            <button class="module-btn inventory active">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                Inventory
+            </button>
+            <button class="module-btn pricing">
+                <i class="fa-solid fa-dollar-sign"></i>
+                Pricing
+            </button>
+            <button class="module-btn sales">
+                <i class="fa-solid fa-shopping-cart"></i>
+                Sales
+            </button>
+            <button class="module-btn postflight">
+                <i class="fa-solid fa-plane-arrival"></i>
+                Post Flight Management
+            </button>
+            <button class="module-btn reports">
+                <i class="fa-solid fa-chart-pie"></i>
+                Reports
+            </button>
+            <button class="module-btn administration" id="adminButton">
+                <i class="fa-solid fa-cogs"></i>
+                Administration
+            </button>
+        </div>
+
+        <!-- Right: Admin Login Section -->
+        <div class="topbar-right">
+            <!-- Admin Login Info -->
+            <div class="admin-login">
+                <div class="admin-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div class="admin-info">
+                    <span class="admin-name">Admin User</span>
+                    <span class="admin-status">
+                        <span class="status-dot"></span>
+                        Online
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- Action Bar with Activity Log, Export Data buttons (Removed Airport Lists Top bar) -->
+        <div class="action-bar" style="display: none;">
+            <div class="page-title">
+                <i class="fas fa-building"></i>
+                 Airport Lists
+            </div>
+            <div class="action-buttons-group">
+                <button class="btn-activity-log" id="activityLogBtn">
+                    <i class="fas fa-history"></i>
+                    Activity Log
+                </button>
+                <button class="btn-export-data" id="exportDataBtn">
+                    <i class="fas fa-download"></i>
+                    Export Data
+                </button>
+            </div>
+        </div>
+
+        <!-- Default: Full width table container -->
+        <div class="full-table-container" id="fullTableContainer">
+            <!-- Table Header with title on left, search on right, and action buttons inline after status filter -->
+            <div class="table-header">
+                <h2 class="table-title">Airport Lists</h2>
+                <div class="search-filter-container">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search by IATA code, airport...">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                    <div class="status-filter">
+                        <label for="statusFilter">Status:</label>
+                        <select id="statusFilter" class="status-select">
+                            <option value="all">All Status</option>
+                            <option value="Active">Active</option>
+                            <option value="Deactivated">Deactivated</option>
+                        </select>
+                    </div>
+                    <!-- Activity Log and Export Data buttons placed just after status filter -->
+                    <button class="btn-activity-log" id="activityLogBtnInline">
+                        <i class="fas fa-history"></i>
+                        Activity Log
+                    </button>
+                    <button class="btn-export-data" id="exportDataBtnInline">
+                        <i class="fas fa-download"></i>
+                        Export Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive">
+                <table class="airport-table">
+                    <thead>
+                        <tr>
+                            <th>Airport Name</th>
+                            <th>IATA Code</th>
+                            <th>Status</th>
+                            <th>View Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination - Matching Aircraft_lists.html -->
+            <div class="pagination-container">
+                <div class="pagination-info" id="pageInfo">
+                    Showing 1 to 10 of 20 entries
+                </div>
+                <div class="pagination-controls">
+                    <button class="pagination-btn" id="firstPage">
+                        <i class="fas fa-angle-double-left"></i>
+                    </button>
+                    <button class="pagination-btn" id="prevPage">
+                        <i class="fas fa-angle-left"></i>
+                    </button>
+                    <div class="pagination-numbers" id="pageNumbers">
+                        <!-- Page numbers will be populated by JavaScript -->
+                    </div>
+                    <button class="pagination-btn" id="nextPage">
+                        <i class="fas fa-angle-right"></i>
+                    </button>
+                    <button class="pagination-btn" id="lastPage">
+                        <i class="fas fa-angle-double-right"></i>
+                    </button>
+                    <div>
+                        <span>Go to:</span>
+                        <input type="number" min="1" class="page-input" id="pageInput">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Split Container for Table and Details (hidden by default) -->
+        <div class="split-container" id="splitContainer">
+            <!-- Table Section (50% width) -->
+            <div class="split-table-container" id="splitTableContainer">
+                <!-- Table Header with title on left, search on right, action buttons inline -->
+                <div class="table-header">
+                    <h2 class="table-title">Airport Lists</h2>
+                    <div class="search-filter-container">
+                        <div class="search-box">
+                            <input type="text" id="splitSearchInput" placeholder="Search by IATA code, airport...">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                        <div class="status-filter">
+                            <label for="splitStatusFilter">Status:</label>
+                            <select id="splitStatusFilter" class="status-select">
+                                <option value="all">All Status</option>
+                                <option value="Active">Active</option>
+                                <option value="Deactivated">Deactivated</option>
+                            </select>
+                        </div>
+                        <button class="btn-activity-log" id="splitActivityLogBtn">
+                            <i class="fas fa-history"></i>
+                            Activity Log
+                        </button>
+                        <button class="btn-export-data" id="splitExportDataBtn">
+                            <i class="fas fa-download"></i>
+                            Export Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="table-responsive">
+                    <table class="airport-table">
+                        <thead>
+                            <tr>
+                                <th>Airport Name</th>
+                                <th>IATA Code</th>
+                                <th>Status</th>
+                                <th>View Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="splitTableBody">
+                            <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination-container">
+                    <div class="pagination-info" id="splitPageInfo">
+                        Showing 1 to 10 of 20 entries
+                    </div>
+                    <div class="pagination-controls">
+                        <button class="pagination-btn" id="splitFirstPage">
+                            <i class="fas fa-angle-double-left"></i>
+                        </button>
+                        <button class="pagination-btn" id="splitPrevPage">
+                            <i class="fas fa-angle-left"></i>
+                        </button>
+                        <div class="pagination-numbers" id="splitPageNumbers">
+                            <!-- Page numbers will be populated by JavaScript -->
+                        </div>
+                        <button class="pagination-btn" id="splitNextPage">
+                            <i class="fas fa-angle-right"></i>
+                        </button>
+                        <button class="pagination-btn" id="splitLastPage">
+                            <i class="fas fa-angle-double-right"></i>
+                        </button>
+                        <div>
+                            <span>Go to:</span>
+                            <input type="number" min="1" class="page-input" id="splitPageInput">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Details Section (50% width) -->
+            <div class="split-details-container" id="splitDetailsContainer">
+                <div class="details-header">
+                    <div>
+                        <h2 class="details-title">Airport Configuration Details</h2>
+                        <p class="details-subtitle" id="detailsSubtitle">Detailed information about the selected airport</p>
+                    </div>
+                    <button class="close-details-btn" id="closeDetailsBtn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="details-content" id="detailsContent">
+                    <!-- Details will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Status Change Modal -->
+    <div class="modal-overlay" id="statusModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <h3 class="modal-title" id="statusModalTitle">Change Airport Status</h3>
+                <button class="modal-close" id="closeStatusModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <p class="modal-message" id="statusModalMessage">
+                Are you sure you want to change the status of this airport?
+            </p>
+            <div class="status-preview">
+                <div class="status-preview-content">
+                    <div class="status-preview-item">
+                        <div class="status-preview-label">Current Status</div>
+                        <span id="currentStatusBadge" class="status-badge" style="cursor: default;">Active</span>
+                    </div>
+                    <div class="status-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="status-preview-item">
+                        <div class="status-preview-label">New Status</div>
+                        <span id="newStatusBadge" class="status-badge" style="cursor: default;">Deactivated</span>
+                    </div>
+                </div>
+            </div>
+            <!-- UPDATED: Buttons shifted lower with margin-top -->
+            <div class="modal-actions">
+                <button class="btn-modal btn-modal-cancel" id="statusCancelBtn">Cancel</button>
+                <button class="btn-modal btn-modal-confirm" id="statusConfirmBtn">Confirm Change</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Activity Logs Modal -->
+    <div class="modal-overlay" id="activityModal">
+        <div class="modal-content al-modal-content">
+            <!-- Header -->
+            <div class="al-header">
+                <div class="al-header-top">
+                    <div class="al-header-left">
+                        <div class="al-header-icon"><i class="fas fa-history"></i></div>
+                        <div class="al-header-text">
+                            <h2>Activity Log</h2>
+                            <p>Track all operating airport configuration changes</p>
+                        </div>
+                    </div>
+                    <button class="al-close-btn" id="closeActivityModalBtn"><i class="fas fa-times" style="pointer-events:none;"></i></button>
+                </div>
+                <div class="al-stats-bar">
+                    <div class="al-stat"><i class="fas fa-plus-circle al-stat-icon added"></i><span class="al-stat-label">Added</span><span class="al-stat-count" id="alStatAdded">0</span></div>
+                    <div class="al-stat"><i class="fas fa-edit al-stat-icon edited"></i><span class="al-stat-label">Edited</span><span class="al-stat-count" id="alStatEdited">0</span></div>
+                    <div class="al-stat"><i class="fas fa-trash al-stat-icon deleted"></i><span class="al-stat-label">Deleted</span><span class="al-stat-count" id="alStatDeleted">0</span></div>
+                    <div class="al-stat"><i class="fas fa-download al-stat-icon export"></i><span class="al-stat-label">Exports</span><span class="al-stat-count" id="alStatExport">0</span></div>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="al-toolbar">
+                <div class="al-filter-tabs" id="alFilterTabs">
+                    <button class="al-filter-tab f-all"    data-filter="all">All</button>
+                    <button class="al-filter-tab"          data-filter="added">Added</button>
+                    <button class="al-filter-tab"          data-filter="edited">Edited</button>
+                    <button class="al-filter-tab"          data-filter="deleted">Deleted</button>
+                    <button class="al-filter-tab"          data-filter="export">Export</button>
+                </div>
+                <div class="al-search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="alSearchInput" placeholder="Search logs…">
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="al-body">
+                <div class="al-timeline" id="alTimeline"></div>
+            </div>
+
+            <!-- Footer -->
+            <div class="al-footer">
+                <span class="al-count-text" id="alCountText">0 entries</span>
+                <button class="al-export-btn" id="alExportBtn"><i class="fas fa-download"></i> Export Log</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- SheetJS for Excel export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <script>
+        // Airport Data with different details for each airport
+        const airportData = [
+            { 
+                id: 1, 
+                name: "AALESUND VIGRA", 
+                iata: "AES(NO)", 
+                status: "Active", 
+                city: "Aalesund", 
+                country: "Norway", 
+                latitude: "N 62° 33' 45\"", 
+                longitude: "E 6° 06' 19\"", 
+                altitude: "71 Meters", 
+                flyOverAltitude: "5249 Feet", 
+                runwayLength: "2,400 meters",
+                terminalArea: "8,500 sqm",
+                iataCode: "AES", 
+                currency: "NOK", 
+                countryCode: "NO", 
+                isoCountryCode: "NO",
+                timeZone: "GMT +1 Hr.", 
+                summerTime: "1 Hr.",
+                summerStartDate: "March 26, 2026",
+                summerEndDate: "October 29, 2026",
+                destinationCode: "5244",
+                terminalCount: 1,
+                runways: 1,
+                hubFor: ["Widerøe"],
+                avgDailyFlights: 45,
+                passengerCapacity: "1.2 million/year",
+                lastRenovation: "2018",
+                contactPhone: "+47 70 10 40 00",
+                website: "www.avinor.no",
+                category: "Regional",
+                icaoCode: "ENAL"
+            },
+            { 
+                id: 2, 
+                name: "AKRON WASHINGTON", 
+                iata: "AKO(US)", 
+                status: "Deactivated", 
+                city: "Akron", 
+                country: "USA", 
+                latitude: "N 41° 02' 15\"", 
+                longitude: "W 81° 28' 00\"", 
+                altitude: "325 Meters", 
+                flyOverAltitude: "3500 Feet", 
+                runwayLength: "2,200 meters",
+                terminalArea: "12,000 sqm",
+                iataCode: "AKO", 
+                currency: "USD", 
+                countryCode: "US", 
+                isoCountryCode: "US",
+                timeZone: "GMT -5 Hr.", 
+                summerTime: "1 Hr.",
+                summerStartDate: "March 12, 2026",
+                summerEndDate: "November 5, 2026",
+                destinationCode: "6821",
+                terminalCount: 1,
+                runways: 2,
+                hubFor: [],
+                avgDailyFlights: 12,
+                passengerCapacity: "250,000/year",
+                lastRenovation: "2005",
+                contactPhone: "+1-330-375-2800",
+                website: "www.akroncantonairport.com",
+                category: "Domestic",
+                icaoCode: "KCAK"
+            },
+            { 
+                id: 3, 
+                name: "COLOMBO KATUNAYAKE", 
+                iata: "CMB(LK)", 
+                status: "Active", 
+                city: "Colombo", 
+                country: "Sri Lanka", 
+                latitude: "N 7° 10' 50\"", 
+                longitude: "E 79° 53' 02\"", 
+                altitude: "8 Meters", 
+                flyOverAltitude: "3000 Feet", 
+                runwayLength: "3,350 meters",
+                terminalArea: "182,000 sqm",
+                iataCode: "CMB", 
+                currency: "LKR", 
+                countryCode: "LK", 
+                isoCountryCode: "LK",
+                timeZone: "GMT +5.5 Hr.", 
+                summerTime: "0 Hr.",
+                summerStartDate: "N/A",
+                summerEndDate: "N/A",
+                destinationCode: "6347",
+                terminalCount: 2,
+                runways: 1,
+                hubFor: ["SriLankan Airlines", "FitsAir"],
+                avgDailyFlights: 120,
+                passengerCapacity: "10 million/year",
+                lastRenovation: "2019",
+                contactPhone: "+94 11 2 253 441",
+                website: "www.airport.lk",
+                category: "International",
+                icaoCode: "VCBI"
+            },
+            { 
+                id: 4, 
+                name: "DELHI, INDIRA GANDHI INTL", 
+                iata: "DEL(IN)", 
+                status: "Active", 
+                city: "Delhi", 
+                country: "India", 
+                latitude: "N 28° 33' 59\"", 
+                longitude: "E 77° 06' 11\"", 
+                altitude: "237 Meters", 
+                flyOverAltitude: "4500 Feet", 
+                runwayLength: "4,430 meters",
+                terminalArea: "502,000 sqm",
+                iataCode: "DEL", 
+                currency: "INR", 
+                countryCode: "IN", 
+                isoCountryCode: "IN",
+                timeZone: "GMT +5.5 Hr.", 
+                summerTime: "0 Hr.",
+                summerStartDate: "N/A",
+                summerEndDate: "N/A",
+                destinationCode: "3093",
+                terminalCount: 3,
+                runways: 3,
+                hubFor: ["Air India", "IndiGo", "Vistara"],
+                avgDailyFlights: 450,
+                passengerCapacity: "70 million/year",
+                lastRenovation: "2022",
+                contactPhone: "+91 124 337 6000",
+                website: "www.newdelhiairport.in",
+                category: "International Hub",
+                icaoCode: "VIDP"
+            },
+            { 
+                id: 5, 
+                name: "DUBAI INTL", 
+                iata: "DXB(AE)", 
+                status: "Deactivated", 
+                city: "Dubai", 
+                country: "UAE", 
+                latitude: "N 25° 15' 10\"", 
+                longitude: "E 55° 21' 52\"", 
+                altitude: "19 Meters", 
+                flyOverAltitude: "5000 Feet", 
+                runwayLength: "4,000 meters",
+                terminalArea: "1,713,000 sqm",
+                iataCode: "DXB", 
+                currency: "AED", 
+                countryCode: "AE", 
+                isoCountryCode: "AE",
+                timeZone: "GMT +4 Hr.", 
+                summerTime: "0 Hr.",
+                summerStartDate: "N/A",
+                summerEndDate: "N/A",
+                destinationCode: "2181",
+                terminalCount: 3,
+                runways: 2,
+                hubFor: ["Emirates", "flydubai"],
+                avgDailyFlights: 1100,
+                passengerCapacity: "90 million/year",
+                lastRenovation: "2020",
+                contactPhone: "+971 4 224 5555",
+                website: "www.dubaiairports.ae",
+                category: "International Hub",
+                icaoCode: "OMDB"
+            },
+            { 
+                id: 6, 
+                name: "HONG KONG INTL", 
+                iata: "HKG(HK)", 
+                status: "Deactivated", 
+                city: "Hong Kong", 
+                country: "China", 
+                latitude: "N 22° 18' 32\"", 
+                longitude: "E 113° 54' 52\"", 
+                altitude: "9 Meters", 
+                flyOverAltitude: "6000 Feet", 
+                runwayLength: "3,800 meters",
+                terminalArea: "710,000 sqm",
+                iataCode: "HKG", 
+                currency: "HKD", 
+                countryCode: "HK", 
+                isoCountryCode: "HK",
+                timeZone: "GMT +8 Hr.", 
+                summerTime: "0 Hr.",
+                summerStartDate: "N/A",
+                summerEndDate: "N/A",
+                destinationCode: "3077",
+                terminalCount: 2,
+                runways: 2,
+                hubFor: ["Cathay Pacific", "Hong Kong Airlines"],
+                avgDailyFlights: 850,
+                passengerCapacity: "75 million/year",
+                lastRenovation: "2021",
+                contactPhone: "+852 2181 8888",
+                website: "www.hongkongairport.com",
+                category: "International Hub",
+                icaoCode: "VHHH"
+            },
+            { 
+                id: 7, 
+                name: "JEDDAH, KING ABDULAZIZ INTL", 
+                iata: "JED(SA)", 
+                status: "Active", 
+                city: "Jeddah", 
+                country: "Saudi Arabia", 
+                latitude: "N 21° 40' 46\"", 
+                longitude: "E 39° 09' 24\"", 
+                altitude: "15 Meters", 
+                flyOverAltitude: "4000 Feet", 
+                runwayLength: "4,000 meters",
+                terminalArea: "810,000 sqm",
+                iataCode: "JED", 
+                currency: "SAR", 
+                countryCode: "SA", 
+                isoCountryCode: "SA",
+                timeZone: "GMT +3 Hr.", 
+                summerTime: "0 Hr.",
+                summerStartDate: "N/A",
+                summerEndDate: "N/A",
+                destinationCode: "4022",
+                terminalCount: 4,
+                runways: 2,
+                hubFor: ["Saudia"],
+                avgDailyFlights: 300,
+                passengerCapacity: "30 million/year",
+                lastRenovation: "2019",
+                contactPhone: "+966 12 685 5555",
+                website: "www.gaca.gov.sa",
+                category: "International",
+                icaoCode: "OEJN"
+            },
+            { 
+                id: 8, 
+                name: "KATHMANDU", 
+                iata: "KTM(NP)", 
+                status: "Active", 
+                city: "Kathmandu", 
+                country: "Nepal", 
+                latitude: "N 27° 41' 47\"", 
+                longitude: "E 85° 21' 32\"", 
+                altitude: "1338 Meters", 
+                flyOverAltitude: "8000 Feet", 
+                runwayLength: "3,050 meters",
+                terminalArea: "52,000 sqm",
+                iataCode: "KTM", 
+                currency: "NPR", 
+                countryCode: "NP", 
+                isoCountryCode: "NP",
+                timeZone: "GMT +5.75 Hr.", 
+                summerTime: "0 Hr.",
+                summerStartDate: "N/A",
+                summerEndDate: "N/A",
+                destinationCode: "3355",
+                terminalCount: 2,
+                runways: 1,
+                hubFor: ["Nepal Airlines", "Buddha Air"],
+                avgDailyFlights: 80,
+                passengerCapacity: "6.5 million/year",
+                lastRenovation: "2015",
+                contactPhone: "+977 1 447 2256",
+                website: "www.tiairport.com.np",
+                category: "International",
+                icaoCode: "VNKT"
+            },
+            { 
+                id: 9, 
+                name: "ABU DHABI, ZAYED INT AIRPORT", 
+                iata: "AUH(AE)", 
+                status: "Active", 
+                city: "Abu Dhabi", 
+                country: "UAE", 
+                latitude: "N 24° 25' 59\"", 
+                longitude: "E 54° 39' 04\"", 
+                altitude: "27 Meters", 
+                flyOverAltitude: "5500 Feet", 
+                runwayLength: "4,100 meters",
+                terminalArea: "700,000 sqm",
+                iataCode: "AUH", 
+                currency: "AED", 
+                countryCode: "AE", 
+                isoCountryCode: "AE",
+                timeZone: "GMT +4 Hr.", 
+                summerTime: "0 Hr.",
+                summerStartDate: "N/A",
+                summerEndDate: "N/A",
+                destinationCode: "2179",
+                terminalCount: 3,
+                runways: 2,
+                hubFor: ["Etihad Airways"],
+                avgDailyFlights: 200,
+                passengerCapacity: "45 million/year",
+                lastRenovation: "2017",
+                contactPhone: "+971 2 505 5555",
+                website: "www.abudhabiairport.ae",
+                category: "International",
+                icaoCode: "OMAA"
+            },
+            { 
+                id: 10, 
+                name: "CHITTAGONG, SHAH AMANAT INTL", 
+                iata: "CGP(BD)", 
+                status: "Active", 
+                city: "Chittagong", 
+                country: "Bangladesh", 
+                latitude: "N 22° 15' 26\"", 
+                longitude: "E 91° 48' 48\"", 
+                altitude: "12 Meters", 
+                flyOverAltitude: "3500 Feet", 
+                runwayLength: "2,940 meters",
+                terminalArea: "25,000 sqm",
+                iataCode: "CGP", 
+                currency: "BDT", 
+                countryCode: "BD", 
+                isoCountryCode: "BD",
+                timeZone: "GMT +6 Hr.", 
+                summerTime: "0 Hr.",
+                summerStartDate: "N/A",
+                summerEndDate: "N/A",
+                destinationCode: "3256",
+                terminalCount: 1,
+                runways: 1,
+                hubFor: ["US-Bangla Airlines"],
+                avgDailyFlights: 35,
+                passengerCapacity: "1.5 million/year",
+                lastRenovation: "2018",
+                contactPhone: "+880 31 681 165",
+                website: "www.caab.gov.bd",
+                category: "Regional",
+                icaoCode: "VGEG"
+            },
+            { 
+                id: 11, 
+                name: "DHAKA, HAZRAT SHAHJALAL INTL", 
+                iata: "DAC(BD)", 
+                status: "Active", 
+                city: "Dhaka", 
+                country: "Bangladesh", 
+                latitude: "N 23° 50' 34\"", 
+                longitude: "E 90° 24' 02\"", 
+                altitude: "10 Meters", 
+                flyOverAltitude: "4000 Feet", 
+                runwayLength: "3,200 meters",
+                terminalArea: "220,000 sqm",
+                iataCode: "DAC", 
+                currency: "BDT", 
+                countryCode: "BD", 
+                isoCountryCode: "BD",
+                timeZone: "GMT +6 Hr.", 
+                summerTime: "0 Hr.",
+                summerStartDate: "N/A",
+                summerEndDate: "N/A",
+                destinationCode: "3079",
+                terminalCount: 2,
+                runways: 1,
+                hubFor: ["Biman Bangladesh", "US-Bangla Airlines"],
+                avgDailyFlights: 180,
+                passengerCapacity: "18 million/year",
+                lastRenovation: "2021",
+                contactPhone: "+880 2 890 1500",
+                website: "www.caab.gov.bd",
+                category: "International",
+                icaoCode: "VGHS"
+            },
+            { 
+                id: 12, 
+                name: "SYLHET, OSMANI INTL", 
+                iata: "ZYL(BD)", 
+                status: "Active", 
+                city: "Sylhet", 
+                country: "Bangladesh", 
+                latitude: "N 24° 57' 48\"", 
+                longitude: "E 91° 52' 01\"", 
+                altitude: "15 Meters", 
+                flyOverAltitude: "3800 Feet", 
+                runwayLength: "2,850 meters",
+                terminalArea: "18,000 sqm",
+                iataCode: "ZYL", 
+                currency: "BDT", 
+                countryCode: "BD", 
+                isoCountryCode: "BD",
+                timeZone: "GMT +6 Hr.", 
+                summerTime: "0 Hr.",
+                summerStartDate: "N/A",
+                summerEndDate: "N/A",
+                destinationCode: "3356",
+                terminalCount: 1,
+                runways: 1,
+                hubFor: ["US-Bangla Airlines"],
+                avgDailyFlights: 25,
+                passengerCapacity: "800,000/year",
+                lastRenovation: "2020",
+                contactPhone: "+880 821 713 172",
+                website: "www.caab.gov.bd",
+                category: "Regional",
+                icaoCode: "VGSY"
+            },
+            { 
+                id: 13, 
+                name: "SINGAPORE CHANGI", 
+                iata: "SIN(SG)", 
+                status: "Active", 
+                city: "Singapore", 
+                country: "Singapore", 
+                latitude: "N 1° 21' 01\"", 
+                longitude: "E 103° 59' 40\"", 
+                altitude: "7 Meters", 
+                flyOverAltitude: "5000 Feet", 
+                runwayLength: "4,000 meters",
+                terminalArea: "1,080,000 sqm",
+                iataCode: "SIN", 
+                currency: "SGD", 
+                countryCode: "SG", 
+                isoCountryCode: "SG",
+                timeZone: "GMT +8 Hr.", 
+                summerTime: "0 Hr.",
+                summerStartDate: "N/A",
+                summerEndDate: "N/A",
+                destinationCode: "3306",
+                terminalCount: 4,
+                runways: 2,
+                hubFor: ["Singapore Airlines", "Scoot"],
+                avgDailyFlights: 950,
+                passengerCapacity: "85 million/year",
+                lastRenovation: "2023",
+                contactPhone: "+65 6595 6868",
+                website: "www.changiairport.com",
+                category: "International Hub",
+                icaoCode: "WSSS"
+            },
+            { 
+                id: 14, 
+                name: "BANGKOK SUVARNABHUMI", 
+                iata: "BKK(TH)", 
+                status: "Active", 
+                city: "Bangkok", 
+                country: "Thailand", 
+                latitude: "N 13° 40' 52\"", 
+                longitude: "E 100° 44' 50\"", 
+                altitude: "2 Meters", 
+                flyOverAltitude: "4500 Feet", 
+                runwayLength: "4,000 meters",
+                terminalArea: "563,000 sqm",
+                iataCode: "BKK", 
+                currency: "THB", 
+                countryCode: "TH", 
+                isoCountryCode: "TH",
+                timeZone: "GMT +7 Hr.", 
+                summerTime: "0 Hr.",
+                summerStartDate: "N/A",
+                summerEndDate: "N/A",
+                destinationCode: "3885",
+                terminalCount: 2,
+                runways: 2,
+                hubFor: ["Thai Airways", "Bangkok Airways"],
+                avgDailyFlights: 700,
+                passengerCapacity: "60 million/year",
+                lastRenovation: "2022",
+                contactPhone: "+66 2 132 1888",
+                website: "www.suvarnabhumiairport.com",
+                category: "International Hub",
+                icaoCode: "VTBS"
+            }
+        ];
+
+        // Generate more airports to reach 50
+        const additionalAirports = [
+            "LONDON HEATHROW", "PARIS CHARLES DE GAULLE", "FRANKFURT", "AMSTERDAM SCHIPHOL", "ISTANBUL", 
+            "DOHA", "MUSCAT", "KUWAIT", "BAHRAIN", "RIYADH", "CAIRO", "JAKARTA", "MANILA", "TOKYO NARITA", 
+            "SEOUL INCHEON", "BEIJING CAPITAL", "SHANGHAI PUDONG", "SYDNEY", "MELBOURNE", "AUCKLAND", 
+            "TORONTO PEARSON", "VANCOUVER", "NEW YORK JFK", "LOS ANGELES", "CHICAGO O'HARE", "MIAMI", 
+            "ATLANTA", "DALLAS", "HOUSTON", "SAN FRANCISCO", "SEATTLE", "BOSTON", "WASHINGTON DULLES", 
+            "PHILADELPHIA", "DETROIT", "MINNEAPOLIS", "DENVER", "LAS VEGAS", "PHOENIX", "ORLANDO"
+        ];
+
+        const countries = ["GB", "FR", "DE", "NL", "TR", "QA", "OM", "KW", "BH", "SA", "EG", "ID", "PH", "JP", "KR", "CN", "CN", "AU", "AU", "NZ", "CA", "CA", "US", "US", "US", "US", "US", "US", "US", "US", "US", "US", "US", "US", "US", "US", "US", "US", "US", "US"];
+        const currencies = ["GBP", "EUR", "EUR", "EUR", "TRY", "QAR", "OMR", "KWD", "BHD", "SAR", "EGP", "IDR", "PHP", "JPY", "KRW", "CNY", "CNY", "AUD", "AUD", "NZD", "CAD", "CAD", "USD", "USD", "USD", "USD", "USD", "USD", "USD", "USD", "USD", "USD", "USD", "USD", "USD", "USD", "USD", "USD", "USD", "USD"];
+        
+        for (let i = 0; i < additionalAirports.length; i++) {
+            const airportName = additionalAirports[i];
+            const countryCode = countries[i];
+            const iataCode = airportName.split(' ')[0].substring(0, 3).toUpperCase();
+            const status = Math.random() > 0.3 ? "Active" : "Deactivated";
+            const category = ["International Hub", "International", "Regional", "Domestic"][Math.floor(Math.random() * 4)];
+            const hasSummerTime = Math.random() > 0.7;
+            
+            airportData.push({
+                id: airportData.length + 1,
+                name: airportName,
+                iata: `${iataCode}(${countryCode})`,
+                status: status,
+                city: airportName.split(' ')[0],
+                country: countryCode,
+                latitude: `N ${Math.floor(Math.random() * 90)}° ${Math.floor(Math.random() * 60)}' ${Math.floor(Math.random() * 60)}"`,
+                longitude: `E ${Math.floor(Math.random() * 180)}° ${Math.floor(Math.random() * 60)}' ${Math.floor(Math.random() * 60)}"`,
+                altitude: `${Math.floor(Math.random() * 2000)} Meters`,
+                flyOverAltitude: `${Math.floor(Math.random() * 10000)} Feet`,
+                runwayLength: `${Math.floor(Math.random() * 3000) + 2000} meters`,
+                terminalArea: `${Math.floor(Math.random() * 500000) + 10000} sqm`,
+                iataCode: iataCode,
+                currency: currencies[i],
+                countryCode: countryCode,
+                isoCountryCode: countryCode,
+                timeZone: `GMT ${Math.random() > 0.5 ? '+' : '-'}${Math.floor(Math.random() * 12)} Hr.`,
+                summerTime: hasSummerTime ? "1 Hr." : "0 Hr.",
+                summerStartDate: hasSummerTime ? `${["March", "April"][Math.floor(Math.random() * 2)]} ${Math.floor(Math.random() * 30) + 1}, 2026` : "N/A",
+                summerEndDate: hasSummerTime ? `${["October", "November"][Math.floor(Math.random() * 2)]} ${Math.floor(Math.random() * 30) + 1}, 2026` : "N/A",
+                destinationCode: `${Math.floor(Math.random() * 9000) + 1000}`,
+                terminalCount: Math.floor(Math.random() * 4) + 1,
+                runways: Math.floor(Math.random() * 3) + 1,
+                hubFor: status === "Active" ? ["Airline " + (i+1)] : [],
+                avgDailyFlights: Math.floor(Math.random() * 500) + 50,
+                passengerCapacity: `${Math.floor(Math.random() * 50) + 5} million/year`,
+                lastRenovation: `${Math.floor(Math.random() * 8) + 2015}`,
+                contactPhone: `+${Math.floor(Math.random() * 99) + 1} ${Math.floor(Math.random() * 900) + 100} ${Math.floor(Math.random() * 9000) + 1000}`,
+                website: `www.${airportName.toLowerCase().replace(/ /g, '')}.com`,
+                category: category,
+                icaoCode: `${countryCode}${iataCode}`
+            });
+        }
+
+        // Activity Logs Data
+        let activityLogs = [
+            { timestamp: "2026-01-14 10:30:15", user: "Admin User", action: "Viewed airport details", airport: "AALESUND VIGRA", details: "Viewed detailed configuration" },
+            { timestamp: "2026-01-14 09:45:22", user: "Admin User", action: "Changed status to Deactivated", airport: "DUBAI INTL", details: "Changed airport status from Active to Deactivated" },
+            { timestamp: "2026-01-14 08:15:30", user: "Admin User", action: "Changed status to Active", airport: "KATHMANDU", details: "Changed airport status from Deactivated to Active" },
+            { timestamp: "2026-01-13 16:20:45", user: "Admin User", action: "Exported airport data", airport: "All airports", details: "Exported data to Excel file" },
+            { timestamp: "2026-01-13 14:10:18", user: "Admin User", action: "Viewed activity logs", airport: "N/A", details: "Viewed system activity log" }
+        ];
+
+        // DOM Elements
+        const fullTableContainer = document.getElementById('fullTableContainer');
+        const splitContainer = document.getElementById('splitContainer');
+        const tableBody = document.getElementById('tableBody');
+        const splitTableBody = document.getElementById('splitTableBody');
+        const searchInput = document.getElementById('searchInput');
+        const splitSearchInput = document.getElementById('splitSearchInput');
+        const statusFilter = document.getElementById('statusFilter');
+        const splitStatusFilter = document.getElementById('splitStatusFilter');
+        const pageInfo = document.getElementById('pageInfo');
+        const splitPageInfo = document.getElementById('splitPageInfo');
+        const pageNumbers = document.getElementById('pageNumbers');
+        const splitPageNumbers = document.getElementById('splitPageNumbers');
+        const firstPageBtn = document.getElementById('firstPage');
+        const splitFirstPageBtn = document.getElementById('splitFirstPage');
+        const prevPageBtn = document.getElementById('prevPage');
+        const splitPrevPageBtn = document.getElementById('splitPrevPage');
+        const nextPageBtn = document.getElementById('nextPage');
+        const splitNextPageBtn = document.getElementById('splitNextPage');
+        const lastPageBtn = document.getElementById('lastPage');
+        const splitLastPageBtn = document.getElementById('splitLastPage');
+        const pageInput = document.getElementById('pageInput');
+        const splitPageInput = document.getElementById('splitPageInput');
+        const statusModal = document.getElementById('statusModal');
+        const statusModalTitle = document.getElementById('statusModalTitle');
+        const statusModalMessage = document.getElementById('statusModalMessage');
+        const currentStatusBadge = document.getElementById('currentStatusBadge');
+        const newStatusBadge = document.getElementById('newStatusBadge');
+        const statusCancelBtn = document.getElementById('statusCancelBtn');
+        const statusConfirmBtn = document.getElementById('statusConfirmBtn');
+        const closeStatusModal = document.getElementById('closeStatusModal');
+        const activityModal = document.getElementById('activityModal');
+        const closeActivityModalBtn = document.getElementById('closeActivityModalBtn');
+        const activityLogBtn = document.getElementById('activityLogBtn');
+        const exportDataBtn = document.getElementById('exportDataBtn');
+        const closeDetailsBtn = document.getElementById('closeDetailsBtn');
+        const detailsContent = document.getElementById('detailsContent');
+        const detailsSubtitle = document.getElementById('detailsSubtitle');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const adminButton = document.getElementById('adminButton');
+
+        // Get inline buttons
+        const activityLogBtnInline = document.getElementById('activityLogBtnInline');
+        const exportDataBtnInline = document.getElementById('exportDataBtnInline');
+        const splitActivityLogBtn = document.getElementById('splitActivityLogBtn');
+        const splitExportDataBtn = document.getElementById('splitExportDataBtn');
+
+        // Pagination Variables
+        let currentPage = 1;
+        let splitCurrentPage = 1;
+        const rowsPerPage = 15;
+        let filteredData = [...airportData];
+        let splitFilteredData = [...airportData];
+        let airportToUpdate = null;
+        let newStatus = null;
+        let currentAirportId = null;
+
+        // Store original order for maintaining position
+        const originalOrder = new Map();
+        airportData.forEach((airport, index) => {
+            originalOrder.set(airport.id, index);
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Setup sidebar toggle
+            setupSidebar();
+            
+            // Load saved statuses from localStorage
+            loadSavedStatuses();
+            
+            // Initialize tables
+            updateFullTable();
+            updateSplitTable();
+            
+            // Event Listeners for Search and Filter (Full Table)
+            searchInput.addEventListener('input', function() {
+                currentPage = 1;
+                updateFullTable();
+            });
+            
+            statusFilter.addEventListener('change', function() {
+                currentPage = 1;
+                updateFullTable();
+            });
+            
+            // Event Listeners for Search and Filter (Split Table)
+            splitSearchInput.addEventListener('input', function() {
+                splitCurrentPage = 1;
+                updateSplitTable();
+            });
+            
+            splitStatusFilter.addEventListener('change', function() {
+                splitCurrentPage = 1;
+                updateSplitTable();
+            });
+            
+            // Pagination Event Listeners (Full Table)
+            firstPageBtn.addEventListener('click', function() {
+                if (currentPage > 1) {
+                    currentPage = 1;
+                    updateFullTable();
+                }
+            });
+            
+            prevPageBtn.addEventListener('click', function() {
+                if (currentPage > 1) {
+                    currentPage--;
+                    updateFullTable();
+                }
+            });
+            
+            nextPageBtn.addEventListener('click', function() {
+                const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    updateFullTable();
+                }
+            });
+            
+            lastPageBtn.addEventListener('click', function() {
+                const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+                if (currentPage < totalPages) {
+                    currentPage = totalPages;
+                    updateFullTable();
+                }
+            });
+            
+            pageInput.addEventListener('change', function() {
+                const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+                let page = parseInt(this.value);
+                
+                if (isNaN(page) || page < 1) {
+                    page = 1;
+                } else if (page > totalPages) {
+                    page = totalPages;
+                }
+                
+                currentPage = page;
+                this.value = page;
+                updateFullTable();
+            });
+            
+            // Pagination Event Listeners (Split Table)
+            splitFirstPageBtn.addEventListener('click', function() {
+                if (splitCurrentPage > 1) {
+                    splitCurrentPage = 1;
+                    updateSplitTable();
+                }
+            });
+            
+            splitPrevPageBtn.addEventListener('click', function() {
+                if (splitCurrentPage > 1) {
+                    splitCurrentPage--;
+                    updateSplitTable();
+                }
+            });
+            
+            splitNextPageBtn.addEventListener('click', function() {
+                const totalPages = Math.ceil(splitFilteredData.length / rowsPerPage);
+                if (splitCurrentPage < totalPages) {
+                    splitCurrentPage++;
+                    updateSplitTable();
+                }
+            });
+            
+            splitLastPageBtn.addEventListener('click', function() {
+                const totalPages = Math.ceil(splitFilteredData.length / rowsPerPage);
+                if (splitCurrentPage < totalPages) {
+                    splitCurrentPage = totalPages;
+                    updateSplitTable();
+                }
+            });
+            
+            splitPageInput.addEventListener('change', function() {
+                const totalPages = Math.ceil(splitFilteredData.length / rowsPerPage);
+                let page = parseInt(this.value);
+                
+                if (isNaN(page) || page < 1) {
+                    page = 1;
+                } else if (page > totalPages) {
+                    page = totalPages;
+                }
+                
+                splitCurrentPage = page;
+                this.value = page;
+                updateSplitTable();
+            });
+            
+            // Status Modal Event Listeners
+            statusCancelBtn.addEventListener('click', function() {
+                statusModal.classList.remove('active');
+                airportToUpdate = null;
+                newStatus = null;
+            });
+            
+            closeStatusModal.addEventListener('click', function() {
+                statusModal.classList.remove('active');
+                airportToUpdate = null;
+                newStatus = null;
+            });
+            
+            statusConfirmBtn.addEventListener('click', function() {
+                if (airportToUpdate && newStatus) {
+                    // Update status
+                    const airportIndex = airportData.findIndex(a => a.id === airportToUpdate);
+                    if (airportIndex !== -1) {
+                        airportData[airportIndex].status = newStatus;
+                        saveStatusToStorage(airportToUpdate, newStatus);
+                        
+                        // Update tables without changing order
+                        updateFullTable();
+                        updateSplitTable();
+                        
+                        // Update details if open
+                        if (splitContainer.classList.contains('active') && currentAirportId === airportToUpdate) {
+                            renderAirportDetails(airportToUpdate);
+                        }
+                        
+                        showNotification(`Airport status changed to ${newStatus}`, 'success');
+                    }
+                    
+                    statusModal.classList.remove('active');
+                    airportToUpdate = null;
+                    newStatus = null;
+                }
+            });
+            
+            // Close status modal when clicking outside
+            statusModal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    airportToUpdate = null;
+                    newStatus = null;
+                }
+            });
+            
+            // Activity Log Modal (for all buttons)
+            const openActivityLog = function() {
+                // Add to activity logs (preserve "Viewed activity logs" behavior on open)
+                const timestamp = new Date().toISOString().replace('T', ' ').substring(0, 19);
+                activityLogs.unshift({
+                    timestamp: timestamp,
+                    user: "Admin User",
+                    action: "Viewed activity logs",
+                    airport: "N/A",
+                    details: "Viewed system activity log"
+                });
+
+                setupActivityLogControls();
+                activityModal.classList.add('active');
+            };
+
+            if (activityLogBtn) activityLogBtn.addEventListener('click', openActivityLog);
+            activityLogBtnInline.addEventListener('click', openActivityLog);
+            splitActivityLogBtn.addEventListener('click', openActivityLog);
+            
+            closeActivityModalBtn.addEventListener('click', function() {
+                activityModal.classList.remove('active');
+            });
+            
+            // Close activity modal when clicking outside
+            activityModal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+            
+            // Export Data Button (for all buttons)
+            const exportData = function() {
+                exportToExcel();
+            };
+            
+            exportDataBtnInline.addEventListener('click', exportData);
+            splitExportDataBtn.addEventListener('click', exportData);
+            
+            // Close Details Button
+            closeDetailsBtn.addEventListener('click', function() {
+                closeDetails();
+            });
+            
+            // Fix CSS gradient error in admin-icon
+            document.querySelector('.admin-icon').style.background = 'linear-gradient(135deg, #00275e 0%, #1A3C7A 100%)';
+        });
+
+        // Setup sidebar toggle
+        function setupSidebar() {
+            // ── Ancillary text click → navigate ──
+            document.getElementById('ancillaryTextLink').addEventListener('click', function(e) {
+                e.stopPropagation();
+                document.querySelectorAll('.feature-link, .submenu-item').forEach(el => el.classList.remove('active'));
+                this.closest('.submenu-trigger').classList.add('active');
+            });
+
+            // ── Toggle icon → expand / collapse submenu ──
+            document.getElementById('expandIconBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const trigger = document.getElementById('ancillaryTrigger');
+                const items   = document.getElementById('ancillarySubmenuItems');
+                const expanded = trigger.getAttribute('aria-expanded') === 'true';
+                trigger.setAttribute('aria-expanded', !expanded);
+                items.classList.toggle('expanded', !expanded);
+            });
+
+            // ── Submenu item navigation ──
+            document.getElementById('ancillarySubmenuItems').addEventListener('click', function(e) {
+                const item = e.target.closest('.submenu-item');
+                if (!item) return;
+                e.preventDefault();
+                e.stopPropagation();
+                document.querySelectorAll('.feature-link, .submenu-item').forEach(el => el.classList.remove('active'));
+                item.classList.add('active');
+                window.location.href = item.getAttribute('href');
+            });
+
+            // ── Sidebar collapse ──
+            sidebarToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const collapsed = sidebar.classList.toggle('collapsed');
+                const icon = this.querySelector('i');
+                icon.classList.toggle('fa-chevron-left', !collapsed);
+                icon.classList.toggle('fa-chevron-right', collapsed);
+                localStorage.setItem('sidebarCollapsed', collapsed);
+            });
+
+            // Restore saved state
+            if (localStorage.getItem('sidebarCollapsed') === 'true') {
+                sidebar.classList.add('collapsed');
+                sidebarToggle.querySelector('i').classList.replace('fa-chevron-left', 'fa-chevron-right');
+            }
+
+            // ── Admin navigation ──
+            adminButton.addEventListener('click', function() {
+                window.location.href = '../../PSS Admin Module/Homepage/Homepage.html';
+            });
+
+            // ── Module button active state ──
+            document.querySelector('.module-buttons').addEventListener('click', function(e) {
+                const btn = e.target.closest('.module-btn');
+                if (!btn) return;
+                document.querySelectorAll('.module-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        }
+
+        // Load saved statuses from localStorage
+        function loadSavedStatuses() {
+            for (let i = 0; i < airportData.length; i++) {
+                const savedStatus = localStorage.getItem(`airport_status_${airportData[i].id}`);
+                if (savedStatus) {
+                    airportData[i].status = savedStatus;
+                }
+            }
+        }
+
+        // Save status to localStorage
+        function saveStatusToStorage(airportId, status) {
+            localStorage.setItem(`airport_status_${airportId}`, status);
+            
+            // Add to activity logs
+            const airport = airportData.find(a => a.id === airportId);
+            if (airport) {
+                const timestamp = new Date().toISOString().replace('T', ' ').substring(0, 19);
+                activityLogs.unshift({
+                    timestamp: timestamp,
+                    user: "Admin User",
+                    action: `Changed status to ${status}`,
+                    airport: airport.name,
+                    details: `Changed airport status from ${status === 'Active' ? 'Deactivated' : 'Active'} to ${status}`
+                });
+            }
+        }
+
+        // Filter Data Function (Full Table) - Maintain original order
+        function filterData() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const statusValue = statusFilter.value;
+            
+            filteredData = airportData.filter(airport => {
+                const matchesSearch = searchTerm === '' || 
+                    airport.name.toLowerCase().includes(searchTerm) ||
+                    airport.iata.toLowerCase().includes(searchTerm) ||
+                    airport.city.toLowerCase().includes(searchTerm);
+                
+                const matchesStatus = statusValue === 'all' || airport.status === statusValue;
+                
+                return matchesSearch && matchesStatus;
+            });
+            
+            // Sort by original order, not by status
+            filteredData.sort((a, b) => {
+                const orderA = originalOrder.get(a.id);
+                const orderB = originalOrder.get(b.id);
+                return orderA - orderB;
+            });
+            
+            return filteredData;
+        }
+
+        // Filter Data Function (Split Table) - Maintain original order
+        function filterSplitData() {
+            const searchTerm = splitSearchInput.value.toLowerCase();
+            const statusValue = splitStatusFilter.value;
+            
+            splitFilteredData = airportData.filter(airport => {
+                const matchesSearch = searchTerm === '' || 
+                    airport.name.toLowerCase().includes(searchTerm) ||
+                    airport.iata.toLowerCase().includes(searchTerm) ||
+                    airport.city.toLowerCase().includes(searchTerm);
+                
+                const matchesStatus = statusValue === 'all' || airport.status === statusValue;
+                
+                return matchesSearch && matchesStatus;
+            });
+            
+            // Sort by original order, not by status
+            splitFilteredData.sort((a, b) => {
+                const orderA = originalOrder.get(a.id);
+                const orderB = originalOrder.get(b.id);
+                return orderA - orderB;
+            });
+            
+            return splitFilteredData;
+        }
+
+        // Update Full Table Function
+        function updateFullTable() {
+            filterData();
+            
+            const startIndex = (currentPage - 1) * rowsPerPage;
+            const endIndex = startIndex + rowsPerPage;
+            const pageData = filteredData.slice(startIndex, endIndex);
+            
+            tableBody.innerHTML = '';
+            
+            pageData.forEach(airport => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${airport.name}</td>
+                    <td>${airport.iata}</td>
+                    <td>
+                        <span class="status-badge ${airport.status === 'Active' ? 'status-active' : 'status-deactivated'}" 
+                              data-id="${airport.id}" 
+                              data-status="${airport.status}">
+                            ${airport.status}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="table-btn view" data-id="${airport.id}">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                // Add event listener to status badge
+                const statusBadge = row.querySelector('.status-badge');
+                statusBadge.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const airportId = parseInt(this.dataset.id);
+                    const currentStatus = this.dataset.status;
+                    newStatus = currentStatus === 'Active' ? 'Deactivated' : 'Active';
+                    airportToUpdate = airportId;
+                    
+                    // Show status modal
+                    const airport = airportData.find(a => a.id === airportId);
+                    statusModalTitle.textContent = `Change Status: ${airport.name}`;
+                    statusModalMessage.textContent = `You are about to change the status of ${airport.name} (${airport.iataCode}) from ${currentStatus} to ${newStatus}.`;
+                    
+                    // Update status badges in modal
+                    currentStatusBadge.textContent = currentStatus;
+                    currentStatusBadge.className = `status-badge ${currentStatus === 'Active' ? 'status-active' : 'status-deactivated'}`;
+                    newStatusBadge.textContent = newStatus;
+                    newStatusBadge.className = `status-badge ${newStatus === 'Active' ? 'status-active' : 'status-deactivated'}`;
+                    
+                    statusModal.classList.add('active');
+                });
+                
+                // Add event listener to view button
+                const viewBtn = row.querySelector('.table-btn.view');
+                viewBtn.addEventListener('click', function() {
+                    const airportId = parseInt(this.dataset.id);
+                    openDetails(airportId);
+                });
+                
+                tableBody.appendChild(row);
+            });
+            
+            updateFullPaginationInfo();
+            updateFullPageNumbers();
+        }
+
+        // Update Split Table Function
+        function updateSplitTable() {
+            filterSplitData();
+            
+            const startIndex = (splitCurrentPage - 1) * rowsPerPage;
+            const endIndex = startIndex + rowsPerPage;
+            const pageData = splitFilteredData.slice(startIndex, endIndex);
+            
+            splitTableBody.innerHTML = '';
+            
+            pageData.forEach(airport => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${airport.name}</td>
+                    <td>${airport.iata}</td>
+                    <td>
+                        <span class="status-badge ${airport.status === 'Active' ? 'status-active' : 'status-deactivated'}" 
+                              data-id="${airport.id}" 
+                              data-status="${airport.status}">
+                            ${airport.status}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="table-btn view" data-id="${airport.id}">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                // Add event listener to status badge
+                const statusBadge = row.querySelector('.status-badge');
+                statusBadge.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const airportId = parseInt(this.dataset.id);
+                    const currentStatus = this.dataset.status;
+                    newStatus = currentStatus === 'Active' ? 'Deactivated' : 'Active';
+                    airportToUpdate = airportId;
+                    
+                    // Show status modal
+                    const airport = airportData.find(a => a.id === airportId);
+                    statusModalTitle.textContent = `Change Status: ${airport.name}`;
+                    statusModalMessage.textContent = `You are about to change the status of ${airport.name} (${airport.iataCode}) from ${currentStatus} to ${newStatus}.`;
+                    
+                    // Update status badges in modal
+                    currentStatusBadge.textContent = currentStatus;
+                    currentStatusBadge.className = `status-badge ${currentStatus === 'Active' ? 'status-active' : 'status-deactivated'}`;
+                    newStatusBadge.textContent = newStatus;
+                    newStatusBadge.className = `status-badge ${newStatus === 'Active' ? 'status-active' : 'status-deactivated'}`;
+                    
+                    statusModal.classList.add('active');
+                });
+                
+                // Add event listener to view button
+                const viewBtn = row.querySelector('.table-btn.view');
+                viewBtn.addEventListener('click', function() {
+                    const airportId = parseInt(this.dataset.id);
+                    openDetails(airportId);
+                });
+                
+                splitTableBody.appendChild(row);
+            });
+            
+            updateSplitPaginationInfo();
+            updateSplitPageNumbers();
+        }
+
+        // Update Full Pagination Info
+        function updateFullPaginationInfo() {
+            const totalItems = filteredData.length;
+            const totalPages = Math.ceil(totalItems / rowsPerPage);
+            const startItem = totalItems > 0 ? (currentPage - 1) * rowsPerPage + 1 : 0;
+            const endItem = Math.min(currentPage * rowsPerPage, totalItems);
+            
+            pageInfo.textContent = `Showing ${startItem} to ${endItem} of ${totalItems} entries`;
+            
+            firstPageBtn.disabled = currentPage === 1;
+            prevPageBtn.disabled = currentPage === 1;
+            nextPageBtn.disabled = currentPage === totalPages || totalPages === 0;
+            lastPageBtn.disabled = currentPage === totalPages || totalPages === 0;
+            
+            pageInput.value = currentPage;
+            pageInput.max = totalPages;
+        }
+
+        // Update Split Pagination Info
+        function updateSplitPaginationInfo() {
+            const totalItems = splitFilteredData.length;
+            const totalPages = Math.ceil(totalItems / rowsPerPage);
+            const startItem = totalItems > 0 ? (splitCurrentPage - 1) * rowsPerPage + 1 : 0;
+            const endItem = Math.min(splitCurrentPage * rowsPerPage, totalItems);
+            
+            splitPageInfo.textContent = `Showing ${startItem} to ${endItem} of ${totalItems} entries`;
+            
+            splitFirstPageBtn.disabled = splitCurrentPage === 1;
+            splitPrevPageBtn.disabled = splitCurrentPage === 1;
+            splitNextPageBtn.disabled = splitCurrentPage === totalPages || totalPages === 0;
+            splitLastPageBtn.disabled = splitCurrentPage === totalPages || totalPages === 0;
+            
+            splitPageInput.value = splitCurrentPage;
+            splitPageInput.max = totalPages;
+        }
+
+        // Update Full Page Numbers
+        function updateFullPageNumbers() {
+            const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+            pageNumbers.innerHTML = '';
+            
+            if (totalPages <= 1) return;
+            
+            addFullPageNumber(1);
+            
+            let startPage = Math.max(2, currentPage - 1);
+            let endPage = Math.min(totalPages - 1, currentPage + 1);
+            
+            if (startPage > 2) {
+                pageNumbers.innerHTML += '<span class="page-number">...</span>';
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                if (i !== 1 && i !== totalPages) {
+                    addFullPageNumber(i);
+                }
+            }
+            
+            if (endPage < totalPages - 1) {
+                pageNumbers.innerHTML += '<span class="page-number">...</span>';
+            }
+            
+            if (totalPages > 1) {
+                addFullPageNumber(totalPages);
+            }
+        }
+
+        // Update Split Page Numbers
+        function updateSplitPageNumbers() {
+            const totalPages = Math.ceil(splitFilteredData.length / rowsPerPage);
+            splitPageNumbers.innerHTML = '';
+            
+            if (totalPages <= 1) return;
+            
+            addSplitPageNumber(1);
+            
+            let startPage = Math.max(2, splitCurrentPage - 1);
+            let endPage = Math.min(totalPages - 1, splitCurrentPage + 1);
+            
+            if (startPage > 2) {
+                splitPageNumbers.innerHTML += '<span class="page-number">...</span>';
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                if (i !== 1 && i !== totalPages) {
+                    addSplitPageNumber(i);
+                }
+            }
+            
+            if (endPage < totalPages - 1) {
+                splitPageNumbers.innerHTML += '<span class="page-number">...</span>';
+            }
+            
+            if (totalPages > 1) {
+                addSplitPageNumber(totalPages);
+            }
+        }
+
+        // Add Full Page Number Function
+        function addFullPageNumber(page) {
+            const pageElement = document.createElement('span');
+            pageElement.className = 'page-number';
+            if (page === currentPage) {
+                pageElement.classList.add('active');
+            }
+            pageElement.textContent = page;
+            pageElement.addEventListener('click', function() {
+                currentPage = page;
+                updateFullTable();
+            });
+            pageNumbers.appendChild(pageElement);
+        }
+
+        // Add Split Page Number Function
+        function addSplitPageNumber(page) {
+            const pageElement = document.createElement('span');
+            pageElement.className = 'page-number';
+            if (page === splitCurrentPage) {
+                pageElement.classList.add('active');
+            }
+            pageElement.textContent = page;
+            pageElement.addEventListener('click', function() {
+                splitCurrentPage = page;
+                updateSplitTable();
+            });
+            splitPageNumbers.appendChild(pageElement);
+        }
+
+        // Open Details Function
+        function openDetails(airportId) {
+            currentAirportId = airportId;
+            
+            // Switch to split view
+            fullTableContainer.style.display = 'none';
+            splitContainer.classList.add('active');
+            
+            // Render details
+            renderAirportDetails(airportId);
+            
+            // Update split table with current search/filter values
+            splitSearchInput.value = searchInput.value;
+            splitStatusFilter.value = statusFilter.value;
+            updateSplitTable();
+            
+            // Add to activity logs
+            const airport = airportData.find(a => a.id === airportId);
+            const timestamp = new Date().toISOString().replace('T', ' ').substring(0, 19);
+            activityLogs.unshift({
+                timestamp: timestamp,
+                user: "Admin User",
+                action: "Viewed airport details",
+                airport: airport.name,
+                details: "Viewed detailed airport configuration"
+            });
+        }
+
+        // Close Details Function
+        function closeDetails() {
+            // Switch back to full table view
+            splitContainer.classList.remove('active');
+            fullTableContainer.style.display = 'flex';
+            
+            currentAirportId = null;
+        }
+
+        // Render airport details - UPDATED with new layout (field name and data box on same line)
+        function renderAirportDetails(airportId) {
+            const airport = airportData.find(a => a.id === airportId);
+            if (!airport) return;
+            
+            detailsSubtitle.textContent = `Detailed information about ${airport.name}`;
+            
+            const detailsHTML = `
+                <div class="info-card">
+                    <h4>${airport.name}</h4>
+                    <p>${airport.category} airport serving ${airport.city}, ${airport.country}.</p>
+                </div>
+                
+                <div class="detail-section">
+                    <h3 class="section-title">Destination Airport</h3>
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <div class="detail-label">Airport Code</div>
+                            <div class="detail-value-box">${airport.iata} / ${airport.iataCode}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">City</div>
+                            <div class="detail-value-box">${airport.city}</div>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <div class="detail-label">Country</div>
+                            <div class="detail-value-box">${airport.country}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Status</div>
+                            <div class="detail-value-box">
+                                <span class="status-badge ${airport.status === 'Active' ? 'status-active' : 'status-deactivated'}">${airport.status}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section-divider"></div>
+                
+                <div class="detail-section">
+                    <h3 class="section-title">Geographic Coordinates</h3>
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <div class="detail-label">Latitude</div>
+                            <div class="detail-value-box">${airport.latitude}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Longitude</div>
+                            <div class="detail-value-box">${airport.longitude}</div>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <div class="detail-label">Altitude</div>
+                            <div class="detail-value-box">${airport.altitude}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Fly Over Altitude</div>
+                            <div class="detail-value-box">${airport.flyOverAltitude}</div>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <div class="detail-label">Runway Length</div>
+                            <div class="detail-value-box">${airport.runwayLength}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Terminal Area</div>
+                            <div class="detail-value-box">${airport.terminalArea}</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section-divider"></div>
+                
+                <div class="detail-section">
+                    <h3 class="section-title">IATA Code & ISO Country Code</h3>
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <div class="detail-label">IATA Code</div>
+                            <div class="detail-value-box">${airport.iataCode}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">ISO Country Code</div>
+                            <div class="detail-value-box">${airport.isoCountryCode}</div>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <div class="detail-label">Currency Country Code</div>
+                            <div class="detail-value-box">${airport.currency}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">IATA Publication Currency</div>
+                            <div class="detail-value-box">${airport.currency}</div>
+                        </div>
+                    </div>
+                    <div class="detail-row-single">
+                        <div class="detail-item-single">
+                            <div class="detail-label-single">Country Code ISO 3166</div>
+                            <div class="detail-value-box-single">${airport.countryCode}</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section-divider"></div>
+                
+                <div class="detail-section">
+                    <h3 class="section-title">Time Zones</h3>
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <div class="detail-label">Destination Name</div>
+                            <div class="detail-value-box">${airport.name}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Destination Code</div>
+                            <div class="detail-value-box">${airport.destinationCode}</div>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <div class="detail-label">GMT difference</div>
+                            <div class="detail-value-box">${airport.timeZone}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Summer time</div>
+                            <div class="detail-value-box">${airport.summerTime}</div>
+                        </div>
+                    </div>
+                    
+                    ${airport.summerTime !== "0 Hr." ? `
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <div class="detail-label">Summer time start date (LT)</div>
+                            <div class="detail-value-box">${airport.summerStartDate}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Summer time end date (LT)</div>
+                            <div class="detail-value-box">${airport.summerEndDate}</div>
+                        </div>
+                    </div>
+                    ` : ''}
+                    
+                    ${airport.summerTime === "0 Hr." ? `
+                    <div class="no-daylight-box">
+                        <div class="no-daylight-text">No daylight saving time scheduled for this destination</div>
+                    </div>
+                    ` : ''}
+                    
+                    <div style="margin-top: 20px;">
+                        <table class="timezone-table">
+                            <thead>
+                                <tr>
+                                    <th>Time difference GMT</th>
+                                    <th>Summer time difference</th>
+                                    <th>Summer time start date (LT)</th>
+                                    <th>Summer time end date (LT)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>${airport.timeZone}</td>
+                                    <td>${airport.summerTime}</td>
+                                    <td>${airport.summerStartDate}</td>
+                                    <td>${airport.summerEndDate}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="section-divider"></div>
+                
+                <div class="detail-section">
+                    <h3 class="section-title">Additional Information</h3>
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <div class="detail-label">ICAO Code</div>
+                            <div class="detail-value-box">${airport.icaoCode || 'N/A'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Terminals</div>
+                            <div class="detail-value-box">${airport.terminalCount}</div>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <div class="detail-label">Runways</div>
+                            <div class="detail-value-box">${airport.runways}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Daily Flights</div>
+                            <div class="detail-value-box">${airport.avgDailyFlights}</div>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <div class="detail-label">Passenger Capacity</div>
+                            <div class="detail-value-box">${airport.passengerCapacity}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Last Renovation</div>
+                            <div class="detail-value-box">${airport.lastRenovation}</div>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <div class="detail-label">Contact Phone</div>
+                            <div class="detail-value-box">${airport.contactPhone}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Website</div>
+                            <div class="detail-value-box">${airport.website}</div>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <div class="detail-label">Category</div>
+                            <div class="detail-value-box">${airport.category}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Hub For</div>
+                            <div class="detail-value-box">${airport.hubFor.length > 0 ? airport.hubFor.join(', ') : 'None'}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            detailsContent.innerHTML = detailsHTML;
+        }
+
+        // ===== Activity Log (ported from Aircraft Types, adapted to Operating Airports data) =====
+        let alActiveFilter = 'all';
+        let alSearchQuery  = '';
+
+        function alGetCategory(action) {
+            const a = (action || '').toLowerCase();
+            if (a.includes('export')) return 'export';
+            if (a.includes('delet') || a.includes('remov')) return 'deleted';
+            if (a.includes('add')) return 'added';
+            if (a.includes('edit') || a.includes('modif') || a.includes('updat') || a.includes('chang')) return 'edited';
+            return 'added';
+        }
+        const alIcons  = { added:'fa-plus-circle', edited:'fa-pen', deleted:'fa-trash', export:'fa-download' };
+        const alLabels = { added:'ADDED', edited:'EDITED', deleted:'DELETED', export:'EXPORT' };
+
+        function renderAlTimeline() {
+            const timeline  = document.getElementById('alTimeline');
+            const countText = document.getElementById('alCountText');
+            if (!timeline) return;
+
+            const q = alSearchQuery.toLowerCase();
+            const filtered = activityLogs.filter(log => {
+                const cat = alGetCategory(log.action);
+                const matchFilter = alActiveFilter === 'all' || cat === alActiveFilter;
+                const matchSearch = !q
+                    || (log.action   && log.action.toLowerCase().includes(q))
+                    || (log.details  && log.details.toLowerCase().includes(q))
+                    || (log.user     && log.user.toLowerCase().includes(q))
+                    || (log.airport  && log.airport.toLowerCase().includes(q))
+                    || (log.timestamp && log.timestamp.toLowerCase().includes(q));
+                return matchFilter && matchSearch;
+            });
+
+            countText.textContent = `${filtered.length} entr${filtered.length === 1 ? 'y' : 'ies'}`;
+
+            if (filtered.length === 0) {
+                timeline.innerHTML = `<div class="al-empty"><i class="fas fa-inbox"></i><p>No log entries found</p></div>`;
+                return;
+            }
+
+            timeline.innerHTML = filtered.map((log, i) => {
+                const cat   = alGetCategory(log.action);
+                const icon  = alIcons[cat]  || 'fa-circle';
+                const label = alLabels[cat] || cat.toUpperCase();
+                const airportLine = log.airport && log.airport !== 'N/A'
+                    ? `<span class="al-meta-item"><i class="fas fa-plane"></i>${log.airport}</span>` : '';
+                return `
+                <div class="al-entry" style="animation-delay:${i * 0.04}s">
+                    <div class="al-entry-icon ${cat}"><i class="fas ${icon}"></i></div>
+                    <div class="al-entry-body">
+                        <div class="al-entry-top">
+                            <span class="al-badge ${cat}">${label}</span>
+                            <span style="font-size:13px;font-weight:600;color:#1e293b;">${log.action || ''}</span>
+                        </div>
+                        <div class="al-entry-detail">${log.details || ''}</div>
+                        <div class="al-entry-meta">
+                            <span class="al-meta-item"><i class="fas fa-user"></i>${log.user || ''}</span>
+                            ${airportLine}
+                            <span class="al-meta-item"><i class="fas fa-clock"></i>${log.timestamp || ''}</span>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function updateAlStats() {
+            const counts = { added:0, edited:0, deleted:0, export:0 };
+            activityLogs.forEach(l => { const c = alGetCategory(l.action); if (counts[c] !== undefined) counts[c]++; });
+            document.getElementById('alStatAdded').textContent   = counts.added;
+            document.getElementById('alStatEdited').textContent  = counts.edited;
+            document.getElementById('alStatDeleted').textContent = counts.deleted;
+            document.getElementById('alStatExport').textContent  = counts.export;
+        }
+
+        function renderActivityLogs() { updateAlStats(); renderAlTimeline(); }
+
+        // Alias kept so existing callers of updateActivityLog() keep working
+        function updateActivityLog() { renderActivityLogs(); }
+
+        // Reset filters/search, wire toolbar controls, then render
+        function setupActivityLogControls() {
+            alActiveFilter = 'all';
+            alSearchQuery  = '';
+
+            document.querySelectorAll('.al-filter-tab').forEach(b => {
+                b.className = 'al-filter-tab';
+                if (b.dataset.filter === 'all') b.classList.add('f-all');
+            });
+
+            const si = document.getElementById('alSearchInput');
+            if (si) { si.value = ''; si.oninput = () => { alSearchQuery = si.value; renderAlTimeline(); }; }
+
+            document.querySelectorAll('.al-filter-tab').forEach(btn => {
+                btn.onclick = () => {
+                    alActiveFilter = btn.dataset.filter;
+                    document.querySelectorAll('.al-filter-tab').forEach(b => b.className = 'al-filter-tab');
+                    const cls = alActiveFilter === 'all'     ? 'f-all'
+                              : alActiveFilter === 'added'    ? 'f-added'
+                              : alActiveFilter === 'edited'   ? 'f-edited'
+                              : alActiveFilter === 'deleted'  ? 'f-deleted' : 'f-export';
+                    btn.classList.add(cls);
+                    renderAlTimeline();
+                };
+            });
+
+            const expBtn = document.getElementById('alExportBtn');
+            if (expBtn) expBtn.onclick = () => {
+                let csv = 'Timestamp,Action,Airport,Details,User\n';
+                activityLogs.forEach(l => {
+                    csv += `"${l.timestamp || ''}","${l.action || ''}","${l.airport || ''}","${l.details || ''}","${l.user || ''}"\n`;
+                });
+                const a = document.createElement('a');
+                a.href = 'data:text/csv;charset=utf-8,' + encodeURI(csv);
+                a.download = `ActivityLog_${new Date().toISOString().slice(0,10)}.csv`;
+                a.click();
+            };
+
+            renderActivityLogs();
+        }
+
+        // Export to Excel Function
+        function exportToExcel() {
+            try {
+                // Prepare data for export
+                const exportData = filteredData.map(airport => ({
+                    'Airport Name': airport.name,
+                    'IATA Code': airport.iataCode,
+                    'City': airport.city,
+                    'Country': airport.country,
+                    'Status': airport.status,
+                    'Latitude': airport.latitude,
+                    'Longitude': airport.longitude,
+                    'Altitude': airport.altitude,
+                    'Runway Length': airport.runwayLength,
+                    'Terminal Area': airport.terminalArea
+                }));
+                
+                // Create worksheet
+                const worksheet = XLSX.utils.json_to_sheet(exportData);
+                
+                // Create workbook
+                const workbook = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(workbook, worksheet, 'Airport List');
+                
+                // Generate filename with timestamp
+                const timestamp = new Date().toISOString().slice(0, 19).replace(/[:]/g, '-');
+                const filename = `Airport_List_${timestamp}.xlsx`;
+                
+                // Export to file
+                XLSX.writeFile(workbook, filename);
+                
+                showNotification('Data exported successfully!', 'success');
+                
+                // Add to activity logs
+                const timestampLog = new Date().toISOString().replace('T', ' ').substring(0, 19);
+                activityLogs.unshift({
+                    timestamp: timestampLog,
+                    user: "Admin User",
+                    action: "Exported airport data",
+                    airport: "All airports",
+                    details: "Exported data to Excel file"
+                });
+                
+            } catch (error) {
+                console.error('Export error:', error);
+                showNotification('Error exporting data. Please try again.', 'error');
+            }
+        }
+
+        // Show Notification Function
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                padding: 15px 20px;
+                background-color: ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6'};
+                color: white;
+                border-radius: 6px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 1200;
+                animation: slideIn 0.3s ease;
+                font-weight: 500;
+                max-width: 300px;
+            `;
+            
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Add CSS animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from {
+                        transform: translateX(100%);
+                        opacity: 0;
+                    }
+                    to {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                }
+                @keyframes slideOut {
+                    from {
+                        transform: translateX(0);
+                        opacity: 1;
+                    }
+                    to {
+                        transform: translateX(100%);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                    if (style.parentNode) {
+                        style.parentNode.removeChild(style);
+                    }
+                }, 300);
+            }, 3000);
+        }
+    </script>
+
+    <!-- COLOR CUSTOMIZER TOGGLE -->
+    <button class="color-customizer-toggle" id="customizerToggleBtn" title="Customize Theme">
+        <i class="fa-solid fa-palette"></i>
+        THEME
+    </button>
+
+    <!-- COLOR CUSTOMIZER PANEL -->
+    <div class="color-customizer-panel" id="customizerPanel">
+        <div class="customizer-header">
+            <h6><i class="fa-solid fa-palette"></i> Color Customizer</h6>
+            <button class="customizer-close" id="customizerClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="customizer-body">
+            <!-- Presets -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Theme Presets</div>
+                <div class="preset-swatches" id="presetSwatches">
+                    <div class="preset-swatch active" data-preset="navy" style="background:#00275e" title="Navy Blue (Default)"></div>
+                    <div class="preset-swatch" data-preset="teal" style="background:#0d6e6e" title="Teal"></div>
+                    <div class="preset-swatch" data-preset="slate" style="background:#1e293b" title="Dark Slate"></div>
+                    <div class="preset-swatch" data-preset="emerald" style="background:#065f46" title="Emerald"></div>
+                    <div class="preset-swatch" data-preset="crimson" style="background:#7f1d1d" title="Crimson"></div>
+                    <div class="preset-swatch" data-preset="purple" style="background:#4c1d95" title="Purple"></div>
+                    <div class="preset-swatch" data-preset="indigo" style="background:#312e81" title="Indigo"></div>
+                    <div class="preset-swatch" data-preset="orange" style="background:#7c2d12" title="Burnt Orange"></div>
+                    <div class="preset-swatch" data-preset="rose" style="background:#9f1239" title="Rose"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Sidebar</div>
+                <div class="color-row">
+                    <label>Sidebar Background</label>
+                    <input type="color" id="cc-sidebar-bg" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Header Highlight</label>
+                    <input type="color" id="cc-header-highlight" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Hover Border</label>
+                    <input type="color" id="cc-hover-border" value="#d32f2f">
+                </div>
+            </div>
+
+            <!-- Primary Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Primary Brand</div>
+                <div class="color-row">
+                    <label>Primary Color</label>
+                    <input type="color" id="cc-primary" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Primary Light</label>
+                    <input type="color" id="cc-primary-light" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Table Header</label>
+                    <input type="color" id="cc-table-header" value="#00275e">
+                </div>
+            </div>
+
+            <!-- Status Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Status Colors</div>
+                <div class="color-row">
+                    <label>Success</label>
+                    <input type="color" id="cc-success" value="#10b981">
+                </div>
+                <div class="color-row">
+                    <label>Warning</label>
+                    <input type="color" id="cc-warning" value="#f59e0b">
+                </div>
+                <div class="color-row">
+                    <label>Danger</label>
+                    <input type="color" id="cc-danger" value="#ef4444">
+                </div>
+            </div>
+
+            <!-- Page Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Page & Content</div>
+                <div class="color-row">
+                    <label>Page Background</label>
+                    <input type="color" id="cc-bg-body" value="#f4f7fa">
+                </div>
+                <div class="color-row">
+                    <label>Day Box Selected</label>
+                    <input type="color" id="cc-day-selected" value="#00275e">
+                </div>
+            </div>
+        </div>
+        <div class="customizer-footer">
+            <button class="customizer-btn reset" id="customizerReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <button class="customizer-btn apply" id="customizerApply"><i class="fa-solid fa-check"></i> Apply & Save</button>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        const COLOR_PREFS_KEY = 'colorPreferences';
+
+        const presetThemes = {
+            navy:    { sidebar: '#00275e', headerHL: '#1A3C7A', primary: '#00275e', primaryLight: '#1A3C7A', hoverBorder: '#d32f2f', tableHeader: '#00275e', daySelected: '#00275e' },
+            teal:    { sidebar: '#0d4d4d', headerHL: '#0d6e6e', primary: '#0d6e6e', primaryLight: '#0d9488', hoverBorder: '#f59e0b', tableHeader: '#0d4d4d', daySelected: '#0d6e6e' },
+            slate:   { sidebar: '#0f172a', headerHL: '#1e293b', primary: '#1e293b', primaryLight: '#334155', hoverBorder: '#3b82f6', tableHeader: '#0f172a', daySelected: '#1e293b' },
+            emerald: { sidebar: '#052e16', headerHL: '#065f46', primary: '#065f46', primaryLight: '#047857', hoverBorder: '#f59e0b', tableHeader: '#052e16', daySelected: '#065f46' },
+            crimson: { sidebar: '#450a0a', headerHL: '#7f1d1d', primary: '#7f1d1d', primaryLight: '#991b1b', hoverBorder: '#f59e0b', tableHeader: '#450a0a', daySelected: '#7f1d1d' },
+            purple:  { sidebar: '#2e1065', headerHL: '#4c1d95', primary: '#4c1d95', primaryLight: '#5b21b6', hoverBorder: '#f59e0b', tableHeader: '#2e1065', daySelected: '#4c1d95' },
+            indigo:  { sidebar: '#1e1b4b', headerHL: '#312e81', primary: '#312e81', primaryLight: '#3730a3', hoverBorder: '#f59e0b', tableHeader: '#1e1b4b', daySelected: '#312e81' },
+            orange:  { sidebar: '#431407', headerHL: '#7c2d12', primary: '#7c2d12', primaryLight: '#9a3412', hoverBorder: '#3b82f6', tableHeader: '#431407', daySelected: '#7c2d12' },
+            rose:     { sidebar: '#4c0519', headerHL: '#9f1239', primary: '#9f1239', primaryLight: '#be123c', hoverBorder: '#f59e0b', tableHeader: '#4c0519', daySelected: '#9f1239' }
+        };
+
+        function applyCSSVars(prefs) {
+            const root = document.documentElement;
+            if (prefs.sidebar)      root.style.setProperty('--sidebar-bg', prefs.sidebar);
+            if (prefs.headerHL)     root.style.setProperty('--header-highlight-bg', prefs.headerHL);
+            if (prefs.primary)      root.style.setProperty('--primary', prefs.primary);
+            if (prefs.primaryLight) root.style.setProperty('--primary-light', prefs.primaryLight);
+            if (prefs.hoverBorder)  root.style.setProperty('--hover-border', prefs.hoverBorder);
+            if (prefs.success)      root.style.setProperty('--success', prefs.success);
+            if (prefs.warning)      root.style.setProperty('--warning', prefs.warning);
+            if (prefs.danger)       root.style.setProperty('--danger', prefs.danger);
+            if (prefs.bgBody)       root.style.setProperty('--bg-body', prefs.bgBody);
+            if (prefs.daySelected)  root.style.setProperty('--day-box-selected', prefs.daySelected);
+            // Update table header gradient via CSS variable workaround
+            if (prefs.tableHeader) {
+                document.querySelectorAll('.table-custom thead th').forEach(th => {
+                    th.style.background = `linear-gradient(180deg, ${prefs.tableHeader} 0%, ${prefs.primary || prefs.tableHeader} 100%)`;
+                });
+            }
+        }
+
+        function syncInputsToPrefs(prefs) {
+            if (prefs.sidebar)      document.getElementById('cc-sidebar-bg').value = prefs.sidebar;
+            if (prefs.headerHL)     document.getElementById('cc-header-highlight').value = prefs.headerHL;
+            if (prefs.hoverBorder)  document.getElementById('cc-hover-border').value = prefs.hoverBorder;
+            if (prefs.primary)      document.getElementById('cc-primary').value = prefs.primary;
+            if (prefs.primaryLight) document.getElementById('cc-primary-light').value = prefs.primaryLight;
+            if (prefs.tableHeader)  document.getElementById('cc-table-header').value = prefs.tableHeader;
+            if (prefs.success)      document.getElementById('cc-success').value = prefs.success;
+            if (prefs.warning)      document.getElementById('cc-warning').value = prefs.warning;
+            if (prefs.danger)       document.getElementById('cc-danger').value = prefs.danger;
+            if (prefs.bgBody)       document.getElementById('cc-bg-body').value = prefs.bgBody;
+            if (prefs.daySelected)  document.getElementById('cc-day-selected').value = prefs.daySelected;
+        }
+
+        function getInputPrefs() {
+            return {
+                sidebar:      document.getElementById('cc-sidebar-bg').value,
+                headerHL:     document.getElementById('cc-header-highlight').value,
+                hoverBorder:  document.getElementById('cc-hover-border').value,
+                primary:      document.getElementById('cc-primary').value,
+                primaryLight: document.getElementById('cc-primary-light').value,
+                tableHeader:  document.getElementById('cc-table-header').value,
+                success:      document.getElementById('cc-success').value,
+                warning:      document.getElementById('cc-warning').value,
+                danger:       document.getElementById('cc-danger').value,
+                bgBody:       document.getElementById('cc-bg-body').value,
+                daySelected:  document.getElementById('cc-day-selected').value,
+            };
+        }
+
+        // Load saved color prefs
+        try {
+            const saved = localStorage.getItem(COLOR_PREFS_KEY);
+            if (saved) { const p = JSON.parse(saved); applyCSSVars(p); syncInputsToPrefs(p); }
+        } catch(e) {}
+
+        // Make the color customizer toggle draggable anywhere on the page.
+        // Docks (vertical tab) when dropped near the left/right edge, otherwise
+        // becomes a free-floating horizontal button wherever it's placed.
+        (function() {
+            const btn = document.getElementById('customizerToggleBtn');
+            const DRAG_POS_KEY = 'colorCustomizerTogglePos';
+            const EDGE_DOCK_THRESHOLD = 40;
+            let dragging = false, moved = false, startX = 0, startY = 0, startLeft = 0, startTop = 0;
+
+            function clamp(value, max) {
+                if (typeof value !== 'number' || !isFinite(value)) value = 0;
+                if (typeof max !== 'number' || !isFinite(max)) max = 0;
+                return Math.max(0, Math.min(value, max));
+            }
+
+            function isValidPos(pos) {
+                if (!pos || typeof pos !== 'object') return false;
+                if (pos.mode !== 'left' && pos.mode !== 'right' && pos.mode !== 'floating') return false;
+                if (typeof pos.top !== 'number' || !isFinite(pos.top)) return false;
+                if (pos.mode === 'floating' && (typeof pos.left !== 'number' || !isFinite(pos.left))) return false;
+                return true;
+            }
+
+            function applyPosition(pos) {
+                btn.classList.remove('docked-left', 'floating');
+                btn.style.transform = 'none';
+                const top = clamp(pos.top, window.innerHeight - btn.offsetHeight);
+                if (pos.mode === 'left') {
+                    btn.style.left = '0px';
+                    btn.style.right = 'auto';
+                    btn.style.top = top + 'px';
+                    btn.classList.add('docked-left');
+                } else if (pos.mode === 'right') {
+                    btn.style.right = '0px';
+                    btn.style.left = 'auto';
+                    btn.style.top = top + 'px';
+                } else {
+                    const left = clamp(pos.left, window.innerWidth - btn.offsetWidth);
+                    btn.style.left = left + 'px';
+                    btn.style.right = 'auto';
+                    btn.style.top = top + 'px';
+                    btn.classList.add('floating');
+                }
+            }
+
+            try {
+                const raw = localStorage.getItem(DRAG_POS_KEY);
+                if (raw) {
+                    const saved = JSON.parse(raw);
+                    if (isValidPos(saved)) {
+                        applyPosition(saved);
+                    } else {
+                        localStorage.removeItem(DRAG_POS_KEY);
+                    }
+                }
+            } catch (e) {
+                try { localStorage.removeItem(DRAG_POS_KEY); } catch (e2) {}
+            }
+
+            btn.addEventListener('mousedown', function(e) {
+                dragging = true;
+                moved = false;
+                const rect = btn.getBoundingClientRect();
+                startX = e.clientX;
+                startY = e.clientY;
+                startLeft = rect.left;
+                startTop = rect.top;
+                // Switch to free left/top positioning while dragging
+                btn.style.left = startLeft + 'px';
+                btn.style.right = 'auto';
+                btn.style.top = startTop + 'px';
+                btn.style.transform = 'none';
+                btn.style.transition = 'none';
+                btn.style.cursor = 'grabbing';
+                document.body.style.userSelect = 'none';
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', function(e) {
+                if (!dragging) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+                const newLeft = clamp(startLeft + dx, window.innerWidth - btn.offsetWidth);
+                const newTop = clamp(startTop + dy, window.innerHeight - btn.offsetHeight);
+                btn.style.left = newLeft + 'px';
+                btn.style.top = newTop + 'px';
+                // Live preview of the mode it will snap to on drop
+                if (newLeft <= EDGE_DOCK_THRESHOLD) {
+                    btn.classList.add('docked-left');
+                    btn.classList.remove('floating');
+                } else if (window.innerWidth - (newLeft + btn.offsetWidth) <= EDGE_DOCK_THRESHOLD) {
+                    btn.classList.remove('docked-left', 'floating');
+                } else {
+                    btn.classList.add('floating');
+                    btn.classList.remove('docked-left');
+                }
+            });
+
+            document.addEventListener('mouseup', function() {
+                if (!dragging) return;
+                dragging = false;
+                btn.style.transition = '';
+                btn.style.cursor = 'grab';
+                document.body.style.userSelect = '';
+                if (moved) {
+                    const rect = btn.getBoundingClientRect();
+                    let pos;
+                    if (rect.left <= EDGE_DOCK_THRESHOLD) {
+                        pos = { mode: 'left', top: rect.top };
+                    } else if (window.innerWidth - rect.right <= EDGE_DOCK_THRESHOLD) {
+                        pos = { mode: 'right', top: rect.top };
+                    } else {
+                        pos = { mode: 'floating', top: rect.top, left: rect.left };
+                    }
+                    applyPosition(pos);
+                    try { localStorage.setItem(DRAG_POS_KEY, JSON.stringify(pos)); } catch (e) {}
+                }
+            });
+
+            btn.addEventListener('click', function(e) {
+                if (moved) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    moved = false;
+                }
+            }, true);
+        })();
+
+        document.getElementById('customizerToggleBtn').addEventListener('click', () => {
+            document.getElementById('customizerPanel').classList.toggle('open');
+        });
+        document.getElementById('customizerClose').addEventListener('click', () => {
+            document.getElementById('customizerPanel').classList.remove('open');
+        });
+
+        // Preset swatches
+        document.querySelectorAll('.preset-swatch').forEach(swatch => {
+            swatch.addEventListener('click', function() {
+                document.querySelectorAll('.preset-swatch').forEach(s => s.classList.remove('active'));
+                this.classList.add('active');
+                const theme = presetThemes[this.dataset.preset];
+                if (theme) { applyCSSVars(theme); syncInputsToPrefs(theme); }
+            });
+        });
+
+        // Live preview on color input change
+        document.querySelectorAll('.customizer-body input[type="color"]').forEach(inp => {
+            inp.addEventListener('input', () => applyCSSVars(getInputPrefs()));
+        });
+
+        // Apply & Save
+        document.getElementById('customizerApply').addEventListener('click', () => {
+            const prefs = getInputPrefs();
+            applyCSSVars(prefs);
+            localStorage.setItem(COLOR_PREFS_KEY, JSON.stringify(prefs));
+            document.getElementById('customizerPanel').classList.remove('open');
+        });
+
+        // Reset
+        document.getElementById('customizerReset').addEventListener('click', () => {
+            localStorage.removeItem(COLOR_PREFS_KEY);
+            const defaults = presetThemes.navy;
+            applyCSSVars({ ...defaults, success: '#10b981', warning: '#f59e0b', danger: '#ef4444', bgBody: '#f4f7fa', daySelected: '#00275e' });
+            syncInputsToPrefs({ ...defaults, success: '#10b981', warning: '#f59e0b', danger: '#ef4444', bgBody: '#f4f7fa', daySelected: '#00275e' });
+            document.querySelectorAll('.preset-swatch').forEach(s => s.classList.remove('active'));
+            document.querySelector('[data-preset="navy"]').classList.add('active');
+        });
+    })();
+    </script>
+</body>
+</html>

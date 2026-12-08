@@ -1,0 +1,3888 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exchange Rate - US-Bangla Airlines PSS</title>
+    <link rel="stylesheet" href="https://cdn.webix.com/edge/webix.css" type="text/css"> 
+    <script src="https://cdn.webix.com/edge/webix.js" type="text/javascript"></script>
+    <link rel="stylesheet" href="https://cdn.materialdesignicons.com/5.4.55/css/materialdesignicons.min.css">
+    
+    <style>
+        /* --- RESPONSIVE THEME --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { 
+            width: 100%; 
+            height: 100%; 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            overflow-x: hidden;
+            background-color: var(--bg-page);
+        }
+        #app_container { 
+            width: 100%; 
+            min-height: 100vh; 
+            background-color: var(--bg-page); 
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Top Navigation Bar - Blue text */
+        .main_header { 
+            background: var(--bg-card); 
+            border-bottom: 1px solid var(--border); 
+            height: 55px; 
+            display: flex; 
+            align-items: center; 
+            padding: 0 20px; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            z-index: 1000; 
+            flex-shrink: 0;
+        }
+        .logo { color: var(--primary-mid); font-weight: 700; font-size: 16px; width: 150px; }
+        .nav_spacer { flex: 1; }
+        .nav_button { 
+            background: transparent; 
+            border: none; 
+            color: var(--primary-mid);
+            padding: 8px 12px; 
+            margin: 0 2px; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            font-size: 13px; 
+            display: flex; 
+            align-items: center; 
+            gap: 6px; 
+        }
+        .nav_button:hover { 
+            background: var(--primary-light); 
+            color: var(--primary-mid); 
+        }
+        .nav_button.active { 
+            background: var(--primary-light); 
+            color: var(--primary-mid); 
+            font-weight: 600; 
+            border-bottom: 2px solid var(--accent);
+        }
+        .nav_icon { 
+            margin-right: 5px; 
+            font-size: 16px; 
+            color: var(--primary-mid);
+        }
+        .header_icon { 
+            font-size: 20px; 
+            color: var(--primary-mid);
+            margin-left: 15px; 
+            cursor: pointer; 
+        }
+        
+        /* Sidebar - Blue background */
+        .main_sidebar { 
+            position: fixed; 
+            top: 55px; 
+            left: 0; 
+            bottom: 0; 
+            width: 260px; 
+            background: linear-gradient(180deg, var(--primary-mid) 0%, var(--primary) 100%);
+            border-right: 1px solid var(--primary); 
+            z-index: 999; 
+            overflow-y: auto; 
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .main_sidebar.collapsed { width: 60px; }
+        
+        /* Mobile sidebar handling */
+        @media (max-width: 768px) {
+            .main_sidebar {
+                width: 260px;
+                transform: translateX(-100%);
+            }
+            .main_sidebar.mobile-open {
+                transform: translateX(0);
+            }
+            .main_sidebar.collapsed {
+                width: 60px;
+                transform: translateX(-100%);
+            }
+            .main_sidebar.collapsed.mobile-open {
+                transform: translateX(0);
+            }
+        }
+        
+        .sidebar_header { 
+            padding: 15px; 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+            color: var(--bg-card);
+            font-weight: 700; 
+            font-size: 14px; 
+            white-space: nowrap; 
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 55px;
+        }
+        
+        /* Sidebar toggle button - on right side */
+        .sidebar_toggle_header { 
+            background: transparent; 
+            border: none; 
+            color: var(--bg-card); 
+            cursor: pointer; 
+            font-size: 20px; 
+            padding: 5px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+        }
+        
+        .sidebar_toggle_header:hover { 
+            background: rgba(255, 255, 255, 0.1); 
+        }
+        
+        .sidebar_header_text {
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Clean collapsed sidebar - only icons */
+        .main_sidebar.collapsed .sidebar_header {
+            padding: 15px;
+            justify-content: center;
+        }
+        
+        .main_sidebar.collapsed .sidebar_header_text {
+            display: none;
+        }
+        
+        .sidebar_menu { 
+            padding: 10px 0;
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        /* Menu items - white text on blue background */
+        .menu_item { 
+            padding: 12px 15px; 
+            color: var(--bg-card);
+            cursor: pointer; 
+            font-size: 13px; 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            border-left: 3px solid transparent; 
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        /* Menu items when collapsed */
+        .main_sidebar.collapsed .menu_item {
+            padding: 16px 0;
+            justify-content: center;
+        }
+        
+        /* Menu item HOVER - Light Orange (rgba(255,255,255,0.12)) */
+        .menu_item:hover { 
+            background: rgba(255,255,255,0.12);
+            color: var(--bg-card); 
+        }
+        
+        /* Menu item ACTIVE (when clicked) - Dark Orange (var(--accent)) */
+        .menu_item.active { 
+            background: var(--accent);
+            color: var(--bg-card); 
+            border-left: 3px solid var(--accent);
+            font-weight: 600; 
+        }
+        
+        .menu_item.active .menu_icon {
+            color: var(--bg-card);
+        }
+        
+        .menu_item.active .menu_expand_icon {
+            color: var(--bg-card);
+        }
+        
+        /* Keep dark orange on hover for active items */
+        .menu_item.active:hover { 
+            background: var(--accent);
+            color: var(--bg-card); 
+        }
+        
+        .menu_item.expanded { 
+            background: rgba(255,255,255,0.08);
+        }
+        .menu_item.expanded .menu_expand_icon {
+            transform: rotate(90deg);
+        }
+        
+        .menu_item_text { 
+            flex: 1; 
+            white-space: nowrap; 
+            overflow: hidden;
+        }
+        .main_sidebar.collapsed .menu_item_text { 
+            display: none; 
+        }
+        
+        .menu_icon { 
+            font-size: 18px; 
+            min-width: 24px; 
+            text-align: center; 
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .main_sidebar.collapsed .menu_icon {
+            font-size: 20px;
+            margin: 0;
+            min-width: auto;
+        }
+        
+        .menu_expand_icon { 
+            font-size: 16px; 
+            transition: transform 0.3s ease;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        .main_sidebar.collapsed .menu_expand_icon { 
+            display: none; 
+        }
+        
+        /* Submenu */
+        .submenu { 
+            display: none;
+            position: static;
+            min-width: auto;
+            background: rgba(0, 0, 0, 0.1);
+            border: none;
+            box-shadow: none;
+            padding: 0 0 0 30px;
+            margin-top: 0;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .submenu.expanded {
+            display: block;
+        }
+        
+        /* Hide submenu when sidebar is collapsed */
+        .main_sidebar.collapsed .submenu {
+            display: none !important;
+        }
+        
+        .submenu_item { 
+            padding: 8px 15px; 
+            color: rgba(255, 255, 255, 0.8);
+            cursor: pointer; 
+            font-size: 12px; 
+            text-decoration: none; 
+            display: block; 
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            border-left: 2px solid transparent;
+            margin-left: -2px;
+        }
+        
+        /* Submenu item HOVER - Light Orange (rgba(255,255,255,0.12)) */
+        .submenu_item:hover { 
+            background: rgba(255,255,255,0.12);
+            color: var(--bg-card); 
+        }
+        
+        /* Submenu item ACTIVE (when clicked) - Dark Orange (var(--accent)) */
+        .submenu_item.active { 
+            background: var(--accent);
+            color: var(--bg-card); 
+            font-weight: 600; 
+            border-left: 2px solid var(--accent);
+        }
+        
+        /* Keep dark orange on hover for active items */
+        .submenu_item.active:hover { 
+            background: var(--accent);
+            color: var(--bg-card); 
+        }
+        
+        /* Main Content Area */
+        .main_content { 
+            margin-left: 260px; 
+            margin-top: 55px; 
+            padding: 20px; 
+            min-height: calc(100vh - 55px); 
+            background: var(--bg-page); 
+            overflow-y: auto; 
+            transition: margin-left 0.3s ease;
+            flex: 1;
+        }
+        .main_content.collapsed { 
+            margin-left: 60px; 
+        }
+        
+        /* Mobile content adjustments */
+        @media (max-width: 768px) {
+            .main_content {
+                margin-left: 0;
+                padding: 15px;
+            }
+            .main_content.collapsed {
+                margin-left: 0;
+            }
+        }
+        
+        /* Mobile overlay for sidebar */
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            top: 55px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 998;
+        }
+        
+        .mobile-overlay.active {
+            display: block;
+        }
+        
+        /* Page Header - Updated to match Currency Conversion */
+        .page_header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        .page_title {
+            color: var(--primary-mid);
+            font-weight: 800;
+            font-size: 20px;
+            padding-bottom: 5px;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+        }
+        
+        /* Action buttons in header - Updated */
+        .header_actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        /* Create button - Updated */
+        .create_button {
+            background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .create_button:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Export button - Updated */
+        .export_button {
+            background: var(--bg-card);
+            border: 1px solid var(--border-strong);
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .export_button:hover {
+            background: var(--bg-surface);
+            border-color: var(--text-muted);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Simple Search Card - Updated */
+        .search_card { 
+            background: var(--bg-card); 
+            border-radius: 10px; 
+            border: 1px solid var(--border); 
+            padding: 25px; 
+            margin-bottom: 20px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .search_row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .search_group {
+            flex: 1;
+            min-width: 180px;
+        }
+        
+        /* Form elements - Updated */
+        .form_label { 
+            font-size: 11px; 
+            color: var(--text-muted); 
+            font-weight: 600; 
+            text-transform: uppercase; 
+            display: block; 
+            margin-bottom: 8px; 
+            letter-spacing: 0.5px;
+        }
+        .form_input, .form_select { 
+            width: 100%; 
+            padding: 10px 12px; 
+            border: 2px solid var(--border); 
+            border-radius: 6px; 
+            font-size: 13px; 
+            background-color: white;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+        }
+        
+        .form_input:focus, .form_select:focus {
+            outline: none;
+            border-color: var(--primary-mid);
+            box-shadow: 0 0 0 3px rgba(26, 82, 118, 0.1);
+        }
+        
+        /* Search and Clear buttons - Updated */
+        .search_button {
+            background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .search_button:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .clear_button {
+            background: var(--bg-card);
+            border: 1px solid var(--border-strong);
+            color: var(--text-secondary);
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .clear_button:hover {
+            background: var(--bg-surface);
+            border-color: var(--text-muted);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Currency Card - Updated */
+        .currency_card { 
+            background: var(--bg-card); 
+            border-radius: 10px; 
+            border: 1px solid var(--border); 
+            overflow: hidden; 
+            margin-bottom: 20px; 
+            display: flex; 
+            flex-direction: column;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .currency_card_header {
+            padding: 14px 15px;
+            border-bottom: 2px solid var(--primary);
+            background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .currency_card_title {
+            color: var(--bg-card);
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Table Container - Updated */
+        .table_container { 
+            flex: 1; 
+            overflow-x: auto; 
+            position: relative;
+        }
+        .data_table { 
+            width: 100%; 
+            border-collapse: collapse;
+            table-layout: auto;
+            min-width: 900px;
+        }
+        .table_header { 
+            background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%);
+            border-bottom: 2px solid var(--primary);
+        }
+        .table_header th { 
+            padding: 14px 15px; 
+            text-align: left; 
+            color: var(--bg-card);
+            font-weight: 600; 
+            font-size: 12px; 
+            text-transform: uppercase; 
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+            vertical-align: middle;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .table_header th:last-child {
+            border-right: none;
+        }
+        
+        .table_body tr { 
+            transition: all 0.2s ease;
+            border-bottom: 1px solid var(--bg-surface);
+        }
+        .table_body tr:nth-child(even) {
+            background-color: var(--bg-surface);
+        }
+        .table_body tr:hover {
+            background-color: var(--primary-light);
+        }
+        .table_body tr:nth-child(even):hover {
+            background-color: var(--primary-light);
+        }
+        .table_body td { 
+            padding: 12px 15px; 
+            color: var(--text-secondary); 
+            font-size: 13px; 
+            white-space: nowrap;
+            font-weight: 500;
+            vertical-align: middle;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            height: 50px;
+            border-bottom: 1px solid var(--bg-surface);
+        }
+        
+        /* Fixed column widths for proper alignment */
+        .col_serial {
+            width: 50px;
+            text-align: center;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 12px;
+            padding-left: 15px !important;
+        }
+        
+        .col_currency_code {
+            width: 80px;
+            font-weight: 700;
+            color: var(--primary-mid);
+            font-size: 13px;
+        }
+        
+        .col_currency {
+            width: 140px;
+        }
+        
+        /* Status column */
+        .col_status {
+            width: 90px;
+            text-align: center;
+        }
+        
+        .col_rate {
+            width: 120px;
+            text-align: right;
+            padding-right: 20px !important;
+        }
+        
+        .col_modified {
+            width: 150px;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+        
+        .col_by {
+            width: 140px;
+            color: var(--text-secondary);
+        }
+        
+        .col_history {
+            width: 100px;
+            text-align: center;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        
+        .col_schedule {
+            width: 120px;
+            text-align: center;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        
+        .col_actions {
+            width: 80px;
+            text-align: center;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        
+        /* Ensure table header alignment matches cells */
+        .table_header .col_rate {
+            text-align: right;
+            padding-right: 20px !important;
+        }
+        
+        .table_header .col_history,
+        .table_header .col_schedule,
+        .table_header .col_actions,
+        .table_header .col_status {
+            text-align: center;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        
+        /* Action links - Updated */
+        .action_link {
+            color: var(--primary-mid);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: rgba(26, 82, 118, 0.1);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .action_link:hover {
+            background: rgba(26, 82, 118, 0.2);
+            text-decoration: none;
+        }
+        
+        /* History link - HIGHLIGHTED */
+        .history_link {
+            color: var(--accent);
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 12px;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            background: rgba(255, 152, 0, 0.15);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            border: 1px solid rgba(255, 152, 0, 0.2);
+        }
+        
+        .history_link:hover {
+            background: rgba(255, 152, 0, 0.25);
+            text-decoration: none;
+            color: var(--accent);
+        }
+        
+        /* Edit link with icon */
+        .edit_link {
+            color: var(--primary-mid);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            background: rgba(26, 82, 118, 0.1);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .edit_link:hover {
+            background: rgba(26, 82, 118, 0.2);
+            text-decoration: none;
+            color: var(--primary);
+        }
+        
+        /* Empty rate indicator */
+        .empty_rate {
+            color: var(--text-muted);
+            font-style: italic;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        /* Status indicators - Updated */
+        .status_active {
+            color: #16a34a;
+            font-weight: 700;
+            background: rgba(22, 163, 74, 0.15);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(22, 163, 74, 0.2);
+        }
+        
+        .status_active:hover {
+            background: rgba(22, 163, 74, 0.25);
+        }
+        
+        .status_inactive {
+            color: #dc2626;
+            font-weight: 700;
+            background: rgba(220, 38, 38, 0.15);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(220, 38, 38, 0.2);
+        }
+        
+        .status_inactive:hover {
+            background: rgba(220, 38, 38, 0.25);
+        }
+        
+        /* Pagination - Updated */
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-top: 2px solid var(--border);
+            background: var(--bg-page);
+        }
+        
+        .pagination_info {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        
+        .pagination_controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .pagination_button {
+            background: var(--bg-card);
+            border: 1px solid var(--border-strong);
+            color: var(--text-secondary);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .pagination_button:hover:not(:disabled) {
+            background: var(--bg-surface);
+            border-color: var(--text-muted);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pagination_button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .pagination_numbers {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .page_number {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+        
+        .page_number:hover {
+            background: var(--bg-page);
+            border-color: var(--border-strong);
+        }
+        
+        .page_number.active {
+            background: var(--primary-mid);
+            color: white;
+            border-color: var(--primary-mid);
+        }
+        
+        .page_number.active:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        /* Rows per page selector - Updated */
+        .rows_per_page {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 15px;
+        }
+        
+        .rows_per_page span {
+            color: var(--bg-card);
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .rows_select {
+            padding: 5px 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--bg-card);
+            background: rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+        }
+        
+        .rows_select option {
+            background: var(--primary-mid);
+            color: var(--bg-card);
+        }
+        
+        /* No data message */
+        .no_data_message {
+            text-align: center;
+            padding: 40px 15px;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        /* Results count - Updated */
+        .results_count {
+            font-size: 12px;
+            color: var(--bg-card);
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+        
+        /* Tooltip styles for menu items when collapsed */
+        .main_sidebar.collapsed .menu_item::after {
+            content: attr(data-title);
+            position: absolute;
+            left: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-mid);
+            color: white;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+            z-index: 1001;
+            pointer-events: none;
+            margin-left: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .main_sidebar.collapsed .menu_item:hover::after {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Prevent horizontal scroll in sidebar */
+        .main_sidebar {
+            overflow-x: hidden;
+        }
+        
+        .sidebar_menu {
+            overflow-x: hidden;
+        }
+        
+        /* Modal Styles - Keep as is */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1100;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-page);
+        }
+        
+        .modal-title {
+            color: var(--primary-mid);
+            font-weight: 700;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            background: var(--bg-surface);
+            color: #dc2626;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            background: var(--bg-page);
+        }
+        
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .modal-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        
+        .modal-input {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        
+        .modal-input:focus {
+            outline: none;
+            border-color: var(--primary-mid);
+        }
+        
+        .modal-button {
+            background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-button:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        }
+        
+        .modal-button.secondary {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+        
+        .modal-button.secondary:hover {
+            background: var(--bg-page);
+        }
+        
+        /* History Modal - Enhanced with scrolling */
+        .history-content {
+            max-width: 800px;
+            max-height: 90vh;
+        }
+        
+        .history-modal-body {
+            padding: 0;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+        
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+        
+        .history-table th {
+            padding: 12px;
+            background: var(--bg-page);
+            border-bottom: 2px solid var(--border);
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            text-align: left;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .history-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--bg-surface);
+            font-size: 12px;
+        }
+        
+        .history-table tr:hover {
+            background: var(--bg-page);
+        }
+        
+        /* View Details Modal */
+        .view-details {
+            max-width: 500px;
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .detail-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .detail-value {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            padding: 8px;
+            background: var(--bg-page);
+            border-radius: 4px;
+            border: 1px solid var(--border);
+        }
+        
+        /* Schedule Modal - Redesigned */
+        .schedule-content {
+            max-width: 900px;
+            max-height: 90vh;
+        }
+        
+        .schedule-header {
+            background: var(--bg-page);
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .schedule-title {
+            font-size: 16px;
+            color: var(--primary-mid);
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .schedule-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+        
+        .schedule-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .info-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .info-value {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .info-value.highlight {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        
+        /* Schedule form section */
+        .schedule-form-section {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .form-section-title {
+            font-size: 14px;
+            color: var(--primary-mid);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 15px;
+            align-items: end;
+        }
+        
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .add-rate-button {
+            background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+            height: 36px;
+            white-space: nowrap;
+        }
+        
+        .add-rate-button:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        }
+        
+        /* Schedule table section */
+        .schedule-table-section {
+            padding: 20px;
+            max-height: 40vh;
+            overflow-y: auto;
+        }
+        
+        .section-title {
+            font-size: 14px;
+            color: var(--primary-mid);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .section-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+        
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        .schedule-table th {
+            padding: 10px;
+            background: var(--bg-page);
+            border-bottom: 2px solid var(--border);
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            text-align: left;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .schedule-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--bg-surface);
+            font-size: 12px;
+            vertical-align: middle;
+        }
+        
+        .schedule-table tr:hover {
+            background: var(--bg-page);
+        }
+        
+        /* Current rate indicator */
+        .current-rate {
+            background: rgba(22, 163, 74, 0.1);
+            color: #16a34a;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        /* Schedule table actions */
+        .table-actions {
+            display: flex;
+            justify-content: flex-end;
+            padding: 15px 20px;
+            border-top: 1px solid var(--border);
+            background: var(--bg-page);
+        }
+        
+        .save-schedule-button {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .save-schedule-button:hover {
+            background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+        }
+        
+        /* Small delete button */
+        .small-delete-button {
+            color: #dc2626;
+            background: rgba(220, 38, 38, 0.1);
+            border: none;
+            padding: 6px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .small-delete-button:hover {
+            background: rgba(220, 38, 38, 0.2);
+        }
+        
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+        }
+        
+        .empty-icon {
+            font-size: 48px;
+            color: var(--border-strong);
+            margin-bottom: 10px;
+        }
+        
+        .empty-text {
+            font-size: 14px;
+            font-weight: 500;
+        }
+    
+        /* index.css theme variables */
+:root, :root[data-theme='indigo'] {
+  --primary:       #312e81;      /* Deep Indigo */
+  --primary-mid:   #4338ca;      /* Indigo 700  */
+  --primary-bright:#6366f1;      /* Indigo 500  */
+  --primary-dark:  #1e1b4b;      /* Indigo 950  */
+  --primary-light: #eef2ff;      /* Indigo 50   */
+  --primary-glow:  rgba(99,102,241,0.18);
+
+  --accent:        #7c3aed;      /* Violet 600  */
+  --accent-light:  #ede9fe;      /* Violet 100  */
+  --accent-bright: #8b5cf6;      /* Violet 500  */
+
+  --cyan:          #0891b2;      /* Cyan 600    */
+  --cyan-light:    #ecfeff;
+
+  --success:       #059669;
+  --warning:       #d97706;
+  --danger:        #dc2626;
+
+  --bg-page:       #f5f5ff;      /* Very faint indigo tint */
+  --bg-card:       #ffffff;
+  --bg-surface:    #fafaff;
+
+  --text-main:     #1e1b4b;
+  --text-secondary:#4b5563;
+  --text-muted:    #9ca3af;
+
+  --border:        #e0e7ff;      /* Indigo 100  */
+  --border-strong: #c7d2fe;      /* Indigo 200  */
+
+  --radius:        12px;
+  --radius-sm:     6px;
+  --radius-lg:     16px;
+  --radius-xl:     20px;
+
+  --shadow-xs:  0 1px 2px 0 rgba(30,27,75,0.06);
+  --shadow-sm:  0 2px 6px -1px rgba(30,27,75,0.08), 0 1px 3px -1px rgba(30,27,75,0.05);
+  --shadow:     0 6px 20px -4px rgba(30,27,75,0.12), 0 2px 8px -2px rgba(30,27,75,0.08);
+  --shadow-lg:  0 16px 40px -8px rgba(30,27,75,0.18), 0 6px 16px -4px rgba(30,27,75,0.10);
+  --shadow-xl:  0 24px 60px -12px rgba(30,27,75,0.25), 0 10px 24px -6px rgba(30,27,75,0.14);
+  --shadow-glow:0 0 0 3px var(--primary-glow);
+
+  /* ─── Typography ──────────────────────────────── */
+  /* Font families */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-sans:    'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* Type scale */
+  --text-2xs:  0.625rem;   /* 10px */
+  --text-xs:   0.6875rem;  /* 11px */
+  --text-sm:   0.8125rem;  /* 13px */
+  --text-base: 0.875rem;   /* 14px */
+  --text-md:   0.9375rem;  /* 15px */
+  --text-lg:   1.0625rem;  /* 17px */
+  --text-xl:   1.25rem;    /* 20px */
+  --text-2xl:  1.5rem;     /* 24px */
+  --text-3xl:  1.875rem;   /* 30px */
+  --text-4xl:  2.25rem;    /* 36px */
+  --text-5xl:  3rem;       /* 48px */
+
+  /* Line heights */
+  --leading-tight:  1.2;
+  --leading-snug:   1.35;
+  --leading-normal: 1.55;
+  --leading-relaxed:1.7;
+
+  /* Letter spacing */
+  --tracking-tighter: -0.03em;
+  --tracking-tight:   -0.015em;
+  --tracking-normal:   0;
+  --tracking-wide:     0.03em;
+  --tracking-wider:    0.06em;
+  --tracking-widest:   0.12em;
+
+  /* Weights */
+  --weight-light:     300;
+  --weight-normal:    400;
+  --weight-medium:    500;
+  --weight-semibold:  600;
+  --weight-bold:      700;
+  --weight-extrabold: 800;
+  --weight-black:     900;
+
+  --ambient-1:  rgba(99, 102, 241, 0.12);
+  --ambient-2:  rgba(124, 58, 237, 0.09);
+  --ambient-3:  rgba(8, 145, 178, 0.08);
+
+  /* Header gradient */
+  --header-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);
+  --sidebar-gradient: linear-gradient(180deg, #1e1b4b 0%, #312e81 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(135deg, #312e81 0%, #4338ca 100%);
+  --card-stat-1: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+  --card-stat-2: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  --card-stat-3: linear-gradient(135deg, #059669 0%, #065f46 100%);
+  --card-stat-4: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+  --card-action-active: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+  --card-action-bg: #f5f5ff;
+  --card-action-border: #e0e7ff;
+
+  --header-height: 48px;
+  --drawer-width: 220px;
+}
+
+/* ============================================
+   SAPPHIRE OCEAN — Alternate theme
+   ============================================ */
+:root[data-theme='ocean'] {
+  --primary:       #0c4a6e;
+  --primary-mid:   #0369a1;
+  --primary-bright:#0ea5e9;
+  --primary-dark:  #082f49;
+  --primary-light: #f0f9ff;
+  --primary-glow:  rgba(14,165,233,0.18);
+  --accent:        #0891b2;
+  --accent-light:  #cffafe;
+  --bg-page:       #f0f9ff;
+  --bg-card:       #ffffff;
+  --text-main:     #0c4a6e;
+  --text-secondary:#334155;
+  --border:        #bae6fd;
+  --border-strong: #7dd3fc;
+  --ambient-1: rgba(14, 165, 233, 0.12);
+  --ambient-2: rgba(8, 145, 178, 0.09);
+  --ambient-3: rgba(12, 74, 110, 0.07);
+  --header-gradient: linear-gradient(135deg, #082f49 0%, #0c4a6e 50%, #0369a1 100%);
+  --sidebar-gradient: linear-gradient(180deg, #082f49 0%, #0c4a6e 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%);
+  --card-stat-1: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  --card-stat-2: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+  --card-stat-3: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+  --card-stat-4: linear-gradient(135deg, #075985 0%, #0c4a6e 100%);
+  --card-action-active: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  --card-action-bg: #f0f9ff;
+  --card-action-border: #bae6fd;
+}
+
+/* ============================================
+   SKY HIGH — New theme from Figma design
+   ============================================ */
+:root[data-theme='sky'] {
+  --primary:       #0c4a6e;      /* Sky 900 */
+  --primary-mid:   #0369a1;      /* Sky 800 */
+  --primary-bright:#0284c7;      /* Sky 700 */
+  --primary-dark:  #075985;      /* Blue 800 */
+  --primary-light: #f0f9ff;      /* Sky 50 */
+  --primary-glow:  rgba(2, 132, 199, 0.18);
+  
+  --accent:        #38bdf8;      /* Sky 400 */
+  --accent-light:  #e0f2fe;      /* Sky 100 */
+  --accent-bright: #06b6d4;      /* Cyan 500 */
+  
+  --bg-page:       #f8fafc;      /* Slate 50 */
+  --bg-card:       #ffffff;
+  --bg-surface:    #f1f5f9;      /* Slate 100 */
+  
+  --text-main:     #0c4a6e;      /* Sky 900 */
+  --text-secondary:#334155;      /* Slate 700 */
+  --text-muted:    #64748b;      /* Slate 500 */
+  
+  --border:        #e2e8f0;      /* Slate 200 */
+  --border-strong: #cbd5e1;      /* Slate 300 */
+  
+  --ambient-1: rgba(2, 132, 199, 0.12);
+  --ambient-2: rgba(56, 189, 248, 0.09);
+  --ambient-3: rgba(12, 74, 110, 0.07);
+  
+  --header-gradient: linear-gradient(90deg, #0a3652 0%, #0C4A6E 50%, #0284C7 100%);
+  --sidebar-gradient: linear-gradient(180deg, #0a3652 0%, #0C4A6E 50%, #0369A1 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #0369A1 0%, #0284C7 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #0369A1 0%, #0EA5E9 100%);
+  --card-stat-2: linear-gradient(135deg, #0891B2 0%, #06B6D4 100%);
+  --card-stat-3: linear-gradient(135deg, #0369A1 0%, #38BDF8 100%);
+  --card-stat-4: linear-gradient(135deg, #0C4A6E 0%, #075985 100%);
+  --card-action-active: linear-gradient(180deg, #0369A1, #0EA5E9);
+  --card-action-bg: #f0f9ff;
+  --card-action-border: #bae6fd;
+  
+}
+
+.bg-fixed-sky {
+  background: #f0f9ff;
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(199,98%,48%,0.15) 0, transparent 50%), 
+    radial-gradient(at 50% 0%, hsla(187,92%,45%,0.05) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, hsla(199,98%,48%,0.15) 0, transparent 50%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.header-wave-container {
+  position: relative;
+  overflow: hidden;
+  background: var(--dash-header);
+}
+
+.header-wave-container::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: var(--dash-header-wave);
+  background-size: cover;
+  background-position: center bottom;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.header-wave-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f8fafc' fill-opacity='1' d='M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,149.3C672,149,768,203,864,218.7C960,235,1056,213,1152,186.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* ============================================
+   EMERALD EXECUTIVE — Alternate theme
+   ============================================ */
+:root[data-theme='emerald'] {
+  --primary:       #064e3b;
+  --primary-mid:   #065f46;
+  --primary-bright:#10b981;
+  --primary-dark:  #022c22;
+  --primary-light: #ecfdf5;
+  --primary-glow:  rgba(16,185,129,0.18);
+  --accent:        #0891b2;
+  --accent-light:  #cffafe;
+  --bg-page:       #f0fdf4;
+  --bg-card:       #ffffff;
+  --text-main:     #064e3b;
+  --text-secondary:#374151;
+  --border:        #a7f3d0;
+  --border-strong: #6ee7b7;
+  --ambient-1: rgba(16, 185, 129, 0.12);
+  --ambient-2: rgba(6, 78, 59, 0.09);
+  --ambient-3: rgba(8, 145, 178, 0.07);
+  --header-gradient: linear-gradient(135deg, #022c22 0%, #064e3b 50%, #065f46 100%);
+  --sidebar-gradient: linear-gradient(180deg, #022c22 0%, #064e3b 100%);
+}
+
+/* ============================================
+   LUSH FOREST — From new design
+   ============================================ */
+:root[data-theme='forest'] {
+  --primary:       #064e3b;
+  --primary-mid:   #047857;
+  --primary-bright:#10b981;
+  --primary-dark:  #022c22;
+  --primary-light: #ecfdf5;
+  --primary-glow:  rgba(16,185,129,0.18);
+  --accent:        #34d399;
+  --accent-light:  #d1fae5;
+  --accent-bright: #14b8a6;
+  --bg-page:       #f0fdf4;
+  --bg-card:       #ffffff;
+  --bg-surface:    #f2fbf6;
+  --text-main:     #064e3b;
+  --text-secondary:#374151;
+  --text-muted:    #6b7280;
+  --border:        #a7f3d0;
+  --border-strong: #6ee7b7;
+  --ambient-1: rgba(16, 185, 129, 0.12);
+  --ambient-2: rgba(52, 211, 153, 0.09);
+  --ambient-3: rgba(6, 78, 59, 0.07);
+  --header-gradient: linear-gradient(90deg, #022c22 0%, #064e3b 50%, #047857 100%);
+  --sidebar-gradient: linear-gradient(180deg, #022c22 0%, #064e3b 50%, #047857 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #047857 0%, #10b981 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #047857 0%, #10b981 100%);
+  --card-stat-2: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  --card-stat-3: linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%);
+  --card-stat-4: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
+  --card-action-active: linear-gradient(180deg, #047857, #10b981);
+  --card-action-bg: #ecfdf5;
+  --card-action-border: #a7f3d0;
+  
+}
+
+/* ============================================
+   MONOCHROME — Black, White, and Gray
+   ============================================ */
+:root[data-theme='mono'] {
+  --primary:       #111827;      /* Gray 900 */
+  --primary-mid:   #374151;      /* Gray 700 */
+  --primary-bright:#6b7280;      /* Gray 500 */
+  --primary-dark:  #030712;      /* Gray 950 */
+  --primary-light: #f3f4f6;      /* Gray 100 */
+  --primary-glow:  rgba(0, 0, 0, 0.15);
+  
+  --accent:        #4b5563;      /* Gray 600 */
+  --accent-light:  #e5e7eb;      /* Gray 200 */
+  --accent-bright: #9ca3af;      /* Gray 400 */
+  
+  --bg-page:       #f9fafb;      /* Gray 50 */
+  --bg-card:       #ffffff;
+  --bg-surface:    #f3f4f6;      /* Gray 100 */
+  
+  --text-main:     #111827;      /* Gray 900 */
+  --text-secondary:#4b5563;      /* Gray 600 */
+  --text-muted:    #9ca3af;      /* Gray 400 */
+  
+  --border:        #e5e7eb;      /* Gray 200 */
+  --border-strong: #d1d5db;      /* Gray 300 */
+  
+  --ambient-1: rgba(0, 0, 0, 0.08);
+  --ambient-2: rgba(75, 85, 99, 0.06);
+  --ambient-3: rgba(156, 163, 175, 0.04);
+  
+  --header-gradient: linear-gradient(90deg, #030712 0%, #111827 50%, #374151 100%);
+  --sidebar-gradient: linear-gradient(180deg, #030712 0%, #111827 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #111827 0%, #4b5563 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #111827 0%, #4b5563 100%);
+  --card-stat-2: linear-gradient(135deg, #374151 0%, #6b7280 100%);
+  --card-stat-3: linear-gradient(135deg, #4b5563 0%, #9ca3af 100%);
+  --card-stat-4: linear-gradient(135deg, #030712 0%, #111827 100%);
+  --card-action-active: linear-gradient(180deg, #111827, #4b5563);
+  --card-action-bg: #f9fafb;
+--card-action-bg: #f9fafb;
+  --card-action-border: #e5e7eb;
+  
+}
+
+/* ============================================
+   AMETHYST — White and Purple
+   ============================================ */
+:root[data-theme='amethyst'] {
+  --primary:       #ffffff;      /* White */
+  --primary-mid:   #f5f3ff;      /* Violet 50 */
+  --primary-bright:#ede9fe;      /* Violet 100 */
+  --primary-dark:  #ddd6fe;      /* Violet 200 */
+  --primary-light: #ffffff;      /* White */
+  --primary-glow:  rgba(124, 58, 237, 0.15);
+  
+  --accent:        #7c3aed;      /* Violet 600 */
+  --accent-light:  #f5f3ff;      /* Violet 50 */
+  --accent-bright: #8b5cf6;      /* Violet 500 */
+  
+  --bg-page:       #ffffff;      
+  --bg-card:       #ffffff;      
+  --bg-surface:    #f5f3ff;      /* Violet 50 */
+  
+  --text-main:     #4c1d95;      /* Violet 900 */
+  --text-secondary:#5b21b6;      /* Violet 800 */
+  --text-muted:    #6d28d9;      /* Violet 700 */
+  
+  --border:        #ede9fe;      /* Violet 100 */
+  --border-strong: #c4b5fd;      /* Violet 300 */
+  
+  --ambient-1: rgba(124, 58, 237, 0.10); 
+  --ambient-2: rgba(109, 40, 217, 0.08); 
+  --ambient-3: rgba(139, 92, 246, 0.06); 
+  
+  --header-gradient: linear-gradient(90deg, #ffffff 0%, #f5f3ff 50%, #ede9fe 100%);
+  --sidebar-gradient: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+
+  /* Dashboard Specifics - Rich Violet Content */
+  --dash-header: linear-gradient(90deg, #6d28d9 0%, #8b5cf6 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%);
+  --card-stat-2: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%);
+  --card-stat-3: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  --card-stat-4: linear-gradient(135deg, #5b21b6 0%, #6d28d9 100%);
+  --card-action-active: linear-gradient(180deg, #8b5cf6, #a78bfa);
+  --card-action-bg: #f5f3ff;
+  --card-action-border: #c4b5fd;
+  
+}
+
+/* ============================================
+   SUNRISE — White with Yellow Undertones
+   ============================================ */
+:root[data-theme='sunrise'] {
+  --primary:       #ffffff;      /* White */
+  --primary-mid:   #fefce8;      /* Yellow 50 */
+  --primary-bright:#fef9c3;      /* Yellow 100 */
+  --primary-dark:  #fde047;      /* Yellow 300 */
+  --primary-light: #ffffff;      /* White */
+  --primary-glow:  rgba(250, 204, 21, 0.2);
+  
+  --accent:        #eab308;      /* Yellow 500 */
+  --accent-light:  #fefce8;      /* Yellow 50 */
+  --accent-bright: #ca8a04;      /* Yellow 600 */
+  
+  --bg-page:       #ffffff;      
+  --bg-card:       #ffffff;      
+  --bg-surface:    #fefce8;      /* Yellow 50 */
+  
+  --text-main:     #422006;      /* Amber 950 */
+  --text-secondary:#713f12;      /* Amber 900 */
+  --text-muted:    #a16207;      /* Yellow 700 */
+  
+  --border:        #fef08a;      /* Yellow 200 */
+  --border-strong: #fde047;      /* Yellow 300 */
+  
+  --ambient-1: rgba(234, 179, 8, 0.08);  /* Yellow */
+  --ambient-2: rgba(250, 204, 21, 0.06); 
+  --ambient-3: rgba(253, 224, 71, 0.04); 
+  
+  --header-gradient: linear-gradient(90deg, #ffffff 0%, #fefce8 50%, #fef9c3 100%);
+  --sidebar-gradient: linear-gradient(180deg, #ffffff 0%, #fefce8 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #ffffff 0%, #fefce8 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #ffffff 0%, #fefce8 100%);
+  --card-stat-2: linear-gradient(135deg, #fefce8 0%, #fef9c3 100%);
+  --card-stat-3: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%);
+  --card-stat-4: linear-gradient(135deg, #ffffff 0%, #fef9c3 100%);
+  --card-action-active: linear-gradient(180deg, #fef9c3, #fde047);
+  --card-action-bg: #fefce8;
+  --card-action-border: #fef08a;
+  
+}
+
+/* OVERRIDES FOR HARDCODED TEXT-WHITE IN SIDEBAR & HEADER FOR LIGHT THEMES */
+:root[data-theme='sunrise'] .header-dark,
+:root[data-theme='amethyst'] .header-dark,
+:root[data-theme='sunrise'] .sidebar-dark,
+:root[data-theme='amethyst'] .sidebar-dark {
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white,
+:root[data-theme='amethyst'] .header-dark .text-white,
+:root[data-theme='sunrise'] .sidebar-dark .text-white,
+:root[data-theme='amethyst'] .sidebar-dark .text-white {
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .text-white,
+:root[data-theme='sunrise'] .card .text-white,
+:root[data-theme='sunrise'] .card-header-dark .text-white {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/90,
+:root[data-theme='amethyst'] .header-dark .text-white\/90 {
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .text-white\/90 {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/70,
+:root[data-theme='amethyst'] .header-dark .text-white\/70 {
+  color: var(--text-secondary) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .text-white\/70,
+:root[data-theme='sunrise'] .card .text-white\/70 {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/60,
+:root[data-theme='amethyst'] .header-dark .text-white\/60,
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/60,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/60 {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/50,
+:root[data-theme='amethyst'] .header-dark .text-white\/50,
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/50,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/50 {
+  color: var(--text-muted) !important;
+}
+:root[data-theme='sunrise'] .card .text-white\/50 {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/40,
+:root[data-theme='amethyst'] .header-dark .text-white\/40,
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/40,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/40 {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/30,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/30 {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .bg-white\/10,
+:root[data-theme='amethyst'] .header-dark .bg-white\/10,
+:root[data-theme='sunrise'] .sidebar-dark .bg-white\/10,
+:root[data-theme='amethyst'] .sidebar-dark .bg-white\/10,
+:root[data-theme='sunrise'] .sidebar-dark .bg-white\/5,
+:root[data-theme='amethyst'] .sidebar-dark .bg-white\/5,
+:root[data-theme='sunrise'] .header-dark .bg-white\/15,
+:root[data-theme='amethyst'] .header-dark .bg-white\/15,
+:root[data-theme='sunrise'] .sidebar-dark .bg-white\/15,
+:root[data-theme='amethyst'] .sidebar-dark .bg-white\/15 {
+  background-color: var(--primary-dark) !important;
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .card .bg-white\/20,
+:root[data-theme='sunrise'] .header-wave-container .bg-white\/20 {
+  background-color: var(--primary-dark) !important;
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .border-white\/10,
+:root[data-theme='amethyst'] .sidebar-dark .border-white\/10,
+:root[data-theme='sunrise'] .header-dark .border-white\/15,
+:root[data-theme='amethyst'] .header-dark .border-white\/15 {
+  border-color: var(--border-strong) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .border-white\/30,
+:root[data-theme='sunrise'] .card .border-white\/10 {
+  border-color: var(--border-strong) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .fill-white,
+:root[data-theme='amethyst'] .header-dark .fill-white {
+  fill: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .nav-item,
+:root[data-theme='amethyst'] .sidebar-dark .nav-item {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .nav-item:hover,
+:root[data-theme='amethyst'] .sidebar-dark .nav-item:hover,
+:root[data-theme='sunrise'] .sidebar-dark .nav-item.active,
+:root[data-theme='amethyst'] .sidebar-dark .nav-item.active {
+  color: var(--text-main) !important;
+  background-color: var(--primary-glow) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .nav-active-bar,
+:root[data-theme='amethyst'] .header-dark .nav-active-bar {
+  background-color: var(--accent) !important;
+}
+
+/* Quick Action Button Overrides for Light Themes */
+:root[data-theme='sunrise'] .quick-action-btn .icon-box,
+:root[data-theme='amethyst'] .quick-action-btn .icon-box {
+  background: var(--primary-dark) !important;
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .quick-action-btn:hover,
+:root[data-theme='amethyst'] .quick-action-btn:hover {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .quick-action-btn:hover .sub-text,
+:root[data-theme='amethyst'] .quick-action-btn:hover .sub-text {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .quick-action-btn:hover .icon-box,
+:root[data-theme='amethyst'] .quick-action-btn:hover .icon-box {
+  background: rgba(255, 255, 255, 0.4) !important;
+  color: var(--text-main) !important;
+}
+
+/* ============================================
+   BURGUNDY — Midnight
+   ============================================ */
+:root[data-theme='midnight'] {
+  --primary:       #831843;      /* Pink 900 */
+  --primary-mid:   #9d174d;      /* Pink 800 */
+  --primary-bright:#be185d;      /* Pink 700 */
+  --primary-dark:  #500724;      /* Pink 950 */
+  --primary-light: #fdf2f8;      /* Pink 50 */
+  --primary-glow:  rgba(190, 24, 93, 0.18);
+  
+  --accent:        #db2777;      /* Pink 600 */
+  --accent-light:  #fce7f3;      /* Pink 100 */
+  --accent-bright: #e11d48;      /* Rose 600 */
+  
+  --bg-page:       #fff1f2;      /* Rose 50 */
+  --bg-card:       #ffffff;
+  --bg-surface:    #ffe4e6;      /* Rose 100 */
+  
+  --text-main:     #4c0519;      /* Rose 950 */
+  --text-secondary:#881337;      /* Rose 900 */
+  --text-muted:    #9f1239;      /* Rose 800 */
+  
+  --border:        #fecdd3;      /* Rose 200 */
+  --border-strong: #fda4af;      /* Rose 300 */
+  
+  --ambient-1: rgba(190, 24, 93, 0.12);
+  --ambient-2: rgba(225, 29, 72, 0.09);
+  --ambient-3: rgba(157, 23, 77, 0.07);
+  
+  --header-gradient: linear-gradient(90deg, #500724 0%, #831843 50%, #9d174d 100%);
+  --sidebar-gradient: linear-gradient(180deg, #500724 0%, #831843 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #831843 0%, #be185d 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #831843 0%, #be185d 100%);
+  --card-stat-2: linear-gradient(135deg, #9d174d 0%, #db2777 100%);
+  --card-stat-3: linear-gradient(135deg, #be185d 0%, #e11d48 100%);
+  --card-stat-4: linear-gradient(135deg, #500724 0%, #831843 100%);
+  --card-action-active: linear-gradient(180deg, #831843, #be185d);
+  --card-action-bg: #fff1f2;
+  --card-action-border: #fecdd3;
+  
+}
+
+        /* ══════════════════════════════════════════════════════════
+           THEME OVERRIDES — wires every element to CSS variables
+           ══════════════════════════════════════════════════════════ */
+
+        /* Page background */
+        html, body, #app_container {
+            background-color: var(--bg-page) !important;
+        }
+
+        /* ── TOP HEADER ── */
+        .main_header {
+            background: var(--header-gradient) !important;
+            border-bottom: 1px solid rgba(0,0,0,0.10) !important;
+        }
+        .logo, .nav_button, .nav_icon, .header_icon {
+            color: rgba(255,255,255,0.92) !important;
+        }
+        .nav_button { background: transparent !important; }
+        .nav_button:hover {
+            background: rgba(255,255,255,0.12) !important;
+            color: #ffffff !important;
+        }
+        .nav_button.active {
+            background: rgba(255,255,255,0.15) !important;
+            color: #ffffff !important;
+            border-bottom: 2px solid var(--accent) !important;
+            border-radius: 0 !important;
+            font-weight: 600 !important;
+        }
+
+        /* ── SIDEBAR ── */
+        .main_sidebar {
+            background: var(--sidebar-gradient) !important;
+            border-right: 1px solid rgba(0,0,0,0.12) !important;
+        }
+        .sidebar_header, .sidebar_header_text {
+            color: #ffffff !important;
+            border-bottom-color: rgba(255,255,255,0.12) !important;
+        }
+        .sidebar_toggle_header { color: rgba(255,255,255,0.7) !important; }
+        .menu_item, .menu_item_text, .submenu_item,
+        .menu_icon, .menu_expand_icon {
+            color: rgba(255,255,255,0.82) !important;
+        }
+        .menu_item:hover, .submenu_item:hover {
+            background: rgba(255,255,255,0.12) !important;
+            color: #ffffff !important;
+        }
+        .menu_item.active, .submenu_item.active {
+            background: rgba(255,255,255,0.20) !important;
+            color: #ffffff !important;
+            border-left-color: var(--accent) !important;
+        }
+        .menu_item.active .menu_icon,
+        .menu_item.active .menu_item_text,
+        .menu_item.active .menu_expand_icon { color: #ffffff !important; }
+        .menu_item.expanded { background: rgba(255,255,255,0.06) !important; }
+        .main_sidebar.collapsed .menu_item::after {
+            background: var(--primary) !important;
+        }
+        .sidebar_section_title {
+            color: rgba(255,255,255,0.50) !important;
+        }
+
+        /* ── CARDS & CONTENT ── */
+        .card, .form_card, .search_card, .rules_card,
+        .table_card, .fare_card, .content_card, .panel {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+        }
+        .card-body, .card_body, .form_body { background: var(--bg-card) !important; }
+
+        /* ── DARK SECTION HEADER BARS ── */
+        .card-header, .card_header {
+            background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%) !important;
+            border-bottom-color: var(--primary) !important;
+        }
+        .card-title, .card_title { color: #ffffff !important; }
+
+        /* ── PAGE HEADER ── */
+        .page_header {
+            background: var(--bg-card) !important;
+            border-bottom-color: var(--border) !important;
+        }
+        .page_title, .page_header h1, .page_header h2 {
+            color: var(--primary-mid) !important;
+        }
+        .page_subtitle, .breadcrumb, .meta_info { color: var(--text-muted) !important; }
+
+        /* ── FORM SECTIONS ── */
+        .form_section, .form-section {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+        }
+        .form_section_title, .section_title, .section-title,
+        .compact_section_title, .search_section_title {
+            color: var(--primary-mid) !important;
+            border-bottom-color: var(--border) !important;
+        }
+        .section_title .mdi { color: var(--primary-mid) !important; }
+        .section_subtitle, .form_section_title { color: var(--text-secondary) !important; }
+        .section_label { color: var(--text-secondary) !important; }
+
+        /* ── TABLE ── */
+        table thead th, .sector_table th, .table_header {
+            background: var(--bg-surface) !important;
+            color: var(--text-secondary) !important;
+            border-color: var(--border-strong) !important;
+        }
+        table tbody td, .sector_table td {
+            color: var(--text-main) !important;
+            border-bottom-color: var(--border) !important;
+        }
+        table tbody tr:nth-child(even) { background: var(--bg-surface) !important; }
+        table tbody tr:hover { background: var(--primary-light) !important; }
+
+        /* ── INPUTS ── */
+        input, select, textarea {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+            color: var(--text-main) !important;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary-mid) !important;
+            box-shadow: 0 0 0 3px var(--primary-glow) !important;
+            outline: none !important;
+        }
+        label { color: var(--text-secondary) !important; }
+        input[type="checkbox"] { accent-color: var(--primary-mid) !important; }
+
+        /* ── BUTTONS ── */
+        .save_button, .btn_primary, .primary_btn {
+            background: var(--primary-mid) !important;
+            border-color: var(--primary-mid) !important;
+            color: #ffffff !important;
+        }
+        .save_button:hover { background: var(--primary) !important; }
+        .back_button, .secondary_button {
+            background: var(--bg-card) !important;
+            color: var(--text-secondary) !important;
+            border-color: var(--border-strong) !important;
+        }
+        .back_button:hover { background: var(--bg-surface) !important; }
+
+        /* ── INFO BOXES ── */
+        .info_box, .notice, .alert_info, [class*="info_notice"] {
+            background: var(--primary-light) !important;
+            border-left-color: var(--primary-bright) !important;
+            color: var(--primary) !important;
+        }
+
+        /* ── DROPDOWNS / MULTI-SELECT ── */
+        .multi_select_dropdown, .dropdown_menu, .select_dropdown {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+        }
+        .multi_select_item { border-bottom-color: var(--border) !important; color: var(--text-secondary) !important; }
+        .multi_select_label { color: var(--text-secondary) !important; }
+        .multi_select_item:hover { background: var(--primary-light) !important; }
+
+        /* ── MODAL ── */
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%) !important;
+            color: #ffffff !important;
+        }
+        .modal-body, .modal-content { background: var(--bg-card) !important; }
+
+        /* ── TABS ── */
+        .tab_item.active, .nav_tab.active {
+            color: var(--primary-mid) !important;
+            border-bottom-color: var(--primary-mid) !important;
+        }
+
+        /* ══════════════════════════════════════════════════════
+           SUNRISE — amber dark header/sidebar (CSS vars are white)
+           ══════════════════════════════════════════════════════ */
+        :root[data-theme='sunrise'] .main_header {
+            background: linear-gradient(90deg, #78350f 0%, #92400e 50%, #b45309 100%) !important;
+        }
+        :root[data-theme='sunrise'] .main_sidebar {
+            background: linear-gradient(180deg, #78350f 0%, #92400e 100%) !important;
+        }
+        :root[data-theme='sunrise'] .card-header,
+        :root[data-theme='sunrise'] .card_header {
+            background: linear-gradient(135deg, #92400e 0%, #b45309 100%) !important;
+        }
+        :root[data-theme='sunrise'] .save_button { background: #92400e !important; }
+        :root[data-theme='sunrise'] .save_button:hover { background: #78350f !important; }
+        :root[data-theme='sunrise'] .section_title,
+        :root[data-theme='sunrise'] .section_title .mdi,
+        :root[data-theme='sunrise'] .compact_section_title,
+        :root[data-theme='sunrise'] .page_title { color: #92400e !important; }
+        :root[data-theme='sunrise'] .form_section_title { color: #92400e !important; }
+        :root[data-theme='sunrise'] input:focus,
+        :root[data-theme='sunrise'] select:focus { border-color: #92400e !important; box-shadow: 0 0 0 3px rgba(146,64,14,0.15) !important; }
+
+        /* ══════════════════════════════════════════════════════
+           AMETHYST — violet dark header/sidebar (CSS vars are white)
+           ══════════════════════════════════════════════════════ */
+        :root[data-theme='amethyst'] .main_header {
+            background: linear-gradient(90deg, #3b0764 0%, #581c87 50%, #6d28d9 100%) !important;
+        }
+        :root[data-theme='amethyst'] .main_sidebar {
+            background: linear-gradient(180deg, #3b0764 0%, #581c87 100%) !important;
+        }
+        :root[data-theme='amethyst'] .card-header,
+        :root[data-theme='amethyst'] .card_header {
+            background: linear-gradient(135deg, #581c87 0%, #6d28d9 100%) !important;
+        }
+        :root[data-theme='amethyst'] .save_button { background: #581c87 !important; }
+        :root[data-theme='amethyst'] .save_button:hover { background: #3b0764 !important; }
+        :root[data-theme='amethyst'] .section_title,
+        :root[data-theme='amethyst'] .section_title .mdi,
+        :root[data-theme='amethyst'] .compact_section_title,
+        :root[data-theme='amethyst'] .page_title { color: #581c87 !important; }
+        :root[data-theme='amethyst'] .form_section_title { color: #581c87 !important; }
+
+        /* ── Theme Picker FAB ── */
+        .theme-fab { position:fixed; bottom:24px; right:24px; z-index:99999; display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+        .theme-picker-panel { display:none; align-items:center; gap:8px; background:rgba(15,15,15,0.82); backdrop-filter:blur(14px); border-radius:50px; padding:8px 12px; box-shadow:0 8px 32px rgba(0,0,0,0.35); }
+        .theme-picker-panel.open { display:flex; }
+        .tp-circle { width:28px; height:28px; border-radius:50%; cursor:pointer; flex-shrink:0; border:2.5px solid transparent; transition:transform 0.15s,border-color 0.15s; }
+        .tp-circle:hover { transform:scale(1.18); }
+        .tp-circle.active { border-color:#fff; box-shadow:0 0 0 2px rgba(255,255,255,0.35); }
+        .tp-x { width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,0.15); border:none; cursor:pointer; color:#fff; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:background 0.15s; }
+        .tp-x:hover { background:rgba(255,255,255,0.28); }
+        .tp-fab { width:40px; height:40px; border-radius:50%; background:var(--primary-mid,#1a5276); border:2px solid rgba(255,255,255,0.25); cursor:pointer; color:#fff; font-size:17px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,0.28); transition:transform 0.2s; }
+        .tp-fab:hover { transform:scale(1.08); }
+
+        </style>
+</head>
+<body>
+    <div id="app_container">
+        <div class="main_header">
+            <div class="logo">US-BANGLA PSS</div>
+            <div class="nav_spacer"></div>
+            <button class="nav_button"><span class="mdi mdi-briefcase-outline nav_icon"></span>Inventory</button>
+            <button class="nav_button active"><span class="mdi mdi-tag-outline nav_icon"></span>Pricing</button>
+            <button class="nav_button"><span class="mdi mdi-chart-line nav_icon"></span>Sales</button>
+            <button class="nav_button"><span class="mdi mdi-monitor nav_icon"></span>DCS</button>
+            <button class="nav_button"><span class="mdi mdi-account-group-outline nav_icon"></span>FFP</button>
+            <button class="nav_button"><span class="mdi mdi-file-outline nav_icon"></span>Reports</button>
+            <button class="nav_button"><span class="mdi mdi-cog-outline nav_icon"></span>Administration</button>
+            <div class="nav_spacer"></div>
+            <span class="mdi mdi-bell-outline header_icon"></span>
+            <span class="mdi mdi-account-circle-outline header_icon"></span>
+        </div>
+        
+        <!-- Mobile overlay for closing sidebar -->
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+        
+        <div class="main_sidebar" id="main_sidebar">
+            <div class="sidebar_header">
+                <div class="sidebar_header_text">
+                    <span>PRICING MODULE</span>
+                </div>
+                <button class="sidebar_toggle_header" id="sidebar_toggle_header" title="Toggle Sidebar">
+                    <span class="mdi mdi-menu" id="sidebar_toggle_icon"></span>
+                </button>
+            </div>
+            <div class="sidebar_menu">
+                <!-- Classes Management -->
+                <div class="menu_item" id="menu_classes">
+                    <span class="mdi mdi-seat-recline-extra menu_icon"></span>
+                    <span class="menu_item_text">Classes Management</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu" id="submenu_classes">
+                    <a href="ListOfRules.html" class="submenu_item">List of Rules</a>
+                    <a href="CreateRules.html" class="submenu_item">Create Rules</a>
+                    <a href="ListOfFareClass.html" class="submenu_item">List of Fare Class</a>
+                    <a href="CreateNewFareClass.html" class="submenu_item">Create New Fare Class</a>
+                    <a href="TimeLimitManagement.html" class="submenu_item">Time Limit Management</a>
+                    <a href="WebClasses.html" class="submenu_item">Web Classes</a>
+                </div>
+                
+                <!-- Fares Management -->
+                <div class="menu_item" id="menu_fares">
+                    <span class="mdi mdi-tag-multiple-outline menu_icon"></span>
+                    <span class="menu_item_text">Fares Management</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu" id="submenu_fares">
+                    <a href="FaresSetup.html" class="submenu_item">Fares Setup</a>
+                    <a href="ViewFares.html" class="submenu_item">View Fares</a>
+                    <a href="ExportFares.html" class="submenu_item">Export Fares</a>
+                    <a href="FaresGlobalModification.html" class="submenu_item">Fares Global Modification</a>
+                    <a href="FaresCheck.html" class="submenu_item">Fares Check</a>
+                </div>
+                
+                <!-- Taxes & Penalties -->
+                <div class="menu_item" id="menu_taxes">
+                    <span class="mdi mdi-file-percent-outline menu_icon"></span>
+                    <span class="menu_item_text">Taxes & Penalties</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu" id="submenu_taxes">
+                    <a href="TaxesSetup.html" class="submenu_item">Taxes Setup</a>
+                    <a href="TaxesGlobalModification.html" class="submenu_item">Taxes Global Modification</a>
+                    <a href="ExemptionOfTaxesOnFarebasis.html" class="submenu_item">Exemption of Taxes on Fareclass</a>
+                    <a href="TaxesSimulation.html" class="submenu_item">Taxes Simulation</a>
+                    <a href="PenaltySetup.html" class="submenu_item">Penalty Setup</a>
+                    <a href="PenaltyWaiverSetup.html" class="submenu_item">Penalty Waiver Setup</a>
+                    <a href="PenaltyCopy.html" class="submenu_item">Copy Penalty from Fare Class</a>
+                </div>
+                
+                <!-- Other Settings -->
+                <div class="menu_item expanded active" id="menu_others">
+                    <span class="mdi mdi-cog-transfer-outline menu_icon"></span>
+                    <span class="menu_item_text">Other Settings</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu expanded" id="submenu_others">
+                    <a href="ExchangeRate.html" class="submenu_item active">Exchange Rate</a>
+                    <a href="CurrencyConversionRestrictions.html" class="submenu_item">Currency Conversion Restrictions</a>
+                    <a href="PassengerTypes.html" class="submenu_item">Passenger Types</a>
+                    <a href="GenerateATPCO.html" class="submenu_item">Generate ATPCO</a>
+                    <a href="ATPCOExport.html" class="submenu_item">ATPCO Export</a>
+                    <a href="OtherServices.html" class="submenu_item">Other Services</a>
+                    <a href="Ancillaries.html" class="submenu_item">Ancillaries</a>
+                    <a href="TourCode.html" class="submenu_item">Tour Code</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main_content" id="main_content">
+            <!-- Page Header -->
+            <div class="page_header">
+                <h1 class="page_title">Exchange Rate Management</h1>
+                <div class="header_actions">
+                    <button class="export_button" id="export_button">
+                        <span class="mdi mdi-download"></span>
+                        Export
+                    </button>
+                    <button class="create_button" id="create_new_currency">
+                        <span class="mdi mdi-plus-circle"></span>
+                        New Currency
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Simple Search Card with minimal parameters -->
+            <div class="search_card">
+                <div class="search_row">
+                    <div class="search_group" style="flex: 2;">
+                        <label class="form_label">Search</label>
+                        <input type="text" class="form_input" id="search_value" placeholder="Search by code, name, or rate...">
+                    </div>
+                    <div class="search_group">
+                        <label class="form_label">Currency</label>
+                        <select class="form_select" id="currency_select">
+                            <option value="">All Currencies</option>
+                            <option value="AED">AED - UAE Dirham</option>
+                            <option value="BDT">BDT - Bangladeshi Taka</option>
+                            <option value="USD">USD - US Dollar</option>
+                            <option value="EUR">EUR - Euro</option>
+                            <option value="GBP">GBP - British Pound</option>
+                            <option value="INR">INR - Indian Rupee</option>
+                        </select>
+                    </div>
+                    <div class="search_group">
+                        <label class="form_label">Status</label>
+                        <select class="form_select" id="status_filter">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="search_row">
+                    <div class="search_group" style="display: flex; gap: 8px; align-items: center;">
+                        <button class="search_button" id="search_button">
+                            <span class="mdi mdi-magnify"></span>
+                            Search
+                        </button>
+                        <button class="clear_button" id="clear_button">
+                            <span class="mdi mdi-refresh"></span>
+                            Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Currency Rates Table Card -->
+            <div class="currency_card" id="currency_table_card">
+                <div class="currency_card_header">
+                    <div class="currency_card_title" id="table_title">
+                        <span class="mdi mdi-currency-usd"></span>
+                        Currency Exchange Rates
+                    </div>
+                    <div class="rows_per_page">
+                        <span>Rows:</span>
+                        <select class="rows_select" id="rows_per_page">
+                            <option value="10">10</option>
+                            <option value="25" selected>25</option>
+                            <option value="50">50</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="table_container">
+                    <table class="data_table">
+                        <thead class="table_header">
+                            <tr>
+                                <th class="col_serial">#</th>
+                                <th class="col_currency_code">Code</th>
+                                <th class="col_currency">Currency</th>
+                                <th class="col_status">Status</th>
+                                <th class="col_rate">Rate</th>
+                                <th class="col_modified">Last Modified</th>
+                                <th class="col_by">Modified By</th>
+                                <th class="col_history">History</th>
+                                <th class="col_schedule">Schedule</th>
+                                <th class="col_actions">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="table_body" id="rates_table_body">
+                            <!-- Table rows will be inserted here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="pagination" id="pagination_container">
+                    <div class="pagination_info" id="pagination_info"></div>
+                    <div class="pagination_controls">
+                        <button class="pagination_button" id="prev_page">
+                            <span class="mdi mdi-chevron-left"></span>
+                            Prev
+                        </button>
+                        <div class="pagination_numbers" id="page_numbers"></div>
+                        <button class="pagination_button" id="next_page">
+                            Next
+                            <span class="mdi mdi-chevron-right"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Currency Modal -->
+    <div class="modal-overlay" id="addCurrencyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span class="mdi mdi-plus-circle"></span>
+                    Add New Currency
+                </div>
+                <button class="modal-close" id="closeAddModal">
+                    <span class="mdi mdi-close"></span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="modal-form" id="addCurrencyForm">
+                    <div class="form-group">
+                        <label class="modal-label">Currency Code *</label>
+                        <input type="text" class="modal-input" id="currencyCode" placeholder="e.g., USD" required maxlength="3">
+                    </div>
+                    <div class="form-group">
+                        <label class="modal-label">Currency Name *</label>
+                        <input type="text" class="modal-input" id="currencyName" placeholder="e.g., US Dollar" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="modal-label">Exchange Rate *</label>
+                        <input type="number" class="modal-input" id="exchangeRate" placeholder="0.000000" step="0.000001" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="modal-label">Status</label>
+                        <select class="modal-input" id="currencyStatus" required>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-button secondary" id="cancelAddCurrency">Cancel</button>
+                <button class="modal-button" id="saveCurrency">Save Currency</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Currency Modal -->
+    <div class="modal-overlay" id="editCurrencyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span class="mdi mdi-pencil"></span>
+                    Edit Currency
+                </div>
+                <button class="modal-close" id="closeEditModal">
+                    <span class="mdi mdi-close"></span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="modal-form" id="editCurrencyForm">
+                    <div class="form-group">
+                        <label class="modal-label">Currency Code</label>
+                        <input type="text" class="modal-input" id="editCurrencyCode" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label class="modal-label">Currency Name *</label>
+                        <input type="text" class="modal-input" id="editCurrencyName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="modal-label">Exchange Rate *</label>
+                        <input type="number" class="modal-input" id="editExchangeRate" placeholder="0.000000" step="0.000001" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="modal-label">Status</label>
+                        <select class="modal-input" id="editCurrencyStatus" required>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-button secondary" id="cancelEditCurrency">Cancel</button>
+                <button class="modal-button" id="updateCurrency">
+                    <span class="mdi mdi-content-save"></span>
+                    Update Currency
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Details Modal -->
+    <div class="modal-overlay view-details" id="viewDetailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span class="mdi mdi-eye"></span>
+                    Currency Details - <span id="viewCurrencyCode"></span>
+                </div>
+                <button class="modal-close" id="closeViewModal">
+                    <span class="mdi mdi-close"></span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <div class="detail-label">Currency Code</div>
+                        <div class="detail-value" id="viewCode"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Currency Name</div>
+                        <div class="detail-value" id="viewName"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Exchange Rate</div>
+                        <div class="detail-value" id="viewRate"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Status</div>
+                        <div class="detail-value" id="viewStatus"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Last Modified</div>
+                        <div class="detail-value" id="viewModified"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Modified By</div>
+                        <div class="detail-value" id="viewBy"></div>
+                    </div>
+                    <div class="detail-item" style="grid-column: span 2;">
+                        <div class="detail-label">History Count</div>
+                        <div class="detail-value" id="viewHistoryCount"></div>
+                    </div>
+                    <div class="detail-item" style="grid-column: span 2;">
+                        <div class="detail-label">Scheduled Rates</div>
+                        <div class="detail-value" id="viewScheduledRates"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-button" id="closeViewDetails">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Modal - Enhanced with scrolling -->
+    <div class="modal-overlay history-content" id="historyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span class="mdi mdi-history"></span>
+                    Rate Change History - <span id="historyCurrencyCode"></span>
+                </div>
+                <button class="modal-close" id="closeHistoryModal">
+                    <span class="mdi mdi-close"></span>
+                </button>
+            </div>
+            <div class="modal-body history-modal-body">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 150px;">Date & Time</th>
+                            <th style="width: 100px;">Old Rate</th>
+                            <th style="width: 100px;">New Rate</th>
+                            <th style="width: 120px;">Change Type</th>
+                            <th style="width: 120px;">Effective Date</th>
+                            <th style="width: 150px;">Modified By</th>
+                            <th style="width: 100px;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <!-- History rows will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <div style="flex: 1; font-size: 12px; color: #64748b;">
+                    Total Records: <span id="historyTotalRecords">0</span>
+                </div>
+                <button class="modal-button" id="closeHistory">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Modal - Redesigned as ROE Schedule Update -->
+    <div class="modal-overlay schedule-content" id="scheduleModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span class="mdi mdi-clock-edit-outline"></span>
+                    ROE Schedule Update - <span id="scheduleCurrencyCode"></span>
+                </div>
+                <button class="modal-close" id="closeScheduleModal">
+                    <span class="mdi mdi-close"></span>
+                </button>
+            </div>
+            
+            <div class="schedule-header">
+                <div class="schedule-title">
+                    <span class="mdi mdi-currency-usd"></span>
+                    Currency Rate Auto Update Setup
+                </div>
+                <div class="schedule-subtitle">
+                    Configure future exchange rate updates for the selected currency
+                </div>
+                <div class="schedule-info">
+                    <div class="info-item">
+                        <div class="info-label">Base Currency</div>
+                        <div class="info-value">BDT - Bangladeshi Taka</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Sale Currency</div>
+                        <div class="info-value" id="scheduleCurrencyCodeInfo"></div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Current Rate</div>
+                        <div class="info-value highlight" id="currentRateInfo"></div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Last Updated</div>
+                        <div class="info-value" id="lastUpdatedInfo"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Add New Rate Form -->
+            <div class="schedule-form-section">
+                <div class="form-section-title">
+                    <span class="mdi mdi-plus-circle"></span>
+                    Add New Scheduled Rate
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label class="modal-label">New Rate *</label>
+                        <input type="number" class="modal-input" id="newRateValue" placeholder="0.000000" step="0.000001" min="0">
+                    </div>
+                    <div class="form-field">
+                        <label class="modal-label">Effective Date (GMT) *</label>
+                        <input type="date" class="modal-input" id="newEffectiveDate">
+                    </div>
+                    <div class="form-field">
+                        <label class="modal-label">Effective Time (GMT)</label>
+                        <input type="time" class="modal-input" id="newEffectiveTime" value="00:00">
+                    </div>
+                    <div class="form-actions">
+                        <button class="add-rate-button" id="saveNewRate">
+                            <span class="mdi mdi-plus"></span>
+                            Add Rate
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scheduled Rates Table -->
+            <div class="schedule-table-section">
+                <div class="section-title">
+                    <span class="mdi mdi-clock-outline"></span>
+                    Scheduled Rates
+                </div>
+                <div class="section-subtitle">
+                    Future rate changes that will be applied automatically
+                </div>
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Rate</th>
+                            <th>Effective Date (GMT)</th>
+                            <th>Created On</th>
+                            <th>Created By</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleTableBody">
+                        <!-- Schedule rows will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Footer Actions -->
+            <div class="table-actions">
+                <button class="save-schedule-button" id="saveSchedule">
+                    <span class="mdi mdi-content-save"></span>
+                    Save All Changes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced currency rates data with more history for scrolling
+        let currencyRates = [
+            { 
+                id: 1,
+                code: "AED", 
+                name: "UAE Dirham", 
+                rate: "0.029981", 
+                lastModified: "02/09/2025 07:36", 
+                modifiedBy: "RAHMAN SHAFIQUIR",
+                status: "active",
+                historyCount: 47,
+                scheduledRates: [
+                    {
+                        id: 1,
+                        rate: "0.030000",
+                        effectiveDate: "06/02/2026",
+                        effectiveTime: "00:00",
+                        createdOn: "05/02/2026 04:26:49 (GMT)",
+                        createdBy: "devadmin",
+                        status: "pending",
+                        modifiedOn: "",
+                        modifiedBy: ""
+                    },
+                    {
+                        id: 2,
+                        rate: "0.030100",
+                        effectiveDate: "10/02/2026",
+                        effectiveTime: "00:00",
+                        createdOn: "05/02/2026 04:26:50 (GMT)",
+                        createdBy: "devadmin",
+                        status: "pending",
+                        modifiedOn: "",
+                        modifiedBy: ""
+                    },
+                    {
+                        id: 3,
+                        rate: "0.030200",
+                        effectiveDate: "15/02/2026",
+                        effectiveTime: "12:00",
+                        createdOn: "06/02/2026 09:15:30 (GMT)",
+                        createdBy: "admin",
+                        status: "pending",
+                        modifiedOn: "",
+                        modifiedBy: ""
+                    }
+                ],
+                history: generateHistoryData("AED", 47)
+            },
+            { 
+                id: 2,
+                code: "BDT", 
+                name: "Bangladeshi Taka", 
+                rate: "1.000000", 
+                lastModified: "01/09/2018 10:41", 
+                modifiedBy: "Sayeed Md. Abu",
+                status: "active",
+                historyCount: 12,
+                scheduledRates: [],
+                history: generateHistoryData("BDT", 12)
+            },
+            { 
+                id: 3,
+                code: "USD", 
+                name: "US Dollar", 
+                rate: "0.009091", 
+                lastModified: "02/09/2025 07:36", 
+                modifiedBy: "RAHMAN SHAFIQUIR",
+                status: "active",
+                historyCount: 35,
+                scheduledRates: [
+                    {
+                        id: 1,
+                        rate: "0.009100",
+                        effectiveDate: "08/02/2026",
+                        effectiveTime: "00:00",
+                        createdOn: "05/02/2026 14:30:15 (GMT)",
+                        createdBy: "finance_admin",
+                        status: "pending",
+                        modifiedOn: "",
+                        modifiedBy: ""
+                    }
+                ],
+                history: generateHistoryData("USD", 35)
+            },
+            { 
+                id: 4,
+                code: "EUR", 
+                name: "Euro", 
+                rate: "0.006985", 
+                lastModified: "02/09/2025 07:36", 
+                modifiedBy: "RAHMAN SHAFIQUIR",
+                status: "active",
+                historyCount: 28,
+                scheduledRates: [],
+                history: generateHistoryData("EUR", 28)
+            },
+            { 
+                id: 5,
+                code: "GBP", 
+                name: "British Pound", 
+                rate: "0.006042", 
+                lastModified: "02/09/2025 07:36", 
+                modifiedBy: "RAHMAN SHAFIQUIR",
+                status: "active",
+                historyCount: 22,
+                scheduledRates: [],
+                history: generateHistoryData("GBP", 22)
+            },
+            { 
+                id: 6,
+                code: "INR", 
+                name: "Indian Rupee", 
+                rate: "0.719705", 
+                lastModified: "02/09/2025 07:36", 
+                modifiedBy: "RAHMAN SHAFIQUIR",
+                status: "active",
+                historyCount: 31,
+                scheduledRates: [],
+                history: generateHistoryData("INR", 31)
+            },
+            { 
+                id: 7,
+                code: "CAD", 
+                name: "Canadian Dollar", 
+                rate: "", 
+                lastModified: "", 
+                modifiedBy: "",
+                status: "inactive",
+                historyCount: 5,
+                scheduledRates: [],
+                history: generateHistoryData("CAD", 5)
+            },
+            { 
+                id: 8,
+                code: "SGD", 
+                name: "Singapore Dollar", 
+                rate: "0.012345", 
+                lastModified: "01/09/2025 08:15", 
+                modifiedBy: "Ferdous Zannatul",
+                status: "active",
+                historyCount: 15,
+                scheduledRates: [
+                    {
+                        id: 1,
+                        rate: "0.012350",
+                        effectiveDate: "07/02/2026",
+                        effectiveTime: "00:00",
+                        createdOn: "04/02/2026 10:45:20 (GMT)",
+                        createdBy: "devadmin",
+                        status: "pending",
+                        modifiedOn: "",
+                        modifiedBy: ""
+                    },
+                    {
+                        id: 2,
+                        rate: "0.012400",
+                        effectiveDate: "14/02/2026",
+                        effectiveTime: "00:00",
+                        createdOn: "04/02/2026 10:46:10 (GMT)",
+                        createdBy: "devadmin",
+                        status: "pending",
+                        modifiedOn: "",
+                        modifiedBy: ""
+                    }
+                ],
+                history: generateHistoryData("SGD", 15)
+            }
+        ];
+
+        // Generate enhanced history data for scrolling
+        function generateHistoryData(currencyCode, count) {
+            const history = [];
+            const startDate = new Date(2024, 0, 1);
+            const users = ["RAHMAN SHAFIQUIR", "Ferdous Zannatul", "Sayeed Md. Abu", "devadmin", "finance_admin", "admin", "system"];
+            const changeTypes = ["Manual Update", "Scheduled Update", "System Auto-update", "Bulk Import"];
+            const statuses = ["Applied", "Pending", "Cancelled", "Failed"];
+            
+            for (let i = 0; i < count; i++) {
+                const date = new Date(startDate);
+                date.setDate(date.getDate() + i * 3);
+                date.setHours(Math.floor(Math.random() * 24));
+                date.setMinutes(Math.floor(Math.random() * 60));
+                
+                const oldRate = (Math.random() * 0.1).toFixed(6);
+                const newRate = (parseFloat(oldRate) + (Math.random() * 0.01 - 0.005)).toFixed(6);
+                
+                history.push({
+                    date: date.toLocaleDateString('en-GB') + ' ' + date.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}),
+                    oldRate: oldRate,
+                    newRate: newRate,
+                    changeType: changeTypes[Math.floor(Math.random() * changeTypes.length)],
+                    effectiveDate: i % 5 === 0 ? "Immediate" : new Date(date.getTime() + 86400000).toLocaleDateString('en-GB'),
+                    by: users[Math.floor(Math.random() * users.length)],
+                    status: statuses[Math.floor(Math.random() * statuses.length)]
+                });
+            }
+            
+            // Sort by date descending
+            return history.sort((a, b) => new Date(b.date) - new Date(a.date));
+        }
+
+        // Pagination state
+        let filteredRates = [...currencyRates];
+        let currentPage = 1;
+        let rowsPerPage = 25;
+        let totalPages = 1;
+        let currentEditId = null;
+        let currentScheduleId = null;
+
+        function renderCurrencyRates() {
+            const tbody = document.getElementById('rates_table_body');
+            tbody.innerHTML = '';
+            
+            // Calculate pagination
+            const startIndex = (currentPage - 1) * rowsPerPage;
+            const endIndex = startIndex + rowsPerPage;
+            const paginatedRates = filteredRates.slice(startIndex, endIndex);
+            totalPages = Math.ceil(filteredRates.length / rowsPerPage);
+            
+            // Update pagination info
+            document.getElementById('pagination_info').textContent = 
+                `Showing ${startIndex + 1} to ${Math.min(endIndex, filteredRates.length)} of ${filteredRates.length} entries`;
+            
+            if (paginatedRates.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td colspan="10" class="no_data_message">
+                        <span class="mdi mdi-database-search" style="font-size: 24px; margin-bottom: 8px; display: block; color: #94a3b8;"></span>
+                        No currency rates found.
+                    </td>
+                `;
+                tbody.appendChild(row);
+                
+                // Hide pagination if no data
+                document.getElementById('pagination_container').style.display = 'none';
+                return;
+            } else {
+                document.getElementById('pagination_container').style.display = 'flex';
+            }
+            
+            paginatedRates.forEach((currency, index) => {
+                const row = document.createElement('tr');
+                const serialNo = startIndex + index + 1;
+                
+                // Status indicator with clickable toggle
+                const statusBadge = currency.status === 'active' 
+                    ? `<span class="status_active">Active</span>`
+                    : `<span class="status_inactive">Inactive</span>`;
+                
+                // Determine if rate field should be editable or show empty indicator
+                const rateCell = currency.rate 
+                    ? `<div style="font-weight: 700; color: #1a5276; text-align: right;">${currency.rate}</div>`
+                    : `<span class="empty_rate">Not set</span>`;
+                
+                // Determine if last modified should be shown
+                const lastModifiedCell = currency.lastModified 
+                    ? `<div>${currency.lastModified}</div>`
+                    : `<span class="empty_rate">-</span>`;
+                
+                // Determine if modified by should be shown
+                const modifiedByCell = currency.modifiedBy 
+                    ? currency.modifiedBy 
+                    : `<span class="empty_rate">-</span>`;
+                
+                // Scheduled rates count
+                const scheduledCount = currency.scheduledRates ? currency.scheduledRates.length : 0;
+                
+                row.innerHTML = `
+                    <td class="col_serial">${serialNo}</td>
+                    <td class="col_currency_code">
+                        <div style="font-weight: 800;">${currency.code}</div>
+                    </td>
+                    <td class="col_currency">
+                        <div>${currency.name}</div>
+                    </td>
+                    <td class="col_status">${statusBadge}</td>
+                    <td class="col_rate">${rateCell}</td>
+                    <td class="col_modified">${lastModifiedCell}</td>
+                    <td class="col_by">${modifiedByCell}</td>
+                    <td class="col_history">
+                        <a href="#" class="history_link view-history" data-id="${currency.id}">
+                            <span class="mdi mdi-history"></span>
+                            View (${currency.historyCount})
+                        </a>
+                    </td>
+                    <td class="col_schedule">
+                        <a href="#" class="edit_link edit-schedule" data-id="${currency.id}">
+                            <span class="mdi mdi-clock-edit-outline"></span>
+                            Schedule (${scheduledCount})
+                        </a>
+                    </td>
+                    <td class="col_actions">
+                        <a href="#" class="edit_link edit-currency" data-id="${currency.id}" title="Edit Currency">
+                            <span class="mdi mdi-pencil"></span>
+                            Edit
+                        </a>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            // Render pagination controls
+            renderPaginationControls();
+            
+            // Add event listeners
+            addTableEventListeners();
+        }
+
+        function addTableEventListeners() {
+            // View history links
+            document.querySelectorAll('.view-history').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const id = parseInt(this.getAttribute('data-id'));
+                    showHistory(id);
+                });
+            });
+            
+            // Edit currency links
+            document.querySelectorAll('.edit-currency').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const id = parseInt(this.getAttribute('data-id'));
+                    showEditModal(id);
+                });
+            });
+            
+            // Edit schedule links
+            document.querySelectorAll('.edit-schedule').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const id = parseInt(this.getAttribute('data-id'));
+                    showScheduleModal(id);
+                });
+            });
+        }
+
+        function renderPaginationControls() {
+            const pageNumbersContainer = document.getElementById('page_numbers');
+            pageNumbersContainer.innerHTML = '';
+            
+            // Calculate page range to show
+            let startPage = Math.max(1, currentPage - 2);
+            let endPage = Math.min(totalPages, currentPage + 2);
+            
+            // Adjust if we're near the start
+            if (currentPage <= 3) {
+                endPage = Math.min(5, totalPages);
+            }
+            
+            // Adjust if we're near the end
+            if (currentPage >= totalPages - 2) {
+                startPage = Math.max(1, totalPages - 4);
+            }
+            
+            // Create page number buttons
+            for (let i = startPage; i <= endPage; i++) {
+                const pageButton = document.createElement('div');
+                pageButton.className = 'page_number';
+                if (i === currentPage) {
+                    pageButton.classList.add('active');
+                }
+                pageButton.textContent = i;
+                pageButton.addEventListener('click', () => {
+                    currentPage = i;
+                    renderCurrencyRates();
+                });
+                pageNumbersContainer.appendChild(pageButton);
+            }
+            
+            // Update button states
+            document.getElementById('prev_page').disabled = currentPage === 1;
+            document.getElementById('next_page').disabled = currentPage === totalPages;
+            
+            // Add event listeners to pagination buttons
+            document.getElementById('prev_page').onclick = () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderCurrencyRates();
+                }
+            };
+            
+            document.getElementById('next_page').onclick = () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderCurrencyRates();
+                }
+            };
+        }
+
+        function searchCurrency() {
+            const searchValue = document.getElementById('search_value').value.toLowerCase();
+            const currencyFilter = document.getElementById('currency_select').value;
+            const statusFilter = document.getElementById('status_filter').value;
+            
+            // Reset to first page
+            currentPage = 1;
+            
+            // Apply filters
+            filteredRates = currencyRates.filter(currency => {
+                let match = true;
+                
+                // Filter by currency select
+                if (currencyFilter && currency.code !== currencyFilter) {
+                    match = false;
+                }
+                
+                // Filter by status
+                if (statusFilter && currency.status !== statusFilter) {
+                    match = false;
+                }
+                
+                // Filter by search value
+                if (searchValue) {
+                    if (!currency.code.toLowerCase().includes(searchValue) &&
+                        !currency.name.toLowerCase().includes(searchValue) &&
+                        !currency.rate.toLowerCase().includes(searchValue) &&
+                        !currency.modifiedBy.toLowerCase().includes(searchValue)) {
+                        match = false;
+                    }
+                }
+                
+                return match;
+            });
+            
+            renderCurrencyRates();
+        }
+
+        function clearSearch() {
+            // Reset search parameters
+            document.getElementById('search_value').value = '';
+            document.getElementById('currency_select').value = '';
+            document.getElementById('status_filter').value = '';
+            
+            // Reset to first page
+            currentPage = 1;
+            
+            // Reset filtered rates
+            filteredRates = [...currencyRates];
+            
+            renderCurrencyRates();
+        }
+
+        function toggleStatus(id) {
+            const currency = currencyRates.find(c => c.id === id);
+            if (!currency) return;
+            
+            const newStatus = currency.status === 'active' ? 'inactive' : 'active';
+            const confirmed = confirm(`Are you sure you want to ${newStatus === 'active' ? 'activate' : 'deactivate'} ${currency.code}?`);
+            
+            if (confirmed) {
+                currency.status = newStatus;
+                currency.lastModified = new Date().toLocaleDateString('en-GB') + ' ' + new Date().toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'});
+                currency.modifiedBy = "Current User";
+                
+                // Add to history
+                currency.history.unshift({
+                    date: currency.lastModified,
+                    oldRate: currency.rate,
+                    newRate: currency.rate,
+                    changeType: "Status Change",
+                    effectiveDate: "Immediate",
+                    by: currency.modifiedBy,
+                    status: "Applied"
+                });
+                currency.historyCount++;
+                
+                // Re-render table
+                searchCurrency();
+                alert(`Currency ${currency.code} has been ${newStatus === 'active' ? 'activated' : 'deactivated'}.`);
+            }
+        }
+
+        function showHistory(id) {
+            const currency = currencyRates.find(c => c.id === id);
+            if (!currency) return;
+            
+            document.getElementById('historyCurrencyCode').textContent = currency.code;
+            document.getElementById('historyTotalRecords').textContent = currency.historyCount;
+            
+            const tbody = document.getElementById('historyTableBody');
+            tbody.innerHTML = '';
+            
+            if (currency.history.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 40px; color: #64748b;">
+                            <div style="margin-bottom: 10px;">
+                                <span class="mdi mdi-history-off" style="font-size: 48px; color: #cbd5e0;"></span>
+                            </div>
+                            No history available for this currency.
+                        </td>
+                    </tr>
+                `;
+            } else {
+                currency.history.forEach((record, index) => {
+                    const row = document.createElement('tr');
+                    const statusClass = record.status === 'Applied' ? 'current-rate' : 
+                                       record.status === 'Pending' ? 'status_inactive' : 
+                                       record.status === 'Cancelled' ? 'empty_rate' : 'status_inactive';
+                    
+                    row.innerHTML = `
+                        <td>${record.date}</td>
+                        <td style="font-weight: 500;">${record.oldRate || '-'}</td>
+                        <td style="font-weight: 700; color: #1a5276;">${record.newRate || '-'}</td>
+                        <td>${record.changeType || 'Manual Update'}</td>
+                        <td>${record.effectiveDate || 'Immediate'}</td>
+                        <td>${record.by}</td>
+                        <td><span class="${statusClass}" style="font-size: 10px;">${record.status || 'Applied'}</span></td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            }
+            
+            document.getElementById('historyModal').classList.add('active');
+        }
+
+        function showEditModal(id) {
+            const currency = currencyRates.find(c => c.id === id);
+            if (!currency) return;
+            
+            currentEditId = id;
+            document.getElementById('editCurrencyCode').value = currency.code;
+            document.getElementById('editCurrencyName').value = currency.name;
+            document.getElementById('editExchangeRate').value = currency.rate || '';
+            document.getElementById('editCurrencyStatus').value = currency.status;
+            
+            document.getElementById('editCurrencyModal').classList.add('active');
+        }
+
+        function updateCurrency() {
+            const name = document.getElementById('editCurrencyName').value.trim();
+            const rate = document.getElementById('editExchangeRate').value;
+            const status = document.getElementById('editCurrencyStatus').value;
+            
+            if (!name || !rate) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            const currency = currencyRates.find(c => c.id === currentEditId);
+            if (!currency) return;
+            
+            const oldRate = currency.rate;
+            const newRate = parseFloat(rate).toFixed(6);
+            
+            // Update currency
+            currency.name = name;
+            currency.rate = newRate;
+            currency.status = status;
+            currency.lastModified = new Date().toLocaleDateString('en-GB') + ' ' + new Date().toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'});
+            currency.modifiedBy = "Current User";
+            
+            // Add to history if rate changed
+            if (oldRate !== newRate) {
+                currency.history.unshift({
+                    date: currency.lastModified,
+                    oldRate: oldRate || '-',
+                    newRate: newRate,
+                    changeType: "Manual Update",
+                    effectiveDate: "Immediate",
+                    by: currency.modifiedBy,
+                    status: "Applied"
+                });
+                currency.historyCount++;
+            }
+            
+            // Re-render table
+            searchCurrency();
+            closeEditModal();
+            alert(`Currency ${currency.code} has been updated.`);
+        }
+
+        function showScheduleModal(id) {
+            const currency = currencyRates.find(c => c.id === id);
+            if (!currency) return;
+            
+            currentScheduleId = id;
+            document.getElementById('scheduleCurrencyCode').textContent = currency.code;
+            document.getElementById('scheduleCurrencyCodeInfo').textContent = `${currency.code} - ${currency.name}`;
+            document.getElementById('currentRateInfo').textContent = currency.rate || 'Not set';
+            document.getElementById('lastUpdatedInfo').textContent = currency.lastModified || 'Never';
+            
+            // Set default date to tomorrow
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const formattedDate = tomorrow.toISOString().split('T')[0];
+            document.getElementById('newEffectiveDate').value = formattedDate;
+            document.getElementById('newEffectiveDate').min = formattedDate;
+            
+            renderScheduleTable(currency);
+            document.getElementById('scheduleModal').classList.add('active');
+        }
+
+        function renderScheduleTable(currency) {
+            const tbody = document.getElementById('scheduleTableBody');
+            tbody.innerHTML = '';
+            
+            if (!currency.scheduledRates || currency.scheduledRates.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px; color: #64748b;">
+                            <div class="empty-state">
+                                <div class="empty-icon">
+                                    <span class="mdi mdi-clock-outline"></span>
+                                </div>
+                                <div class="empty-text">
+                                    No scheduled rates found.<br>
+                                    Add a new scheduled rate using the form above.
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // Sort by effective date
+            const sortedRates = [...currency.scheduledRates].sort((a, b) => {
+                return new Date(a.effectiveDate) - new Date(b.effectiveDate);
+            });
+            
+            sortedRates.forEach((scheduledRate, index) => {
+                const row = document.createElement('tr');
+                const isCurrent = index === 0 && new Date(scheduledRate.effectiveDate) <= new Date();
+                const statusClass = scheduledRate.status === 'pending' ? 'status_inactive' : 
+                                  scheduledRate.status === 'applied' ? 'current-rate' : 'empty_rate';
+                const statusText = scheduledRate.status === 'pending' ? 'Pending' : 
+                                 scheduledRate.status === 'applied' ? 'Applied' : 'Cancelled';
+                
+                row.innerHTML = `
+                    <td style="font-weight: 700; color: #1a5276;">${scheduledRate.rate}</td>
+                    <td>${scheduledRate.effectiveDate} ${scheduledRate.effectiveTime}</td>
+                    <td>${scheduledRate.createdOn}</td>
+                    <td>${scheduledRate.createdBy}</td>
+                    <td><span class="${statusClass}">${statusText}</span></td>
+                    <td>
+                        <button class="small-delete-button delete-scheduled-rate" data-rate-id="${scheduledRate.id}">
+                            <span class="mdi mdi-delete"></span>
+                            Delete
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            // Add event listeners for delete buttons
+            document.querySelectorAll('.delete-scheduled-rate').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const rateId = parseInt(this.getAttribute('data-rate-id'));
+                    deleteScheduledRate(rateId);
+                });
+            });
+        }
+
+        function addNewScheduledRate() {
+            const rateValue = document.getElementById('newRateValue').value;
+            const effectiveDate = document.getElementById('newEffectiveDate').value;
+            const effectiveTime = document.getElementById('newEffectiveTime').value;
+            
+            if (!rateValue || !effectiveDate) {
+                alert('Please fill in both rate and effective date.');
+                return;
+            }
+            
+            const currency = currencyRates.find(c => c.id === currentScheduleId);
+            if (!currency) return;
+            
+            // Validate date is in the future
+            const selectedDate = new Date(effectiveDate + 'T' + effectiveTime);
+            if (selectedDate <= new Date()) {
+                alert('Effective date must be in the future.');
+                return;
+            }
+            
+            // Create new scheduled rate
+            const newScheduledRate = {
+                id: currency.scheduledRates.length > 0 ? Math.max(...currency.scheduledRates.map(r => r.id)) + 1 : 1,
+                rate: parseFloat(rateValue).toFixed(6),
+                effectiveDate: formatDate(effectiveDate),
+                effectiveTime: effectiveTime,
+                createdOn: new Date().toLocaleString('en-GB') + ' (GMT)',
+                createdBy: "Current User",
+                status: "pending",
+                modifiedOn: "",
+                modifiedBy: ""
+            };
+            
+            // Add to scheduled rates
+            currency.scheduledRates.push(newScheduledRate);
+            
+            // Add to history
+            currency.history.unshift({
+                date: new Date().toLocaleString('en-GB'),
+                oldRate: currency.rate,
+                newRate: parseFloat(rateValue).toFixed(6),
+                changeType: "Scheduled Update",
+                effectiveDate: formatDate(effectiveDate) + ' ' + effectiveTime,
+                by: "Current User",
+                status: "Pending"
+            });
+            currency.historyCount++;
+            
+            // Re-render schedule table
+            renderScheduleTable(currency);
+            
+            // Clear form
+            document.getElementById('newRateValue').value = '';
+            
+            // Set default date to next day
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const formattedDate = tomorrow.toISOString().split('T')[0];
+            document.getElementById('newEffectiveDate').value = formattedDate;
+            document.getElementById('newEffectiveDate').min = formattedDate;
+            
+            // Update the main table
+            renderCurrencyRates();
+            
+            alert('Scheduled rate added successfully.');
+        }
+
+        function deleteScheduledRate(rateId) {
+            const currency = currencyRates.find(c => c.id === currentScheduleId);
+            if (!currency) return;
+            
+            const rateIndex = currency.scheduledRates.findIndex(r => r.id === rateId);
+            if (rateIndex === -1) return;
+            
+            const scheduledRate = currency.scheduledRates[rateIndex];
+            const confirmed = confirm(`Are you sure you want to delete the scheduled rate ${scheduledRate.rate} effective from ${scheduledRate.effectiveDate}?`);
+            if (!confirmed) return;
+            
+            // Add to history as cancelled
+            currency.history.unshift({
+                date: new Date().toLocaleString('en-GB'),
+                oldRate: scheduledRate.rate,
+                newRate: '-',
+                changeType: "Schedule Cancelled",
+                effectiveDate: scheduledRate.effectiveDate,
+                by: "Current User",
+                status: "Cancelled"
+            });
+            currency.historyCount++;
+            
+            // Remove from scheduled rates
+            currency.scheduledRates.splice(rateIndex, 1);
+            
+            // Re-render schedule table
+            renderScheduleTable(currency);
+            
+            // Update the main table
+            renderCurrencyRates();
+            
+            alert('Scheduled rate deleted successfully.');
+        }
+
+        function saveSchedule() {
+            const currency = currencyRates.find(c => c.id === currentScheduleId);
+            if (!currency) return;
+            
+            // Here you would typically save to backend
+            alert('All schedule changes saved successfully.');
+            closeScheduleModal();
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const day = date.getDate().toString().padStart(2, '0');
+            const month = (date.getMonth() + 1).toString().padStart(2, '0');
+            const year = date.getFullYear();
+            return `${day}/${month}/${year}`;
+        }
+
+        function showAddModal() {
+            document.getElementById('addCurrencyModal').classList.add('active');
+            document.getElementById('addCurrencyForm').reset();
+        }
+
+        function addNewCurrency() {
+            const code = document.getElementById('currencyCode').value.trim().toUpperCase();
+            const name = document.getElementById('currencyName').value.trim();
+            const rate = document.getElementById('exchangeRate').value;
+            const status = document.getElementById('currencyStatus').value;
+            
+            if (!code || !name || !rate) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            if (code.length !== 3) {
+                alert('Currency code must be 3 characters.');
+                return;
+            }
+            
+            // Check if currency code already exists
+            if (currencyRates.some(c => c.code === code)) {
+                alert(`Currency code ${code} already exists.`);
+                return;
+            }
+            
+            const newCurrency = {
+                id: currencyRates.length > 0 ? Math.max(...currencyRates.map(c => c.id)) + 1 : 1,
+                code: code,
+                name: name,
+                rate: parseFloat(rate).toFixed(6),
+                lastModified: new Date().toLocaleDateString('en-GB') + ' ' + new Date().toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}),
+                modifiedBy: "Current User",
+                status: status,
+                historyCount: 1,
+                scheduledRates: [],
+                history: [{
+                    date: new Date().toLocaleDateString('en-GB') + ' ' + new Date().toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}),
+                    oldRate: '-',
+                    newRate: parseFloat(rate).toFixed(6),
+                    changeType: "Initial Setup",
+                    effectiveDate: "Immediate",
+                    by: "Current User",
+                    status: "Applied"
+                }]
+            };
+            
+            currencyRates.push(newCurrency);
+            filteredRates.push(newCurrency);
+            
+            // Reset to first page and re-render
+            currentPage = 1;
+            renderCurrencyRates();
+            closeAddModal();
+            alert(`Currency ${code} has been added successfully.`);
+        }
+
+        function exportData() {
+            // Create CSV content
+            let csvContent = "Currency Code,Currency Name,Status,Exchange Rate,Last Modified,Modified By,History Count,Scheduled Rates Count\n";
+            
+            filteredRates.forEach(currency => {
+                const scheduledCount = currency.scheduledRates ? currency.scheduledRates.length : 0;
+                csvContent += `"${currency.code}","${currency.name}","${currency.status}","${currency.rate || ''}","${currency.lastModified || ''}","${currency.modifiedBy || ''}","${currency.historyCount}","${scheduledCount}"\n`;
+            });
+            
+            // Create download link
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `exchange_rates_${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            alert('Data exported successfully as CSV file.');
+        }
+
+        function closeAddModal() {
+            document.getElementById('addCurrencyModal').classList.remove('active');
+        }
+
+        function closeEditModal() {
+            document.getElementById('editCurrencyModal').classList.remove('active');
+            currentEditId = null;
+        }
+
+        function closeHistoryModal() {
+            document.getElementById('historyModal').classList.remove('active');
+        }
+
+        function closeScheduleModal() {
+            document.getElementById('scheduleModal').classList.remove('active');
+            currentScheduleId = null;
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initial render with all currencies
+            renderCurrencyRates();
+            
+            // Set up sidebar and navigation
+            const sidebar = document.getElementById('main_sidebar');
+            const content = document.getElementById('main_content');
+            const toggleBtn = document.getElementById('sidebar_toggle_header');
+            const toggleIcon = document.getElementById('sidebar_toggle_icon');
+            const mobileOverlay = document.getElementById('mobileOverlay');
+            const isMobile = window.innerWidth <= 768;
+            
+            // Add data-title attributes for tooltips
+            document.querySelectorAll('.menu_item').forEach(menuItem => {
+                const menuText = menuItem.querySelector('.menu_item_text');
+                if (menuText) {
+                    menuItem.setAttribute('data-title', menuText.textContent);
+                }
+            });
+            
+            // Menu state management
+            const menuState = {
+                'menu_classes': false,
+                'menu_fares': false,
+                'menu_taxes': false,
+                'menu_others': true
+            };
+            
+            // Menu functionality
+            function toggleMenu(menuId) {
+                const menuItem = document.getElementById(menuId);
+                const submenu = document.getElementById(`submenu_${menuId.split('_')[1]}`);
+                
+                if (!menuItem || !submenu) return;
+                
+                if (menuState[menuId]) {
+                    menuItem.classList.remove('expanded');
+                    submenu.classList.remove('expanded');
+                    menuState[menuId] = false;
+                } else {
+                    // Close all other menus
+                    Object.keys(menuState).forEach(key => {
+                        if (key !== menuId && menuState[key]) {
+                            document.getElementById(key).classList.remove('expanded');
+                            document.getElementById(`submenu_${key.split('_')[1]}`).classList.remove('expanded');
+                            menuState[key] = false;
+                        }
+                    });
+                    
+                    menuItem.classList.add('expanded');
+                    submenu.classList.add('expanded');
+                    menuState[menuId] = true;
+                }
+            }
+            
+            // Set up menu click handlers
+            document.querySelectorAll('.menu_item').forEach(menuItem => {
+                const menuId = menuItem.id;
+                menuItem.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    toggleMenu(menuId);
+                });
+            });
+            
+            // Initialize sidebar state
+            if (isMobile) {
+                sidebar.classList.add('collapsed');
+                content.classList.add('collapsed');
+            } else {
+                sidebar.classList.remove('collapsed');
+                content.classList.remove('collapsed');
+            }
+            
+            // Toggle sidebar
+            function toggleSidebar() {
+                if (isMobile) {
+                    sidebar.classList.toggle('mobile-open');
+                    mobileOverlay.classList.toggle('active');
+                    
+                    if (sidebar.classList.contains('mobile-open')) {
+                        toggleIcon.classList.remove('mdi-menu');
+                        toggleIcon.classList.add('mdi-close');
+                    } else {
+                        toggleIcon.classList.remove('mdi-close');
+                        toggleIcon.classList.add('mdi-menu');
+                    }
+                } else {
+                    sidebar.classList.toggle('collapsed');
+                    content.classList.toggle('collapsed');
+                    
+                    if (sidebar.classList.contains('collapsed')) {
+                        toggleIcon.classList.remove('mdi-menu');
+                        toggleIcon.classList.add('mdi-chevron-right');
+                    } else {
+                        toggleIcon.classList.remove('mdi-chevron-right');
+                        toggleIcon.classList.add('mdi-menu');
+                    }
+                }
+            }
+            
+            // Event listeners
+            toggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleSidebar();
+            });
+            
+            mobileOverlay.addEventListener('click', () => {
+                if (isMobile) {
+                    sidebar.classList.remove('mobile-open');
+                    mobileOverlay.classList.remove('active');
+                    toggleIcon.classList.remove('mdi-close');
+                    toggleIcon.classList.add('mdi-menu');
+                }
+            });
+            
+            // Search and filter functionality
+            document.getElementById('search_button').addEventListener('click', searchCurrency);
+            document.getElementById('clear_button').addEventListener('click', clearSearch);
+            document.getElementById('create_new_currency').addEventListener('click', showAddModal);
+            document.getElementById('export_button').addEventListener('click', exportData);
+            
+            // Enter key support for search
+            document.getElementById('search_value').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchCurrency();
+                }
+            });
+            
+            // Rows per page change
+            document.getElementById('rows_per_page').addEventListener('change', function() {
+                rowsPerPage = parseInt(this.value);
+                currentPage = 1;
+                renderCurrencyRates();
+            });
+            
+            // Modal functionality
+            document.getElementById('closeAddModal').addEventListener('click', closeAddModal);
+            document.getElementById('cancelAddCurrency').addEventListener('click', closeAddModal);
+            document.getElementById('saveCurrency').addEventListener('click', addNewCurrency);
+            
+            document.getElementById('closeEditModal').addEventListener('click', closeEditModal);
+            document.getElementById('cancelEditCurrency').addEventListener('click', closeEditModal);
+            document.getElementById('updateCurrency').addEventListener('click', updateCurrency);
+            
+            document.getElementById('closeHistoryModal').addEventListener('click', closeHistoryModal);
+            document.getElementById('closeHistory').addEventListener('click', closeHistoryModal);
+            
+            document.getElementById('closeScheduleModal').addEventListener('click', closeScheduleModal);
+            document.getElementById('saveNewRate').addEventListener('click', addNewScheduledRate);
+            document.getElementById('saveSchedule').addEventListener('click', saveSchedule);
+            
+            // Add click handler for status badges
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('status_active') || e.target.classList.contains('status_inactive')) {
+                    const row = e.target.closest('tr');
+                    const id = parseInt(row.querySelector('.edit-currency').getAttribute('data-id'));
+                    toggleStatus(id);
+                }
+            });
+            
+            // Close modals when clicking outside
+            document.querySelectorAll('.modal-overlay').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        if (this.id === 'addCurrencyModal') closeAddModal();
+                        if (this.id === 'editCurrencyModal') closeEditModal();
+                        if (this.id === 'viewDetailsModal') closeViewDetailsModal();
+                        if (this.id === 'historyModal') closeHistoryModal();
+                        if (this.id === 'scheduleModal') closeScheduleModal();
+                    }
+                });
+            });
+            
+            // Enter key in add form
+            document.getElementById('addCurrencyForm').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addNewCurrency();
+                }
+            });
+            
+            // Enter key in edit form
+            document.getElementById('editCurrencyForm').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    updateCurrency();
+                }
+            });
+            
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                const newIsMobile = window.innerWidth <= 768;
+                if (isMobile !== newIsMobile) {
+                    window.location.reload();
+                }
+            });
+        });
+    </script>
+        <div class="theme-fab">
+            <div class="theme-picker-panel" id="tpPanel">
+                <div class="tp-circle" data-theme="mono" style="background:#111827" title="Mono" onclick="pssSet('mono')"></div>
+                <div class="tp-circle" data-theme="midnight" style="background:#831843" title="Midnight" onclick="pssSet('midnight')"></div>
+                <div class="tp-circle" data-theme="indigo" style="background:#312e81" title="Indigo" onclick="pssSet('indigo')"></div>
+                <div class="tp-circle" data-theme="ocean" style="background:#0c4a6e" title="Ocean" onclick="pssSet('ocean')"></div>
+                <div class="tp-circle" data-theme="emerald" style="background:#064e3b" title="Emerald" onclick="pssSet('emerald')"></div>
+                <div class="tp-circle" data-theme="forest" style="background:#10b981" title="Forest" onclick="pssSet('forest')"></div>
+                <div class="tp-circle" data-theme="sky" style="background:#0284c7" title="Sky" onclick="pssSet('sky')"></div>
+                <div class="tp-circle" data-theme="amethyst" style="background:#7c3aed" title="Amethyst" onclick="pssSet('amethyst')"></div>
+                <div class="tp-circle" data-theme="sunrise" style="background:#eab308" title="Sunrise" onclick="pssSet('sunrise')"></div>
+                <button class="tp-x" onclick="document.getElementById('tpPanel').classList.remove('open')">&#x2715;</button>
+            </div>
+            <button class="tp-fab" onclick="document.getElementById('tpPanel').classList.toggle('open')" title="Theme">
+                <span class="mdi mdi-palette-outline"></span>
+            </button>
+        </div>
+    <script>
+        (function(){
+            var t = localStorage.getItem('pss_theme') || 'sky';
+            document.documentElement.setAttribute('data-theme', t);
+            document.addEventListener('DOMContentLoaded', function(){
+                document.querySelectorAll('.tp-circle').forEach(function(el){
+                    el.classList.toggle('active', el.getAttribute('data-theme') === t);
+                });
+            });
+        })();
+        function pssSet(name){
+            document.documentElement.setAttribute('data-theme', name);
+            localStorage.setItem('pss_theme', name);
+            document.querySelectorAll('.tp-circle').forEach(function(el){
+                el.classList.toggle('active', el.getAttribute('data-theme') === name);
+            });
+            document.getElementById('tpPanel').classList.remove('open');
+        }
+    </script>
+</body>
+</html>

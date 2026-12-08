@@ -1,0 +1,12 @@
+/* Row action buttons in list tables (Fare Class List, List of Rules).
+   They stay on one line at every window width and browser zoom: when the window is narrow (or zoomed in), they turn
+   into icon buttons; the name stays in the tooltip and for screen readers. Overrides the design's flex-wrap / column. */
+.pss-actions { flex-wrap: nowrap !important; flex-direction: row !important; align-items: center; min-width: 0 !important; }
+.pss-actions > button { flex: 0 0 auto !important; width: auto !important; min-width: 0 !important; justify-content: center; }
+td:has(> .pss-actions) { width: 1%; white-space: nowrap; }
+@media (max-width: 1679px) {
+  .pss-actions .pss-action-label:not(.pss-keep) { display: none; }
+  .pss-actions > button { padding: 6px 8px !important; }
+  .pss-actions > button:not(:has(.pss-keep)) { gap: 0 !important; }
+  .pss-actions > button .mdi { font-size: 14px; }
+}

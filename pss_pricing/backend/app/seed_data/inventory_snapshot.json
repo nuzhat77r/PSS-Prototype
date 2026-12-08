@@ -1,0 +1,4769 @@
+{
+ "airports": [
+  {
+   "iataCode": "AES",
+   "name": "AALESUND VIGRA",
+   "city": "Aalesund",
+   "country": "Norway",
+   "countryCode": "NO",
+   "currency": "NOK",
+   "status": "active",
+   "latitude": "N 62° 33' 45\"",
+   "longitude": "E 6° 06' 19\"",
+   "gmtOffsetHours": 1.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-26",
+   "summerEnd": "2026-10-29"
+  },
+  {
+   "iataCode": "AKL",
+   "name": "AUCKLAND",
+   "city": "Auckland",
+   "country": "New Zealand",
+   "countryCode": "NZ",
+   "currency": "NZD",
+   "status": "inactive",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 12.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-09-27",
+   "summerEnd": "2027-04-04"
+  },
+  {
+   "iataCode": "AKO",
+   "name": "AKRON WASHINGTON",
+   "city": "Akron",
+   "country": "USA",
+   "countryCode": "US",
+   "currency": "USD",
+   "status": "inactive",
+   "latitude": "N 41° 02' 15\"",
+   "longitude": "W 81° 28' 00\"",
+   "gmtOffsetHours": -5.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-12",
+   "summerEnd": "2026-11-05"
+  },
+  {
+   "iataCode": "AMS",
+   "name": "AMSTERDAM SCHIPHOL",
+   "city": "Amsterdam",
+   "country": "Netherlands",
+   "countryCode": "NL",
+   "currency": "EUR",
+   "status": "inactive",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 1.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-29",
+   "summerEnd": "2026-10-25"
+  },
+  {
+   "iataCode": "ATL",
+   "name": "ATLANTA HARTSFIELD-JACKSON",
+   "city": "Atlanta",
+   "country": "USA",
+   "countryCode": "US",
+   "currency": "USD",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": -5.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-08",
+   "summerEnd": "2026-11-01"
+  },
+  {
+   "iataCode": "AUH",
+   "name": "ABU DHABI, ZAYED INT AIRPORT",
+   "city": "Abu Dhabi",
+   "country": "UAE",
+   "countryCode": "AE",
+   "currency": "AED",
+   "status": "active",
+   "latitude": "N 24° 25' 59\"",
+   "longitude": "E 54° 39' 04\"",
+   "gmtOffsetHours": 4.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "BAH",
+   "name": "BAHRAIN INTL",
+   "city": "Muharraq",
+   "country": "Bahrain",
+   "countryCode": "BH",
+   "currency": "BHD",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 3.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "BKK",
+   "name": "BANGKOK SUVARNABHUMI",
+   "city": "Bangkok",
+   "country": "Thailand",
+   "countryCode": "TH",
+   "currency": "THB",
+   "status": "active",
+   "latitude": "N 13° 40' 52\"",
+   "longitude": "E 100° 44' 50\"",
+   "gmtOffsetHours": 7.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "BOS",
+   "name": "BOSTON LOGAN",
+   "city": "Boston",
+   "country": "USA",
+   "countryCode": "US",
+   "currency": "USD",
+   "status": "inactive",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": -5.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-08",
+   "summerEnd": "2026-11-01"
+  },
+  {
+   "iataCode": "BZL",
+   "name": "BARISAL",
+   "city": "Barisal",
+   "country": "Bangladesh",
+   "countryCode": "BD",
+   "currency": "BDT",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 6.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "CAI",
+   "name": "CAIRO INTL",
+   "city": "Cairo",
+   "country": "Egypt",
+   "countryCode": "EG",
+   "currency": "EGP",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 2.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-04-24",
+   "summerEnd": "2026-10-29"
+  },
+  {
+   "iataCode": "CAN",
+   "name": "GUANGZHOU BAIYUN INTL",
+   "city": "Guangzhou",
+   "country": "China",
+   "countryCode": "CN",
+   "currency": "CNY",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 8.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "CCU",
+   "name": "KOLKATA, NETAJI SUBHAS CHANDRA BOSE INTL",
+   "city": "Kolkata",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 5.5,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "CDG",
+   "name": "PARIS CHARLES DE GAULLE",
+   "city": "Paris",
+   "country": "France",
+   "countryCode": "FR",
+   "currency": "EUR",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 1.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-29",
+   "summerEnd": "2026-10-25"
+  },
+  {
+   "iataCode": "CGK",
+   "name": "JAKARTA SOEKARNO-HATTA",
+   "city": "Jakarta",
+   "country": "Indonesia",
+   "countryCode": "ID",
+   "currency": "IDR",
+   "status": "inactive",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 7.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "CGP",
+   "name": "CHITTAGONG, SHAH AMANAT INTL",
+   "city": "Chittagong",
+   "country": "Bangladesh",
+   "countryCode": "BD",
+   "currency": "BDT",
+   "status": "active",
+   "latitude": "N 22° 15' 26\"",
+   "longitude": "E 91° 48' 48\"",
+   "gmtOffsetHours": 6.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "CMB",
+   "name": "COLOMBO KATUNAYAKE",
+   "city": "Colombo",
+   "country": "Sri Lanka",
+   "countryCode": "LK",
+   "currency": "LKR",
+   "status": "active",
+   "latitude": "N 7° 10' 50\"",
+   "longitude": "E 79° 53' 02\"",
+   "gmtOffsetHours": 5.5,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "CXB",
+   "name": "COX'S BAZAR",
+   "city": "Cox's Bazar",
+   "country": "Bangladesh",
+   "countryCode": "BD",
+   "currency": "BDT",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 6.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "DAC",
+   "name": "DHAKA, HAZRAT SHAHJALAL INTL",
+   "city": "Dhaka",
+   "country": "Bangladesh",
+   "countryCode": "BD",
+   "currency": "BDT",
+   "status": "active",
+   "latitude": "N 23° 50' 34\"",
+   "longitude": "E 90° 24' 02\"",
+   "gmtOffsetHours": 6.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "DEL",
+   "name": "DELHI, INDIRA GANDHI INTL",
+   "city": "Delhi",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "status": "active",
+   "latitude": "N 28° 33' 59\"",
+   "longitude": "E 77° 06' 11\"",
+   "gmtOffsetHours": 5.5,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "DEN",
+   "name": "DENVER",
+   "city": "Denver",
+   "country": "USA",
+   "countryCode": "US",
+   "currency": "USD",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": -7.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-08",
+   "summerEnd": "2026-11-01"
+  },
+  {
+   "iataCode": "DFW",
+   "name": "DALLAS/FORT WORTH",
+   "city": "Dallas",
+   "country": "USA",
+   "countryCode": "US",
+   "currency": "USD",
+   "status": "inactive",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": -6.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-08",
+   "summerEnd": "2026-11-01"
+  },
+  {
+   "iataCode": "DOH",
+   "name": "DOHA, HAMAD INTL",
+   "city": "Doha",
+   "country": "Qatar",
+   "countryCode": "QA",
+   "currency": "QAR",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 3.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "DTW",
+   "name": "DETROIT METRO",
+   "city": "Detroit",
+   "country": "USA",
+   "countryCode": "US",
+   "currency": "USD",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": -5.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-08",
+   "summerEnd": "2026-11-01"
+  },
+  {
+   "iataCode": "DXB",
+   "name": "DUBAI INTL",
+   "city": "Dubai",
+   "country": "UAE",
+   "countryCode": "AE",
+   "currency": "AED",
+   "status": "inactive",
+   "latitude": "N 25° 15' 10\"",
+   "longitude": "E 55° 21' 52\"",
+   "gmtOffsetHours": 4.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "FRA",
+   "name": "FRANKFURT",
+   "city": "Frankfurt",
+   "country": "Germany",
+   "countryCode": "DE",
+   "currency": "EUR",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 1.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-29",
+   "summerEnd": "2026-10-25"
+  },
+  {
+   "iataCode": "HKG",
+   "name": "HONG KONG INTL",
+   "city": "Hong Kong",
+   "country": "China",
+   "countryCode": "HK",
+   "currency": "HKD",
+   "status": "inactive",
+   "latitude": "N 22° 18' 32\"",
+   "longitude": "E 113° 54' 52\"",
+   "gmtOffsetHours": 8.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "IAD",
+   "name": "WASHINGTON DULLES",
+   "city": "Washington",
+   "country": "USA",
+   "countryCode": "US",
+   "currency": "USD",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": -5.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-08",
+   "summerEnd": "2026-11-01"
+  },
+  {
+   "iataCode": "IAH",
+   "name": "HOUSTON GEORGE BUSH",
+   "city": "Houston",
+   "country": "USA",
+   "countryCode": "US",
+   "currency": "USD",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": -6.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-08",
+   "summerEnd": "2026-11-01"
+  },
+  {
+   "iataCode": "ICN",
+   "name": "SEOUL INCHEON",
+   "city": "Seoul",
+   "country": "South Korea",
+   "countryCode": "KR",
+   "currency": "KRW",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 9.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "IST",
+   "name": "ISTANBUL",
+   "city": "Istanbul",
+   "country": "Türkiye",
+   "countryCode": "TR",
+   "currency": "TRY",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 3.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "JED",
+   "name": "JEDDAH, KING ABDULAZIZ INTL",
+   "city": "Jeddah",
+   "country": "Saudi Arabia",
+   "countryCode": "SA",
+   "currency": "SAR",
+   "status": "active",
+   "latitude": "N 21° 40' 46\"",
+   "longitude": "E 39° 09' 24\"",
+   "gmtOffsetHours": 3.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "JFK",
+   "name": "NEW YORK JFK",
+   "city": "New York",
+   "country": "USA",
+   "countryCode": "US",
+   "currency": "USD",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": -5.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-08",
+   "summerEnd": "2026-11-01"
+  },
+  {
+   "iataCode": "JSR",
+   "name": "JESSORE",
+   "city": "Jessore",
+   "country": "Bangladesh",
+   "countryCode": "BD",
+   "currency": "BDT",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 6.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "KMG",
+   "name": "KUNMING CHANGSHUI INTL",
+   "city": "Kunming",
+   "country": "China",
+   "countryCode": "CN",
+   "currency": "CNY",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 8.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "KTM",
+   "name": "KATHMANDU",
+   "city": "Kathmandu",
+   "country": "Nepal",
+   "countryCode": "NP",
+   "currency": "NPR",
+   "status": "active",
+   "latitude": "N 27° 41' 47\"",
+   "longitude": "E 85° 21' 32\"",
+   "gmtOffsetHours": 5.75,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "KUL",
+   "name": "KUALA LUMPUR INTL",
+   "city": "Kuala Lumpur",
+   "country": "Malaysia",
+   "countryCode": "MY",
+   "currency": "MYR",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 8.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "KWI",
+   "name": "KUWAIT INTL",
+   "city": "Kuwait City",
+   "country": "Kuwait",
+   "countryCode": "KW",
+   "currency": "KWD",
+   "status": "inactive",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 3.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "LAS",
+   "name": "LAS VEGAS HARRY REID",
+   "city": "Las Vegas",
+   "country": "USA",
+   "countryCode": "US",
+   "currency": "USD",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": -8.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-08",
+   "summerEnd": "2026-11-01"
+  },
+  {
+   "iataCode": "LAX",
+   "name": "LOS ANGELES",
+   "city": "Los Angeles",
+   "country": "USA",
+   "countryCode": "US",
+   "currency": "USD",
+   "status": "inactive",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": -8.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-08",
+   "summerEnd": "2026-11-01"
+  },
+  {
+   "iataCode": "LHR",
+   "name": "LONDON HEATHROW",
+   "city": "London",
+   "country": "United Kingdom",
+   "countryCode": "GB",
+   "currency": "GBP",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 0.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-29",
+   "summerEnd": "2026-10-25"
+  },
+  {
+   "iataCode": "MAA",
+   "name": "CHENNAI INTL",
+   "city": "Chennai",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 5.5,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "MCO",
+   "name": "ORLANDO",
+   "city": "Orlando",
+   "country": "USA",
+   "countryCode": "US",
+   "currency": "USD",
+   "status": "inactive",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": -5.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-08",
+   "summerEnd": "2026-11-01"
+  },
+  {
+   "iataCode": "MCT",
+   "name": "MUSCAT INTL",
+   "city": "Muscat",
+   "country": "Oman",
+   "countryCode": "OM",
+   "currency": "OMR",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 4.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "MEL",
+   "name": "MELBOURNE",
+   "city": "Melbourne",
+   "country": "Australia",
+   "countryCode": "AU",
+   "currency": "AUD",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 10.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-10-04",
+   "summerEnd": "2027-04-04"
+  },
+  {
+   "iataCode": "MIA",
+   "name": "MIAMI",
+   "city": "Miami",
+   "country": "USA",
+   "countryCode": "US",
+   "currency": "USD",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": -5.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-08",
+   "summerEnd": "2026-11-01"
+  },
+  {
+   "iataCode": "MNL",
+   "name": "MANILA NINOY AQUINO INTL",
+   "city": "Manila",
+   "country": "Philippines",
+   "countryCode": "PH",
+   "currency": "PHP",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 8.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "MSP",
+   "name": "MINNEAPOLIS-ST PAUL",
+   "city": "Minneapolis",
+   "country": "USA",
+   "countryCode": "US",
+   "currency": "USD",
+   "status": "inactive",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": -6.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-08",
+   "summerEnd": "2026-11-01"
+  },
+  {
+   "iataCode": "NRT",
+   "name": "TOKYO NARITA",
+   "city": "Tokyo",
+   "country": "Japan",
+   "countryCode": "JP",
+   "currency": "JPY",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 9.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "ORD",
+   "name": "CHICAGO O'HARE",
+   "city": "Chicago",
+   "country": "USA",
+   "countryCode": "US",
+   "currency": "USD",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": -6.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-08",
+   "summerEnd": "2026-11-01"
+  },
+  {
+   "iataCode": "PEK",
+   "name": "BEIJING CAPITAL",
+   "city": "Beijing",
+   "country": "China",
+   "countryCode": "CN",
+   "currency": "CNY",
+   "status": "inactive",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 8.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "PHL",
+   "name": "PHILADELPHIA",
+   "city": "Philadelphia",
+   "country": "USA",
+   "countryCode": "US",
+   "currency": "USD",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": -5.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-08",
+   "summerEnd": "2026-11-01"
+  },
+  {
+   "iataCode": "PHX",
+   "name": "PHOENIX SKY HARBOR",
+   "city": "Phoenix",
+   "country": "USA",
+   "countryCode": "US",
+   "currency": "USD",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": -7.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "PVG",
+   "name": "SHANGHAI PUDONG",
+   "city": "Shanghai",
+   "country": "China",
+   "countryCode": "CN",
+   "currency": "CNY",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 8.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "RJH",
+   "name": "RAJSHAHI, SHAH MAKHDUM",
+   "city": "Rajshahi",
+   "country": "Bangladesh",
+   "countryCode": "BD",
+   "currency": "BDT",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 6.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "RUH",
+   "name": "RIYADH, KING KHALID INTL",
+   "city": "Riyadh",
+   "country": "Saudi Arabia",
+   "countryCode": "SA",
+   "currency": "SAR",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 3.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "SEA",
+   "name": "SEATTLE-TACOMA",
+   "city": "Seattle",
+   "country": "USA",
+   "countryCode": "US",
+   "currency": "USD",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": -8.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-08",
+   "summerEnd": "2026-11-01"
+  },
+  {
+   "iataCode": "SFO",
+   "name": "SAN FRANCISCO",
+   "city": "San Francisco",
+   "country": "USA",
+   "countryCode": "US",
+   "currency": "USD",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": -8.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-08",
+   "summerEnd": "2026-11-01"
+  },
+  {
+   "iataCode": "SIN",
+   "name": "SINGAPORE CHANGI",
+   "city": "Singapore",
+   "country": "Singapore",
+   "countryCode": "SG",
+   "currency": "SGD",
+   "status": "active",
+   "latitude": "N 1° 21' 01\"",
+   "longitude": "E 103° 59' 40\"",
+   "gmtOffsetHours": 8.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "SPD",
+   "name": "SAIDPUR",
+   "city": "Saidpur",
+   "country": "Bangladesh",
+   "countryCode": "BD",
+   "currency": "BDT",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 6.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  },
+  {
+   "iataCode": "SYD",
+   "name": "SYDNEY KINGSFORD SMITH",
+   "city": "Sydney",
+   "country": "Australia",
+   "countryCode": "AU",
+   "currency": "AUD",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": 10.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-10-04",
+   "summerEnd": "2027-04-04"
+  },
+  {
+   "iataCode": "YVR",
+   "name": "VANCOUVER",
+   "city": "Vancouver",
+   "country": "Canada",
+   "countryCode": "CA",
+   "currency": "CAD",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": -8.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-08",
+   "summerEnd": "2026-11-01"
+  },
+  {
+   "iataCode": "YYZ",
+   "name": "TORONTO PEARSON",
+   "city": "Toronto",
+   "country": "Canada",
+   "countryCode": "CA",
+   "currency": "CAD",
+   "status": "active",
+   "latitude": null,
+   "longitude": null,
+   "gmtOffsetHours": -5.0,
+   "summerTimeHours": 1.0,
+   "summerStart": "2026-03-08",
+   "summerEnd": "2026-11-01"
+  },
+  {
+   "iataCode": "ZYL",
+   "name": "SYLHET, OSMANI INTL",
+   "city": "Sylhet",
+   "country": "Bangladesh",
+   "countryCode": "BD",
+   "currency": "BDT",
+   "status": "active",
+   "latitude": "N 24° 57' 48\"",
+   "longitude": "E 91° 52' 01\"",
+   "gmtOffsetHours": 6.0,
+   "summerTimeHours": 0.0,
+   "summerStart": null,
+   "summerEnd": null
+  }
+ ],
+ "cityPairs": [
+  {
+   "origin": "DXB",
+   "connection": "CGP",
+   "destination": "DAC",
+   "market": "International",
+   "distanceKm": 3849.0,
+   "distanceMiles": 2392,
+   "mpm": 4234,
+   "tpm": 3849,
+   "status": "active"
+  },
+  {
+   "origin": "CGP",
+   "connection": null,
+   "destination": "DAC",
+   "market": "Domestic",
+   "distanceKm": 263.0,
+   "distanceMiles": 163,
+   "mpm": 263,
+   "tpm": 263,
+   "status": "active"
+  },
+  {
+   "origin": "KUL",
+   "connection": "CGP",
+   "destination": "DAC",
+   "market": "International",
+   "distanceKm": 4439.0,
+   "distanceMiles": 2758,
+   "mpm": 4883,
+   "tpm": 4439,
+   "status": "active"
+  },
+  {
+   "origin": "DAC",
+   "connection": null,
+   "destination": "ZYL",
+   "market": "Domestic",
+   "distanceKm": 242.0,
+   "distanceMiles": 150,
+   "mpm": 242,
+   "tpm": 242,
+   "status": "active"
+  },
+  {
+   "origin": "MCT",
+   "connection": "DXB",
+   "destination": "DAC",
+   "market": "International",
+   "distanceKm": 3638.0,
+   "distanceMiles": 2261,
+   "mpm": 4002,
+   "tpm": 3638,
+   "status": "active"
+  },
+  {
+   "origin": "DAC",
+   "connection": null,
+   "destination": "CXB",
+   "market": "Domestic",
+   "distanceKm": 396.0,
+   "distanceMiles": 246,
+   "mpm": 396,
+   "tpm": 396,
+   "status": "active"
+  },
+  {
+   "origin": "DAC",
+   "connection": "CXB",
+   "destination": "CCU",
+   "market": "International",
+   "distanceKm": 361.0,
+   "distanceMiles": 224,
+   "mpm": 397,
+   "tpm": 361,
+   "status": "active"
+  },
+  {
+   "origin": "JED",
+   "connection": "DXB",
+   "destination": "DAC",
+   "market": "International",
+   "distanceKm": 5367.0,
+   "distanceMiles": 3335,
+   "mpm": 5904,
+   "tpm": 5367,
+   "status": "active"
+  },
+  {
+   "origin": "DAC",
+   "connection": null,
+   "destination": "JSR",
+   "market": "Domestic",
+   "distanceKm": 174.0,
+   "distanceMiles": 108,
+   "mpm": 174,
+   "tpm": 174,
+   "status": "active"
+  },
+  {
+   "origin": "SIN",
+   "connection": "ZYL",
+   "destination": "DAC",
+   "market": "International",
+   "distanceKm": 4469.0,
+   "distanceMiles": 2777,
+   "mpm": 4916,
+   "tpm": 4469,
+   "status": "active"
+  },
+  {
+   "origin": "DAC",
+   "connection": null,
+   "destination": "CGP",
+   "market": "Domestic",
+   "distanceKm": 263.0,
+   "distanceMiles": 163,
+   "mpm": 263,
+   "tpm": 263,
+   "status": "active"
+  },
+  {
+   "origin": "DAC",
+   "connection": "JSR",
+   "destination": "DEL",
+   "market": "International",
+   "distanceKm": 1340.0,
+   "distanceMiles": 833,
+   "mpm": 1474,
+   "tpm": 1340,
+   "status": "active"
+  },
+  {
+   "origin": "DAC",
+   "connection": "DXB",
+   "destination": "MCT",
+   "market": "International",
+   "distanceKm": 3638.0,
+   "distanceMiles": 2261,
+   "mpm": 4002,
+   "tpm": 3638,
+   "status": "active"
+  },
+  {
+   "origin": "DAC",
+   "connection": "CXB",
+   "destination": "BKK",
+   "market": "International",
+   "distanceKm": 1805.0,
+   "distanceMiles": 1122,
+   "mpm": 1986,
+   "tpm": 1805,
+   "status": "active"
+  },
+  {
+   "origin": "DEL",
+   "connection": "JSR",
+   "destination": "DAC",
+   "market": "International",
+   "distanceKm": 1340.0,
+   "distanceMiles": 833,
+   "mpm": 1474,
+   "tpm": 1340,
+   "status": "active"
+  },
+  {
+   "origin": "DAC",
+   "connection": "DXB",
+   "destination": "JED",
+   "market": "International",
+   "distanceKm": 5367.0,
+   "distanceMiles": 3335,
+   "mpm": 5904,
+   "tpm": 5367,
+   "status": "active"
+  },
+  {
+   "origin": "DAC",
+   "connection": "ZYL",
+   "destination": "SIN",
+   "market": "International",
+   "distanceKm": 4469.0,
+   "distanceMiles": 2777,
+   "mpm": 4916,
+   "tpm": 4469,
+   "status": "active"
+  },
+  {
+   "origin": "DAC",
+   "connection": "CGP",
+   "destination": "DXB",
+   "market": "International",
+   "distanceKm": 3849.0,
+   "distanceMiles": 2392,
+   "mpm": 4234,
+   "tpm": 3849,
+   "status": "active"
+  },
+  {
+   "origin": "CCU",
+   "connection": "CXB",
+   "destination": "DAC",
+   "market": "International",
+   "distanceKm": 361.0,
+   "distanceMiles": 224,
+   "mpm": 397,
+   "tpm": 361,
+   "status": "active"
+  },
+  {
+   "origin": "DAC",
+   "connection": "CGP",
+   "destination": "KUL",
+   "market": "International",
+   "distanceKm": 4439.0,
+   "distanceMiles": 2758,
+   "mpm": 4883,
+   "tpm": 4439,
+   "status": "active"
+  },
+  {
+   "origin": "DAC",
+   "connection": null,
+   "destination": "SPD",
+   "market": "Domestic",
+   "distanceKm": 400.0,
+   "distanceMiles": 249,
+   "mpm": null,
+   "tpm": null,
+   "status": "active"
+  },
+  {
+   "origin": "SPD",
+   "connection": null,
+   "destination": "KTM",
+   "market": "International",
+   "distanceKm": 900.0,
+   "distanceMiles": 559,
+   "mpm": null,
+   "tpm": null,
+   "status": "active"
+  },
+  {
+   "origin": "DAC",
+   "connection": null,
+   "destination": "KTM",
+   "market": "International",
+   "distanceKm": 1200.0,
+   "distanceMiles": 746,
+   "mpm": null,
+   "tpm": null,
+   "status": "active"
+  },
+  {
+   "origin": "CXB",
+   "connection": null,
+   "destination": "ZYL",
+   "market": "Domestic",
+   "distanceKm": 800.0,
+   "distanceMiles": 497,
+   "mpm": null,
+   "tpm": null,
+   "status": "active"
+  }
+ ],
+ "rbds": [
+  {
+   "code": "A",
+   "name": "Premium Economy",
+   "level": 8,
+   "status": "active",
+   "broadcastToGds": true,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "B",
+   "name": "Economy Flex",
+   "level": 10,
+   "status": "active",
+   "broadcastToGds": false,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "C",
+   "name": "Business Saver",
+   "level": 3,
+   "status": "inactive",
+   "broadcastToGds": false,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "D",
+   "name": "Business Saver",
+   "level": 4,
+   "status": "active",
+   "broadcastToGds": true,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "E",
+   "name": "Economy Light",
+   "level": 22,
+   "status": "active",
+   "broadcastToGds": false,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "F",
+   "name": "First Class",
+   "level": 1,
+   "status": "inactive",
+   "broadcastToGds": false,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "G",
+   "name": "Economy Light",
+   "level": 24,
+   "status": "active",
+   "broadcastToGds": true,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "H",
+   "name": "Economy Value",
+   "level": 11,
+   "status": "active",
+   "broadcastToGds": true,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "I",
+   "name": "Economy Light",
+   "level": 20,
+   "status": "inactive",
+   "broadcastToGds": false,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "J",
+   "name": "Business Flex",
+   "level": 2,
+   "status": "active",
+   "broadcastToGds": false,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "K",
+   "name": "Economy Light",
+   "level": 21,
+   "status": "active",
+   "broadcastToGds": true,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "L",
+   "name": "Economy ID Class",
+   "level": 25,
+   "status": "active",
+   "broadcastToGds": true,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "M",
+   "name": "Economy Value",
+   "level": 12,
+   "status": "active",
+   "broadcastToGds": false,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "N",
+   "name": "Economy Saver",
+   "level": 15,
+   "status": "active",
+   "broadcastToGds": true,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "O",
+   "name": "Economy Saver",
+   "level": 19,
+   "status": "active",
+   "broadcastToGds": true,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "P",
+   "name": "Business FFP Class",
+   "level": 6,
+   "status": "active",
+   "broadcastToGds": true,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "Q",
+   "name": "Economy FFP Class",
+   "level": 26,
+   "status": "active",
+   "broadcastToGds": false,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "R",
+   "name": "Economy Value",
+   "level": 13,
+   "status": "active",
+   "broadcastToGds": true,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "S",
+   "name": "Economy Light",
+   "level": 23,
+   "status": "inactive",
+   "broadcastToGds": false,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "T",
+   "name": "Economy Saver",
+   "level": 18,
+   "status": "active",
+   "broadcastToGds": true,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "U",
+   "name": "Economy Value",
+   "level": 14,
+   "status": "inactive",
+   "broadcastToGds": false,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "V",
+   "name": "Economy Saver",
+   "level": 16,
+   "status": "active",
+   "broadcastToGds": false,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "W",
+   "name": "Premium Economy",
+   "level": 7,
+   "status": "active",
+   "broadcastToGds": true,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "X",
+   "name": "Economy Saver",
+   "level": 17,
+   "status": "active",
+   "broadcastToGds": true,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "Y",
+   "name": "Economy Flex",
+   "level": 9,
+   "status": "inactive",
+   "broadcastToGds": false,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  },
+  {
+   "code": "Z",
+   "name": "Business Saver",
+   "level": 5,
+   "status": "active",
+   "broadcastToGds": true,
+   "timeLimits": {
+    "enabled": true,
+    "channels": {
+     "backOffice": [
+      {
+       "fromMinutes": 1440000,
+       "toMinutes": 432000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 432000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 4320,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 4320,
+       "toMinutes": 0,
+       "afterBookingMinutes": 15,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "frontOffice": [
+      {
+       "fromMinutes": 720000,
+       "toMinutes": 144000,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 144000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 14400,
+       "beforeFlightMinutes": 14400
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 120,
+       "beforeFlightMinutes": 120
+      }
+     ],
+     "extranetAgency": [
+      {
+       "fromMinutes": 1152000,
+       "toMinutes": 288000,
+       "afterBookingMinutes": 64800,
+       "beforeFlightMinutes": 64800
+      },
+      {
+       "fromMinutes": 288000,
+       "toMinutes": 72000,
+       "afterBookingMinutes": 43200,
+       "beforeFlightMinutes": 43200
+      },
+      {
+       "fromMinutes": 72000,
+       "toMinutes": 14400,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 14400,
+       "toMinutes": 2880,
+       "afterBookingMinutes": 7200,
+       "beforeFlightMinutes": 7200
+      },
+      {
+       "fromMinutes": 2880,
+       "toMinutes": 0,
+       "afterBookingMinutes": 30,
+       "beforeFlightMinutes": 0
+      }
+     ],
+     "gds": [
+      {
+       "fromMinutes": 864000,
+       "toMinutes": 216000,
+       "afterBookingMinutes": 28800,
+       "beforeFlightMinutes": 28800
+      },
+      {
+       "fromMinutes": 216000,
+       "toMinutes": 43200,
+       "afterBookingMinutes": 21600,
+       "beforeFlightMinutes": 21600
+      },
+      {
+       "fromMinutes": 43200,
+       "toMinutes": 1440,
+       "afterBookingMinutes": 1440,
+       "beforeFlightMinutes": 1440
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "ancillaries": [
+  {
+   "code": "CHML-NGT",
+   "name": "Kids Chicken Nuggets",
+   "status": "active"
+  },
+  {
+   "code": "CHML-PNC",
+   "name": "Mini Pancake Breakfast",
+   "status": "active"
+  },
+  {
+   "code": "CHML-SNK",
+   "name": "Child Snack Box",
+   "status": "active"
+  },
+  {
+   "code": "DTML-CAL",
+   "name": "Calorie-Controlled Meal",
+   "status": "active"
+  },
+  {
+   "code": "DTML-HIP",
+   "name": "High-Protein Meal",
+   "status": "active"
+  },
+  {
+   "code": "DTML-VSB",
+   "name": "Vegan Raw Salad Bowl",
+   "status": "active"
+  },
+  {
+   "code": "GFT-ANN",
+   "name": "Anniversary Surprise Box",
+   "status": "active"
+  },
+  {
+   "code": "GFT-ARO",
+   "name": "Aromatherapy Travel Set",
+   "status": "active"
+  },
+  {
+   "code": "GFT-BBY",
+   "name": "Baby Welcome Set",
+   "status": "active"
+  },
+  {
+   "code": "GFT-BDY",
+   "name": "Birthday Hamper",
+   "status": "active"
+  },
+  {
+   "code": "GFT-BKC",
+   "name": "Kids Activity Book",
+   "status": "active"
+  },
+  {
+   "code": "GFT-BKN",
+   "name": "Bestseller Novel",
+   "status": "active"
+  },
+  {
+   "code": "GFT-BKT",
+   "name": "Travel & Culture Guide",
+   "status": "inactive"
+  },
+  {
+   "code": "GFT-CHC",
+   "name": "Premium Chocolate Box",
+   "status": "active"
+  },
+  {
+   "code": "GFT-CKI",
+   "name": "Artisan Cookie Selection",
+   "status": "active"
+  },
+  {
+   "code": "GFT-CMP",
+   "name": "Compression Socks Set",
+   "status": "active"
+  },
+  {
+   "code": "GFT-CN5",
+   "name": "Chanel No.5 EDP",
+   "status": "active"
+  },
+  {
+   "code": "GFT-DSV",
+   "name": "Dior Sauvage EDT",
+   "status": "active"
+  },
+  {
+   "code": "GFT-GCB",
+   "name": "Gucci Bloom EDP",
+   "status": "active"
+  },
+  {
+   "code": "GFT-HBG",
+   "name": "Luxury Handbag",
+   "status": "active"
+  },
+  {
+   "code": "GFT-HON",
+   "name": "Honeymoon Special Package",
+   "status": "active"
+  },
+  {
+   "code": "GFT-JML",
+   "name": "Jo Malone London Set",
+   "status": "active"
+  },
+  {
+   "code": "GFT-KCH",
+   "name": "Airlines Branded Keychain",
+   "status": "active"
+  },
+  {
+   "code": "GFT-MDL",
+   "name": "Model Aircraft",
+   "status": "active"
+  },
+  {
+   "code": "GFT-MFA",
+   "name": "Mixed Floral Arrangement",
+   "status": "active"
+  },
+  {
+   "code": "GFT-MUG",
+   "name": "Travel Mug & Tumbler",
+   "status": "active"
+  },
+  {
+   "code": "GFT-NUT",
+   "name": "Mixed Nuts & Dried Fruits",
+   "status": "active"
+  },
+  {
+   "code": "GFT-ORC",
+   "name": "Orchid Luxury Gift",
+   "status": "active"
+  },
+  {
+   "code": "GFT-PZL",
+   "name": "Puzzle & Brain Teasers Set",
+   "status": "active"
+  },
+  {
+   "code": "GFT-RSB",
+   "name": "Premium Rose Bouquet",
+   "status": "active"
+  },
+  {
+   "code": "GFT-SCF",
+   "name": "Premium Silk Scarf",
+   "status": "active"
+  },
+  {
+   "code": "GFT-SFB",
+   "name": "Sunflower Surprise Box",
+   "status": "inactive"
+  },
+  {
+   "code": "GFT-SKN",
+   "name": "Premium Skincare Set",
+   "status": "active"
+  },
+  {
+   "code": "GFT-SLP",
+   "name": "Premium Sleep Kit",
+   "status": "active"
+  },
+  {
+   "code": "GFT-SNG",
+   "name": "Designer Sunglasses",
+   "status": "active"
+  },
+  {
+   "code": "GFT-TOT",
+   "name": "Branded Tote Bag",
+   "status": "active"
+  },
+  {
+   "code": "GFT-TRF",
+   "name": "Belgian Truffle Collection",
+   "status": "inactive"
+  },
+  {
+   "code": "GFT-VER",
+   "name": "Versace Eros EDP",
+   "status": "active"
+  },
+  {
+   "code": "GFT-VIT",
+   "name": "Vitamin & Supplement Pack",
+   "status": "active"
+  },
+  {
+   "code": "GFT-WLB",
+   "name": "White Lily Bouquet",
+   "status": "active"
+  },
+  {
+   "code": "GFT-WTC",
+   "name": "Premium Swiss Watch",
+   "status": "active"
+  },
+  {
+   "code": "INML-FRP",
+   "name": "Infant Fruit Purée",
+   "status": "active"
+  },
+  {
+   "code": "INML-RCE",
+   "name": "Infant Rice Cereal",
+   "status": "active"
+  },
+  {
+   "code": "INML-VGP",
+   "name": "Infant Puréed Vegetables",
+   "status": "active"
+  },
+  {
+   "code": "INS-BSC",
+   "name": "Basic Travel Cover",
+   "status": "active"
+  },
+  {
+   "code": "INS-COM",
+   "name": "Comprehensive Cover",
+   "status": "active"
+  },
+  {
+   "code": "MDML-BSM",
+   "name": "Bland Soft Meal",
+   "status": "active"
+  },
+  {
+   "code": "MDML-DIA",
+   "name": "Diabetic Meal",
+   "status": "active"
+  },
+  {
+   "code": "MDML-LFC",
+   "name": "Low-Fat Cardiac Meal",
+   "status": "active"
+  },
+  {
+   "code": "NVML-BRY",
+   "name": "Chicken Biryani",
+   "status": "active"
+  },
+  {
+   "code": "NVML-MUT",
+   "name": "Mutton Curry & Rice",
+   "status": "active"
+  },
+  {
+   "code": "NVML-SND",
+   "name": "Grilled Chicken Sandwich",
+   "status": "inactive"
+  },
+  {
+   "code": "PRI-BND",
+   "name": "Full Priority Bundle",
+   "status": "inactive"
+  },
+  {
+   "code": "PRI-BRD",
+   "name": "Priority Boarding",
+   "status": "active"
+  },
+  {
+   "code": "PRI-CHK",
+   "name": "Priority Check-in",
+   "status": "active"
+  },
+  {
+   "code": "PRI-IMM",
+   "name": "Fast-Track Immigration",
+   "status": "active"
+  },
+  {
+   "code": "RLML-HLL",
+   "name": "Halal Meal",
+   "status": "active"
+  },
+  {
+   "code": "RLML-HND",
+   "name": "Hindu Meal",
+   "status": "active"
+  },
+  {
+   "code": "RLML-KSH",
+   "name": "Kosher Meal",
+   "status": "inactive"
+  },
+  {
+   "code": "SEAT-LEG",
+   "name": "Extra Legroom Seat",
+   "status": "active"
+  },
+  {
+   "code": "SEAT-QZN",
+   "name": "Quiet Zone Seat",
+   "status": "active"
+  },
+  {
+   "code": "SEAT-WIN",
+   "name": "Window Seat",
+   "status": "active"
+  },
+  {
+   "code": "SPML-DRF",
+   "name": "Dairy-Free Meal",
+   "status": "active"
+  },
+  {
+   "code": "SPML-GLF",
+   "name": "Gluten-Free Meal",
+   "status": "active"
+  },
+  {
+   "code": "SPML-LSO",
+   "name": "Low-Sodium Meal",
+   "status": "active"
+  },
+  {
+   "code": "STD-BEF",
+   "name": "Beef Rice Plate",
+   "status": "active"
+  },
+  {
+   "code": "STD-CHK",
+   "name": "Classic Chicken Meal",
+   "status": "active"
+  },
+  {
+   "code": "STD-FSH",
+   "name": "Fish & Pasta",
+   "status": "inactive"
+  },
+  {
+   "code": "STD-PAD",
+   "name": "Prawn Pad Thai",
+   "status": "active"
+  },
+  {
+   "code": "STD-PAE",
+   "name": "Seafood Paella",
+   "status": "active"
+  },
+  {
+   "code": "TEST1",
+   "name": "Test1",
+   "status": "active"
+  },
+  {
+   "code": "VGML-KHI",
+   "name": "Vegetable Khichuri",
+   "status": "active"
+  },
+  {
+   "code": "VGML-PNR",
+   "name": "Paneer Tikka Masala",
+   "status": "active"
+  },
+  {
+   "code": "VGML-PST",
+   "name": "Veg Pasta Primavera",
+   "status": "active"
+  },
+  {
+   "code": "WIFI-1H",
+   "name": "1-Hour Wi-Fi Pass",
+   "status": "active"
+  },
+  {
+   "code": "WIFI-FF",
+   "name": "Full-Flight Wi-Fi",
+   "status": "active"
+  },
+  {
+   "code": "XBAG05",
+   "name": "5 kg Additional Baggage",
+   "status": "active"
+  },
+  {
+   "code": "XBAG10",
+   "name": "10 kg Additional Baggage",
+   "status": "active"
+  },
+  {
+   "code": "XBAG15",
+   "name": "15 kg Additional Baggage",
+   "status": "active"
+  },
+  {
+   "code": "XBAG20",
+   "name": "20 kg Additional Baggage",
+   "status": "active"
+  },
+  {
+   "code": "XBAG25",
+   "name": "25 kg Additional Baggage",
+   "status": "active"
+  }
+ ],
+ "ssrCodes": [
+  {
+   "code": "ADTK",
+   "description": "Advise if ticketed"
+  },
+  {
+   "code": "AOXY",
+   "description": "Airline Supplied Oxygen"
+  },
+  {
+   "code": "AVIH",
+   "description": "Animal In Hold"
+  },
+  {
+   "code": "AVML",
+   "description": "Asian Vegetarian Meal"
+  },
+  {
+   "code": "BBML",
+   "description": "Infant/Baby Food"
+  },
+  {
+   "code": "BIKE",
+   "description": "Bicycle"
+  },
+  {
+   "code": "BLML",
+   "description": "Bland/Soft Meal"
+  },
+  {
+   "code": "BSCT",
+   "description": "Bassinet / Carrycot / Baby Basket"
+  },
+  {
+   "code": "BULK",
+   "description": "Bulky Baggage"
+  },
+  {
+   "code": "CBBG",
+   "description": "Extra seat for cabin baggage"
+  },
+  {
+   "code": "CHLD",
+   "description": "Child"
+  },
+  {
+   "code": "CHML",
+   "description": "Child Meal"
+  },
+  {
+   "code": "CLID",
+   "description": "Client identification"
+  },
+  {
+   "code": "COUR",
+   "description": "Courier"
+  },
+  {
+   "code": "CRUZ",
+   "description": "Cruise Passenger"
+  },
+  {
+   "code": "CVIP",
+   "description": "Corporate VIP"
+  },
+  {
+   "code": "DBML",
+   "description": "Diabetic meal"
+  },
+  {
+   "code": "DEAF",
+   "description": "Deaf passenger (accompanied by hearing dog)"
+  },
+  {
+   "code": "DEPA",
+   "description": "Deportee - accompanied by an escort"
+  },
+  {
+   "code": "DEPU",
+   "description": "Deportee - unaccompanied"
+  },
+  {
+   "code": "DPNA",
+   "description": "Disabled passenger with intellectual or developmental disability"
+  },
+  {
+   "code": "EXST",
+   "description": "Extra Seat"
+  },
+  {
+   "code": "FOID",
+   "description": "Form of Identification"
+  },
+  {
+   "code": "FPML",
+   "description": "Fruit platter"
+  },
+  {
+   "code": "FQTR",
+   "description": "Frequent traveller award redemption journey"
+  },
+  {
+   "code": "FQTS",
+   "description": "Frequent traveller service benefit information"
+  },
+  {
+   "code": "FQTU",
+   "description": "Frequent traveller requesting redemption for upgrade"
+  },
+  {
+   "code": "FQTV",
+   "description": "Frequent traveller mileage program information"
+  },
+  {
+   "code": "FRAG",
+   "description": "Fragile Baggage"
+  },
+  {
+   "code": "FRAV",
+   "description": "First Available"
+  },
+  {
+   "code": "GFML",
+   "description": "Gluten free Meal"
+  },
+  {
+   "code": "GPST",
+   "description": "Group Seat Request"
+  },
+  {
+   "code": "GRPF",
+   "description": "Group Fare data"
+  },
+  {
+   "code": "GRPK",
+   "description": "Group space passive notification"
+  },
+  {
+   "code": "HNML",
+   "description": "Hindu Meal"
+  },
+  {
+   "code": "INFT",
+   "description": "Infant"
+  },
+  {
+   "code": "KSML",
+   "description": "Kosher Meal"
+  },
+  {
+   "code": "LCML",
+   "description": "Low calories meal"
+  },
+  {
+   "code": "LFML",
+   "description": "Low cholesterol, low fat Meal"
+  },
+  {
+   "code": "LSML",
+   "description": "Low sodium Meal, no salt added Meal"
+  },
+  {
+   "code": "MAAS",
+   "description": "Meet and Assist"
+  },
+  {
+   "code": "MEDA",
+   "description": "Medical Case"
+  },
+  {
+   "code": "MEQT",
+   "description": "Medical Equipment"
+  },
+  {
+   "code": "MOML",
+   "description": "Muslim Meal"
+  },
+  {
+   "code": "NAME",
+   "description": "Name change caused segments status change"
+  },
+  {
+   "code": "NLML",
+   "description": "Non lactose meal"
+  },
+  {
+   "code": "NOML",
+   "description": "No meal"
+  },
+  {
+   "code": "NSSA",
+   "description": "No Smoking Aisle Seat"
+  },
+  {
+   "code": "NSSB",
+   "description": "No Smoking Bulkhead Seat"
+  },
+  {
+   "code": "NSSR",
+   "description": "No Smoking Rear-Facing Seat"
+  },
+  {
+   "code": "NSST",
+   "description": "No Smoking Seat"
+  },
+  {
+   "code": "NSSW",
+   "description": "No Smoking Window Seat"
+  },
+  {
+   "code": "OTHS",
+   "description": "Requires action or provides reservations related information"
+  },
+  {
+   "code": "PETC",
+   "description": "Animal in Cabin"
+  },
+  {
+   "code": "SEMN",
+   "description": "Ship's crew - Seamen"
+  },
+  {
+   "code": "SLPR",
+   "description": "Berth/Bed in the cabin (but excludes stretcher)"
+  },
+  {
+   "code": "SMSB",
+   "description": "Smoking Bulkhead Seat"
+  },
+  {
+   "code": "TKNC",
+   "description": "Automatically generated paper TCNs"
+  },
+  {
+   "code": "TKNE",
+   "description": "Ticket Number for Electronic Tickets"
+  },
+  {
+   "code": "TKNM",
+   "description": "Manually entered ticket number(s) to report handwritten"
+  },
+  {
+   "code": "TKNR",
+   "description": "Notification that an electronically ticketed reservation"
+  },
+  {
+   "code": "TKNX",
+   "description": "AIRIMP back-up code for EDIFACT cancel electronic messages"
+  },
+  {
+   "code": "UMNIR",
+   "description": "Unaccompanied minor"
+  },
+  {
+   "code": "UNZZ",
+   "description": "Minor over 12 years travelling alone"
+  },
+  {
+   "code": "WCHR",
+   "description": "Passenger requires wheelchair for distance to/from a destination"
+  },
+  {
+   "code": "WCOB",
+   "description": "On-board wheelchair - provided by airline (by bilateral agreement)"
+  },
+  {
+   "code": "XBAG",
+   "description": "Excess baggage"
+  }
+ ]
+}

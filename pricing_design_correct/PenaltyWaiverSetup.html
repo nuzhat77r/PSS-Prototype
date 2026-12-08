@@ -1,0 +1,2732 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Penalty Waiver Setup - US-Bangla Airlines PSS</title>
+    <link rel="stylesheet" href="https://cdn.webix.com/edge/webix.css" type="text/css"> 
+    <script src="https://cdn.webix.com/edge/webix.js" type="text/javascript"></script>
+    <link rel="stylesheet" href="https://cdn.materialdesignicons.com/5.4.55/css/materialdesignicons.min.css">
+    
+    <style>
+        /* --- SYNCED THEME FROM WEB CLASSES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; height: 100%; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        #app_container { width: 100%; height: 100%; background-color: var(--bg-page); display: flex; flex-direction: column; }
+        
+        /* Top Navigation Bar - Blue text (like homepage) */
+        .main_header { 
+            background: var(--bg-card); 
+            border-bottom: 1px solid var(--border); 
+            height: 55px; 
+            display: flex; 
+            align-items: center; 
+            padding: 0 20px; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            z-index: 1000; 
+            flex-shrink: 0;
+        }
+        .logo { color: var(--primary-mid); font-weight: 700; font-size: 16px; width: 150px; }
+        .nav_spacer { flex: 1; }
+        .nav_button { 
+            background: transparent; 
+            border: none; 
+            color: var(--primary-mid); /* Blue text for top nav */
+            padding: 8px 12px; 
+            margin: 0 2px; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            font-size: 13px; 
+            display: flex; 
+            align-items: center; 
+            gap: 6px; 
+        }
+        .nav_button:hover { 
+            background: var(--primary-light); 
+            color: var(--primary-mid); 
+        }
+        .nav_button.active { 
+            background: var(--primary-light); 
+            color: var(--primary-mid); 
+            font-weight: 600; 
+            border-bottom: 2px solid var(--accent); /* Orange underline for active */
+        }
+        .nav_icon { 
+            margin-right: 5px; 
+            font-size: 16px; 
+            color: var(--primary-mid); /* Blue icons for top nav */
+        }
+        .header_icon { 
+            font-size: 20px; 
+            color: var(--primary-mid); /* Blue icons for header */
+            margin-left: 15px; 
+            cursor: pointer; 
+        }
+        
+        /* Sidebar - Blue background (like homepage) */
+        .main_sidebar { 
+            position: fixed; 
+            top: 55px; 
+            left: 0; 
+            bottom: 0; 
+            width: 260px; 
+            background: linear-gradient(180deg, var(--primary-mid) 0%, var(--primary) 100%); /* Blue gradient */
+            border-right: 1px solid var(--primary); 
+            z-index: 999; 
+            overflow-y: hidden; /* Changed from auto to hidden - no scroll */
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .main_sidebar.collapsed { width: 60px; }
+        
+        .sidebar_header { 
+            padding: 15px; 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+            color: var(--bg-card); /* White text for sidebar header */
+            font-weight: 700; 
+            font-size: 14px; 
+            white-space: nowrap; 
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 55px;
+            flex-shrink: 0; /* Prevent shrinking */
+        }
+        
+        /* Sidebar toggle button */
+        .sidebar_toggle_header { 
+            background: transparent; 
+            border: none; 
+            color: var(--bg-card); 
+            cursor: pointer; 
+            font-size: 20px; 
+            padding: 5px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+        }
+        
+        .sidebar_toggle_header:hover { 
+            background: rgba(255, 255, 255, 0.1); 
+        }
+        
+        .sidebar_header_text {
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Clean collapsed sidebar */
+        .main_sidebar.collapsed .sidebar_header {
+            padding: 15px;
+            justify-content: center;
+        }
+        
+        .main_sidebar.collapsed .sidebar_header_text {
+            display: none;
+        }
+        
+        .sidebar_menu { 
+            padding: 10px 0;
+            flex: 1;
+            overflow-y: hidden; /* Changed from auto to hidden - no scroll */
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Menu items - white text on blue background (like homepage) */
+        .menu_item { 
+            padding: 12px 15px; 
+            color: var(--bg-card); /* White text */
+            cursor: pointer; 
+            font-size: 13px; 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            border-left: 3px solid transparent; 
+            position: relative;
+            transition: all 0.3s ease;
+            flex-shrink: 0; /* Prevent shrinking */
+        }
+        
+        /* Menu items when collapsed */
+        .main_sidebar.collapsed .menu_item {
+            padding: 16px 0;
+            justify-content: center;
+        }
+        
+        /* Menu item HOVER - Light Orange (rgba(255,255,255,0.12)) */
+        .menu_item:hover { 
+            background: rgba(255,255,255,0.12); /* Light Orange for hover */
+            color: var(--bg-card); 
+        }
+        
+        /* Menu item ACTIVE (when clicked) - Dark Orange (var(--accent)) */
+        .menu_item.active { 
+            background: var(--accent); /* Dark Orange for active/clicked */
+            color: var(--bg-card); 
+            border-left: 3px solid var(--accent);
+            font-weight: 600; 
+        }
+        
+        .menu_item.active .menu_icon {
+            color: var(--bg-card); /* White icons for active menu */
+        }
+        
+        .menu_item.active .menu_expand_icon {
+            color: var(--bg-card); /* White chevron for active menu */
+        }
+        
+        /* Keep dark orange on hover for active items */
+        .menu_item.active:hover { 
+            background: var(--accent); /* Keep dark orange on hover */
+            color: var(--bg-card); 
+        }
+        
+        .menu_item.expanded { 
+            background: rgba(255,255,255,0.08); /* Light orange with transparency */
+        }
+        .menu_item.expanded .menu_expand_icon {
+            transform: rotate(90deg);
+        }
+        
+        .menu_item_text { 
+            flex: 1; 
+            white-space: nowrap; 
+            overflow: hidden;
+        }
+        .main_sidebar.collapsed .menu_item_text { 
+            display: none; 
+        }
+        
+        .menu_icon { 
+            font-size: 18px; 
+            min-width: 24px; 
+            text-align: center; 
+            color: rgba(255, 255, 255, 0.8); /* Light white icons */
+        }
+        
+        .main_sidebar.collapsed .menu_icon {
+            font-size: 20px;
+            margin: 0;
+            min-width: auto;
+        }
+        
+        .menu_expand_icon { 
+            font-size: 16px; 
+            transition: transform 0.3s ease;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        .main_sidebar.collapsed .menu_expand_icon { 
+            display: none; 
+        }
+        
+        /* Submenu */
+        .submenu { 
+            display: none;
+            position: static;
+            min-width: auto;
+            background: rgba(0, 0, 0, 0.1);
+            border: none;
+            box-shadow: none;
+            padding: 0 0 0 30px;
+            margin-top: 0;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .submenu.expanded {
+            display: block;
+        }
+        
+        /* Hide submenu when sidebar is collapsed */
+        .main_sidebar.collapsed .submenu {
+            display: none !important;
+        }
+        
+        .submenu_item { 
+            padding: 8px 15px; 
+            color: rgba(255, 255, 255, 0.8); /* Light white text */
+            cursor: pointer; 
+            font-size: 12px; 
+            text-decoration: none; 
+            display: block; 
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            border-left: 2px solid transparent;
+            margin-left: -2px;
+        }
+        
+        /* Submenu item HOVER - Light Orange (rgba(255,255,255,0.12)) */
+        .submenu_item:hover { 
+            background: rgba(255,255,255,0.12); /* Light Orange for hover */
+            color: var(--bg-card); 
+        }
+        
+        /* Submenu item ACTIVE (when clicked) - Dark Orange (var(--accent)) */
+        .submenu_item.active { 
+            background: var(--accent); /* Dark Orange for active/clicked */
+            color: var(--bg-card); 
+            font-weight: 600; 
+            border-left: 2px solid var(--accent);
+        }
+        
+        /* Keep dark orange on hover for active items */
+        .submenu_item.active:hover { 
+            background: var(--accent); /* Keep dark orange on hover */
+            color: var(--bg-card); 
+        }
+        
+        /* Mobile sidebar handling */
+        @media (max-width: 768px) {
+            .main_sidebar {
+                width: 260px;
+                transform: translateX(-100%);
+            }
+            .main_sidebar.mobile-open {
+                transform: translateX(0);
+            }
+            .main_sidebar.collapsed {
+                width: 60px;
+                transform: translateX(-100%);
+            }
+            .main_sidebar.collapsed.mobile-open {
+                transform: translateX(0);
+            }
+        }
+        
+        /* Main Content Area */
+        .main_content { 
+            margin-left: 260px; 
+            margin-top: 55px; 
+            padding: 25px; 
+            height: calc(100vh - 55px);
+            background: var(--bg-page); 
+            overflow-y: auto; 
+            position: relative;
+            transition: margin-left 0.3s ease;
+        }
+        .main_content.collapsed { 
+            margin-left: 60px; 
+        }
+        
+        /* Mobile content adjustments */
+        @media (max-width: 768px) {
+            .main_content {
+                margin-left: 0;
+                padding: 15px;
+            }
+            .main_content.collapsed {
+                margin-left: 0;
+            }
+        }
+        
+        /* Mobile overlay for sidebar */
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            top: 55px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 998;
+        }
+        
+        .mobile-overlay.active {
+            display: block;
+        }
+        
+        /* Tooltip styles for menu items when collapsed */
+        .main_sidebar.collapsed .menu_item::after {
+            content: attr(data-title);
+            position: absolute;
+            left: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-mid);
+            color: white;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+            z-index: 1001;
+            pointer-events: none;
+            margin-left: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .main_sidebar.collapsed .menu_item:hover::after {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Tooltip for sidebar header */
+        .main_sidebar.collapsed .sidebar_header::after {
+            content: "PRICING MODULE";
+            position: absolute;
+            left: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-mid);
+            color: white;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+            z-index: 1001;
+            pointer-events: none;
+            margin-left: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .main_sidebar.collapsed .sidebar_header:hover::after {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Prevent horizontal scroll in sidebar */
+        .main_sidebar {
+            overflow-x: hidden;
+        }
+        
+        .sidebar_menu {
+            overflow-x: hidden;
+        }
+        
+        /* Original Penalty Waiver Styles Below - Keep all existing styles */
+        .page_header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .page_title { color: var(--primary-mid); font-weight: 800; font-size: 18px; }
+        .create_button { background: var(--primary-mid); color: white; border: none; padding: 10px 20px; border-radius: 4px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 14px; }
+        
+        /* Penalty Waiver Content */
+        .waiver_container { display: flex; flex-direction: column; gap: 25px; }
+        
+        /* Section Cards */
+        .section_card { background: white; border-radius: 8px; border: 1px solid var(--border); padding: 25px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .card_header { color: var(--primary-mid); font-weight: 700; font-size: 16px; margin-bottom: 20px; display: block; }
+        
+        /* Parameter Selection Grid */
+        .params_grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-bottom: 20px; }
+        .param_group { display: flex; flex-direction: column; }
+        .param_label { font-size: 12px; color: var(--primary-mid); font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 12px; }
+        .param_select, .param_input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; background: white; }
+        .param_select { height: 38px; }
+        
+        /* Multi-select Lists Container */
+        .lists_container { display: flex; gap: 25px; margin-bottom: 20px; }
+        .list_wrapper { flex: 1; display: flex; flex-direction: column; }
+        .list_header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .list_title { color: var(--primary-mid); font-weight: 700; font-size: 14px; }
+        .clear_btn { background: transparent; border: 1px solid #e53e3e; color: #e53e3e; padding: 5px 12px; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 11px; }
+        .clear_btn:hover { background: #fee; }
+        
+        /* Multi-select List Styling */
+        .multi_select_list { border: 1px solid var(--border); border-radius: 4px; overflow: hidden; max-height: 200px; overflow-y: auto; }
+        .list_item { padding: 10px 12px; border-bottom: 1px solid var(--bg-surface); font-size: 12px; color: var(--text-secondary); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .list_item:hover { background: #f8f9fa; }
+        .list_item.selected { background: #e6f7ff; color: var(--primary-mid); font-weight: 500; }
+        .item_code { font-weight: 600; color: var(--primary-mid); }
+        .checkbox { width: 16px; height: 16px; margin-right: 8px; }
+        .list_search { margin-bottom: 10px; }
+        .list_search_input { width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 4px; font-size: 12px; }
+        .delete_all_btn { background: transparent; border: 1px solid #e53e3e; color: #e53e3e; padding: 10px 20px; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 12px; display: flex; align-items: center; gap: 8px; margin-top: 15px; align-self: flex-start; }
+        .delete_all_btn:hover { background: #fee; }
+        
+        /* Action Buttons Section */
+        .actions_section { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
+        .search_btn { background: var(--primary-mid); color: white; border: none; padding: 10px 30px; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+        .search_btn:hover { background: var(--primary); }
+        .add_waiver_btn { background: #26a69a; color: white; border: none; padding: 10px 30px; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+        .add_waiver_btn:hover { background: #20877c; }
+        .add_waiver_btn:disabled { background: #ccc; cursor: not-allowed; }
+        
+        /* Search Results Summary */
+        .search_summary { background: #f0fdfa; border: 1px solid #26a69a; border-radius: 4px; padding: 15px; margin-bottom: 25px; display: none; }
+        .summary_header { color: #26a69a; font-weight: 600; font-size: 13px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .close_summary { background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px; }
+        .summary_content { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+        
+        /* Penalty Waiver Form (Hidden by default) */
+        .waiver_form { display: none; }
+        
+        /* Validity Periods Section */
+        .validity_periods { margin-bottom: 25px; }
+        .validity_header { color: var(--primary-mid); font-weight: 700; font-size: 16px; margin-bottom: 15px; display: block; }
+        .validity_grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .date_group { display: flex; flex-direction: column; }
+        .date_label { font-size: 12px; color: var(--primary-mid); font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 8px; }
+        .date_input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; }
+        .include_checkbox { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+        .include_checkbox input { width: 16px; height: 16px; }
+        .include_label { font-size: 12px; color: var(--text-muted); }
+        
+        /* Additional Conditions Section */
+        .additional_conditions { margin-bottom: 25px; }
+        .condition_header { color: var(--primary-mid); font-weight: 700; font-size: 16px; margin-bottom: 15px; display: block; }
+        .condition_row { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 15px; }
+        .condition_label { font-size: 12px; color: var(--primary-mid); font-weight: 700; text-transform: uppercase; min-width: 160px; padding-top: 10px; }
+        .condition_input { flex: 1; padding: 10px 12px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; }
+        .condition_hint { font-size: 11px; color: var(--text-muted); margin-top: 4px; display: block; }
+        
+        /* Transaction Types Section */
+        .transaction_types { margin-bottom: 25px; }
+        .transaction_header { color: var(--primary-mid); font-weight: 700; font-size: 16px; margin-bottom: 15px; display: block; }
+        .type_checkboxes { display: flex; gap: 30px; }
+        .type_checkbox { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+        .type_checkbox input { width: 16px; height: 16px; }
+        .type_label { font-size: 13px; color: var(--text-secondary); }
+        
+        /* Form Actions */
+        .form_actions { display: flex; gap: 15px; margin-top: 30px; }
+        .save_button { background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%); color: white; border: none; padding: 10px 30px; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+        .cancel_button { background: #f8f9fa; border: 1px solid var(--border); color: var(--text-muted); padding: 10px 30px; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 13px; }
+        
+        /* Results Table */
+        .table_card { background: white; border-radius: 8px; border: 1px solid var(--border); overflow: hidden; margin-top: 30px; display: none; }
+        .table_container { overflow: auto; }
+        .data_table { width: 100%; border-collapse: collapse; }
+        .table_header { background: var(--bg-page); position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border); }
+        .table_header th { padding: 14px; text-align: left; color: var(--text-muted); font-weight: 600; font-size: 11px; text-transform: uppercase; white-space: nowrap; }
+        .table_body tr { border-bottom: 1px solid var(--bg-surface); }
+        .table_body td { padding: 14px; color: var(--text-secondary); font-size: 12px; vertical-align: top; }
+        .table_body tr:hover { background: #f8f9fa; }
+        
+        /* Pagination */
+        .pagination_card { background: white; border-radius: 8px; border: 1px solid var(--border); padding: 15px; display: flex; justify-content: space-between; align-items: center; margin-top: 25px; display: none; }
+        .counter_text { color: var(--text-muted); font-size: 12px; font-weight: 500; }
+        .pagination_controls { display: flex; gap: 10px; align-items: center; }
+        .page_btn { background: var(--bg-page); border: 1px solid var(--border); padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: 600; color: var(--primary-mid); font-size: 12px; }
+        .page_btn.active { background: var(--primary-mid); color: white; }
+        .page_btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .page_info { font-size: 12px; color: var(--text-muted); margin: 0 10px; }
+        
+        /* Checkbox in table */
+        .table_checkbox { width: 18px; height: 18px; cursor: pointer; }
+        
+        /* Action Icons */
+        .edit_icon { color: var(--primary-mid); font-size: 16px; cursor: pointer; }
+        .edit_icon:hover { color: var(--primary); }
+        .delete_icon { color: #e53e3e; font-size: 16px; cursor: pointer; }
+        .delete_icon:hover { color: #c53030; }
+        
+        /* Selected Items Badge */
+        .selected_count { background: var(--primary-mid); color: white; font-size: 10px; padding: 2px 6px; border-radius: 10px; margin-left: 5px; }
+        
+        /* Search Query Display */
+        .search_query { background: #f8f9fa; border: 1px solid var(--border); border-radius: 4px; padding: 12px 15px; margin-bottom: 15px; font-size: 12px; color: var(--text-secondary); display: none; }
+        .query_label { font-weight: 600; color: var(--primary-mid); margin-right: 5px; }
+        
+        /* Flight Period Fields */
+        .period_fields { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 5px; }
+        .period_group { display: flex; flex-direction: column; }
+        .period_label { font-size: 12px; color: var(--primary-mid); font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 8px; }
+        .period_input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; }
+        
+        /* Booking Period Fields */
+        .booking_periods { margin-top: 20px; }
+        
+        /* Date Range Fields */
+        .date_range { display: flex; gap: 10px; align-items: center; margin-top: 5px; }
+        .date_range_input { flex: 1; padding: 10px 12px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; }
+        .date_range_to { color: var(--text-muted); font-size: 12px; }
+        
+        /* No Results Message */
+        .no_results { text-align: center; padding: 40px; color: var(--text-muted); font-size: 14px; display: none; }
+        .no_results_icon { font-size: 48px; color: var(--border-strong); margin-bottom: 15px; }
+    
+        /* index.css theme variables */
+:root, :root[data-theme='indigo'] {
+  --primary:       #312e81;      /* Deep Indigo */
+  --primary-mid:   #4338ca;      /* Indigo 700  */
+  --primary-bright:#6366f1;      /* Indigo 500  */
+  --primary-dark:  #1e1b4b;      /* Indigo 950  */
+  --primary-light: #eef2ff;      /* Indigo 50   */
+  --primary-glow:  rgba(99,102,241,0.18);
+
+  --accent:        #7c3aed;      /* Violet 600  */
+  --accent-light:  #ede9fe;      /* Violet 100  */
+  --accent-bright: #8b5cf6;      /* Violet 500  */
+
+  --cyan:          #0891b2;      /* Cyan 600    */
+  --cyan-light:    #ecfeff;
+
+  --success:       #059669;
+  --warning:       #d97706;
+  --danger:        #dc2626;
+
+  --bg-page:       #f5f5ff;      /* Very faint indigo tint */
+  --bg-card:       #ffffff;
+  --bg-surface:    #fafaff;
+
+  --text-main:     #1e1b4b;
+  --text-secondary:#4b5563;
+  --text-muted:    #9ca3af;
+
+  --border:        #e0e7ff;      /* Indigo 100  */
+  --border-strong: #c7d2fe;      /* Indigo 200  */
+
+  --radius:        12px;
+  --radius-sm:     6px;
+  --radius-lg:     16px;
+  --radius-xl:     20px;
+
+  --shadow-xs:  0 1px 2px 0 rgba(30,27,75,0.06);
+  --shadow-sm:  0 2px 6px -1px rgba(30,27,75,0.08), 0 1px 3px -1px rgba(30,27,75,0.05);
+  --shadow:     0 6px 20px -4px rgba(30,27,75,0.12), 0 2px 8px -2px rgba(30,27,75,0.08);
+  --shadow-lg:  0 16px 40px -8px rgba(30,27,75,0.18), 0 6px 16px -4px rgba(30,27,75,0.10);
+  --shadow-xl:  0 24px 60px -12px rgba(30,27,75,0.25), 0 10px 24px -6px rgba(30,27,75,0.14);
+  --shadow-glow:0 0 0 3px var(--primary-glow);
+
+  /* ─── Typography ──────────────────────────────── */
+  /* Font families */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-sans:    'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* Type scale */
+  --text-2xs:  0.625rem;   /* 10px */
+  --text-xs:   0.6875rem;  /* 11px */
+  --text-sm:   0.8125rem;  /* 13px */
+  --text-base: 0.875rem;   /* 14px */
+  --text-md:   0.9375rem;  /* 15px */
+  --text-lg:   1.0625rem;  /* 17px */
+  --text-xl:   1.25rem;    /* 20px */
+  --text-2xl:  1.5rem;     /* 24px */
+  --text-3xl:  1.875rem;   /* 30px */
+  --text-4xl:  2.25rem;    /* 36px */
+  --text-5xl:  3rem;       /* 48px */
+
+  /* Line heights */
+  --leading-tight:  1.2;
+  --leading-snug:   1.35;
+  --leading-normal: 1.55;
+  --leading-relaxed:1.7;
+
+  /* Letter spacing */
+  --tracking-tighter: -0.03em;
+  --tracking-tight:   -0.015em;
+  --tracking-normal:   0;
+  --tracking-wide:     0.03em;
+  --tracking-wider:    0.06em;
+  --tracking-widest:   0.12em;
+
+  /* Weights */
+  --weight-light:     300;
+  --weight-normal:    400;
+  --weight-medium:    500;
+  --weight-semibold:  600;
+  --weight-bold:      700;
+  --weight-extrabold: 800;
+  --weight-black:     900;
+
+  --ambient-1:  rgba(99, 102, 241, 0.12);
+  --ambient-2:  rgba(124, 58, 237, 0.09);
+  --ambient-3:  rgba(8, 145, 178, 0.08);
+
+  /* Header gradient */
+  --header-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);
+  --sidebar-gradient: linear-gradient(180deg, #1e1b4b 0%, #312e81 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(135deg, #312e81 0%, #4338ca 100%);
+  --card-stat-1: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+  --card-stat-2: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  --card-stat-3: linear-gradient(135deg, #059669 0%, #065f46 100%);
+  --card-stat-4: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+  --card-action-active: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+  --card-action-bg: #f5f5ff;
+  --card-action-border: #e0e7ff;
+
+  --header-height: 48px;
+  --drawer-width: 220px;
+}
+
+/* ============================================
+   SAPPHIRE OCEAN — Alternate theme
+   ============================================ */
+:root[data-theme='ocean'] {
+  --primary:       #0c4a6e;
+  --primary-mid:   #0369a1;
+  --primary-bright:#0ea5e9;
+  --primary-dark:  #082f49;
+  --primary-light: #f0f9ff;
+  --primary-glow:  rgba(14,165,233,0.18);
+  --accent:        #0891b2;
+  --accent-light:  #cffafe;
+  --bg-page:       #f0f9ff;
+  --bg-card:       #ffffff;
+  --text-main:     #0c4a6e;
+  --text-secondary:#334155;
+  --border:        #bae6fd;
+  --border-strong: #7dd3fc;
+  --ambient-1: rgba(14, 165, 233, 0.12);
+  --ambient-2: rgba(8, 145, 178, 0.09);
+  --ambient-3: rgba(12, 74, 110, 0.07);
+  --header-gradient: linear-gradient(135deg, #082f49 0%, #0c4a6e 50%, #0369a1 100%);
+  --sidebar-gradient: linear-gradient(180deg, #082f49 0%, #0c4a6e 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%);
+  --card-stat-1: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  --card-stat-2: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+  --card-stat-3: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+  --card-stat-4: linear-gradient(135deg, #075985 0%, #0c4a6e 100%);
+  --card-action-active: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  --card-action-bg: #f0f9ff;
+  --card-action-border: #bae6fd;
+}
+
+/* ============================================
+   SKY HIGH — New theme from Figma design
+   ============================================ */
+:root[data-theme='sky'] {
+  --primary:       #0c4a6e;      /* Sky 900 */
+  --primary-mid:   #0369a1;      /* Sky 800 */
+  --primary-bright:#0284c7;      /* Sky 700 */
+  --primary-dark:  #075985;      /* Blue 800 */
+  --primary-light: #f0f9ff;      /* Sky 50 */
+  --primary-glow:  rgba(2, 132, 199, 0.18);
+  
+  --accent:        #38bdf8;      /* Sky 400 */
+  --accent-light:  #e0f2fe;      /* Sky 100 */
+  --accent-bright: #06b6d4;      /* Cyan 500 */
+  
+  --bg-page:       #f8fafc;      /* Slate 50 */
+  --bg-card:       #ffffff;
+  --bg-surface:    #f1f5f9;      /* Slate 100 */
+  
+  --text-main:     #0c4a6e;      /* Sky 900 */
+  --text-secondary:#334155;      /* Slate 700 */
+  --text-muted:    #64748b;      /* Slate 500 */
+  
+  --border:        #e2e8f0;      /* Slate 200 */
+  --border-strong: #cbd5e1;      /* Slate 300 */
+  
+  --ambient-1: rgba(2, 132, 199, 0.12);
+  --ambient-2: rgba(56, 189, 248, 0.09);
+  --ambient-3: rgba(12, 74, 110, 0.07);
+  
+  --header-gradient: linear-gradient(90deg, #0a3652 0%, #0C4A6E 50%, #0284C7 100%);
+  --sidebar-gradient: linear-gradient(180deg, #0a3652 0%, #0C4A6E 50%, #0369A1 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #0369A1 0%, #0284C7 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #0369A1 0%, #0EA5E9 100%);
+  --card-stat-2: linear-gradient(135deg, #0891B2 0%, #06B6D4 100%);
+  --card-stat-3: linear-gradient(135deg, #0369A1 0%, #38BDF8 100%);
+  --card-stat-4: linear-gradient(135deg, #0C4A6E 0%, #075985 100%);
+  --card-action-active: linear-gradient(180deg, #0369A1, #0EA5E9);
+  --card-action-bg: #f0f9ff;
+  --card-action-border: #bae6fd;
+  
+}
+
+.bg-fixed-sky {
+  background: #f0f9ff;
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(199,98%,48%,0.15) 0, transparent 50%), 
+    radial-gradient(at 50% 0%, hsla(187,92%,45%,0.05) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, hsla(199,98%,48%,0.15) 0, transparent 50%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.header-wave-container {
+  position: relative;
+  overflow: hidden;
+  background: var(--dash-header);
+}
+
+.header-wave-container::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: var(--dash-header-wave);
+  background-size: cover;
+  background-position: center bottom;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.header-wave-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f8fafc' fill-opacity='1' d='M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,149.3C672,149,768,203,864,218.7C960,235,1056,213,1152,186.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* ============================================
+   EMERALD EXECUTIVE — Alternate theme
+   ============================================ */
+:root[data-theme='emerald'] {
+  --primary:       #064e3b;
+  --primary-mid:   #065f46;
+  --primary-bright:#10b981;
+  --primary-dark:  #022c22;
+  --primary-light: #ecfdf5;
+  --primary-glow:  rgba(16,185,129,0.18);
+  --accent:        #0891b2;
+  --accent-light:  #cffafe;
+  --bg-page:       #f0fdf4;
+  --bg-card:       #ffffff;
+  --text-main:     #064e3b;
+  --text-secondary:#374151;
+  --border:        #a7f3d0;
+  --border-strong: #6ee7b7;
+  --ambient-1: rgba(16, 185, 129, 0.12);
+  --ambient-2: rgba(6, 78, 59, 0.09);
+  --ambient-3: rgba(8, 145, 178, 0.07);
+  --header-gradient: linear-gradient(135deg, #022c22 0%, #064e3b 50%, #065f46 100%);
+  --sidebar-gradient: linear-gradient(180deg, #022c22 0%, #064e3b 100%);
+}
+
+/* ============================================
+   LUSH FOREST — From new design
+   ============================================ */
+:root[data-theme='forest'] {
+  --primary:       #064e3b;
+  --primary-mid:   #047857;
+  --primary-bright:#10b981;
+  --primary-dark:  #022c22;
+  --primary-light: #ecfdf5;
+  --primary-glow:  rgba(16,185,129,0.18);
+  --accent:        #34d399;
+  --accent-light:  #d1fae5;
+  --accent-bright: #14b8a6;
+  --bg-page:       #f0fdf4;
+  --bg-card:       #ffffff;
+  --bg-surface:    #f2fbf6;
+  --text-main:     #064e3b;
+  --text-secondary:#374151;
+  --text-muted:    #6b7280;
+  --border:        #a7f3d0;
+  --border-strong: #6ee7b7;
+  --ambient-1: rgba(16, 185, 129, 0.12);
+  --ambient-2: rgba(52, 211, 153, 0.09);
+  --ambient-3: rgba(6, 78, 59, 0.07);
+  --header-gradient: linear-gradient(90deg, #022c22 0%, #064e3b 50%, #047857 100%);
+  --sidebar-gradient: linear-gradient(180deg, #022c22 0%, #064e3b 50%, #047857 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #047857 0%, #10b981 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #047857 0%, #10b981 100%);
+  --card-stat-2: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  --card-stat-3: linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%);
+  --card-stat-4: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
+  --card-action-active: linear-gradient(180deg, #047857, #10b981);
+  --card-action-bg: #ecfdf5;
+  --card-action-border: #a7f3d0;
+  
+}
+
+/* ============================================
+   MONOCHROME — Black, White, and Gray
+   ============================================ */
+:root[data-theme='mono'] {
+  --primary:       #111827;      /* Gray 900 */
+  --primary-mid:   #374151;      /* Gray 700 */
+  --primary-bright:#6b7280;      /* Gray 500 */
+  --primary-dark:  #030712;      /* Gray 950 */
+  --primary-light: #f3f4f6;      /* Gray 100 */
+  --primary-glow:  rgba(0, 0, 0, 0.15);
+  
+  --accent:        #4b5563;      /* Gray 600 */
+  --accent-light:  #e5e7eb;      /* Gray 200 */
+  --accent-bright: #9ca3af;      /* Gray 400 */
+  
+  --bg-page:       #f9fafb;      /* Gray 50 */
+  --bg-card:       #ffffff;
+  --bg-surface:    #f3f4f6;      /* Gray 100 */
+  
+  --text-main:     #111827;      /* Gray 900 */
+  --text-secondary:#4b5563;      /* Gray 600 */
+  --text-muted:    #9ca3af;      /* Gray 400 */
+  
+  --border:        #e5e7eb;      /* Gray 200 */
+  --border-strong: #d1d5db;      /* Gray 300 */
+  
+  --ambient-1: rgba(0, 0, 0, 0.08);
+  --ambient-2: rgba(75, 85, 99, 0.06);
+  --ambient-3: rgba(156, 163, 175, 0.04);
+  
+  --header-gradient: linear-gradient(90deg, #030712 0%, #111827 50%, #374151 100%);
+  --sidebar-gradient: linear-gradient(180deg, #030712 0%, #111827 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #111827 0%, #4b5563 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #111827 0%, #4b5563 100%);
+  --card-stat-2: linear-gradient(135deg, #374151 0%, #6b7280 100%);
+  --card-stat-3: linear-gradient(135deg, #4b5563 0%, #9ca3af 100%);
+  --card-stat-4: linear-gradient(135deg, #030712 0%, #111827 100%);
+  --card-action-active: linear-gradient(180deg, #111827, #4b5563);
+  --card-action-bg: #f9fafb;
+--card-action-bg: #f9fafb;
+  --card-action-border: #e5e7eb;
+  
+}
+
+/* ============================================
+   AMETHYST — White and Purple
+   ============================================ */
+:root[data-theme='amethyst'] {
+  --primary:       #ffffff;      /* White */
+  --primary-mid:   #f5f3ff;      /* Violet 50 */
+  --primary-bright:#ede9fe;      /* Violet 100 */
+  --primary-dark:  #ddd6fe;      /* Violet 200 */
+  --primary-light: #ffffff;      /* White */
+  --primary-glow:  rgba(124, 58, 237, 0.15);
+  
+  --accent:        #7c3aed;      /* Violet 600 */
+  --accent-light:  #f5f3ff;      /* Violet 50 */
+  --accent-bright: #8b5cf6;      /* Violet 500 */
+  
+  --bg-page:       #ffffff;      
+  --bg-card:       #ffffff;      
+  --bg-surface:    #f5f3ff;      /* Violet 50 */
+  
+  --text-main:     #4c1d95;      /* Violet 900 */
+  --text-secondary:#5b21b6;      /* Violet 800 */
+  --text-muted:    #6d28d9;      /* Violet 700 */
+  
+  --border:        #ede9fe;      /* Violet 100 */
+  --border-strong: #c4b5fd;      /* Violet 300 */
+  
+  --ambient-1: rgba(124, 58, 237, 0.10); 
+  --ambient-2: rgba(109, 40, 217, 0.08); 
+  --ambient-3: rgba(139, 92, 246, 0.06); 
+  
+  --header-gradient: linear-gradient(90deg, #ffffff 0%, #f5f3ff 50%, #ede9fe 100%);
+  --sidebar-gradient: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+
+  /* Dashboard Specifics - Rich Violet Content */
+  --dash-header: linear-gradient(90deg, #6d28d9 0%, #8b5cf6 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%);
+  --card-stat-2: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%);
+  --card-stat-3: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  --card-stat-4: linear-gradient(135deg, #5b21b6 0%, #6d28d9 100%);
+  --card-action-active: linear-gradient(180deg, #8b5cf6, #a78bfa);
+  --card-action-bg: #f5f3ff;
+  --card-action-border: #c4b5fd;
+  
+}
+
+/* ============================================
+   SUNRISE — White with Yellow Undertones
+   ============================================ */
+:root[data-theme='sunrise'] {
+  --primary:       #ffffff;      /* White */
+  --primary-mid:   #fefce8;      /* Yellow 50 */
+  --primary-bright:#fef9c3;      /* Yellow 100 */
+  --primary-dark:  #fde047;      /* Yellow 300 */
+  --primary-light: #ffffff;      /* White */
+  --primary-glow:  rgba(250, 204, 21, 0.2);
+  
+  --accent:        #eab308;      /* Yellow 500 */
+  --accent-light:  #fefce8;      /* Yellow 50 */
+  --accent-bright: #ca8a04;      /* Yellow 600 */
+  
+  --bg-page:       #ffffff;      
+  --bg-card:       #ffffff;      
+  --bg-surface:    #fefce8;      /* Yellow 50 */
+  
+  --text-main:     #422006;      /* Amber 950 */
+  --text-secondary:#713f12;      /* Amber 900 */
+  --text-muted:    #a16207;      /* Yellow 700 */
+  
+  --border:        #fef08a;      /* Yellow 200 */
+  --border-strong: #fde047;      /* Yellow 300 */
+  
+  --ambient-1: rgba(234, 179, 8, 0.08);  /* Yellow */
+  --ambient-2: rgba(250, 204, 21, 0.06); 
+  --ambient-3: rgba(253, 224, 71, 0.04); 
+  
+  --header-gradient: linear-gradient(90deg, #ffffff 0%, #fefce8 50%, #fef9c3 100%);
+  --sidebar-gradient: linear-gradient(180deg, #ffffff 0%, #fefce8 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #ffffff 0%, #fefce8 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #ffffff 0%, #fefce8 100%);
+  --card-stat-2: linear-gradient(135deg, #fefce8 0%, #fef9c3 100%);
+  --card-stat-3: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%);
+  --card-stat-4: linear-gradient(135deg, #ffffff 0%, #fef9c3 100%);
+  --card-action-active: linear-gradient(180deg, #fef9c3, #fde047);
+  --card-action-bg: #fefce8;
+  --card-action-border: #fef08a;
+  
+}
+
+/* OVERRIDES FOR HARDCODED TEXT-WHITE IN SIDEBAR & HEADER FOR LIGHT THEMES */
+:root[data-theme='sunrise'] .header-dark,
+:root[data-theme='amethyst'] .header-dark,
+:root[data-theme='sunrise'] .sidebar-dark,
+:root[data-theme='amethyst'] .sidebar-dark {
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white,
+:root[data-theme='amethyst'] .header-dark .text-white,
+:root[data-theme='sunrise'] .sidebar-dark .text-white,
+:root[data-theme='amethyst'] .sidebar-dark .text-white {
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .text-white,
+:root[data-theme='sunrise'] .card .text-white,
+:root[data-theme='sunrise'] .card-header-dark .text-white {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/90,
+:root[data-theme='amethyst'] .header-dark .text-white\/90 {
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .text-white\/90 {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/70,
+:root[data-theme='amethyst'] .header-dark .text-white\/70 {
+  color: var(--text-secondary) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .text-white\/70,
+:root[data-theme='sunrise'] .card .text-white\/70 {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/60,
+:root[data-theme='amethyst'] .header-dark .text-white\/60,
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/60,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/60 {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/50,
+:root[data-theme='amethyst'] .header-dark .text-white\/50,
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/50,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/50 {
+  color: var(--text-muted) !important;
+}
+:root[data-theme='sunrise'] .card .text-white\/50 {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/40,
+:root[data-theme='amethyst'] .header-dark .text-white\/40,
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/40,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/40 {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/30,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/30 {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .bg-white\/10,
+:root[data-theme='amethyst'] .header-dark .bg-white\/10,
+:root[data-theme='sunrise'] .sidebar-dark .bg-white\/10,
+:root[data-theme='amethyst'] .sidebar-dark .bg-white\/10,
+:root[data-theme='sunrise'] .sidebar-dark .bg-white\/5,
+:root[data-theme='amethyst'] .sidebar-dark .bg-white\/5,
+:root[data-theme='sunrise'] .header-dark .bg-white\/15,
+:root[data-theme='amethyst'] .header-dark .bg-white\/15,
+:root[data-theme='sunrise'] .sidebar-dark .bg-white\/15,
+:root[data-theme='amethyst'] .sidebar-dark .bg-white\/15 {
+  background-color: var(--primary-dark) !important;
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .card .bg-white\/20,
+:root[data-theme='sunrise'] .header-wave-container .bg-white\/20 {
+  background-color: var(--primary-dark) !important;
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .border-white\/10,
+:root[data-theme='amethyst'] .sidebar-dark .border-white\/10,
+:root[data-theme='sunrise'] .header-dark .border-white\/15,
+:root[data-theme='amethyst'] .header-dark .border-white\/15 {
+  border-color: var(--border-strong) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .border-white\/30,
+:root[data-theme='sunrise'] .card .border-white\/10 {
+  border-color: var(--border-strong) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .fill-white,
+:root[data-theme='amethyst'] .header-dark .fill-white {
+  fill: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .nav-item,
+:root[data-theme='amethyst'] .sidebar-dark .nav-item {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .nav-item:hover,
+:root[data-theme='amethyst'] .sidebar-dark .nav-item:hover,
+:root[data-theme='sunrise'] .sidebar-dark .nav-item.active,
+:root[data-theme='amethyst'] .sidebar-dark .nav-item.active {
+  color: var(--text-main) !important;
+  background-color: var(--primary-glow) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .nav-active-bar,
+:root[data-theme='amethyst'] .header-dark .nav-active-bar {
+  background-color: var(--accent) !important;
+}
+
+/* Quick Action Button Overrides for Light Themes */
+:root[data-theme='sunrise'] .quick-action-btn .icon-box,
+:root[data-theme='amethyst'] .quick-action-btn .icon-box {
+  background: var(--primary-dark) !important;
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .quick-action-btn:hover,
+:root[data-theme='amethyst'] .quick-action-btn:hover {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .quick-action-btn:hover .sub-text,
+:root[data-theme='amethyst'] .quick-action-btn:hover .sub-text {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .quick-action-btn:hover .icon-box,
+:root[data-theme='amethyst'] .quick-action-btn:hover .icon-box {
+  background: rgba(255, 255, 255, 0.4) !important;
+  color: var(--text-main) !important;
+}
+
+/* ============================================
+   BURGUNDY — Midnight
+   ============================================ */
+:root[data-theme='midnight'] {
+  --primary:       #831843;      /* Pink 900 */
+  --primary-mid:   #9d174d;      /* Pink 800 */
+  --primary-bright:#be185d;      /* Pink 700 */
+  --primary-dark:  #500724;      /* Pink 950 */
+  --primary-light: #fdf2f8;      /* Pink 50 */
+  --primary-glow:  rgba(190, 24, 93, 0.18);
+  
+  --accent:        #db2777;      /* Pink 600 */
+  --accent-light:  #fce7f3;      /* Pink 100 */
+  --accent-bright: #e11d48;      /* Rose 600 */
+  
+  --bg-page:       #fff1f2;      /* Rose 50 */
+  --bg-card:       #ffffff;
+  --bg-surface:    #ffe4e6;      /* Rose 100 */
+  
+  --text-main:     #4c0519;      /* Rose 950 */
+  --text-secondary:#881337;      /* Rose 900 */
+  --text-muted:    #9f1239;      /* Rose 800 */
+  
+  --border:        #fecdd3;      /* Rose 200 */
+  --border-strong: #fda4af;      /* Rose 300 */
+  
+  --ambient-1: rgba(190, 24, 93, 0.12);
+  --ambient-2: rgba(225, 29, 72, 0.09);
+  --ambient-3: rgba(157, 23, 77, 0.07);
+  
+  --header-gradient: linear-gradient(90deg, #500724 0%, #831843 50%, #9d174d 100%);
+  --sidebar-gradient: linear-gradient(180deg, #500724 0%, #831843 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #831843 0%, #be185d 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #831843 0%, #be185d 100%);
+  --card-stat-2: linear-gradient(135deg, #9d174d 0%, #db2777 100%);
+  --card-stat-3: linear-gradient(135deg, #be185d 0%, #e11d48 100%);
+  --card-stat-4: linear-gradient(135deg, #500724 0%, #831843 100%);
+  --card-action-active: linear-gradient(180deg, #831843, #be185d);
+  --card-action-bg: #fff1f2;
+  --card-action-border: #fecdd3;
+  
+}
+
+        /* ══════════════════════════════════════════════════════════
+           THEME OVERRIDES — wires every element to CSS variables
+           ══════════════════════════════════════════════════════════ */
+
+        /* Page background */
+        html, body, #app_container {
+            background-color: var(--bg-page) !important;
+        }
+
+        /* ── TOP HEADER ── */
+        .main_header {
+            background: var(--header-gradient) !important;
+            border-bottom: 1px solid rgba(0,0,0,0.10) !important;
+        }
+        .logo, .nav_button, .nav_icon, .header_icon {
+            color: rgba(255,255,255,0.92) !important;
+        }
+        .nav_button { background: transparent !important; }
+        .nav_button:hover {
+            background: rgba(255,255,255,0.12) !important;
+            color: #ffffff !important;
+        }
+        .nav_button.active {
+            background: rgba(255,255,255,0.15) !important;
+            color: #ffffff !important;
+            border-bottom: 2px solid var(--accent) !important;
+            border-radius: 0 !important;
+            font-weight: 600 !important;
+        }
+
+        /* ── SIDEBAR ── */
+        .main_sidebar {
+            background: var(--sidebar-gradient) !important;
+            border-right: 1px solid rgba(0,0,0,0.12) !important;
+        }
+        .sidebar_header, .sidebar_header_text {
+            color: #ffffff !important;
+            border-bottom-color: rgba(255,255,255,0.12) !important;
+        }
+        .sidebar_toggle_header { color: rgba(255,255,255,0.7) !important; }
+        .menu_item, .menu_item_text, .submenu_item,
+        .menu_icon, .menu_expand_icon {
+            color: rgba(255,255,255,0.82) !important;
+        }
+        .menu_item:hover, .submenu_item:hover {
+            background: rgba(255,255,255,0.12) !important;
+            color: #ffffff !important;
+        }
+        .menu_item.active, .submenu_item.active {
+            background: rgba(255,255,255,0.20) !important;
+            color: #ffffff !important;
+            border-left-color: var(--accent) !important;
+        }
+        .menu_item.active .menu_icon,
+        .menu_item.active .menu_item_text,
+        .menu_item.active .menu_expand_icon { color: #ffffff !important; }
+        .menu_item.expanded { background: rgba(255,255,255,0.06) !important; }
+        .main_sidebar.collapsed .menu_item::after {
+            background: var(--primary) !important;
+        }
+        .sidebar_section_title {
+            color: rgba(255,255,255,0.50) !important;
+        }
+
+        /* ── CARDS & CONTENT ── */
+        .card, .form_card, .search_card, .rules_card,
+        .table_card, .fare_card, .content_card, .panel {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+        }
+        .card-body, .card_body, .form_body { background: var(--bg-card) !important; }
+
+        /* ── DARK SECTION HEADER BARS ── */
+        .card-header, .card_header {
+            background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%) !important;
+            border-bottom-color: var(--primary) !important;
+        }
+        .card-title, .card_title { color: #ffffff !important; }
+
+        /* ── PAGE HEADER ── */
+        .page_header {
+            background: var(--bg-card) !important;
+            border-bottom-color: var(--border) !important;
+        }
+        .page_title, .page_header h1, .page_header h2 {
+            color: var(--primary-mid) !important;
+        }
+        .page_subtitle, .breadcrumb, .meta_info { color: var(--text-muted) !important; }
+
+        /* ── FORM SECTIONS ── */
+        .form_section, .form-section {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+        }
+        .form_section_title, .section_title, .section-title,
+        .compact_section_title, .search_section_title {
+            color: var(--primary-mid) !important;
+            border-bottom-color: var(--border) !important;
+        }
+        .section_title .mdi { color: var(--primary-mid) !important; }
+        .section_subtitle, .form_section_title { color: var(--text-secondary) !important; }
+        .section_label { color: var(--text-secondary) !important; }
+
+        /* ── TABLE ── */
+        table thead th, .sector_table th, .table_header {
+            background: var(--bg-surface) !important;
+            color: var(--text-secondary) !important;
+            border-color: var(--border-strong) !important;
+        }
+        table tbody td, .sector_table td {
+            color: var(--text-main) !important;
+            border-bottom-color: var(--border) !important;
+        }
+        table tbody tr:nth-child(even) { background: var(--bg-surface) !important; }
+        table tbody tr:hover { background: var(--primary-light) !important; }
+
+        /* ── INPUTS ── */
+        input, select, textarea {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+            color: var(--text-main) !important;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary-mid) !important;
+            box-shadow: 0 0 0 3px var(--primary-glow) !important;
+            outline: none !important;
+        }
+        label { color: var(--text-secondary) !important; }
+        input[type="checkbox"] { accent-color: var(--primary-mid) !important; }
+
+        /* ── BUTTONS ── */
+        .save_button, .btn_primary, .primary_btn {
+            background: var(--primary-mid) !important;
+            border-color: var(--primary-mid) !important;
+            color: #ffffff !important;
+        }
+        .save_button:hover { background: var(--primary) !important; }
+        .back_button, .secondary_button {
+            background: var(--bg-card) !important;
+            color: var(--text-secondary) !important;
+            border-color: var(--border-strong) !important;
+        }
+        .back_button:hover { background: var(--bg-surface) !important; }
+
+        /* ── INFO BOXES ── */
+        .info_box, .notice, .alert_info, [class*="info_notice"] {
+            background: var(--primary-light) !important;
+            border-left-color: var(--primary-bright) !important;
+            color: var(--primary) !important;
+        }
+
+        /* ── DROPDOWNS / MULTI-SELECT ── */
+        .multi_select_dropdown, .dropdown_menu, .select_dropdown {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+        }
+        .multi_select_item { border-bottom-color: var(--border) !important; color: var(--text-secondary) !important; }
+        .multi_select_label { color: var(--text-secondary) !important; }
+        .multi_select_item:hover { background: var(--primary-light) !important; }
+
+        /* ── MODAL ── */
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%) !important;
+            color: #ffffff !important;
+        }
+        .modal-body, .modal-content { background: var(--bg-card) !important; }
+
+        /* ── TABS ── */
+        .tab_item.active, .nav_tab.active {
+            color: var(--primary-mid) !important;
+            border-bottom-color: var(--primary-mid) !important;
+        }
+
+        /* ══════════════════════════════════════════════════════
+           SUNRISE — amber dark header/sidebar (CSS vars are white)
+           ══════════════════════════════════════════════════════ */
+        :root[data-theme='sunrise'] .main_header {
+            background: linear-gradient(90deg, #78350f 0%, #92400e 50%, #b45309 100%) !important;
+        }
+        :root[data-theme='sunrise'] .main_sidebar {
+            background: linear-gradient(180deg, #78350f 0%, #92400e 100%) !important;
+        }
+        :root[data-theme='sunrise'] .card-header,
+        :root[data-theme='sunrise'] .card_header {
+            background: linear-gradient(135deg, #92400e 0%, #b45309 100%) !important;
+        }
+        :root[data-theme='sunrise'] .save_button { background: #92400e !important; }
+        :root[data-theme='sunrise'] .save_button:hover { background: #78350f !important; }
+        :root[data-theme='sunrise'] .section_title,
+        :root[data-theme='sunrise'] .section_title .mdi,
+        :root[data-theme='sunrise'] .compact_section_title,
+        :root[data-theme='sunrise'] .page_title { color: #92400e !important; }
+        :root[data-theme='sunrise'] .form_section_title { color: #92400e !important; }
+        :root[data-theme='sunrise'] input:focus,
+        :root[data-theme='sunrise'] select:focus { border-color: #92400e !important; box-shadow: 0 0 0 3px rgba(146,64,14,0.15) !important; }
+
+        /* ══════════════════════════════════════════════════════
+           AMETHYST — violet dark header/sidebar (CSS vars are white)
+           ══════════════════════════════════════════════════════ */
+        :root[data-theme='amethyst'] .main_header {
+            background: linear-gradient(90deg, #3b0764 0%, #581c87 50%, #6d28d9 100%) !important;
+        }
+        :root[data-theme='amethyst'] .main_sidebar {
+            background: linear-gradient(180deg, #3b0764 0%, #581c87 100%) !important;
+        }
+        :root[data-theme='amethyst'] .card-header,
+        :root[data-theme='amethyst'] .card_header {
+            background: linear-gradient(135deg, #581c87 0%, #6d28d9 100%) !important;
+        }
+        :root[data-theme='amethyst'] .save_button { background: #581c87 !important; }
+        :root[data-theme='amethyst'] .save_button:hover { background: #3b0764 !important; }
+        :root[data-theme='amethyst'] .section_title,
+        :root[data-theme='amethyst'] .section_title .mdi,
+        :root[data-theme='amethyst'] .compact_section_title,
+        :root[data-theme='amethyst'] .page_title { color: #581c87 !important; }
+        :root[data-theme='amethyst'] .form_section_title { color: #581c87 !important; }
+
+        /* ── Theme Picker FAB ── */
+        .theme-fab { position:fixed; bottom:24px; right:24px; z-index:99999; display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+        .theme-picker-panel { display:none; align-items:center; gap:8px; background:rgba(15,15,15,0.82); backdrop-filter:blur(14px); border-radius:50px; padding:8px 12px; box-shadow:0 8px 32px rgba(0,0,0,0.35); }
+        .theme-picker-panel.open { display:flex; }
+        .tp-circle { width:28px; height:28px; border-radius:50%; cursor:pointer; flex-shrink:0; border:2.5px solid transparent; transition:transform 0.15s,border-color 0.15s; }
+        .tp-circle:hover { transform:scale(1.18); }
+        .tp-circle.active { border-color:#fff; box-shadow:0 0 0 2px rgba(255,255,255,0.35); }
+        .tp-x { width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,0.15); border:none; cursor:pointer; color:#fff; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:background 0.15s; }
+        .tp-x:hover { background:rgba(255,255,255,0.28); }
+        .tp-fab { width:40px; height:40px; border-radius:50%; background:var(--primary-mid,#1a5276); border:2px solid rgba(255,255,255,0.25); cursor:pointer; color:#fff; font-size:17px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,0.28); transition:transform 0.2s; }
+        .tp-fab:hover { transform:scale(1.08); }
+
+        </style>
+</head>
+<body>
+    <div id="app_container">
+        <!-- Top Navigation Bar -->
+        <div class="main_header">
+            <div class="logo">US-BANGLA PSS</div>
+            <div class="nav_spacer"></div>
+            <button class="nav_button"><span class="mdi mdi-briefcase-outline nav_icon"></span>Inventory</button>
+            <button class="nav_button active"><span class="mdi mdi-tag-outline nav_icon"></span>Pricing</button>
+            <button class="nav_button"><span class="mdi mdi-chart-line nav_icon"></span>Sales</button>
+            <button class="nav_button"><span class="mdi mdi-monitor nav_icon"></span>DCS</button>
+            <button class="nav_button"><span class="mdi mdi-account-group-outline nav_icon"></span>FFP</button>
+            <button class="nav_button"><span class="mdi mdi-file-outline nav_icon"></span>Reports</button>
+            <button class="nav_button"><span class="mdi mdi-cog-outline nav_icon"></span>Administration</button>
+            <div class="nav_spacer"></div>
+            <span class="mdi mdi-bell-outline header_icon"></span>
+            <span class="mdi mdi-account-circle-outline header_icon"></span>
+        </div>
+        
+        <!-- Mobile overlay for closing sidebar -->
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+        
+        <!-- Left Sidebar - Updated with new menu structure -->
+        <div class="main_sidebar" id="main_sidebar">
+            <div class="sidebar_header">
+                <div class="sidebar_header_text">
+                    <span>PRICING MODULE</span>
+                </div>
+                <button class="sidebar_toggle_header" id="sidebar_toggle_header" title="Toggle Sidebar">
+                    <span class="mdi mdi-menu" id="sidebar_toggle_icon"></span>
+                </button>
+            </div>
+            <div class="sidebar_menu">
+                <!-- Classes Management - updated with renamed items -->
+                <div class="menu_item" id="menu_classes" data-title="Classes Management">
+                    <span class="mdi mdi-seat-recline-extra menu_icon"></span>
+                    <span class="menu_item_text">Classes Management</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu" id="submenu_classes">
+                    <a href="ListOfRules.html" class="submenu_item">List of Rules</a>
+                    <!-- Renamed: Rules Management -> Create Rules -->
+                    <a href="RulesManagement.html" class="submenu_item">Create Rules</a>
+                    <!-- Renamed: Fare Class List -> List of Fare Class -->
+                    <a href="FareClassList.html" class="submenu_item">List of Fare Class</a>
+                    <a href="CreateNewFareClass.html" class="submenu_item">Create New Fare Class</a>
+                    <a href="TimeLimitManagement.html" class="submenu_item">Time Limit Management</a>
+                    <a href="WebClasses.html" class="submenu_item">Web Classes</a>
+                </div>
+                
+                <!-- Fares Management - updated with new list -->
+                <div class="menu_item" id="menu_fares" data-title="Fares Management">
+                    <span class="mdi mdi-tag-multiple-outline menu_icon"></span>
+                    <span class="menu_item_text">Fares Management</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu" id="submenu_fares">
+                    <!-- New order/items: Fare Class List, View Fares, Export Fares, Fares Global Modification, Fares Check -->
+                    <a href="FaresSetup.html" class="submenu_item">Fares Setup</a>
+                    <a href="ViewFares.html" class="submenu_item">View Fares</a>
+                    <a href="FaresExport.html" class="submenu_item">Export Fares</a>
+                    <a href="FaresGlobalModification.html" class="submenu_item">Fares Global Modification</a>
+                    <a href="FaresCheck.html" class="submenu_item">Fares Check</a>
+                </div>
+                
+                <!-- Taxes & Penalties - updated submenu (Penalty Waiver Setup active) -->
+                <div class="menu_item active" id="menu_taxes" data-title="Taxes & Penalties">
+                    <span class="mdi mdi-file-percent-outline menu_icon"></span>
+                    <span class="menu_item_text">Taxes & Penalties</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu expanded" id="submenu_taxes">
+                    <a href="TaxesSetup.html" class="submenu_item">Taxes Setup</a>
+                    <a href="TaxesGlobalModification.html" class="submenu_item">Taxes Global Modification</a>
+                    <a href="ExemptionOfTaxesOnFarebasis.html" class="submenu_item">Exemption of Taxes on Fareclass</a>
+                    <a href="TaxesSimulation.html" class="submenu_item">Taxes Simulation</a>
+                    <a href="PenaltySetup.html" class="submenu_item">Penalty Setup</a>
+                    <a href="PenaltyWaiverSetup.html" class="submenu_item active">Penalty Waiver Setup</a>
+                    <a href="PenaltyCopy.html" class="submenu_item">Copy Penalty from Fare Class</a>
+                </div>
+                
+                <!-- Other Settings -->
+                <div class="menu_item" id="menu_others" data-title="Other Settings">
+                    <span class="mdi mdi-cog-transfer-outline menu_icon"></span>
+                    <span class="menu_item_text">Other Settings</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu" id="submenu_others">
+                    <a href="ExchangeRate.html" class="submenu_item">Exchange Rate</a>
+                    <a href="CurrencyConversionRestrictions.html" class="submenu_item">Currency Conversion Restrictions</a>
+                    <a href="PassengerTypes.html" class="submenu_item">Passenger Types</a>
+                    <a href="GenerateATPCO.html" class="submenu_item">Generate ATPCO</a>
+                    <a href="ATPCOExport.html" class="submenu_item">ATPCO Export</a>
+                    <a href="OtherServices.html" class="submenu_item">Other Services</a>
+                    <a href="Ancillaries.html" class="submenu_item">Ancillaries</a>
+                    <a href="TourCode.html" class="submenu_item">Tour Code</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main_content" id="main_content">
+            <div class="page_header">
+                <h1 class="page_title">Penalty Waiver Setup</h1>
+            </div>
+            
+            <div class="waiver_container">
+                <!-- Search Query Display -->
+                <div class="search_query" id="search_query_display">
+                    <span class="query_label">Search Query:</span>
+                    <span id="query_text">No search performed yet</span>
+                </div>
+                
+                <!-- Parameter Selection Section -->
+                <div class="section_card">
+                    <span class="card_header">SELECT PARAMETERS</span>
+                    
+                    <div class="lists_container">
+                        <!-- Fare Basis List -->
+                        <div class="list_wrapper">
+                            <div class="list_header">
+                                <div class="list_title">
+                                    Fare Basis
+                                    <span class="selected_count" id="fare_basis_count">0</span>
+                                </div>
+                                <button class="clear_btn" id="clear_fare_basis">Clear</button>
+                            </div>
+                            <div class="list_search">
+                                <input type="text" class="list_search_input" id="fare_basis_search" placeholder="Search fare basis...">
+                            </div>
+                            <div class="multi_select_list" id="fare_basis_list">
+                                <!-- Items will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <!-- Legs List -->
+                        <div class="list_wrapper">
+                            <div class="list_header">
+                                <div class="list_title">
+                                    Legs
+                                    <span class="selected_count" id="legs_count">0</span>
+                                </div>
+                                <button class="clear_btn" id="clear_legs">Clear</button>
+                            </div>
+                            <div class="list_search">
+                                <input type="text" class="list_search_input" id="legs_search" placeholder="Search legs...">
+                            </div>
+                            <div class="multi_select_list" id="legs_list">
+                                <!-- Items will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <!-- Passenger Types List -->
+                        <div class="list_wrapper">
+                            <div class="list_header">
+                                <div class="list_title">
+                                    Passenger Types
+                                    <span class="selected_count" id="pax_types_count">0</span>
+                                </div>
+                                <button class="clear_btn" id="clear_pax_types">Clear</button>
+                            </div>
+                            <div class="list_search">
+                                <input type="text" class="list_search_input" id="pax_types_search" placeholder="Search passenger types...">
+                            </div>
+                            <div class="multi_select_list" id="pax_types_list">
+                                <!-- Items will be populated by JavaScript -->
+                            </div>
+                            <button class="delete_all_btn" id="delete_all_pax">
+                                <span class="mdi mdi-delete-outline"></span>
+                                Delete All
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="actions_section">
+                        <button class="search_btn" id="search_parameters_btn">
+                            <span class="mdi mdi-magnify"></span>
+                            Search
+                        </button>
+                        <button class="add_waiver_btn" id="add_waiver_btn" disabled>
+                            <span class="mdi mdi-plus-circle-outline"></span>
+                            Add Waiver Rule
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Search Results Summary -->
+                <div class="search_summary" id="search_summary">
+                    <div class="summary_header">
+                        <span>Search Results Summary</span>
+                        <button class="close_summary" id="close_summary">&times;</button>
+                    </div>
+                    <div class="summary_content" id="summary_content">
+                        <!-- Summary will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- No Results Message -->
+                <div class="section_card no_results" id="no_results_message">
+                    <div class="no_results_icon">
+                        <span class="mdi mdi-database-search"></span>
+                    </div>
+                    <div>No waiver rules found for the selected parameters</div>
+                    <div style="margin-top: 10px; font-size: 12px; color: #94a3b8;">
+                        Try selecting different parameters or create a new waiver rule
+                    </div>
+                </div>
+                
+                <!-- Penalty Waiver Form for Adding New Rules (Hidden by default) -->
+                <div class="section_card waiver_form" id="waiver_form">
+                    <span class="card_header" id="waiver_form_title">ADD PENALTY WAIVER RULE</span>
+                    
+                    <!-- Selected Parameters Display -->
+                    <div id="selected_params_display" style="margin-bottom: 25px; padding: 15px; background: #f8f9fa; border-radius: 4px; border: 1px solid #e2e8f0;">
+                        <div style="font-size: 12px; color: #1a5276; font-weight: 600; margin-bottom: 10px;">Selected Parameters:</div>
+                        <div id="selected_params_content" style="font-size: 11px; color: #334155; line-height: 1.6;">
+                            <!-- Selected parameters will be displayed here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Validity Periods Section -->
+                    <div class="validity_periods">
+                        <span class="validity_header">VALIDITY PERIODS (LT)</span>
+                        <div class="validity_grid">
+                            <div class="date_group">
+                                <label class="date_label">Modification/Refund transaction from</label>
+                                <div class="date_range">
+                                    <input type="date" class="date_range_input" id="transaction_from">
+                                    <span class="date_range_to">to</span>
+                                    <input type="date" class="date_range_input" id="transaction_to">
+                                </div>
+                                <div class="include_checkbox">
+                                    <input type="checkbox" id="transaction_include" checked>
+                                    <label class="include_label">Include</label>
+                                </div>
+                            </div>
+                            <div class="date_group">
+                                <label class="date_label">Travel date from</label>
+                                <div class="date_range">
+                                    <input type="date" class="date_range_input" id="travel_from">
+                                    <span class="date_range_to">to</span>
+                                    <input type="date" class="date_range_input" id="travel_to">
+                                </div>
+                                <div class="include_checkbox">
+                                    <input type="checkbox" id="travel_include" checked>
+                                    <label class="include_label">Include</label>
+                                </div>
+                            </div>
+                            <div class="date_group">
+                                <label class="date_label">Booking date from</label>
+                                <div class="date_range">
+                                    <input type="date" class="date_range_input" id="booking_from">
+                                    <span class="date_range_to">to</span>
+                                    <input type="date" class="date_range_input" id="booking_to">
+                                </div>
+                                <div class="include_checkbox">
+                                    <input type="checkbox" id="booking_include" checked>
+                                    <label class="include_label">Include</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Flight Period Fields -->
+                        <div class="period_fields">
+                            <div class="period_group">
+                                <label class="period_label">Flight period from</label>
+                                <input type="date" class="period_input" id="flight_from">
+                            </div>
+                            <div class="period_group">
+                                <label class="period_label">Flight period to</label>
+                                <input type="date" class="period_input" id="flight_to">
+                            </div>
+                        </div>
+                        
+                        <!-- Booking Period Fields -->
+                        <div class="booking_periods">
+                            <div class="period_fields">
+                                <div class="period_group">
+                                    <label class="period_label">Booking period from</label>
+                                    <input type="date" class="period_input" id="booking_period_from">
+                                </div>
+                                <div class="period_group">
+                                    <label class="period_label">Booking period to</label>
+                                    <input type="date" class="period_input" id="booking_period_to">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Conditions Section -->
+                    <div class="additional_conditions">
+                        <span class="condition_header">ADDITIONAL CONDITIONS</span>
+                        <div class="condition_row">
+                            <label class="condition_label">Eligible flight number(s)</label>
+                            <div style="flex: 1;">
+                                <input type="text" class="condition_input" id="flight_numbers" placeholder="e.g., 100-110, 200A, 1100, 6000-6999">
+                                <span class="condition_hint">Enter flight numbers separated by commas, ranges with hyphen (e.g., 100-110)</span>
+                            </div>
+                        </div>
+                        <div class="condition_row">
+                            <label class="condition_label">FFP level</label>
+                            <div style="flex: 1;">
+                                <select class="condition_input" id="ffp_level">
+                                    <option value="">Choose option</option>
+                                    <option value="SILVER">SILVER</option>
+                                    <option value="GOLD">GOLD</option>
+                                    <option value="PLATINUM">PLATINUM</option>
+                                    <option value="DIAMOND">DIAMOND</option>
+                                    <option value="NONE">None</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Transaction Types Section -->
+                    <div class="transaction_types">
+                        <span class="transaction_header">TRANSACTION TYPE(S)</span>
+                        <div class="type_checkboxes">
+                            <label class="type_checkbox">
+                                <input type="checkbox" id="modification_check" checked>
+                                <span class="type_label">Modification</span>
+                            </label>
+                            <label class="type_checkbox">
+                                <input type="checkbox" id="refund_check" checked>
+                                <span class="type_label">Refund</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Form Actions -->
+                    <div class="form_actions">
+                        <button class="save_button" id="save_waiver_btn">
+                            <span class="mdi mdi-content-save"></span>
+                            Save
+                        </button>
+                        <button class="cancel_button" id="cancel_waiver_btn">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Results Table (Hidden by default) -->
+                <div class="table_card" id="results_table">
+                    <div class="table_container">
+                        <table class="data_table">
+                            <thead class="table_header">
+                                <tr>
+                                    <th style="width: 30px;"></th>
+                                    <th>Fare basis</th>
+                                    <th>Leg</th>
+                                    <th>Pax. type</th>
+                                    <th>Validity period</th>
+                                    <th>Flight period</th>
+                                    <th>Booking period</th>
+                                    <th>Eligible flight number(s)</th>
+                                    <th>FFP level</th>
+                                    <th>Modification penalty</th>
+                                    <th>Refund penalty</th>
+                                    <th style="width: 60px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="table_body" id="waiver_table_body">
+                                <!-- Data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Pagination (Hidden by default) -->
+                <div class="pagination_card" id="pagination_section">
+                    <div class="counter_text" id="counter_label">Showing 1-10 of 0 waiver rules</div>
+                    <div class="pagination_controls">
+                        <button class="page_btn" id="prev_page">
+                            <span class="mdi mdi-chevron-left"></span>
+                            Previous
+                        </button>
+                        <span class="page_info" id="page_info">Page 1 / 1</span>
+                        <button class="page_btn" id="next_page">
+                            Next
+                            <span class="mdi mdi-chevron-right"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize sidebar functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize sidebar
+            initializeSidebar();
+            
+            // Initialize the rest of the page
+            renderLists();
+            setupSearchFilters();
+        });
+
+        // Data for the lists
+        const fareBasisData = [
+            { code: "QBDNPSH", name: "Q - Economy Promotional | BDNP" },
+            { code: "KNPBD3M", name: "K - Promotional Economy | NPBD" },
+            { code: "NDONR", name: "N - Economy Value | Domestic RT" },
+            { code: "UDONO", name: "U - Economy Value | Domestic OW" },
+            { code: "XBDDMSH", name: "X - Economy Saver | BDNCT RT" },
+            { code: "VBDDMSH", name: "V - Economy Saver | BDNCT RT" },
+            { code: "NBDDMSH", name: "N - Economy Saver | BDNCT RT" },
+            { code: "RBDDMR", name: "R - Economy Value | BDNCT RT" }
+        ];
+        
+        const legsData = [
+            { code: "CX8 - CAN", name: "CX8 - CAN" },
+            { code: "CX8 - CCU", name: "CX8 - CCU" },
+            { code: "CX8 - CGP", name: "CX8 - CGP" },
+            { code: "CX8 - CLA", name: "CX8 - CLA" },
+            { code: "CX8 - DAC", name: "CX8 - DAC" },
+            { code: "CX8 - DOH", name: "CX8 - DOH" },
+            { code: "CX8 - DXB", name: "CX8 - DXB" },
+            { code: "CX8 - JED", name: "CX8 - JED" },
+            { code: "CX8 - JSK", name: "CX8 - JSK" }
+        ];
+        
+        const paxTypesData = [
+            { code: "AD", name: "Adult(s)" },
+            { code: "CHD", name: "Child(ren)" },
+            { code: "CHI", name: "Child(ren) Below 5 years" },
+            { code: "INF", name: "Infant(s)" },
+            { code: "INS", name: "Infant(s) with seat" },
+            { code: "OTS", name: "Passenger occupying two seats" },
+            { code: "MAJ", name: "PAST" },
+            { code: "ADHV", name: "Maldivian National - Adult(s)" },
+            { code: "PUBLISHER", name: "Maldivian National - Child(ren)" }
+        ];
+        
+        // Sample waiver rules data
+        let waiverRules = [
+            { id: 1, fareBasis: "U - Economy Value", leg: "Domestic OW", paxType: "Infant(s)", validityPeriod: "-", flightPeriod: "-", bookingPeriod: "-", flightNumbers: "-", ffpLevel: "-", modificationPenalty: true, refundPenalty: true },
+            { id: 2, fareBasis: "Q - Economy Promotional", leg: "CX8 - CAN", paxType: "Adult(s)", validityPeriod: "Trans: 2024-01-01", flightPeriod: "From: 2024-01-01 To: 2024-12-31", bookingPeriod: "-", flightNumbers: "100-110, 200A", ffpLevel: "GOLD", modificationPenalty: true, refundPenalty: false },
+            { id: 3, fareBasis: "N - Economy Value", leg: "CX8 - DXB", paxType: "Child(ren)", validityPeriod: "Travel: 2024-03-01", flightPeriod: "-", bookingPeriod: "From: 2024-02-01 To: 2024-02-28", flightNumbers: "6000-6999", ffpLevel: "SILVER", modificationPenalty: false, refundPenalty: true },
+            { id: 4, fareBasis: "X - Economy Saver", leg: "CX8 - DOH", paxType: "Infant(s) with seat", validityPeriod: "Book: 2024-01-15", flightPeriod: "From: 2024-04-01", bookingPeriod: "-", flightNumbers: "-", ffpLevel: "PLATINUM", modificationPenalty: true, refundPenalty: true },
+            { id: 5, fareBasis: "R - Economy Value", leg: "CX8 - JED", paxType: "Maldivian National - Adult(s)", validityPeriod: "-", flightPeriod: "-", bookingPeriod: "-", flightNumbers: "1100, 1200", ffpLevel: "DIAMOND", modificationPenalty: true, refundPenalty: true },
+            { id: 6, fareBasis: "K - Promotional Economy", leg: "CX8 - CCU", paxType: "Passenger occupying two seats", validityPeriod: "Trans: 2024-02-01 Travel: 2024-03-01", flightPeriod: "From: 2024-03-01 To: 2024-05-31", bookingPeriod: "From: 2024-01-01 To: 2024-02-28", flightNumbers: "300-350", ffpLevel: "GOLD", modificationPenalty: false, refundPenalty: false },
+            { id: 7, fareBasis: "V - Economy Saver", leg: "CX8 - CGP", paxType: "Child(ren) Below 5 years", validityPeriod: "-", flightPeriod: "-", bookingPeriod: "-", flightNumbers: "-", ffpLevel: "NONE", modificationPenalty: true, refundPenalty: false },
+            { id: 8, fareBasis: "U - Economy Value", leg: "CX8 - CLA", paxType: "PAST", validityPeriod: "Book: 2024-03-15", flightPeriod: "-", bookingPeriod: "-", flightNumbers: "400, 450, 500", ffpLevel: "SILVER", modificationPenalty: true, refundPenalty: true },
+            { id: 9, fareBasis: "Q - Economy Promotional", leg: "CX8 - JSK", paxType: "Maldivian National - Child(ren)", validityPeriod: "Trans: 2024-04-01", flightPeriod: "From: 2024-05-01", bookingPeriod: "From: 2024-03-01", flightNumbers: "700-750", ffpLevel: "PLATINUM", modificationPenalty: false, refundPenalty: true },
+            { id: 10, fareBasis: "N - Economy Value", leg: "CX8 - DAC", paxType: "Adult(s)", validityPeriod: "Travel: 2024-06-01", flightPeriod: "-", bookingPeriod: "-", flightNumbers: "-", ffpLevel: "GOLD", modificationPenalty: true, refundPenalty: true }
+        ];
+        
+        // Selected items storage (arrays for multiple selection)
+        let selectedFareBasis = [];
+        let selectedLegs = [];
+        let selectedPaxTypes = [];
+        
+        // Filtered items for search
+        let filteredFareBasis = [...fareBasisData];
+        let filteredLegs = [...legsData];
+        let filteredPaxTypes = [...paxTypesData];
+        
+        // Pagination variables
+        let currentPage = 1;
+        const itemsPerPage = 5;
+        let editingId = null; // Track if we're editing
+        
+        // Track if search has been performed
+        let searchPerformed = false;
+        
+        // Render the lists
+        function renderLists() {
+            // Fare Basis List
+            const fareBasisList = document.getElementById('fare_basis_list');
+            fareBasisList.innerHTML = '';
+            
+            filteredFareBasis.forEach(item => {
+                const isSelected = selectedFareBasis.some(selected => selected.code === item.code);
+                const listItem = document.createElement('div');
+                listItem.className = 'list_item';
+                if (isSelected) {
+                    listItem.classList.add('selected');
+                }
+                listItem.innerHTML = `
+                    <div style="display: flex; align-items: center;">
+                        <input type="checkbox" class="checkbox" ${isSelected ? 'checked' : ''} data-code="${item.code}" data-type="fare_basis">
+                        <span class="item_code">${item.code}</span> ${item.name}
+                    </div>
+                `;
+                
+                // Checkbox click handler
+                const checkbox = listItem.querySelector('.checkbox');
+                checkbox.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleSelection(item, 'fare_basis');
+                });
+                
+                // Row click handler
+                listItem.addEventListener('click', (e) => {
+                    if (e.target.type !== 'checkbox') {
+                        checkbox.checked = !checkbox.checked;
+                        toggleSelection(item, 'fare_basis');
+                    }
+                });
+                
+                fareBasisList.appendChild(listItem);
+            });
+            
+            // Update count
+            document.getElementById('fare_basis_count').textContent = selectedFareBasis.length;
+            
+            // Legs List
+            const legsList = document.getElementById('legs_list');
+            legsList.innerHTML = '';
+            
+            filteredLegs.forEach(item => {
+                const isSelected = selectedLegs.some(selected => selected.code === item.code);
+                const listItem = document.createElement('div');
+                listItem.className = 'list_item';
+                if (isSelected) {
+                    listItem.classList.add('selected');
+                }
+                listItem.innerHTML = `
+                    <div style="display: flex; align-items: center;">
+                        <input type="checkbox" class="checkbox" ${isSelected ? 'checked' : ''} data-code="${item.code}" data-type="leg">
+                        <span class="item_code">${item.code}</span> ${item.name}
+                    </div>
+                `;
+                
+                // Checkbox click handler
+                const checkbox = listItem.querySelector('.checkbox');
+                checkbox.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleSelection(item, 'leg');
+                });
+                
+                // Row click handler
+                listItem.addEventListener('click', (e) => {
+                    if (e.target.type !== 'checkbox') {
+                        checkbox.checked = !checkbox.checked;
+                        toggleSelection(item, 'leg');
+                    }
+                });
+                
+                legsList.appendChild(listItem);
+            });
+            
+            // Update count
+            document.getElementById('legs_count').textContent = selectedLegs.length;
+            
+            // Passenger Types List
+            const paxTypesList = document.getElementById('pax_types_list');
+            paxTypesList.innerHTML = '';
+            
+            filteredPaxTypes.forEach(item => {
+                const isSelected = selectedPaxTypes.some(selected => selected.code === item.code);
+                const listItem = document.createElement('div');
+                listItem.className = 'list_item';
+                if (isSelected) {
+                    listItem.classList.add('selected');
+                }
+                listItem.innerHTML = `
+                    <div style="display: flex; align-items: center;">
+                        <input type="checkbox" class="checkbox" ${isSelected ? 'checked' : ''} data-code="${item.code}" data-type="pax_type">
+                        <span class="item_code">${item.code}</span> ${item.name}
+                    </div>
+                `;
+                
+                // Checkbox click handler
+                const checkbox = listItem.querySelector('.checkbox');
+                checkbox.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleSelection(item, 'pax_type');
+                });
+                
+                // Row click handler
+                listItem.addEventListener('click', (e) => {
+                    if (e.target.type !== 'checkbox') {
+                        checkbox.checked = !checkbox.checked;
+                        toggleSelection(item, 'pax_type');
+                    }
+                });
+                
+                paxTypesList.appendChild(listItem);
+            });
+            
+            // Update count
+            document.getElementById('pax_types_count').textContent = selectedPaxTypes.length;
+            
+            // Enable/disable Add Waiver Rule button based on selections
+            const addButton = document.getElementById('add_waiver_btn');
+            if (selectedFareBasis.length > 0 && selectedLegs.length > 0 && selectedPaxTypes.length > 0) {
+                addButton.disabled = false;
+            } else {
+                addButton.disabled = true;
+            }
+        }
+        
+        // Toggle selection of an item
+        function toggleSelection(item, type) {
+            let array, selectedArray;
+            
+            switch(type) {
+                case 'fare_basis':
+                    array = selectedFareBasis;
+                    selectedArray = selectedFareBasis.find(selected => selected.code === item.code);
+                    break;
+                case 'leg':
+                    array = selectedLegs;
+                    selectedArray = selectedLegs.find(selected => selected.code === item.code);
+                    break;
+                case 'pax_type':
+                    array = selectedPaxTypes;
+                    selectedArray = selectedPaxTypes.find(selected => selected.code === item.code);
+                    break;
+            }
+            
+            if (selectedArray) {
+                // Remove from selection
+                const index = array.findIndex(selected => selected.code === item.code);
+                if (index > -1) {
+                    array.splice(index, 1);
+                }
+            } else {
+                // Add to selection
+                array.push(item);
+            }
+            
+            renderLists();
+        }
+        
+        // Filter lists based on search input
+        function setupSearchFilters() {
+            // Fare Basis search
+            document.getElementById('fare_basis_search').addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                filteredFareBasis = fareBasisData.filter(item => 
+                    item.code.toLowerCase().includes(searchTerm) || 
+                    item.name.toLowerCase().includes(searchTerm)
+                );
+                renderLists();
+            });
+            
+            // Legs search
+            document.getElementById('legs_search').addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                filteredLegs = legsData.filter(item => 
+                    item.code.toLowerCase().includes(searchTerm) || 
+                    item.name.toLowerCase().includes(searchTerm)
+                );
+                renderLists();
+            });
+            
+            // Passenger Types search
+            document.getElementById('pax_types_search').addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                filteredPaxTypes = paxTypesData.filter(item => 
+                    item.code.toLowerCase().includes(searchTerm) || 
+                    item.name.toLowerCase().includes(searchTerm)
+                );
+                renderLists();
+            });
+        }
+        
+        // Filter waiver rules based on selected parameters
+        function filterWaiverRules() {
+            if (!searchPerformed) {
+                return [];
+            }
+            
+            // For search flow, return all rules (no filtering)
+            return waiverRules;
+        }
+        
+        // Render the waiver rules table with pagination (Search Flow)
+        function renderWaiverTable() {
+            const tbody = document.getElementById('waiver_table_body');
+            tbody.innerHTML = '';
+            
+            const filteredRules = filterWaiverRules();
+            
+            // Show/hide table based on results
+            const resultsTable = document.getElementById('results_table');
+            const paginationSection = document.getElementById('pagination_section');
+            const noResultsMessage = document.getElementById('no_results_message');
+            
+            if (filteredRules.length > 0) {
+                resultsTable.style.display = 'block';
+                paginationSection.style.display = 'flex';
+                noResultsMessage.style.display = 'none';
+                
+                // Calculate pagination
+                const startIndex = (currentPage - 1) * itemsPerPage;
+                const endIndex = startIndex + itemsPerPage;
+                const currentItems = filteredRules.slice(startIndex, endIndex);
+                
+                currentItems.forEach((rule, index) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>
+                            <input type="checkbox" class="table_checkbox" data-index="${startIndex + index}">
+                        </td>
+                        <td>${rule.fareBasis}</td>
+                        <td>${rule.leg}</td>
+                        <td>${rule.paxType}</td>
+                        <td>${rule.validityPeriod}</td>
+                        <td>${rule.flightPeriod}</td>
+                        <td>${rule.bookingPeriod}</td>
+                        <td>${rule.flightNumbers}</td>
+                        <td>${rule.ffpLevel}</td>
+                        <td>${rule.modificationPenalty ? '<i class="mdi mdi-check-circle" style="color:#26a69a;"></i>' : '<i class="mdi mdi-close-circle" style="color:#e53e3e;"></i>'}</td>
+                        <td>${rule.refundPenalty ? '<i class="mdi mdi-check-circle" style="color:#26a69a;"></i>' : '<i class="mdi mdi-close-circle" style="color:#e53e3e;"></i>'}</td>
+                        <td>
+                            <i class="mdi mdi-pencil edit_icon" title="Edit Rule" data-id="${rule.id}"></i>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+                
+                // Update counter
+                const totalPages = Math.ceil(filteredRules.length / itemsPerPage);
+                const startItem = startIndex + 1;
+                const endItem = Math.min(endIndex, filteredRules.length);
+                document.getElementById('counter_label').textContent = `Showing ${startItem}-${endItem} of ${filteredRules.length} waiver rules`;
+                document.getElementById('page_info').textContent = `Page ${currentPage} / ${totalPages}`;
+                
+                // Update pagination buttons
+                document.getElementById('prev_page').disabled = currentPage === 1;
+                document.getElementById('next_page').disabled = currentPage === totalPages || totalPages === 0;
+                
+                // Add event listeners for edit (only edit icon, no delete)
+                document.querySelectorAll('.edit_icon').forEach(icon => {
+                    icon.addEventListener('click', function() {
+                        const id = parseInt(this.getAttribute('data-id'));
+                        editWaiverRule(id);
+                    });
+                });
+            } else {
+                // No results
+                resultsTable.style.display = 'none';
+                paginationSection.style.display = 'none';
+                noResultsMessage.style.display = searchPerformed ? 'block' : 'none';
+            }
+        }
+        
+        // Edit waiver rule (opens the form for editing)
+        function editWaiverRule(id) {
+            const rule = waiverRules.find(r => r.id === id);
+            if (!rule) return;
+            
+            editingId = id;
+            
+            // Set form title
+            document.getElementById('waiver_form_title').textContent = 'EDIT PENALTY WAIVER RULE';
+            
+            // Hide search results and show form
+            document.getElementById('results_table').style.display = 'none';
+            document.getElementById('pagination_section').style.display = 'none';
+            document.getElementById('search_summary').style.display = 'none';
+            document.getElementById('search_query_display').style.display = 'none';
+            
+            // Parse and fill form fields based on rule data
+            document.getElementById('flight_numbers').value = rule.flightNumbers !== '-' ? rule.flightNumbers : '';
+            document.getElementById('ffp_level').value = rule.ffpLevel !== '-' ? rule.ffpLevel : '';
+            document.getElementById('modification_check').checked = rule.modificationPenalty;
+            document.getElementById('refund_check').checked = rule.refundPenalty;
+            
+            // Show selected parameters display (empty for edit)
+            document.getElementById('selected_params_content').innerHTML = `
+                <div>Editing existing rule: ${rule.fareBasis}, ${rule.leg}, ${rule.paxType}</div>
+            `;
+            document.getElementById('selected_params_display').style.display = 'block';
+            
+            // Show the form
+            document.getElementById('waiver_form').style.display = 'block';
+            
+            // Scroll to the form
+            document.getElementById('waiver_form').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Search button click handler (Search Flow)
+        document.getElementById('search_parameters_btn').addEventListener('click', function() {
+            searchPerformed = true;
+            
+            // Hide any open form
+            document.getElementById('waiver_form').style.display = 'none';
+            
+            // Build search query
+            let query = "Q";
+            
+            if (selectedFareBasis.length > 0) {
+                query += " Fare Basis: " + selectedFareBasis.map(item => item.code).join(", ");
+            }
+            
+            if (selectedLegs.length > 0) {
+                query += " | Legs: " + selectedLegs.map(item => item.code).join(", ");
+            }
+            
+            if (selectedPaxTypes.length > 0) {
+                query += " | Pax Types: " + selectedPaxTypes.map(item => item.code).join(", ");
+            }
+            
+            // Show search query
+            document.getElementById('query_text').textContent = query;
+            document.getElementById('search_query_display').style.display = 'block';
+            
+            // Show search summary
+            const summaryContent = document.getElementById('summary_content');
+            let summaryHTML = '';
+            
+            if (selectedFareBasis.length > 0) {
+                summaryHTML += `<div><strong>Fare Basis:</strong> ${selectedFareBasis.map(item => `${item.code} (${item.name})`).join(', ')}</div>`;
+            }
+            
+            if (selectedLegs.length > 0) {
+                summaryHTML += `<div><strong>Legs:</strong> ${selectedLegs.map(item => `${item.code} (${item.name})`).join(', ')}</div>`;
+            }
+            
+            if (selectedPaxTypes.length > 0) {
+                summaryHTML += `<div><strong>Passenger Types:</strong> ${selectedPaxTypes.map(item => `${item.code} (${item.name})`).join(', ')}</div>`;
+            }
+            
+            const filteredRules = waiverRules;
+            const combinationCount = selectedFareBasis.length * selectedLegs.length * selectedPaxTypes.length;
+            
+            summaryHTML += `<div style="margin-top: 10px; color: #26a69a; font-weight: 600;">
+                Found ${filteredRules.length} waiver rules
+            </div>`;
+            
+            if (combinationCount > 0) {
+                summaryHTML += `<div style="margin-top: 5px; color: #64748b; font-size: 11px;">
+                    ${combinationCount} potential new waiver combinations
+                </div>`;
+            }
+            
+            summaryContent.innerHTML = summaryHTML;
+            document.getElementById('search_summary').style.display = 'block';
+            
+            // Reset to first page and render table
+            currentPage = 1;
+            renderWaiverTable();
+            
+            // Show success message
+            alert(`Search performed. Showing ${filteredRules.length} waiver rules.`);
+        });
+        
+        // Add Waiver Rule button click handler (Add Flow)
+        document.getElementById('add_waiver_btn').addEventListener('click', function() {
+            // Reset editing mode
+            editingId = null;
+            document.getElementById('waiver_form_title').textContent = 'ADD PENALTY WAIVER RULE';
+            
+            // Hide search results
+            document.getElementById('results_table').style.display = 'none';
+            document.getElementById('pagination_section').style.display = 'none';
+            document.getElementById('search_summary').style.display = 'none';
+            document.getElementById('search_query_display').style.display = 'none';
+            document.getElementById('no_results_message').style.display = 'none';
+            
+            // Show selected parameters display
+            let paramsHTML = '';
+            
+            if (selectedFareBasis.length > 0) {
+                paramsHTML += `<div><strong>Fare Basis:</strong> ${selectedFareBasis.map(item => `${item.code} (${item.name})`).join(', ')}</div>`;
+            }
+            
+            if (selectedLegs.length > 0) {
+                paramsHTML += `<div><strong>Legs:</strong> ${selectedLegs.map(item => `${item.code} (${item.name})`).join(', ')}</div>`;
+            }
+            
+            if (selectedPaxTypes.length > 0) {
+                paramsHTML += `<div><strong>Passenger Types:</strong> ${selectedPaxTypes.map(item => `${item.code} (${item.name})`).join(', ')}</div>`;
+            }
+            
+            document.getElementById('selected_params_content').innerHTML = paramsHTML;
+            document.getElementById('selected_params_display').style.display = 'block';
+            
+            // Clear form for new entry
+            clearForm();
+            
+            // Show the penalty waiver form
+            document.getElementById('waiver_form').style.display = 'block';
+            
+            // Scroll to the form
+            document.getElementById('waiver_form').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Save waiver button click handler
+        document.getElementById('save_waiver_btn').addEventListener('click', function() {
+            // Get form values
+            const transactionFrom = document.getElementById('transaction_from').value;
+            const transactionTo = document.getElementById('transaction_to').value;
+            const travelFrom = document.getElementById('travel_from').value;
+            const travelTo = document.getElementById('travel_to').value;
+            const bookingFrom = document.getElementById('booking_from').value;
+            const bookingTo = document.getElementById('booking_to').value;
+            const flightFrom = document.getElementById('flight_from').value;
+            const flightTo = document.getElementById('flight_to').value;
+            const bookingPeriodFrom = document.getElementById('booking_period_from').value;
+            const bookingPeriodTo = document.getElementById('booking_period_to').value;
+            const flightNumbers = document.getElementById('flight_numbers').value || '-';
+            const ffpLevel = document.getElementById('ffp_level').value || '-';
+            const modificationChecked = document.getElementById('modification_check').checked;
+            const refundChecked = document.getElementById('refund_check').checked;
+            
+            // Create validity period string
+            let validityPeriod = '-';
+            if (transactionFrom || travelFrom || bookingFrom) {
+                validityPeriod = '';
+                if (transactionFrom) validityPeriod += `Trans: ${transactionFrom}${transactionTo ? ` to ${transactionTo}` : ''} `;
+                if (travelFrom) validityPeriod += `Travel: ${travelFrom}${travelTo ? ` to ${travelTo}` : ''} `;
+                if (bookingFrom) validityPeriod += `Book: ${bookingFrom}${bookingTo ? ` to ${bookingTo}` : ''}`;
+                validityPeriod = validityPeriod.trim();
+            }
+            
+            // Create flight period string
+            let flightPeriod = '-';
+            if (flightFrom || flightTo) {
+                flightPeriod = '';
+                if (flightFrom) flightPeriod += `From: ${flightFrom} `;
+                if (flightTo) flightPeriod += `To: ${flightTo}`;
+                flightPeriod = flightPeriod.trim();
+            }
+            
+            // Create booking period string
+            let bookingPeriod = '-';
+            if (bookingPeriodFrom || bookingPeriodTo) {
+                bookingPeriod = '';
+                if (bookingPeriodFrom) bookingPeriod += `From: ${bookingPeriodFrom} `;
+                if (bookingPeriodTo) bookingPeriod += `To: ${bookingPeriodTo}`;
+                bookingPeriod = bookingPeriod.trim();
+            }
+            
+            if (editingId) {
+                // Update existing rule
+                const ruleIndex = waiverRules.findIndex(rule => rule.id === editingId);
+                if (ruleIndex !== -1) {
+                    waiverRules[ruleIndex] = {
+                        ...waiverRules[ruleIndex],
+                        validityPeriod: validityPeriod,
+                        flightPeriod: flightPeriod,
+                        bookingPeriod: bookingPeriod,
+                        flightNumbers: flightNumbers,
+                        ffpLevel: ffpLevel,
+                        modificationPenalty: modificationChecked,
+                        refundPenalty: refundChecked
+                    };
+                    
+                    alert('Waiver rule updated successfully!');
+                }
+            } else {
+                // Create new waiver rules for all selected combinations
+                let rulesCreated = 0;
+                
+                selectedFareBasis.forEach(fareBasis => {
+                    selectedLegs.forEach(leg => {
+                        selectedPaxTypes.forEach(paxType => {
+                            // Check if this combination already exists
+                            const exists = waiverRules.some(rule => 
+                                rule.fareBasis === fareBasis.name && 
+                                rule.leg === leg.name && 
+                                rule.paxType === paxType.name
+                            );
+                            
+                            if (!exists) {
+                                const newId = waiverRules.length > 0 ? Math.max(...waiverRules.map(r => r.id)) + 1 : 1;
+                                waiverRules.push({
+                                    id: newId,
+                                    fareBasis: fareBasis.name,
+                                    leg: leg.name,
+                                    paxType: paxType.name,
+                                    validityPeriod: validityPeriod,
+                                    flightPeriod: flightPeriod,
+                                    bookingPeriod: bookingPeriod,
+                                    flightNumbers: flightNumbers,
+                                    ffpLevel: ffpLevel,
+                                    modificationPenalty: modificationChecked,
+                                    refundPenalty: refundChecked
+                                });
+                                rulesCreated++;
+                            }
+                        });
+                    });
+                });
+                
+                alert(`${rulesCreated} new waiver rules added successfully!`);
+            }
+            
+            // Hide the form
+            document.getElementById('waiver_form').style.display = 'none';
+            document.getElementById('selected_params_display').style.display = 'none';
+            
+            // Clear selections and form only if not editing
+            if (!editingId) {
+                clearSelections();
+            }
+            clearForm();
+            
+            editingId = null;
+        });
+        
+        // Cancel button click handler
+        document.getElementById('cancel_waiver_btn').addEventListener('click', function() {
+            if (confirm('Are you sure you want to cancel? All unsaved changes will be lost.')) {
+                // Hide the form
+                document.getElementById('waiver_form').style.display = 'none';
+                document.getElementById('selected_params_display').style.display = 'none';
+                
+                // Clear form
+                clearForm();
+                editingId = null;
+            }
+        });
+        
+        // Clear buttons handlers
+        document.getElementById('clear_fare_basis').addEventListener('click', function() {
+            selectedFareBasis = [];
+            renderLists();
+        });
+        
+        document.getElementById('clear_legs').addEventListener('click', function() {
+            selectedLegs = [];
+            renderLists();
+        });
+        
+        document.getElementById('clear_pax_types').addEventListener('click', function() {
+            selectedPaxTypes = [];
+            renderLists();
+        });
+        
+        // Delete All passenger types button
+        document.getElementById('delete_all_pax').addEventListener('click', function() {
+            if (confirm('Are you sure you want to delete all passenger types?')) {
+                selectedPaxTypes = [];
+                renderLists();
+            }
+        });
+        
+        // Close search summary
+        document.getElementById('close_summary').addEventListener('click', function() {
+            document.getElementById('search_summary').style.display = 'none';
+        });
+        
+        // Pagination handlers
+        document.getElementById('prev_page').addEventListener('click', function() {
+            if (currentPage > 1) {
+                currentPage--;
+                renderWaiverTable();
+            }
+        });
+        
+        document.getElementById('next_page').addEventListener('click', function() {
+            const filteredRules = waiverRules;
+            const totalPages = Math.ceil(filteredRules.length / itemsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderWaiverTable();
+            }
+        });
+        
+        // Clear all selections
+        function clearSelections() {
+            selectedFareBasis = [];
+            selectedLegs = [];
+            selectedPaxTypes = [];
+            renderLists();
+        }
+        
+        // Clear form
+        function clearForm() {
+            document.getElementById('transaction_from').value = '';
+            document.getElementById('transaction_to').value = '';
+            document.getElementById('travel_from').value = '';
+            document.getElementById('travel_to').value = '';
+            document.getElementById('booking_from').value = '';
+            document.getElementById('booking_to').value = '';
+            document.getElementById('flight_from').value = '';
+            document.getElementById('flight_to').value = '';
+            document.getElementById('booking_period_from').value = '';
+            document.getElementById('booking_period_to').value = '';
+            document.getElementById('flight_numbers').value = '';
+            document.getElementById('ffp_level').value = '';
+            document.getElementById('modification_check').checked = true;
+            document.getElementById('refund_check').checked = true;
+            document.getElementById('transaction_include').checked = true;
+            document.getElementById('travel_include').checked = true;
+            document.getElementById('booking_include').checked = true;
+        }
+
+        // Sidebar initialization function - fixed to allow all menus to open
+        function initializeSidebar() {
+            const sidebar = document.getElementById('main_sidebar');
+            const content = document.getElementById('main_content');
+            const toggleBtn = document.getElementById('sidebar_toggle_header');
+            const toggleIcon = document.getElementById('sidebar_toggle_icon');
+            const mobileOverlay = document.getElementById('mobileOverlay');
+            const isMobile = window.innerWidth <= 768;
+            
+            // Add data-title attributes for tooltips
+            document.querySelectorAll('.menu_item').forEach(menuItem => {
+                const menuText = menuItem.querySelector('.menu_item_text');
+                if (menuText) {
+                    menuItem.setAttribute('data-title', menuText.textContent);
+                }
+            });
+            
+            // Menu state management
+            const menuState = {
+                'menu_classes': false,
+                'menu_fares': false,
+                'menu_taxes': true, // Taxes menu is active by default
+                'menu_others': false
+            };
+            
+            // Track active menu and submenu
+            let activeMenu = 'menu_taxes';
+            
+            function closeAllMenusExcept(exceptMenuId = null) {
+                document.querySelectorAll('.menu_item').forEach(menu => {
+                    const menuId = menu.id;
+                    if (menuId !== exceptMenuId) {
+                        menu.classList.remove('expanded');
+                        menu.classList.remove('active');
+                        const submenu = document.getElementById(`submenu_${menuId.split('_')[1]}`);
+                        if (submenu) {
+                            submenu.classList.remove('expanded');
+                            // Remove active class from all submenu items
+                            submenu.querySelectorAll('.submenu_item').forEach(item => {
+                                item.classList.remove('active');
+                            });
+                        }
+                        menuState[menuId] = false;
+                    }
+                });
+            }
+            
+            function expandMenu(menuId) {
+                const menuItem = document.getElementById(menuId);
+                const submenu = document.getElementById(`submenu_${menuId.split('_')[1]}`);
+                
+                if (!menuItem || !submenu) return;
+                
+                menuItem.classList.add('expanded');
+                menuItem.classList.add('active');
+                submenu.classList.add('expanded');
+                menuState[menuId] = true;
+                activeMenu = menuId;
+            }
+            
+            function collapseMenu(menuId) {
+                const menuItem = document.getElementById(menuId);
+                const submenu = document.getElementById(`submenu_${menuId.split('_')[1]}`);
+                
+                if (!menuItem || !submenu) return;
+                
+                menuItem.classList.remove('expanded');
+                menuItem.classList.remove('active');
+                submenu.classList.remove('expanded');
+                // Remove active class from submenu items
+                submenu.querySelectorAll('.submenu_item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                menuState[menuId] = false;
+                if (activeMenu === menuId) activeMenu = null;
+            }
+            
+            function toggleMenu(menuId) {
+                if (menuState[menuId]) {
+                    collapseMenu(menuId);
+                } else {
+                    closeAllMenusExcept(menuId);
+                    expandMenu(menuId);
+                }
+            }
+            
+            function setActiveSubmenu(submenuItem) {
+                // Remove active class from all submenu items
+                document.querySelectorAll('.submenu_item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Add active class to clicked submenu item
+                submenuItem.classList.add('active');
+                
+                // Ensure parent menu is expanded and active
+                const parentMenu = submenuItem.closest('.submenu').previousElementSibling;
+                if (parentMenu && parentMenu.classList.contains('menu_item')) {
+                    closeAllMenusExcept(parentMenu.id);
+                    expandMenu(parentMenu.id);
+                }
+            }
+            
+            // Set up menu click handlers for ALL menus
+            document.querySelectorAll('.menu_item').forEach(menuItem => {
+                const menuId = menuItem.id;
+                menuItem.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    toggleMenu(menuId);
+                });
+            });
+            
+            // Set up submenu click handlers
+            document.querySelectorAll('.submenu_item').forEach(submenuItem => {
+                submenuItem.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    setActiveSubmenu(this);
+                });
+            });
+            
+            // Set "Penalty Waiver Setup" as active
+            const waiverMenuItem = document.querySelector('a[href="PenaltyWaiverSetup.html"]');
+            if (waiverMenuItem) {
+                waiverMenuItem.classList.add('active');
+                // Ensure parent menu is expanded
+                const parentMenu = waiverMenuItem.closest('.submenu').previousElementSibling;
+                if (parentMenu && parentMenu.classList.contains('menu_item')) {
+                    expandMenu(parentMenu.id);
+                }
+            } else {
+                // If we can't find the specific menu item, just expand taxes
+                expandMenu('menu_taxes');
+            }
+            
+            function toggleSidebar() {
+                const isCollapsed = sidebar.classList.contains('collapsed');
+                
+                if (isMobile) {
+                    sidebar.classList.toggle('mobile-open');
+                    mobileOverlay.classList.toggle('active');
+                    
+                    if (sidebar.classList.contains('mobile-open')) {
+                        toggleIcon.classList.remove('mdi-menu');
+                        toggleIcon.classList.add('mdi-close');
+                    } else {
+                        toggleIcon.classList.remove('mdi-close');
+                        toggleIcon.classList.add('mdi-menu');
+                    }
+                } else {
+                    sidebar.classList.toggle('collapsed');
+                    content.classList.toggle('collapsed');
+                    
+                    if (sidebar.classList.contains('collapsed')) {
+                        toggleIcon.classList.remove('mdi-menu');
+                        toggleIcon.classList.add('mdi-chevron-right');
+                    } else {
+                        toggleIcon.classList.remove('mdi-chevron-right');
+                        toggleIcon.classList.add('mdi-menu');
+                    }
+                }
+            }
+            
+            // Toggle sidebar from button
+            toggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleSidebar();
+            });
+            
+            // Close sidebar when clicking on overlay (mobile)
+            mobileOverlay.addEventListener('click', () => {
+                if (isMobile) {
+                    sidebar.classList.remove('mobile-open');
+                    mobileOverlay.classList.remove('active');
+                    toggleIcon.classList.remove('mdi-close');
+                    toggleIcon.classList.add('mdi-menu');
+                }
+            });
+            
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                const newIsMobile = window.innerWidth <= 768;
+                if (isMobile !== newIsMobile) {
+                    // Reload on mobile/desktop switch for simplicity
+                    window.location.reload();
+                }
+            });
+            
+            // Initialize sidebar state
+            if (isMobile) {
+                sidebar.classList.add('collapsed');
+                content.classList.add('collapsed');
+                sidebar.classList.remove('mobile-open');
+            } else {
+                sidebar.classList.remove('collapsed');
+                content.classList.remove('collapsed');
+            }
+        }
+    </script>
+        <div class="theme-fab">
+            <div class="theme-picker-panel" id="tpPanel">
+                <div class="tp-circle" data-theme="mono" style="background:#111827" title="Mono" onclick="pssSet('mono')"></div>
+                <div class="tp-circle" data-theme="midnight" style="background:#831843" title="Midnight" onclick="pssSet('midnight')"></div>
+                <div class="tp-circle" data-theme="indigo" style="background:#312e81" title="Indigo" onclick="pssSet('indigo')"></div>
+                <div class="tp-circle" data-theme="ocean" style="background:#0c4a6e" title="Ocean" onclick="pssSet('ocean')"></div>
+                <div class="tp-circle" data-theme="emerald" style="background:#064e3b" title="Emerald" onclick="pssSet('emerald')"></div>
+                <div class="tp-circle" data-theme="forest" style="background:#10b981" title="Forest" onclick="pssSet('forest')"></div>
+                <div class="tp-circle" data-theme="sky" style="background:#0284c7" title="Sky" onclick="pssSet('sky')"></div>
+                <div class="tp-circle" data-theme="amethyst" style="background:#7c3aed" title="Amethyst" onclick="pssSet('amethyst')"></div>
+                <div class="tp-circle" data-theme="sunrise" style="background:#eab308" title="Sunrise" onclick="pssSet('sunrise')"></div>
+                <button class="tp-x" onclick="document.getElementById('tpPanel').classList.remove('open')">&#x2715;</button>
+            </div>
+            <button class="tp-fab" onclick="document.getElementById('tpPanel').classList.toggle('open')" title="Theme">
+                <span class="mdi mdi-palette-outline"></span>
+            </button>
+        </div>
+    <script>
+        (function(){
+            var t = localStorage.getItem('pss_theme') || 'sky';
+            document.documentElement.setAttribute('data-theme', t);
+            document.addEventListener('DOMContentLoaded', function(){
+                document.querySelectorAll('.tp-circle').forEach(function(el){
+                    el.classList.toggle('active', el.getAttribute('data-theme') === t);
+                });
+            });
+        })();
+        function pssSet(name){
+            document.documentElement.setAttribute('data-theme', name);
+            localStorage.setItem('pss_theme', name);
+            document.querySelectorAll('.tp-circle').forEach(function(el){
+                el.classList.toggle('active', el.getAttribute('data-theme') === name);
+            });
+            document.getElementById('tpPanel').classList.remove('open');
+        }
+    </script>
+</body>
+</html>

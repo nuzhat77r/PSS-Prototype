@@ -1,0 +1,29 @@
+.cabin-chip.over { background: #fee2e2; color: #991b1b; }
+.cabin-chip.over b { color: #991b1b; }
+
+.lf-bar { position: relative; width: 90px; height: 18px; border-radius: 4px; background: var(--gray-100); overflow: hidden; }
+.lf-bar span { position: absolute; inset: 0 auto 0 0; background: #86b6ef; }
+.lf-bar span.high { background: #2a78d6; }
+.lf-bar span.over { background: #d03b3b; }
+.lf-bar em { position: relative; display: block; padding-left: 6px; font-style: normal; font-size: 0.72rem; font-weight: 700; line-height: 18px; color: var(--gray-700); }
+
+.leg-times { display: grid; grid-template-columns: minmax(90px, 1fr) 130px 120px 130px 64px auto; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 0.85rem; }
+.action-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+/* Transfer pax */
+.transfer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 1100px) { .transfer-grid { grid-template-columns: minmax(0, 1fr); } }
+.flight-card { padding: 12px 14px; border-radius: 8px; background: var(--gray-50); border: 1px solid var(--gray-200); }
+.flight-card h3 { margin: 0; font-size: 1rem; font-weight: 700; color: var(--primary); }
+.pnr-list { max-height: 520px; overflow-y: auto; }
+.pnr-row { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; padding: 9px 10px; border-bottom: 1px solid var(--gray-200); cursor: pointer; }
+.pnr-row:hover { background: var(--gray-50); }
+.pnr-row.selected { background: #f0f9ff; }
+.pnr-row input { margin-top: 3px; }
+.pnr-loc { font-weight: 700; color: var(--primary); letter-spacing: 0.5px; }
+.pnr-names { font-size: 0.8rem; color: var(--gray-600); }
+.pnr-meta { text-align: right; font-size: 0.75rem; color: var(--gray-500); }
+
+/* RBD Offer: closed RBDs (inactive or force-closed) are greyed out. */
+.tl-table tr.rbd-closed td { color: var(--gray-400); background: var(--gray-50, #f8fafc); }
+.tl-table tr.rbd-closed .rbd-letter { opacity: 0.5; text-decoration: line-through; }

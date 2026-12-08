@@ -1,0 +1,3 @@
+/* Page-level layout for the Availabilities Tracking screen (the prototype's scrolling <main class="main-content">). */
+.av-proto { display: block; background: transparent; font-family: 'Inter', system-ui, sans-serif; }
+.av-proto .av-page { max-height: calc(100vh - var(--topbar-height, 70px) - 28px); overflow-y: auto; padding: 1px; }

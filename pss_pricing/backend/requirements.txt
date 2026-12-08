@@ -1,0 +1,12 @@
+fastapi==0.141.1
+uvicorn[standard]==0.54.0
+SQLAlchemy==2.1.1
+alembic==1.20.0
+pydantic==2.13.5
+pydantic-settings==2.15.0
+# Server-to-server calls to the Inventory API (read only)
+httpx==0.28.1
+# IANA time zones on Windows (zoneinfo)
+tzdata==2026.4
+# PostgreSQL driver for production (PRICING_DATABASE_URL=postgresql+psycopg://…)
+# psycopg[binary]==3.2.*

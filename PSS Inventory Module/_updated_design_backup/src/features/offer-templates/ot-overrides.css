@@ -1,0 +1,19 @@
+/* Glue between the prototype's page stylesheets (ot-list / ot-restrictions / ot-settings.css, generated and scoped)
+   and the React app shell: the shell already provides the sidebar, top bar and <main>, so the prototype's own
+   <main class="main-content"> becomes .ot-inner here. */
+.ot-page { margin: -20px; min-height: calc(100vh - var(--topbar-height)); background: var(--bg-body, #f4f7fa); }
+@media (max-width: 768px) { .ot-page { margin: -12px; } }
+
+.ot-list .ot-inner { padding: 10px; height: calc(100vh - var(--topbar-height)); overflow: hidden; display: flex; flex-direction: column; }
+.ot-list .ot-inner > .search-filter-bar { display: none; }
+.ot-list .ot-inner > .search-filter-bar.visible { display: block; }
+.ot-list .modal-overlay.show { display: flex; }
+
+.ot-restrictions .ot-inner { display: block; padding: 20px 24px 28px; height: calc(100vh - var(--topbar-height)); overflow-y: auto; overflow-x: hidden; }
+
+.ot-settings .ot-inner { min-width: 0; padding: 22px 24px 0; }
+
+/* Restrictions Log page (the prototype shows it inside the list page; here it is its own route) */
+.ot-list .ot-inner.rl-page > #restrictionsLogView { display: flex; }
+
+.ot-toasts { position: fixed; right: 20px; bottom: 20px; z-index: 3000; display: flex; flex-direction: column; gap: 10px; }

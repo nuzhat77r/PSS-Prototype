@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts are bundled from @fontsource (imported in main.tsx), so they work offline. */
+
+@layer base {
+  :root {
+    --background: 200 10% 98%;
+    --foreground: 200 18% 13%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 18% 13%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 18% 13%;
+
+    --primary: 200 14% 24%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 10% 94%;
+    --secondary-foreground: 200 14% 24%;
+
+    --muted: 200 8% 95%;
+    --muted-foreground: 200 6% 42%;
+
+    --accent: 170 48% 38%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 8% 88%;
+    --input: 200 8% 88%;
+    --ring: 170 48% 38%;
+
+    --radius: 0.5rem;
+
+    --gold: 170 48% 38%;
+    --gold-light: 168 42% 48%;
+    --gold-dark: 172 52% 28%;
+    --sapphire: 200 14% 24%;
+    --sapphire-light: 200 8% 42%;
+    --sapphire-dark: 200 16% 16%;
+    --navy: 200 18% 13%;
+    --sky: 190 15% 90%;
+    --sky-light: 190 15% 95%;
+    --sky-dark: 190 12% 80%;
+
+    --sidebar-background: 200 14% 20%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 170 48% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 200 12% 28%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 200 10% 36%;
+    --sidebar-ring: 170 48% 45%;
+  }
+
+  .dark {
+    --background: 213 50% 6%;
+    --foreground: 210 20% 95%;
+
+    --card: 213 50% 10%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 213 50% 10%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 43 80% 50%;
+    --primary-foreground: 213 40% 10%;
+
+    --secondary: 210 30% 18%;
+    --secondary-foreground: 210 20% 95%;
+
+    --muted: 210 30% 15%;
+    --muted-foreground: 210 15% 60%;
+
+    --accent: 210 80% 35%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 30% 20%;
+    --input: 210 30% 20%;
+    --ring: 43 80% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+/* Home page carousel: each slide's text fades up into place. */
+@keyframes fade-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.animate-fade-in { animation: fade-in 0.6s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .animate-fade-in { animation: none; } }
+
+/* Booking with SkyStar Miles (member journey): buttons in a muted grey-brown instead of red. */
+.ss-award .bg-ss-red { background-color: #7A6E63; box-shadow: none; }
+.ss-award .hover\:bg-ss-red-hover:hover { background-color: #665B51; }

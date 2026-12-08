@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.materialdesignicons.com/5.4.55/css/materialdesignicons.min.css">
+    <title>Ancillary Services — PSS Inventory</title>
+    <link rel="stylesheet" href="css/ancillary-management.css">
+</head>
+<body>
+<nav class="sidebar" id="sidebar">
+  <a href="index.html" class="sidebar-brand-link">
+    <div class="sidebar-brand">
+      <div class="brand-content">
+        <i class="fa-solid fa-plane-up brand-icon"></i>
+        <span class="sidebar-brand-text">PSS-Inventory</span>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+    </div>
+  </a>
+
+  <div class="sidebar-menu">
+    <div class="submodule-header">Aircraft Manage</div>
+    <a href="aircraft-cabins.html" class="feature-link"><i class="fa-solid fa-chair"></i><span>Aircraft Cabins</span></a>
+    <a href="aircraft-types.html" class="feature-link"><i class="fa-solid fa-plane"></i><span>Aircraft Types</span></a>
+    <a href="aircraft-configuration.html" class="feature-link"><i class="fa-solid fa-jet-fighter-up"></i><span>Aircraft Configuration</span></a>
+    <a href="seat-mapping.html" class="feature-link"><i class="fa-solid fa-map"></i><span>Seat Mapping</span></a>
+
+    <div class="submenu-container">
+      <div class="feature-link submenu-trigger active" id="ancillaryTrigger" aria-expanded="false">
+        <a class="link-content" href="ancillary-management.html" id="ancillaryTextLink">
+          <i class="fa-solid fa-layer-group"></i>
+          <span>Ancillary &amp; SSR Groups</span>
+        </a>
+        <span class="toggle-icon" id="expandIconBtn">
+          <i class="fa-solid fa-chevron-right"></i>
+        </span>
+      </div>
+      <div class="submenu-items" id="ancillarySubmenuItems">
+        <a href="ancillary-management.html" class="submenu-item">
+          <i class="fa-solid fa-cube"></i><span>Ancillary Management</span>
+        </a>
+        <a href="ssr-management.html" class="submenu-item">
+          <i class="fa-solid fa-tag"></i><span>SSR Management</span>
+        </a>
+      </div>
+    </div>
+
+    <a href="rbds-setup.html" class="feature-link"><i class="fa-solid fa-cube"></i><span>RBDs Setup</span></a>
+    <a href="offer-template.html" class="feature-link"><i class="fa-solid fa-file-contract"></i><span>Offer Template</span></a>
+
+    <div class="submodule-header">Airport Manage</div>
+    <a href="operating-airports.html" class="feature-link"><i class="fa-solid fa-building"></i><span>Operating Airports</span></a>
+    <a href="dcs-airports.html" class="feature-link"><i class="fa-solid fa-terminal"></i><span>DCS Airports</span></a>
+    <a href="city-pairs.html" class="feature-link"><i class="fa-solid fa-route"></i><span>City Pairs (Route)</span></a>
+    <a href="metropoliton-city.html" class="feature-link"><i class="fa-solid fa-city"></i><span>Metropoliton City</span></a>
+
+    <div class="submodule-header">Flight Schedule</div>
+    <a href="flight-schedules.html" class="feature-link"><i class="fa-solid fa-calendar-week"></i><span>Flight Schedules</span></a>
+    <a href="flight-lists.html" class="feature-link"><i class="fas fa-list"></i><span>Flight Lists</span></a>
+    <a href="connecting-flights.html" class="feature-link"><i class="fa-solid fa-link"></i><span>Connecting Flights</span></a>
+    <a href="flight-timetable.html" class="feature-link"><i class="fa-solid fa-calendar-alt"></i><span>Flight Timetable</span></a>
+    <a href="availabilities-tracking.html" class="feature-link"><i class="fa-solid fa-chart-line"></i><span>Availabilities Tracking</span></a>
+  </div>
+</nav>
+
+<!-- ══════ PAGE WRAPPER ══════ -->
+<div class="page-wrapper">
+
+<!-- TOP BAR -->
+  <header class="top-bar">
+    <div class="module-buttons">
+      <button class="module-btn inventory">Inventory</button>
+      <button class="module-btn pricing">Pricing</button>
+      <button class="module-btn sales">Sales</button>
+      <button class="module-btn postflight">Post Flight Management</button>
+      <button class="module-btn reports">Reports</button>
+      <button class="module-btn administration" id="adminButton">Administration</button>
+    </div>
+    <div class="topbar-right">
+      <div class="admin-login">
+        <div class="admin-icon"><i class="fa-solid fa-user-tie"></i></div>
+        <div class="admin-info">
+          <span class="admin-name">Admin User</span>
+          <span class="admin-status"><span class="status-dot"></span>Online</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CATEGORY NAV -->
+  <div class="cat-nav-wrapper">
+    <nav class="cat-nav" id="catNav">
+      <button class="cat-btn active" data-cat="all">
+        <span class="cat-ic"><i class="fa-solid fa-grid-2"></i></span>
+        All Services
+        <span class="cat-count" id="cc-all">0</span>
+      </button>
+      <button class="cat-btn" data-cat="seat">
+        <span class="cat-ic"><i class="fa-solid fa-chair"></i></span>
+        Seat Selection
+        <span class="cat-count" id="cc-seat">0</span>
+      </button>
+      <button class="cat-btn" data-cat="baggage">
+        <span class="cat-ic"><i class="fa-solid fa-suitcase-rolling"></i></span>
+        Additional Prepaid Baggage
+        <span class="cat-count" id="cc-baggage">0</span>
+      </button>
+      <button class="cat-btn" data-cat="food">
+        <span class="cat-ic"><i class="fa-solid fa-utensils"></i></span>
+        In-Flight Food
+        <span class="cat-count" id="cc-food">0</span>
+      </button>
+      <button class="cat-btn" data-cat="gift">
+        <span class="cat-ic"><i class="fa-solid fa-gift"></i></span>
+        Gifts &amp; Retail
+        <span class="cat-count" id="cc-gift">0</span>
+      </button>
+      <button class="cat-btn" data-cat="priority">
+        <span class="cat-ic"><i class="fa-solid fa-crown"></i></span>
+        Priority Services
+        <span class="cat-count" id="cc-priority">0</span>
+      </button>
+    </nav>
+    <button class="add-cat-btn" id="addCategoryBtn"><i class="fa-solid fa-plus"></i> Add Category</button>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+
+    <!-- Page Header + Products (hidden when Seat Selection is active) -->
+    <div id="mainContentArea">
+      <div class="page-header">
+        <div class="page-header-left">
+          <div class="page-eyebrow" id="pgEyebrow">All Services</div>
+          <div class="page-title" id="pgTitle">Ancillary Services</div>
+          <div class="page-title-underline"></div>
+          <div class="page-subtitle" id="pgSub">Manage and configure all ancillary products for pricing</div>
+        </div>
+        <div class="page-controls">
+          <div class="search-field">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Search ancillaries&#8230;">
+          </div>
+          <select class="f-select" id="statusFilter" style="height:38px;width:140px;font-size:13px;padding:0 12px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--white);color:var(--navy);cursor:pointer;">
+            <option value="all">All Status</option>
+            <option value="active">Active</option>
+            <option value="featured">Featured</option>
+          </select>
+          <div class="view-toggle">
+            <button class="view-btn active" id="vGrid" title="Grid"><i class="fa-solid fa-grid-2"></i></button>
+            <button class="view-btn" id="vList" title="List"><i class="fa-solid fa-list"></i></button>
+          </div>
+          <div class="cat-nav-actions">
+            <button class="tb-btn"><i class="fa-solid fa-arrow-up-from-bracket"></i> Import</button>
+            <button class="tb-btn"><i class="fa-solid fa-arrow-down-to-bracket"></i> Export</button>
+            <button class="tb-btn" id="resetDataBtn" title="Reset to default data"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <button class="tb-btn tb-btn-primary" id="openAddBtn">
+              <i class="fa-solid fa-plus"></i> Add Ancillary
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Food subcategory chips (shown when food is active) -->
+      <div class="subcat-row" id="subcatRow" style="display:none;"></div>
+
+      <!-- Product Grid -->
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+
+    <!-- Seat Mapping Area: Seat Map, Seat Price Editor, City Pair Pricing -->
+    <div id="seatMapArea" style="display:none;">
+
+      <div class="seat_layout">
+        <div>
+          <!-- SEAT MAP -->
+          <div class="aircraft_panel">
+            <div class="aircraft_panel_header">
+              <div class="aircraft_panel_title"><span class="mdi mdi-airplane" style="color:#FF9800;"></span> <span id="aircraft_title_label">Boeing 737-800</span> &nbsp;<span id="aircraft_seats_label" style="font-size:11px;font-weight:500;color:#94a3b8;">189 seats &middot; 2 cabins</span></div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="mdi mdi-airplane-settings" style="font-size:15px;color:#64748b;"></span>
+                  <label style="font-size:11px;font-weight:700;color:#64748b;white-space:nowrap;">Aircraft Type:</label>
+                  <select id="aircraft_type_dropdown" class="aircraft_type_sel" onchange="onAircraftChange(this.value)">
+                    <option value="b738">Boeing 737-800</option>
+                    <option value="dh8q">De Havilland Dash 8-Q400</option>
+                    <option value="atr726">ATR 72-600</option>
+                    <option value="a330s2ala">Airbus A330-300 S2 ALA</option>
+                  </select>
+                </div>
+                <!-- VIEW TOGGLE: Horizontal / Vertical -->
+                <div class="seat_view_toggle">
+                  <button class="svt_btn svt_active" id="svt_horizontal" onclick="setSeatView('horizontal')">
+                    <span class="mdi mdi-view-sequential"></span> Horizontal
+                  </button>
+                  <button class="svt_btn" id="svt_vertical" onclick="setSeatView('vertical')">
+                    <span class="mdi mdi-view-column"></span> Vertical
+                  </button>
+                </div>
+                <div id="zone_badges" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span style="font-size:11px;font-weight:600;color:#64748b;">Zone:</span>
+                  <span style="background:#eff6ff;color:#1d4ed8;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:700;">Z1 Biz</span>
+                  <span style="background:#f0fdf4;color:#059669;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:700;">Z2</span>
+                  <span style="background:#fffbeb;color:#d97706;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:700;">Z3</span>
+                  <span style="background:#f5f3ff;color:#7c3aed;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:700;">Z4</span>
+                </div>
+              </div>
+            </div>
+            <div class="seat_legend">
+              <div class="legend_item"><div class="legend_dot" style="background:#fff;border:1.5px solid #d1d5db;"></div> Available</div>
+              <div class="legend_item"><div class="legend_dot" style="background:#f0fdf4;border:1.5px solid #86efac;"></div> Free (&#2547;0)</div>
+              <div class="legend_item"><div class="legend_dot" style="background:#eff6ff;border:1.5px solid #93c5fd;"></div> Low</div>
+              <div class="legend_item"><div class="legend_dot" style="background:#fef9c3;border:1.5px solid #fde047;"></div> Mid</div>
+              <div class="legend_item"><div class="legend_dot" style="background:#ffedd5;border:1.5px solid #fdba74;"></div> High</div>
+              <div class="legend_item"><div class="legend_dot" style="background:#f5f3ff;border:1.5px solid #c4b5fd;"></div> Premium</div>
+              <div class="legend_item"><div class="legend_dot" style="background:#1e3a5f;border:1.5px solid #0f2b4b;"></div> Selected</div>
+            </div>
+            <div class="seat_map_wrap vertical_view" id="seat_map_wrap">
+              <div class="seat_map_inner" id="seat_map_inner"></div>
+            </div>
+            <div class="seat_horiz_placeholder" id="seat_horiz_placeholder"></div>
+          </div>
+
+          <!-- CITY PAIR - PRICING APPLICABILITY -->
+          <div class="city_pair_panel">
+            <div class="city_pair_header">
+              <div class="city_pair_title"><span class="mdi mdi-routes" style="color:#FF9800;"></span> City Pairs &mdash; Pricing Applicability</div>
+              <span class="cp_select_all" onclick="toggleAllCityPairs()">Select / Deselect All</span>
+            </div>
+            <div class="city_pair_body">
+
+              <div class="city_pair_search_wrap">
+                <span class="mdi mdi-magnify city_pair_search_icon"></span>
+                <input type="text" class="city_pair_search" id="city_pair_search" placeholder="Search city pairs..." oninput="filterCityPairs()">
+              </div>
+              <div class="city_pair_grid" id="city_pair_grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEAT PRICE EDITOR -->
+        <div>
+          <div class="seat_config_panel">
+            <div class="seat_config_header">
+              <div class="seat_config_title"><span class="mdi mdi-cursor-default-click-outline" style="color:#FF9800;"></span> Seat Price Editor</div>
+              <div class="seat_sel_info" id="seat_sel_info">Select seats on the map to assign pricing</div>
+            </div>
+            <div class="seat_config_body">
+              <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;">Selected Seats</div>
+              <div class="selected_seats_wrap" id="selected_seats_wrap">
+                <span class="no_seat_hint">No seats selected</span>
+              </div>
+
+              <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;margin-top:14px;">Passenger Type</div>
+              <select class="seat_f_select" id="seat_passenger_type" style="margin-bottom:14px;">
+                <option value="">Select Passenger Type</option>
+                <option value="Adult">Adult</option>
+                <option value="Child">Child</option>
+                <option value="Infant">Infant</option>
+                <option value="Hajj Passenger">Hajj Passenger</option>
+                <option value="Maldivian Citizen">Maldivian Citizen</option>
+              </select>
+
+              <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;margin-top:2px;display:flex;align-items:center;gap:6px;">
+                <span class="mdi mdi-message-text-outline" style="font-size:13px;color:#FF9800;"></span> Seat Remarks
+              </div>
+              <textarea id="seat_remarks" rows="3" placeholder="e.g. Front cabin seat — board first, quieter zone, ideal for business travellers…" style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:12px;font-family:inherit;color:#1e293b;background:#fff;resize:vertical;transition:border-color 0.2s;line-height:1.5;margin-bottom:4px;" onfocus="this.style.borderColor='#FF9800';this.style.boxShadow='0 0 0 3px rgba(255,152,0,0.1)'" onblur="this.style.borderColor='#e2e8f0';this.style.boxShadow='none'"></textarea>
+              <div style="font-size:10px;color:#94a3b8;margin-bottom:14px;display:flex;align-items:center;gap:4px;"><span class="mdi mdi-information-outline" style="font-size:11px;"></span> This remark will appear in the seat hover tooltip as the extra charge reason.</div>
+
+              <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:8px;margin-top:4px;">Set Price</div>
+              <div style="position:relative;margin-bottom:14px;">
+                <span class="price_pfx_big">&#2547;</span>
+                <input type="number" class="price_input_big" id="seat_price_input" placeholder="0" min="0" step="50" value="">
+              </div>
+
+              <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;">Currency</div>
+              <select class="seat_f_select" id="seat_currency" style="margin-bottom:14px;" onchange="updateCurrSymbol()">
+                <option value="BDT">BDT &ndash; Bangladeshi Taka</option>
+                <option value="USD">USD &ndash; US Dollar</option>
+                <option value="AED">AED &ndash; UAE Dirham</option>
+                <option value="MYR">MYR &ndash; Malaysian Ringgit</option>
+              </select>
+
+              <div style="display:flex;gap:8px;margin-bottom:16px;">
+                <button class="apply_btn" id="apply_price_btn" onclick="applyPrice()" style="flex:1;margin-top:0;">
+                  <span class="mdi mdi-check-circle-outline"></span> Apply Price
+                </button>
+                <button class="clear_sel_btn" onclick="clearSelection()">Clear</button>
+              </div>
+
+              <div class="seat_summary_section">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                  <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.6px;">Seat Price Summary</div>
+                  <span style="font-size:11px;color:#64748b;" id="priced_count">0 seats priced</span>
+                </div>
+                <div class="seat_summary_wrap">
+                  <table class="seat_price_summary">
+                    <thead><tr><th>Seats</th><th>Price</th><th>Tier</th><th>Type</th><th>Action</th></tr></thead>
+                    <tbody id="seat_summary_tbody"><tr><td colspan="5" style="text-align:center;color:#94a3b8;font-style:italic;padding:16px;">No pricing set yet</td></tr></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="seat_config_footer">
+              <div style="font-size:12px;color:#94a3b8;display:flex;align-items:center;gap:6px;"><span class="mdi mdi-clock-outline"></span> Last saved: 01 May 2026, 14:22</div>
+              <div style="display:flex;gap:10px;">
+                <button class="seat_btn_discard" onclick="seatNotify('Changes discarded','info')"><span class="mdi mdi-close"></span> Discard</button>
+                <button class="seat_btn_save" onclick="seatNotify('Seat Map saved as draft','success')"><span class="mdi mdi-content-save-outline"></span> Save Draft</button>
+                <button class="seat_btn_publish" onclick="seatNotify('Seat Map is ready for pricing!','success')"><span class="mdi mdi-publish"></span> Save &amp; Publish</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<!-- ══════ ADD/EDIT MODAL ══════ -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-eyebrow">Ancillary Management</div>
+        <div class="modal-title" id="modalTitle">Add New Ancillary</div>
+      </div>
+      <button class="modal-x" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Category -->
+      <div class="modal-section">
+        <div class="m-sec-title"><i class="fa-solid fa-grid-2"></i> Service Category <span style="color:var(--red);font-weight:700;margin-left:2px;">*</span></div>
+        <div class="modal-cat-grid" id="modalCatGrid">
+          <div class="m-cat-opt" data-cat="seat"><div class="mc-icon"><i class="fa-solid fa-chair"></i></div><div class="mc-name">Seat Selection</div></div>
+          <div class="m-cat-opt" data-cat="baggage"><div class="mc-icon"><i class="fa-solid fa-suitcase-rolling"></i></div><div class="mc-name">Prepaid Baggage</div></div>
+          <div class="m-cat-opt" data-cat="food"><div class="mc-icon"><i class="fa-solid fa-utensils"></i></div><div class="mc-name">In-Flight Food</div></div>
+          <div class="m-cat-opt" data-cat="gift"><div class="mc-icon"><i class="fa-solid fa-gift"></i></div><div class="mc-name">Gifts &amp; Retail</div></div>
+          <div class="m-cat-opt" data-cat="priority"><div class="mc-icon"><i class="fa-solid fa-crown"></i></div><div class="mc-name">Priority Services</div></div>
+        </div>
+        <input type="hidden" id="f-cat">
+      </div>
+
+      <!-- Basic Info -->
+      <div class="modal-section">
+        <div class="m-sec-title"><i class="fa-solid fa-info-circle"></i> Basic Information</div>
+        <div class="fg-2" style="margin-bottom:12px;">
+          <div class="f-field">
+            <label class="f-label">Product Name <span class="req">*</span></label>
+            <input class="f-input" id="f-name" type="text" placeholder="e.g. Extra 20kg Baggage">
+          </div>
+          <div class="f-field">
+            <label class="f-label">Short Code / SKU</label>
+            <input class="f-input" id="f-code" type="text" placeholder="e.g. XBAG20">
+          </div>
+        </div>
+        <div class="f-field">
+          <label class="f-label">Description</label>
+          <textarea class="f-textarea" id="f-desc" placeholder="Describe this ancillary product…"></textarea>
+        </div>
+      </div>
+
+      <!-- Dynamic fields -->
+      <div id="dynFields"></div>
+
+      <!-- Tags -->
+      <div class="modal-section">
+        <div class="m-sec-title"><i class="fa-solid fa-tags"></i> Tags <span style="font-size:10px;font-weight:400;color:var(--navy-muted);margin-left:4px;">(select one or more)</span></div>
+        <div class="tags-dropdown-wrap" id="tagsDropWrap">
+          <div class="tags-dropdown-trigger" id="tagsDropTrigger">
+            <div id="tagsBox"></div>
+            <span class="tags-placeholder" id="tagsPlaceholder">Select tags…</span>
+          </div>
+          <div class="tags-dropdown-menu" id="tagsDropMenu"></div>
+        </div>
+      </div>
+
+      <!-- Price -->
+      <div class="modal-section">
+        <div class="m-sec-title"><i class="fa-solid fa-tag"></i> Price</div>
+        <div class="fg-2">
+          <div class="f-field">
+            <label class="f-label">Price</label>
+            <input class="f-input" id="f-price" type="number" placeholder="0" min="0" step="0.01">
+          </div>
+          <div class="f-field">
+            <label class="f-label">Currency</label>
+            <select class="f-select" id="f-currency">
+              <option value="">Select Currency</option>
+              <option value="USD">USD - United States Dollar</option>
+              <option value="BDT">BDT - Bangladeshi Taka</option>
+              <option value="AED">AED - United Arab Emirates Dirham</option>
+              <option value="SAR">SAR - Saudi Arabian Riyal</option>
+              <option value="KWD">KWD - Kuwaiti Dinar</option>
+              <option value="QAR">QAR - Qatari Riyal</option>
+              <option value="THB">THB - Thai Baht</option>
+              <option value="MYR">MYR - Malaysian Ringgit</option>
+              <option value="INR">INR - Indian Rupee</option>
+              <option value="PKR">PKR - Pakistani Rupee</option>
+              <option value="GBP">GBP - British Pound</option>
+              <option value="TRY">TRY - Turkish Lira</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Images -->
+      <div class="modal-section">
+        <div class="m-sec-title"><i class="fa-solid fa-image"></i> Product Images <span style="font-size:10px;color:var(--navy-muted);font-weight:400;margin-left:6px;">(saved from Ancillary/images/)</span></div>
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="fileIn" accept="image/*" multiple>
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <p>Click to upload or drag &amp; drop images here</p>
+          <span>PNG, JPG, WEBP · Max 5 MB per file · Saved to <strong>Ancillary/images/</strong></span>
+        </div>
+        <div class="img-prev-row" id="imgPrevRow"></div>
+      </div>
+
+      <!-- Settings -->
+      <div class="modal-section">
+        <div class="m-sec-title"><i class="fa-solid fa-sliders"></i> Settings</div>
+        <div class="toggle-list">
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <div class="toggle-label">Active</div>
+              <div class="toggle-sub">Make this product available for the pricing module</div>
+            </div>
+            <button class="t-switch on" id="sw-active" onclick="this.classList.toggle('on')"></button>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <div class="toggle-label">Featured</div>
+              <div class="toggle-sub">Highlight this product in the catalog</div>
+            </div>
+            <button class="t-switch" id="sw-featured" onclick="this.classList.toggle('on')"></button>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <div class="toggle-label">Allow Partial Booking</div>
+              <div class="toggle-sub">Passengers can book individual sub-options</div>
+            </div>
+            <button class="t-switch" id="sw-partial" onclick="this.classList.toggle('on')"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="m-btn" id="cancelBtn">Cancel</button>
+      <button class="m-btn m-btn-draft" id="draftBtn"><i class="fa-regular fa-floppy-disk"></i> Save Draft</button>
+      <button class="m-btn m-btn-save" id="saveBtn"><i class="fa-solid fa-check"></i> Save Ancillary</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD CATEGORY MODAL -->
+<div class="modal-overlay" id="addCatModal">
+  <div class="modal" style="max-width:520px;">
+    <div class="modal-head">
+      <div>
+        <div class="modal-eyebrow">Category Management</div>
+        <div class="modal-title">Add New Category</div>
+      </div>
+      <button class="modal-x" id="closeAddCatModal"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="m-sec-title"><i class="fa-solid fa-info-circle"></i> Basic Information</div>
+        <div class="f-field" style="margin-bottom:12px;">
+          <label class="f-label">Category Name <span class="req">*</span></label>
+          <input class="f-input" id="cat-name" type="text" placeholder="e.g. Lounge Access">
+        </div>
+        <div class="fg-2" style="margin-bottom:12px;">
+          <div class="f-field">
+            <label class="f-label">Icon <span style="font-weight:400;color:var(--navy-muted);font-size:10px;">(Font Awesome, e.g. fa-couch)</span></label>
+            <input class="f-input" id="cat-icon" type="text" placeholder="fa-couch">
+          </div>
+          <div class="f-field">
+            <label class="f-label">Group Label</label>
+            <input class="f-input" id="cat-eyebrow" type="text" placeholder="e.g. Premium Services">
+          </div>
+        </div>
+        <div class="f-field">
+          <label class="f-label">Description</label>
+          <textarea class="f-textarea" id="cat-desc" placeholder="Short description shown under the category title…"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="m-btn" id="cancelAddCatBtn">Cancel</button>
+      <button class="m-btn m-btn-save" id="saveAddCatBtn"><i class="fa-solid fa-check"></i> Add Category</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST ROOT -->
+<div id="toastRoot"></div>
+
+
+
+    <!-- COLOR CUSTOMIZER TOGGLE -->
+    <button class="color-customizer-toggle" id="customizerToggleBtn" title="Customize Theme">
+        <i class="fa-solid fa-palette"></i>
+        THEME
+    </button>
+
+    <!-- COLOR CUSTOMIZER PANEL -->
+    <div class="color-customizer-panel" id="customizerPanel">
+        <div class="customizer-header">
+            <h6><i class="fa-solid fa-palette"></i> Color Customizer</h6>
+            <button class="customizer-close" id="customizerClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="customizer-body">
+            <!-- Presets -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Theme Presets</div>
+                <div class="preset-swatches" id="presetSwatches">
+                    <div class="preset-swatch active" data-preset="navy" style="background:#00275e" title="Navy Blue (Default)"></div>
+                    <div class="preset-swatch" data-preset="teal" style="background:#0d6e6e" title="Teal"></div>
+                    <div class="preset-swatch" data-preset="slate" style="background:#1e293b" title="Dark Slate"></div>
+                    <div class="preset-swatch" data-preset="emerald" style="background:#065f46" title="Emerald"></div>
+                    <div class="preset-swatch" data-preset="crimson" style="background:#7f1d1d" title="Crimson"></div>
+                    <div class="preset-swatch" data-preset="purple" style="background:#4c1d95" title="Purple"></div>
+                    <div class="preset-swatch" data-preset="indigo" style="background:#312e81" title="Indigo"></div>
+                    <div class="preset-swatch" data-preset="orange" style="background:#7c2d12" title="Burnt Orange"></div>
+                    <div class="preset-swatch" data-preset="rose" style="background:#9f1239" title="Rose"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Sidebar</div>
+                <div class="color-row">
+                    <label>Sidebar Background</label>
+                    <input type="color" id="cc-sidebar-bg" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Header Highlight</label>
+                    <input type="color" id="cc-header-highlight" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Hover Border</label>
+                    <input type="color" id="cc-hover-border" value="#d32f2f">
+                </div>
+            </div>
+
+            <!-- Primary Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Primary Brand</div>
+                <div class="color-row">
+                    <label>Primary Color</label>
+                    <input type="color" id="cc-primary" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Primary Light</label>
+                    <input type="color" id="cc-primary-light" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Table Header</label>
+                    <input type="color" id="cc-table-header" value="#00275e">
+                </div>
+            </div>
+
+            <!-- Status Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Status Colors</div>
+                <div class="color-row">
+                    <label>Success</label>
+                    <input type="color" id="cc-success" value="#10b981">
+                </div>
+                <div class="color-row">
+                    <label>Warning</label>
+                    <input type="color" id="cc-warning" value="#f59e0b">
+                </div>
+                <div class="color-row">
+                    <label>Danger</label>
+                    <input type="color" id="cc-danger" value="#ef4444">
+                </div>
+            </div>
+
+            <!-- Page Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Page & Content</div>
+                <div class="color-row">
+                    <label>Page Background</label>
+                    <input type="color" id="cc-bg-body" value="#f4f7fa">
+                </div>
+                <div class="color-row">
+                    <label>Day Box Selected</label>
+                    <input type="color" id="cc-day-selected" value="#00275e">
+                </div>
+            </div>
+        </div>
+        <div class="customizer-footer">
+            <button class="customizer-btn reset" id="customizerReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <button class="customizer-btn apply" id="customizerApply"><i class="fa-solid fa-check"></i> Apply & Save</button>
+        </div>
+    </div>
+
+    <script src="js/ancillary-management.js"></script>
+</body>
+</html>

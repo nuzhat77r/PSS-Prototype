@@ -1,0 +1,28 @@
+/* Schedule editor extras (the wizard itself uses the shared .wizard / .field / .leg-card styles in flight-schedules.css). */
+.field-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 800px) { .field-grid.three { grid-template-columns: minmax(0, 1fr); } }
+.leg-table { table-layout: fixed; width: 100%; min-width: 900px; }
+.leg-table .input-app { min-width: 0; width: 100%; padding-left: 6px; padding-right: 6px; }
+.leg-table th { white-space: normal; line-height: 1.2; vertical-align: bottom; padding-left: 4px; padding-right: 4px; }
+.leg-table td { padding-left: 4px; padding-right: 4px; }
+.leg-table th:nth-child(1), .leg-table th:nth-child(2) { width: 12%; }
+.leg-table th:nth-child(3), .leg-table th:nth-child(4) { width: 17%; }
+.leg-table th:nth-child(5), .leg-table th:nth-child(6) { width: 6%; }
+.leg-table th:nth-child(7), .leg-table th:nth-child(8) { width: 9%; }
+.leg-table th:nth-child(9) { width: 10%; }
+.leg-table td > div[style*="flex"] > input { flex: 1 1 auto; min-width: 0; }
+.leg-table td > div[style*="flex"] > select { flex: none; width: 54px !important; }
+.leg-table input[type='time'] { padding-left: 4px; padding-right: 2px; }
+.leg-table td { vertical-align: top; }
+.ws-nest-wrap { display: flex; gap: 12px; margin-top: 6px; }
+.ws-nest-title { font-weight: 700; font-size: 0.72rem; margin-bottom: 3px; }
+.ws-nest-row { display: flex; gap: 8px; font-size: 0.75rem; }
+.ws-rbd { width: 14px; font-weight: 700; }
+.ws-nest-val { width: 28px; text-align: right; }
+.ws-tip-list { margin: 4px 0 0; padding-left: 16px; }
+.anc-cat { border: 1px solid var(--gray-200); border-radius: 8px; margin-bottom: 8px; background: #fff; overflow: hidden; }
+.anc-cat-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; background: var(--gray-50); cursor: pointer; font-weight: 600; color: var(--primary); }
+.anc-cat-head .chev { transition: transform 0.15s; font-size: 0.7rem; }
+.anc-cat.open .anc-cat-head .chev { transform: rotate(180deg); }
+.anc-cat-body { padding: 8px 12px; }
+.cabin-wide { min-width: 140px; }

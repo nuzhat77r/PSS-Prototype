@@ -1,0 +1,182 @@
+[
+ {
+  "name": "food",
+  "description": "Food related services",
+  "codes": [
+   "BBML",
+   "AVML",
+   "HNML",
+   "KSML",
+   "MOML"
+  ],
+  "usage": 1180
+ },
+ {
+  "name": "general",
+  "description": "General services",
+  "codes": [
+   "CHLD",
+   "INFT",
+   "UMNIR",
+   "WCHR"
+  ],
+  "usage": 1320
+ },
+ {
+  "name": "special",
+  "description": "Special handling",
+  "codes": [
+   "MAAS",
+   "WCHR",
+   "DEAF",
+   "DPNA"
+  ],
+  "usage": 760
+ },
+ {
+  "name": "minors",
+  "description": "Minor services",
+  "codes": [
+   "UMNIR",
+   "CHLD",
+   "INFT",
+   "UNZZ"
+  ],
+  "usage": 940
+ },
+ {
+  "name": "meals",
+  "description": "Special meal requests",
+  "codes": [
+   "AVML",
+   "BLML",
+   "CHML",
+   "DBML",
+   "GFML",
+   "FPML"
+  ],
+  "usage": 1080
+ },
+ {
+  "name": "medical",
+  "description": "Medical assistance",
+  "codes": [
+   "MEDA",
+   "MEQT",
+   "AOXY",
+   "DEAF",
+   "DPNA"
+  ],
+  "usage": 870
+ },
+ {
+  "name": "baggage",
+  "description": "Baggage handling",
+  "codes": [
+   "XBAG",
+   "BULK",
+   "FRAG",
+   "CBBG",
+   "BIKE"
+  ],
+  "usage": 1010
+ },
+ {
+  "name": "wheelchair",
+  "description": "Mobility assistance",
+  "codes": [
+   "WCHR",
+   "WCOB",
+   "MAAS"
+  ],
+  "usage": 1450
+ },
+ {
+  "name": "dietary",
+  "description": "Dietary restrictions",
+  "codes": [
+   "DBML",
+   "GFML",
+   "LCML",
+   "LFML",
+   "LSML",
+   "NLML"
+  ],
+  "usage": 690
+ },
+ {
+  "name": "frequent flyer",
+  "description": "Loyalty program services",
+  "codes": [
+   "FQTV",
+   "FQTR",
+   "FQTU",
+   "FQTS"
+  ],
+  "usage": 980
+ },
+ {
+  "name": "seating",
+  "description": "Seat preferences",
+  "codes": [
+   "NSSA",
+   "NSSB",
+   "NSST",
+   "NSSW",
+   "EXST",
+   "SMSB"
+  ],
+  "usage": 1150
+ },
+ {
+  "name": "infants",
+  "description": "Infant care",
+  "codes": [
+   "INFT",
+   "BBML",
+   "BSCT"
+  ],
+  "usage": 820
+ },
+ {
+  "name": "deportees",
+  "description": "Deportee handling",
+  "codes": [
+   "DEPA",
+   "DEPU"
+  ],
+  "usage": 210
+ },
+ {
+  "name": "animals",
+  "description": "Animal transport",
+  "codes": [
+   "PETC",
+   "AVIH"
+  ],
+  "usage": 340
+ },
+ {
+  "name": "ticketing",
+  "description": "Ticketing & documentation",
+  "codes": [
+   "TKNE",
+   "TKNM",
+   "TKNR",
+   "TKNC",
+   "ADTK"
+  ],
+  "usage": 600
+ },
+ {
+  "name": "corporate",
+  "description": "Corporate & courier services",
+  "codes": [
+   "CVIP",
+   "CLID",
+   "COUR",
+   "CRUZ"
+  ],
+  "usage": 280
+ }
+]

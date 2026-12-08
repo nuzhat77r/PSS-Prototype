@@ -1,0 +1,12 @@
+.window { font-variant-numeric: tabular-nums; font-size: 0.82rem; }
+.dcs-tabs { margin: -4px -4px 14px; }
+.dcs-tabs .tl-tab { padding: 6px 10px; }
+.dcs-tabs .tl-tab.has-error i { color: #b91c1c; }
+.conn-table td { padding: 6px 8px; }
+.conn-table .input-unit { max-width: 150px; }
+
+.dcs-timeline { position: relative; height: 62px; margin: 0 0 14px; padding-top: 4px; border-radius: 6px; background: var(--gray-50); border: 1px solid var(--gray-200); }
+.dcs-tl-bar { position: absolute; height: 18px; padding: 0 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 600; line-height: 18px; color: #fff; white-space: nowrap; overflow: hidden; }
+.dcs-tl-bar.checkin { top: 6px; background: #2a78d6; }
+.dcs-tl-bar.boarding { top: 28px; background: #1c5cab; }
+.dcs-tl-axis { position: absolute; left: 6px; right: 6px; bottom: 2px; display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--gray-500); }

@@ -1,0 +1,51 @@
+/* History modals of Taxes Setup (the design only has an alert placeholder): a plain overlay reusing the page's
+   .data_table styles inside. Scoped to the Taxes Setup page. */
+.dz-TaxesSetup .tax_history_overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+}
+.dz-TaxesSetup .tax_history_modal {
+  background: white;
+  border-radius: 8px;
+  width: min(1100px, 100%);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+.dz-TaxesSetup .tax_history_head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e2e8f0;
+  color: var(--pss-body-primary);
+  font-weight: 700;
+  font-size: 15px;
+}
+.dz-TaxesSetup .tax_history_close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #64748b;
+}
+.dz-TaxesSetup .tax_history_body {
+  overflow: auto;
+  padding: 0 0 10px;
+}
+.dz-TaxesSetup .tax_history_empty {
+  text-align: center;
+  color: #64748b;
+  padding: 30px;
+}
+.dz-TaxesSetup .form_input.field_error {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}

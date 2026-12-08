@@ -1,0 +1,38 @@
+.dashboard { display: flex; flex-direction: column; gap: 14px; }
+.dashboard .page-header { margin-bottom: 0; }
+
+.dash-section-title {
+  display: flex; align-items: center; gap: 8px; margin: 10px 0 -2px;
+  font-size: 1rem; font-weight: 700; color: var(--primary);
+}
+.dash-section-title i { color: var(--module-inventory-text); }
+.dash-section-title.inline { margin: 0 0 8px; font-size: 0.95rem; font-weight: 600; }
+.dash-section-meta { margin-left: 4px; padding: 2px 8px; border-radius: 10px; background: var(--gray-100); font-size: 0.75rem; font-weight: 600; color: var(--gray-500); }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.stat-tile { padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stat-label { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: var(--gray-500); }
+/* Headline figures never truncate: they shrink with the viewport and wrap as a last resort. */
+.stat-value { font-size: clamp(1.15rem, 1.7vw, 1.55rem); font-weight: 700; color: var(--primary); line-height: 1.25; overflow-wrap: anywhere; }
+.stat-unit { margin-left: 5px; font-size: 0.8rem; font-weight: 500; color: var(--gray-500); }
+.stat-delta { display: flex; align-items: center; gap: 5px; font-size: 0.78rem; font-weight: 600; }
+.stat-delta.up { color: #006300; }
+.stat-delta.down { color: #b91c1c; }
+.stat-note { font-size: 0.78rem; color: var(--gray-500); }
+.note-warn { color: #92400e; font-weight: 600; }
+
+.dash-grid { display: grid; gap: 14px; }
+.dash-grid-2-1 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.dash-grid-1-1 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 1100px) { .dash-grid-2-1, .dash-grid-1-1 { grid-template-columns: minmax(0, 1fr); } }
+
+.chart-panel { display: flex; flex-direction: column; }
+.chart-box { position: relative; height: 260px; }
+.chart-box.tall { height: 340px; }
+
+.dash-table { display: flex; flex-direction: column; min-width: 0; }
+.dash-table .data-table-card { flex-grow: 1; }
+
+.lf { font-variant-numeric: tabular-nums; }
+.lf-high { color: #92400e; font-weight: 700; }
+.table-app td.text-end { font-variant-numeric: tabular-nums; }

@@ -1,0 +1,7 @@
+/* Seat Mapping: bridges between the prototype's stylesheet and the app's shared styles. */
+.smap { --navy-blue: #00275e; }
+.smap .page-header { flex-wrap: wrap; gap: 12px; }
+.smap .header-actions { flex-wrap: wrap; }
+/* The app's icon-sized .action-btn must not shrink the prototype's labelled buttons. */
+.smap .action-btn { width: auto; height: auto; font-size: 14px; }
+.smap a.action-btn { text-decoration: none; }

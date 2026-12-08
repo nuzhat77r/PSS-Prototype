@@ -1,0 +1,4 @@
+.mc-remove { cursor: pointer; margin-left: 2px; color: var(--gray-500); }
+.mc-remove:hover { color: var(--danger); }
+.mc-airport-checks { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 12px; border: 1px solid var(--gray-200); border-radius: 6px; background: var(--gray-50); }
+.mc-airport-checks .check-row { margin: 0; }

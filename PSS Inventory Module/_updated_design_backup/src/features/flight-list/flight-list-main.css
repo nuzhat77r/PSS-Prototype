@@ -1,0 +1,2010 @@
+/* Flight List main view and Flight History view, ported from PSS Inventory Module Updated: css/flight-lists.css (view: list). */
+.fl-page, .fl-hs-root, .fl-tooltip {
+            --sidebar-bg: #00275e;
+            --header-highlight-bg: #1A3C7A;
+            --hover-bg: rgba(255, 255, 255, 0.1);
+            --hover-border: #d32f2f;
+            --sidebar-width: 260px;
+            --sidebar-collapsed-width: 60px;
+            --text-grey: #b0c4de;
+            --bg-body: #f4f7fa;
+            --card-bg: #ffffff;
+            --text-main: #333;
+            --border-color: #e2e8f0;
+            --input-bg: #f8fafc;
+            --topbar-bg: #ffffff;
+            --topbar-height: 70px;
+            --topbar-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            --module-hover-bg: #d2e3fc;
+            --module-inventory: #e8f5e9;
+            --module-pricing: #e3f2fd;
+            --module-sales: #fff3e0;
+            --module-postflight: #f3e5f5;
+            --module-reports: #eceff1;
+            --module-admin: #ffebee;
+            --module-inventory-text: #2e7d32;
+            --module-pricing-text: #1565c0;
+            --module-sales-text: #ef6c00;
+            --module-postflight-text: #7b1fa2;
+            --module-reports-text: #455a64;
+            --module-admin-text: #c62828;
+            --primary-blue: #00275e;
+            --secondary-blue: #1A3C7A;
+            --light-blue: #e8f0fe;
+            --success-green: #28a745;
+            --warning-orange: #fd7e14;
+            --table-header-bg: #00275e;
+            --table-header-text: #ffffff;
+            --table-border: #e2e8f0;
+            --table-hover: #f5f9ff;
+            --status-active: #28a745;
+            --status-inactive: #dc3545;
+            --status-open: #28a745;
+            --status-close: #dc3545;
+            --status-on: #28a745;
+            --status-off: #dc3545;
+            --sales-open-bg: #00275e;
+            --sales-open-border: #001f4d;
+            --sales-close-bg: #decf6d;
+            --sales-close-border: #decf6d;
+            --transfer-pax-color: #2196f3;
+            --pngov-color: #9c27b0;
+            --rbds-color: #009688;
+            --lock-color: #ff9800;
+            --booking-progress-color: #3f51b5;
+            --locked-row-bg: #fff9e6;
+            --locked-row-border: #ffcc00;
+}
+        .fl-page .search-filter-container {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 16px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            display: none;
+        }
+        
+        .fl-page .search-filter-container.expanded {
+            display: block;
+        }
+        
+        .fl-page .search-filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--primary-blue);
+        }
+        
+        .fl-page .search-filter-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .fl-page .search-filter-title i {
+            color: var(--primary-blue);
+        }
+        
+        .fl-page .search-actions-header {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .fl-page .reset-btn-header {
+            padding: 8px 20px;
+            background-color: #f8f9fa;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .fl-page .reset-btn-header:hover {
+            background-color: #e9ecef;
+            border-color: #dc3545;
+            color: #dc3545;
+        }
+        
+        .fl-page .search-btn-header {
+            padding: 8px 24px;
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .fl-page .search-btn-header:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 39, 94, 0.2);
+        }
+        
+        .fl-page .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+            align-items: flex-start;
+        }
+        
+        .fl-page .filter-group {
+            flex: 1;
+            min-width: 180px;
+        }
+        
+        .fl-page .filter-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+        
+        .fl-page .filter-control {
+            width: 100%;
+            padding: 8px 12px;
+            font-size: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--input-bg);
+            transition: all 0.2s ease;
+            height: 38px;
+            box-sizing: border-box;
+        }
+        
+        .fl-page .filter-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(0, 39, 94, 0.1);
+        }
+        
+        .fl-page .flight-number-split {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+        }
+        
+        .fl-page .airline-code {
+            width: 60px;
+            padding: 8px 6px;
+            font-size: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--input-bg);
+            text-align: center;
+            height: 38px;
+            box-sizing: border-box;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+        
+        .fl-page .flight-number-code {
+            flex: 1;
+            min-width: 100px;
+            padding: 8px 12px;
+            font-size: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--input-bg);
+            height: 38px;
+            box-sizing: border-box;
+        }
+        
+        .fl-page .display-options-group {
+            flex: 1;
+            min-width: 180px;
+        }
+        
+        .fl-page .display-options-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 6px;
+            display: block;
+        }
+        
+        .fl-page .display-options-container {
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 8px 12px;
+            height: 38px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .fl-page .display-options-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-right: 15px;
+            white-space: nowrap;
+        }
+        
+        .fl-page .display-options-checkboxes {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .fl-page .display-option {
+            display: flex;
+            align-items: center;
+        }
+        
+        .fl-page .display-option input[type="checkbox"] {
+            margin-right: 6px;
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary-blue);
+        }
+        
+        .fl-page .display-option label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+        
+        .fl-page .flight-revenue-checkbox-group {
+            flex: 1;
+            min-width: 180px;
+        }
+        
+        .fl-page .flight-revenue-checkbox-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 6px;
+            display: block;
+        }
+        
+        .fl-page .flight-revenue-checkbox-container {
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0 12px;
+            height: 38px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+        }
+        
+        .fl-page .flight-revenue-checkbox {
+            display: flex;
+            align-items: center;
+            margin: 0;
+        }
+        
+        .fl-page .flight-revenue-checkbox input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--primary-blue);
+        }
+        
+        .fl-page .flight-revenue-checkbox label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            margin-bottom: 0;
+            white-space: nowrap;
+        }
+        
+        .fl-page .display-opposite-legs-checkbox-group {
+            flex: 1;
+            min-width: 180px;
+        }
+        
+        .fl-page .display-opposite-legs-checkbox-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 6px;
+            display: block;
+        }
+        
+        .fl-page .display-opposite-legs-checkbox-container {
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0 12px;
+            height: 38px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+        }
+        
+        .fl-page .display-opposite-legs-checkbox {
+            display: flex;
+            align-items: center;
+            margin: 0;
+        }
+        
+        .fl-page .display-opposite-legs-checkbox input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--primary-blue);
+        }
+        
+        .fl-page .display-opposite-legs-checkbox label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            margin-bottom: 0;
+            white-space: nowrap;
+        }
+        
+        .fl-page .multi-select-container {
+            position: relative;
+            width: 100%;
+        }
+        
+        .fl-page .multi-select-dropdown {
+            width: 100%;
+            padding: 8px 12px;
+            font-size: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--input-bg);
+            cursor: pointer;
+            height: 38px;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+        
+        .fl-page .multi-select-dropdown:hover {
+            border-color: var(--primary-blue);
+        }
+        
+        .fl-page .multi-select-options {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+        }
+        
+        .fl-page .multi-select-options.show {
+            display: block;
+        }
+        
+        .fl-page .multi-select-option {
+            padding: 10px 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.2s ease;
+        }
+        
+        .fl-page .multi-select-option:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .fl-page .multi-select-option:last-child {
+            border-bottom: none;
+        }
+        
+        .fl-page .multi-select-option-content {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+        
+        .fl-page .multi-select-option-content input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+        
+        .fl-page .multi-select-option-content label {
+            font-size: 13px;
+            color: var(--text-main);
+            cursor: pointer;
+            margin: 0;
+            flex: 1;
+        }
+        
+        .fl-page .selected-count {
+            font-size: 12px;
+            color: #666;
+            font-style: italic;
+            margin-left: 8px;
+        }
+        
+        .fl-page .check-icon {
+            color: var(--success-green);
+            font-size: 14px;
+            margin-left: 8px;
+            flex-shrink: 0;
+        }
+        
+        .fl-page .select-all-option {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            border-bottom: 2px solid #dee2e6 !important;
+        }
+        
+        .fl-page .select-all-option:hover {
+            background-color: #e9ecef;
+        }
+        
+        .fl-page .third-row-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            width: 100%;
+            align-items: center;
+        }
+        
+        .fl-page .filter-on-double-container {
+            flex: 2.04;
+            min-width: 200px;
+        }
+        
+        .fl-page .filter-on-double-box {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 8px 12px;
+            height: 38px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex: 1;
+        }
+        
+        .fl-page .days-filter-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-right: 10px;
+            white-space: nowrap;
+        }
+        
+        .fl-page .days-filter-buttons {
+            display: flex;
+            gap: 6px;
+            flex: 1;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .fl-page .day-button {
+            padding: 4px 6px;
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-width: 32px;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .fl-page .day-button:hover {
+            background-color: #f0f5ff;
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+        
+        .fl-page .day-button.active {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: white;
+        }
+        
+        .fl-page .flights-available-single-container {
+            flex: 1;
+            min-width: 180px;
+        }
+        
+        .fl-page .flights-available-single-box {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 0 12px;
+            height: 38px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+        }
+        
+        .fl-page .overbooked-flight-single-container {
+            flex: 1;
+            min-width: 180px;
+        }
+        
+        .fl-page .overbooked-flight-single-box {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 0 12px;
+            height: 38px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+        }
+        
+        .fl-page .locked-flights-single-container {
+            flex: 1;
+            min-width: 180px;
+        }
+        
+        .fl-page .locked-flights-single-box {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 0 12px;
+            height: 38px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+        }
+        
+        .fl-page .pending-reservations-single-container {
+            flex: 1;
+            min-width: 180px;
+        }
+        
+        .fl-page .pending-reservations-single-box {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 0 12px;
+            height: 38px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+        }
+        
+        .fl-page .checkbox-label-container {
+            display: flex;
+            align-items: center;
+            margin: 0;
+            height: 100%;
+            width: 100%;
+        }
+        
+        .fl-page .checkbox-label-container input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--primary-blue);
+        }
+        
+        .fl-page .checkbox-label-container label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            margin: 0;
+            white-space: nowrap;
+        }
+        
+        .fl-page .load-factor-filter-group {
+            flex: 1;
+            min-width: 180px;
+        }
+        
+        .fl-page .load-factor-filter-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 6px;
+            display: block;
+        }
+        
+        .fl-page .load-factor-input-container {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            height: 38px;
+        }
+        
+        .fl-page .load-factor-input {
+            width: 60px;
+            padding: 8px 6px;
+            font-size: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--input-bg);
+            text-align: center;
+            height: 38px;
+            box-sizing: border-box;
+        }
+        
+        .fl-page .load-factor-to-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 0 4px;
+        }
+        
+        .fl-page .load-factor-percent {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-left: 4px;
+        }
+
+        .fl-page .flight-list-container {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px 20px 10px;
+            border: 1px solid var(--border-color);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        .fl-page .flight-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 0;
+            flex-shrink: 0;
+        }
+        
+        .fl-page .flight-list-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .fl-page .flight-list-title i {
+            color: var(--primary-blue);
+        }
+        
+        .fl-page .table-controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .fl-page .search-filter-btn {
+            padding: 8px 16px;
+            background-color: #f8f9fa;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .fl-page .search-filter-btn:hover {
+            background-color: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+        
+        .fl-page .search-filter-btn.active {
+            background-color: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+        
+        .fl-page .table-container {
+            overflow-x: auto;
+            flex-grow: 1;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            max-height: 100%;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .fl-page .flight-list-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            font-size: 13px;
+        }
+        
+        .fl-page .flight-list-table th {
+            font-size: 14px;
+            background-color: var(--table-header-bg);
+            color: var(--table-header-text);
+            font-weight: 600;
+            text-align: left;
+            padding: 12px 8px;
+            border-bottom: 2px solid var(--secondary-blue);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .fl-page .flight-list-table th:nth-child(5), .fl-page .flight-list-table th:nth-child(6), .fl-page .flight-list-table th:nth-child(9), .fl-page .flight-list-table th:nth-child(10) { white-space: nowrap; text-overflow: clip; overflow: visible; font-size: 13.5px; padding-left: 4px; padding-right: 4px; text-align: center; }   /* "Not Ticketed", "Load Factor", "Close Sales": one line, full text */
+        .fl-page .flight-list-table { min-width: 1921px; }   /* every column gets the room it needs; the table area scrolls sideways on narrower screens */
+        .fl-page .flight-list-table th:nth-child(1) { width: 394px; }
+        .fl-page .flight-list-table th:nth-child(2) { width: 112px; }
+        .fl-page .flight-list-table th:nth-child(2), .fl-page .flight-list-table td:nth-child(2) { padding-left: 22px; }   /* cabin column sits a little to the right, clear of the flight schedule text */
+        .fl-page .flight-list-table th:nth-child(3) { width: 92px; }   /* "Capacity" needs room to show in full */
+        .fl-page .flight-list-table th:nth-child(4) { width: 70px; }
+        .fl-page .flight-list-table th:nth-child(5) { width: 86px; }
+        .fl-page .flight-list-table th:nth-child(6) { width: 100px; }
+        .fl-page .flight-list-table th:nth-child(7) { width: 80px; }
+        .fl-page .flight-list-table th:nth-child(8) { width: 90px; }
+        .fl-page .flight-list-table th:nth-child(9) { width: 92px; }
+        .fl-page .flight-list-table th:nth-child(10) { width: 100px; }
+        .fl-page .flight-list-table th:nth-child(11) { width: 212px; }
+        .fl-page .flight-list-table th:nth-child(12) { width: 204px; }
+        .fl-page .flight-list-table th:nth-child(13) { width: 84px; }
+        .fl-page .flight-list-table th:nth-child(14) { width: 200px; }
+
+        .fl-page .flight-list-table th:nth-child(3),
+        .fl-page .flight-list-table th:nth-child(4),
+        .fl-page .flight-list-table th:nth-child(5),
+        .fl-page .flight-list-table th:nth-child(6),
+        .fl-page .flight-list-table th:nth-child(7),
+        .fl-page .flight-list-table th:nth-child(8),
+        .fl-page .flight-list-table th:nth-child(9),
+        .fl-page .flight-list-table th:nth-child(10),
+        .fl-page .flight-list-table th:nth-child(11),
+        .fl-page .flight-list-table th:nth-child(12),
+        .fl-page .flight-list-table th:nth-child(13),
+        .fl-page .flight-list-table th:nth-child(14) {
+            text-align: center;
+        }
+        
+        .fl-page .flight-list-table td {
+            padding: 11px 8px;
+            border-bottom: 1px solid var(--table-border);
+            vertical-align: middle;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .fl-page .flight-list-table td:nth-child(1),
+        .fl-page .flight-list-table td:nth-child(2) {
+            text-align: left;
+        }
+        
+        .fl-page .flight-list-table td:nth-child(3),
+        .fl-page .flight-list-table td:nth-child(4),
+        .fl-page .flight-list-table td:nth-child(5),
+        .fl-page .flight-list-table td:nth-child(6),
+        .fl-page .flight-list-table td:nth-child(7),
+        .fl-page .flight-list-table td:nth-child(8),
+        .fl-page .flight-list-table td:nth-child(9),
+        .fl-page .flight-list-table td:nth-child(10),
+        .fl-page .flight-list-table td:nth-child(11),
+        .fl-page .flight-list-table td:nth-child(12),
+        .fl-page .flight-list-table td:nth-child(13),
+        .fl-page .flight-list-table td:nth-child(14) {
+            text-align: center;
+        }
+        
+        .fl-page .flight-list-table tbody tr {
+            transition: background-color 0.2s ease;
+            position: relative;
+        }
+        
+        .fl-page .flight-list-table tbody tr:hover {
+            background-color: var(--table-hover);
+        }
+        
+        .fl-page .flight-list-table tbody tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+        
+        .fl-page .flight-list-table tbody tr:nth-child(even):hover {
+            background-color: var(--table-hover);
+        }
+        
+        .fl-page .flight-list-table tbody tr.locked {
+            background-color: var(--locked-row-bg) !important;
+            border-left: 4px solid var(--locked-row-border);
+        }
+        
+        .fl-page .flight-list-table tbody tr.locked:hover {
+            background-color: #fff4e0 !important;
+        }
+        
+        .fl-page .schedule-cell {
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+        
+        .fl-page .schedule-content {
+            display: grid;
+            grid-template-columns: 62px 100px minmax(0, 1fr);
+            column-gap: 10px;
+            align-items: center;
+            justify-content: start;
+        }
+        
+        .fl-page .flight-code-container {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            white-space: nowrap;
+        }
+        
+        .fl-page .flight-number-schedule {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        .fl-page .flight-details {
+            flex: 1;
+            font-size: 12px;
+            color: #555;
+            line-height: 1.3;
+        }
+        
+        .fl-page .route-schedule {
+            margin-bottom: 2px;
+        }
+        
+        .fl-page .time-schedule {
+            font-size: 11px;
+            color: #666;
+            font-style: normal;
+        }
+        
+        .fl-page .schedule-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            padding-left: 14px;
+            border-left: 1px solid var(--border-color);
+            line-height: 1.3;
+            text-align: left;
+        }
+        
+        .fl-page .schedule-meta .day-date, .fl-page .schedule-meta .aircraft-model { font-size: 11.5px; }
+        .fl-page .schedule-meta .meta-line { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+        .fl-page .schedule-meta .duration::before, .fl-page .schedule-meta .aircraft-reg::before { content: '· '; }
+        .fl-page .schedule-meta .seatmap-link { width: 12px; padding: 0; border: none; background: none; cursor: pointer; line-height: 1; }
+        .fl-page .schedule-meta .meta-line .seatmap-link i { width: auto; font-size: 11px; color: #1d6fdc; transition: transform .15s, color .15s; }
+        .fl-page .schedule-meta .meta-line .seatmap-link:hover i { color: #0b4fb3; transform: scale(1.25); }
+        .fl-page .schedule-meta .meta-line i { width: 12px; font-size: 10px; color: #94a3b8; text-align: center; }
+        
+        .fl-page .day-duration {
+            font-size: 12px;
+            color: #555;
+            line-height: 1.3;
+            text-align: left !important;
+        }
+        
+        .fl-page .day-date {
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 12px;
+        }
+        
+        .fl-page .duration {
+            color: #666;
+            font-size: 11px;
+        }
+        
+        .fl-page .aircraft-cell {
+            line-height: 1.4;
+            font-size: 12px;
+            text-align: left !important;
+        }
+        .fl-page .aircraft-model {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .fl-page .aircraft-reg {
+            font-size: 11px;
+            color: #555;
+        }
+        
+        .fl-page .cabin-cell {
+            font-size: 11px;
+            font-weight: 600;
+            text-align: left !important;
+        }
+        
+        .fl-page .cabin-F { color: #d32f2f; }
+        .fl-page .cabin-J { color: #6a1b9a; }
+        .fl-page .cabin-Y { color: #2e7d32; }
+        .fl-page .cabin-C { color: #1565c0; }
+        
+        .fl-page .status-active {
+            display: inline-block;
+            padding: 3px 8px;
+            background-color: #e8f5e9;
+            color: var(--status-active);
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .fl-page .status-inactive {
+            display: inline-block;
+            padding: 3px 8px;
+            background-color: #ffebee;
+            color: var(--status-inactive);
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .fl-page .status-full {
+            display: inline-block;
+            padding: 3px 8px;
+            background-color: #fff3e0;
+            color: #f57c00;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .fl-page .inv-status { -webkit-appearance: none; appearance: none; width: 158px; min-width: 128px; max-width: 100%; box-sizing: border-box; height: 26px; padding: 0 22px 0 9px; border-radius: 4px; border: 1px solid var(--inv-bd, #a7e3c1); background-color: var(--inv-bg, #e7f8ef); color: var(--inv-fg, #11763f); font: 700 11.5px 'Inter', sans-serif; cursor: pointer; outline: none; text-overflow: ellipsis;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23556' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 7px center; background-size: 8px 5px; transition: box-shadow .15s; }
+        .fl-page .inv-status:hover, .fl-page .inv-status:focus { box-shadow: 0 0 0 3px rgba(0, 39, 94, .12); }
+        .fl-page .inv-status:disabled { opacity: 1; cursor: not-allowed; box-shadow: none; }
+        .fl-page .inv-status.inv-CN { --inv-bg: #fdecee; --inv-bd: #f3b5bc; --inv-fg: #b02a37; }
+        .fl-page .inv-status.inv-CC { --inv-bg: #fff4dc; --inv-bd: #f1cf86; --inv-fg: #8a5a00; }
+        .fl-page .inv-status option { background: #fff; color: #333; font-weight: 600; }
+        
+        .fl-page .sales-checkbox { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; margin: 0; cursor: pointer; flex-shrink: 0; background: #fff; border: 1.5px solid var(--primary-blue); border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; transition: background .15s; }
+        .fl-page .sales-checkbox:checked { background: var(--primary-blue); }
+        .fl-page .sales-checkbox:checked::after { content: ''; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+        .fl-page .sales-checkbox:disabled { cursor: not-allowed; opacity: .45; }
+        .fl-page .sales-toggle-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .fl-page .sales-toggle-with-text {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            width: 70px;
+            height: 24px;
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .fl-page .sales-toggle-with-text.open {
+            background-color: var(--sales-open-bg);
+            border-color: var(--sales-open-border);
+            width: 70px;
+        }
+        
+        .fl-page .sales-toggle-with-text.close {
+            background-color: var(--sales-close-bg);
+            border-color: var(--sales-close-border);
+            width: 70px;
+        }
+        
+        .fl-page .sales-toggle-input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .fl-page .sales-toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 40px;
+            height: 18px;
+            background-color: white;
+            border-radius: 9px;
+            transition: 0.3s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 600;
+            z-index: 1;
+        }
+        
+        .fl-page .sales-toggle-text {
+            display: none;
+        }
+        
+        .fl-page .sales-toggle-input:checked + .sales-toggle-slider {
+            transform: translateX(26px);
+        }
+        
+        .fl-page .ticketed-cell, .fl-page .not-ticketed-cell, .fl-page .voided-cell {
+            font-weight: 600;
+            color: #000000 !important;
+            font-size: 12px;
+        }
+        
+        .fl-page .action-buttons {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+            overflow: visible;
+            position: relative;
+        }
+        
+        .fl-page .action-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f9fa;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+        
+        .fl-page .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .fl-tooltip {
+            position: absolute;
+            background-color: #333;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            white-space: nowrap;
+            z-index: 99999;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .fl-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #333 transparent transparent transparent;
+        }
+        
+        .fl-tooltip.show {
+            opacity: 1;
+        }
+        
+        .fl-page .action-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        
+        .fl-page .action-btn.disabled:hover {
+            transform: none;
+            box-shadow: none;
+            background-color: #f8f9fa;
+        }
+        
+        .fl-page .action-btn.edit {
+            background-color: #e3f2fd;
+            border-color: #2196f3;
+            color: #2196f3;
+        }
+        
+        .fl-page .action-btn.edit:hover {
+            background-color: #2196f3;
+            color: white;
+        }
+        
+        .fl-page .action-btn.delete {
+            background-color: #ffebee;
+            border-color: #f44336;
+            color: #f44336;
+        }
+        
+        .fl-page .action-btn.delete:hover {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .fl-page .action-btn.transfer-pax {
+            background-color: #e3f2fd;
+            border-color: var(--transfer-pax-color);
+            color: var(--transfer-pax-color);
+        }
+        
+        .fl-page .action-btn.transfer-pax:hover {
+            background-color: var(--transfer-pax-color);
+            color: white;
+        }
+        
+        .fl-page .action-btn.pngov {
+            background-color: #f3e5f5;
+            border-color: var(--pngov-color);
+            color: var(--pngov-color);
+        }
+        
+        .fl-page .action-btn.pngov:hover {
+            background-color: var(--pngov-color);
+            color: white;
+        }
+        
+        .fl-page .action-btn.rbds {
+            background-color: #e0f2f1;
+            border-color: var(--rbds-color);
+            color: var(--rbds-color);
+        }
+        
+        .fl-page .action-btn.rbds:hover {
+            background-color: var(--rbds-color);
+            color: white;
+        }
+        
+        .fl-page .action-btn.lock {
+            background-color: #fff3e0;
+            border-color: var(--lock-color);
+            color: var(--lock-color);
+        }
+        
+        .fl-page .action-btn.lock:hover {
+            background-color: var(--lock-color);
+            color: white;
+        }
+        
+        .fl-page .action-btn.lock.locked {
+            background-color: var(--lock-color);
+            color: white;
+        }
+        
+        .fl-page .action-btn.booking-progress {
+            background-color: #e8eaf6;
+            border-color: var(--booking-progress-color);
+            color: var(--booking-progress-color);
+        }
+        
+        .fl-page .action-btn.booking-progress:hover {
+            background-color: var(--booking-progress-color);
+            color: white;
+        }
+        
+        .fl-page .history-cell {
+            text-align: center;
+        }
+        
+        .fl-page .history-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f9fa;
+            border: 1px solid var(--border-color);
+            color: var(--primary-blue);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin: 0 auto;
+            font-size: 12px;
+            position: relative;
+        }
+        
+        .fl-page .history-icon:hover {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* ----- Communication column (SSM / ASM / AVS) ----- */
+        .fl-page .flight-list-table { min-width: 1750px; }
+        .fl-page .flight-list-table th.comm-th { width: 204px; text-align: center; vertical-align: middle; }
+        .fl-page .flight-list-table td.comm-cell { text-align: center; vertical-align: middle; }
+        .fl-page .flight-list-table th.comm-th, .fl-page .flight-list-table td.comm-cell { padding: 11px 6px 11px 14px; overflow: visible; }   /* Communication: full width for its three buttons, sitting slightly right */
+        .fl-page .flight-list-table td.comm-cell .comm-buttons { gap: 5px; }
+        .fl-page .flight-list-table td.comm-cell .comm-btn { padding: 0 7px; }
+        .fl-page .flight-list-table th:nth-child(13), .fl-page .flight-list-table td:nth-child(13) { padding-left: 16px; }   /* History and Inventory Status sit a little to the right */
+        .fl-page .flight-list-table td:nth-child(14) { padding-left: 18px; }
+        .fl-page .flight-list-table th:nth-child(14) { padding: 12px 6px 12px 8px; font-size: 13.5px; text-overflow: clip; overflow: visible; white-space: nowrap; }   /* "Inventory Status" heading fully visible */
+        .fl-page .comm-buttons { display: flex; align-items: center; justify-content: center; gap: 6px; }
+        /* styled like the Actions column buttons: tinted fill + coloured border, solid fill on hover */
+        .fl-page .comm-btn {
+            height: 26px; padding: 0 9px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+            background-color: #f8f9fa; border: 1px solid var(--border-color); color: var(--text-main);
+            font: 600 11px/1 'Inter', sans-serif; letter-spacing: .3px; cursor: pointer; white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+        .fl-page .comm-btn i { font-size: 11px; }
+        .fl-page .comm-btn.ssm { background-color: #e3f2fd; border-color: var(--transfer-pax-color); color: var(--transfer-pax-color); }
+        .fl-page .comm-btn.asm { background-color: #e0f2f1; border-color: var(--rbds-color); color: var(--rbds-color); }
+        .fl-page .comm-btn.avs { background-color: #e8eaf6; border-color: var(--booking-progress-color); color: var(--booking-progress-color); }
+        .fl-page .comm-btn.ssm:hover { background-color: var(--transfer-pax-color); color: #fff; }
+        .fl-page .comm-btn.asm:hover { background-color: var(--rbds-color); color: #fff; }
+        .fl-page .comm-btn.avs:hover { background-color: var(--booking-progress-color); color: #fff; }
+        .fl-page .comm-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); }
+        .fl-page .comm-btn:focus-visible { outline: 2px solid #0092b3; outline-offset: 2px; }
+
+        .fl-page .table-footer {
+            padding: 6px 16px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+            border-top: none;
+        }
+
+        .fl-page .entries-info {
+            font-size: 12.5px;
+            color: #4a5568;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .fl-page .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .fl-page .pagination-btn {
+            min-width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            border: 1px solid var(--border-color);
+            color: #4a5568;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            font-size: 12px;
+            padding: 0 4px;
+        }
+
+        .fl-page .pagination-btn:hover:not(.disabled) {
+            background-color: #f1f5f9;
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .fl-page .pagination-btn.active {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: white;
+            font-weight: 600;
+        }
+
+        .fl-page .pagination-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .fl-page .pagination-btn.disabled:hover {
+            background-color: white;
+            border-color: var(--border-color);
+            color: #4a5568;
+        }
+
+        .fl-page .pagination-numbers {
+            display: flex;
+            gap: 3px;
+        }
+
+        .fl-page .page-number {
+            min-width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            background-color: white;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #4a5568;
+        }
+
+        .fl-page .page-number:hover {
+            background-color: #f1f5f9;
+        }
+
+        .fl-page .page-number.active {
+            background-color: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .fl-page .page-input {
+            width: 45px;
+            padding: 4px;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            font-size: 12px;
+            text-align: center;
+            height: 28px;
+        }
+
+        .fl-page .page-input:focus {
+            outline: none;
+            border-color: #00275e;
+        }
+        
+        .fl-page .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .fl-page .modal-overlay.active {
+            display: flex;
+        }
+        
+        .fl-page .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            padding: 24px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .fl-page .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .fl-page .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        .fl-page .modal-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .fl-page .modal-body {
+            margin-bottom: 20px;
+        }
+        
+        .fl-page .modal-message {
+            font-size: 14px;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+        
+        .fl-page .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+        
+        .fl-page .modal-btn {
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .fl-page .modal-btn.cancel {
+            background-color: #f8f9fa;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+        
+        .fl-page .modal-btn.cancel:hover {
+            background-color: #e9ecef;
+        }
+        
+        .fl-page .modal-btn.confirm {
+            background-color: var(--primary-blue);
+            color: white;
+            border: 1px solid var(--primary-blue);
+        }
+        
+        .fl-page .modal-btn.confirm:hover {
+            background-color: var(--secondary-blue);
+        }
+        
+        /* ----- new professional history modal styles (additive, no original styles altered) ----- */
+        .fl-page .history-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            backdrop-filter: blur(4px);
+        }
+        .fl-page .history-modal-overlay.active {
+            display: flex;
+        }
+        .fl-page .history-modal-card {
+            background: white;
+            border-radius: 24px;
+            width: 550px;
+            max-width: 90%;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            animation: modalFadeIn 0.25s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+            overflow: hidden;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .fl-page .history-modal-header {
+            background: linear-gradient(98deg, #00275e 0%, #1a3c7a 100%);
+            color: white;
+            padding: 22px 28px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .fl-page .history-modal-header i {
+            font-size: 32px;
+            background: rgba(255,255,255,0.15);
+            padding: 10px;
+            border-radius: 60%;
+        }
+        .fl-page .history-modal-header h3 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 22px;
+            letter-spacing: -0.3px;
+            flex: 1;
+        }
+        .fl-page .history-modal-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 40px;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .fl-page .history-modal-close:hover {
+            background: rgba(255,255,255,0.35);
+            transform: scale(1.07);
+        }
+        .fl-page .history-modal-body {
+            padding: 28px;
+            max-height: 400px;
+            overflow-y: auto;
+            background: #f9fcff;
+        }
+        .fl-page .history-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .fl-page .history-item {
+            display: flex;
+            gap: 20px;
+            border-bottom: 1px solid #e6edf4;
+            padding-bottom: 16px;
+        }
+        .fl-page .history-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .fl-page .history-time-badge {
+            background: white;
+            border-radius: 40px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #00275e;
+            box-shadow: 0 4px 8px rgba(0,39,94,0.08);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            height: fit-content;
+            border: 1px solid #dde7f0;
+        }
+        .fl-page .history-time-badge i {
+            color: #ffb347;
+            font-size: 12px;
+        }
+        .fl-page .history-detail {
+            flex: 1;
+        }
+        .fl-page .history-action {
+            font-weight: 700;
+            color: #0a2540;
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+        .fl-page .history-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 13px;
+            color: #4a5b6e;
+            margin-bottom: 4px;
+        }
+        .fl-page .history-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .fl-page .history-meta i {
+            width: 16px;
+            color: #5f7d9e;
+        }
+        .fl-page .history-comment {
+            background: #eef3f9;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 13px;
+            color: #1a2b3e;
+            margin-top: 8px;
+            border-left: 3px solid #00275e;
+        }
+        .fl-page .no-history {
+            text-align: center;
+            color: #7a8b9f;
+            padding: 35px 10px;
+            font-size: 15px;
+        }
+        .fl-page .history-modal-footer {
+            padding: 18px 28px;
+            background: #f2f6fb;
+            border-top: 1px solid #d7e2ec;
+            text-align: right;
+        }
+        .fl-page .history-modal-footer button {
+            background: transparent;
+            border: 1px solid #00275e;
+            color: #00275e;
+            font-weight: 600;
+            padding: 8px 24px;
+            border-radius: 40px;
+            transition: 0.15s;
+            cursor: pointer;
+        }
+        .fl-page .history-modal-footer button:hover {
+            background: #00275e;
+            color: white;
+        }
+        @media (max-width: 1400px) {
+            .fl-page .filter-group,
+            .fl-page .display-options-group,
+            .fl-page .display-opposite-legs-checkbox-group,
+            .fl-page .flight-revenue-checkbox-group {
+                min-width: 160px;
+            }
+            
+            .fl-page .filter-on-double-container {
+                min-width: calc(50% - 6px);
+            }
+            
+            .fl-page .flights-available-single-container,
+            .fl-page .overbooked-flight-single-container,
+            .fl-page .locked-flights-single-container,
+            .fl-page .pending-reservations-single-container {
+                min-width: calc(25% - 9px);
+            }
+            
+            .fl-page .flight-list-table th:nth-child(1) { width: 394px; }
+            .fl-page .flight-list-table th:nth-child(11) { width: 212px; }
+        }
+        
+        @media (max-width: 1200px) {
+            .fl-page .filter-group,
+            .fl-page .display-options-group,
+            .fl-page .display-opposite-legs-checkbox-group,
+            .fl-page .flight-revenue-checkbox-group {
+                min-width: calc(33.333% - 12px);
+            }
+            
+            .fl-page .filter-on-double-container {
+                min-width: calc(50% - 12px);
+            }
+            
+            .fl-page .flights-available-single-container,
+            .fl-page .overbooked-flight-single-container,
+            .fl-page .locked-flights-single-container,
+            .fl-page .pending-reservations-single-container {
+                min-width: calc(50% - 12px);
+            }
+            
+            .fl-page .flight-list-table {
+                font-size: 12px;
+            }
+            
+            .fl-page .flight-list-table th:nth-child(1) { width: 394px; }
+            .fl-page .flight-list-table th:nth-child(11) { width: 212px; }
+            
+            .fl-page .action-btn {
+                width: 24px;
+                height: 24px;
+                font-size: 11px;
+            }
+            
+            .fl-page .sales-toggle-with-text {
+                width: 65px;
+                height: 22px;
+            }
+            
+            .fl-page .sales-toggle-slider {
+                width: 36px;
+                height: 16px;
+                font-size: 9px;
+            }
+            
+            .fl-page .sales-toggle-input:checked + .sales-toggle-slider {
+                transform: translateX(25px);
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .fl-page .filter-row {
+                gap: 10px;
+            }
+            
+            .fl-page .filter-group,
+            .fl-page .display-options-group,
+            .fl-page .display-opposite-legs-checkbox-group,
+            .fl-page .flight-revenue-checkbox-group {
+                min-width: calc(50% - 10px);
+            }
+            
+            .fl-page .filter-on-double-container {
+                min-width: calc(100% - 10px);
+            }
+            
+            .fl-page .flights-available-single-container,
+            .fl-page .overbooked-flight-single-container,
+            .fl-page .locked-flights-single-container,
+            .fl-page .pending-reservations-single-container {
+                min-width: calc(50% - 7px);
+            }
+            
+            .fl-page .days-filter-buttons {
+                gap: 2px;
+            }
+            
+            .fl-page .day-button {
+                min-width: 30px;
+                font-size: 10px;
+                padding: 4px 4px;
+            }
+            
+            .fl-page .flight-list-table {
+                table-layout: auto;
+                min-width: 1921px;
+            }
+            
+            .fl-page .action-buttons {
+                gap: 3px;
+            }
+            
+            .fl-page .action-btn {
+                width: 22px;
+                height: 22px;
+                font-size: 10px;
+            }
+            
+            .fl-page .sales-toggle-with-text {
+                width: 60px;
+            }
+            
+            .fl-page .sales-toggle-slider {
+                width: 34px;
+            }
+            
+            .fl-page .sales-toggle-input:checked + .sales-toggle-slider {
+                transform: translateX(22px);
+            }
+            
+            .fl-page .table-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .fl-page .pagination-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .fl-page .filter-group,
+            .fl-page .display-options-group,
+            .fl-page .display-opposite-legs-checkbox-group,
+            .fl-page .flight-revenue-checkbox-group {
+                min-width: 100%;
+            }
+            
+            .fl-page .filter-on-double-container,
+            .fl-page .flights-available-single-container,
+            .fl-page .overbooked-flight-single-container,
+            .fl-page .locked-flights-single-container,
+            .fl-page .pending-reservations-single-container {
+                min-width: 100%;
+            }
+            
+            .fl-page .search-actions-header {
+                flex-wrap: wrap;
+                width: 100%;
+                justify-content: flex-end;
+            }
+            
+            .fl-page .search-filter-header {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .fl-page .days-filter-buttons {
+                gap: 2px;
+            }
+            
+            .fl-page .day-button {
+                min-width: 30px;
+                font-size: 10px;
+                padding: 4px 4px;
+            }
+            
+            .fl-page .flight-list-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .fl-page .table-controls {
+                width: 100%;
+                justify-content: flex-end;
+            }
+            
+            .fl-page .schedule-content {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .fl-page .flight-code-container {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            
+            .fl-page .action-buttons {
+                flex-direction: column;
+                gap: 3px;
+            }
+            
+            .fl-page .action-btn {
+                width: 22px;
+                height: 22px;
+            }
+            
+            .fl-page .pagination-controls {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .fl-page .pagination-controls {
+                justify-content: center;
+            }
+            
+            .fl-page .pagination-numbers {
+                order: -1;
+                width: 100%;
+                justify-content: center;
+                margin-bottom: 8px;
+            }
+            
+            .fl-page .page-input {
+                width: 50px;
+            }
+        }
+
+        .fl-page .fl-page .history-modal-overlay .al-modal-content{max-width:880px;width:94%;padding:0;border-radius:16px;overflow:hidden;box-shadow:0 28px 64px rgba(0,0,0,0.22);max-height:90vh;}
+        /* keep history card flush so the al-header sits edge-to-edge; al-modal-content controls sizing */
+        .fl-page .fl-page .history-modal-overlay .history-modal-card{padding:0;overflow:hidden;border-radius:16px;}
+.fl-page .action-btn.pngov-na { opacity: .45; cursor: not-allowed; }
+        .fl-page .action-btn.pngov-na:hover { transform: none; box-shadow: none; }
+        .pg-na-tip { position: fixed; z-index: 99999; max-width: 270px; padding: 11px 14px; border-radius: 10px; color: #fff; font-size: 12.5px; line-height: 1.5; background: linear-gradient(135deg, #00384a 0%, #005468 100%); box-shadow: 0 12px 30px rgba(0, 40, 56, .35); opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .15s, transform .15s; }
+        .pg-na-tip.show { opacity: 1; transform: none; }
+        .pg-na-tip, .pg-na-tip * { color: #fff !important; }
+        .fl-page .pg-na-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 13px; }
+        .pg-na-tip::after { content: ''; position: absolute; left: var(--arrow-x, 50%); width: 11px; height: 11px; background: #004a5d; transform: translateX(-50%) rotate(45deg); }
+        .pg-na-tip.above::after { bottom: -5px; }
+        .pg-na-tip.below::after { top: -5px; }
+/* ===== Route button in the flight table ===== */
+.fl-page .route-schedule.route-btn { box-sizing: border-box; height: 22px; display: inline-flex; align-items: center; border: 1px solid #a9dcec; cursor: pointer; padding: 3px 10px; border-radius: 4px; font: 700 11px 'Inter', sans-serif; letter-spacing: .2px; color: #0a7f9c; background: linear-gradient(135deg, #e8f8fd 0%, #d6f1fa 100%); box-shadow: 0 1px 3px rgba(0,134,168,.12); transition: transform .15s, box-shadow .15s, background .15s, border-color .15s; white-space: nowrap; }
+.fl-page .route-schedule.route-btn i { font-size: 11px; opacity: .9; }
+.fl-page .route-schedule.route-btn:hover { transform: translateY(-1px); background: linear-gradient(135deg, #d2f0fa 0%, #bde8f6 100%); border-color: #6fc6de; box-shadow: 0 4px 10px rgba(0,134,168,.2); }
+.fl-page .route-schedule.route-btn:active { transform: none; }
+@keyframes hsIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* ===== Flight History view ===== */
+.fl-hs-root { position: fixed; top: var(--topbar-height); left: var(--sidebar-width); right: 0; bottom: 0; z-index: 900; overflow: auto; background: var(--bg-body, #f4f7fa); font-family: 'Inter', sans-serif; color: #1e293b; transition: left .3s; --hs-navy: var(--primary-blue, #00275e); --hs-teal: #0092b3; }
+.app-shell.sidebar-collapsed .fl-hs-root { left: var(--sidebar-collapsed-width); }
+@scope (.fl-hs-root) {
+    .hs-page { max-width: 1320px; margin: 0 auto; padding: 22px 26px 60px; }
+    .hs-page * { box-sizing: border-box; }
+    .hs-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+    .hs-crumbs { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #94a3b8; margin-bottom: 6px; } .hs-crumbs i { font-size: 10px; } .hs-crumbs b { color: var(--hs-navy); font-weight: 600; }
+    .hs-title { margin: 0; font-size: 24px; font-weight: 800; color: var(--hs-navy); display: flex; align-items: center; gap: 12px; }
+    .hs-title i { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--hs-navy), #1A3C7A); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; }
+    .hs-btn { height: 38px; padding: 0 18px; border: none; border-radius: 9px; font: 600 13px 'Inter', sans-serif; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: transform .15s, box-shadow .15s, background .2s; }
+    .hs-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(0,0,0,.15); }
+    .hs-btn-ghost { background: #fff; color: #475569; border: 1.5px solid #cbd5e1; } .hs-btn-ghost:hover { background: #dc3545; border-color: #dc3545; color: #fff; }
+    #hsResetBtn:hover { background: #f1f5f9; border-color: #94a3b8; color: #334155; }
+    .hs-btn-primary { background: var(--hs-navy); color: #fff; } .hs-btn-excel { background: #1f9d55; color: #fff; }
+
+    .hs-flight { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 26px; padding: 16px 20px; background: linear-gradient(120deg, #f3f9fe, #e9f3fb); border: 1px solid #d6e7f5; border-radius: 14px; margin-bottom: 14px; }
+    .hs-fn b { display: block; font-size: 26px; font-weight: 800; color: var(--hs-navy); line-height: 1.1; } .hs-fn small { color: #64748b; font-size: 12.5px; }
+    .hs-fitem { display: flex; flex-direction: column; gap: 2px; padding-left: 18px; border-left: 2px solid #cfe0ef; }
+    .hs-fitem label { font-size: 10px; font-weight: 700; letter-spacing: .5px; color: #7b8ba0; text-transform: uppercase; margin: 0; } .hs-fitem b { font-size: 14px; color: #0f172a; }
+    .hs-tag { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #d1fae5; color: #065f46; } .hs-tag.closed { background: #fee2e2; color: #991b1b; }
+
+    .hs-filters { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px 18px; box-shadow: 0 2px 10px rgba(15,23,42,.05); margin-bottom: 16px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .hs-grid { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; flex: 1; min-width: 0; }
+    .hs-field { min-width: 170px; } .hs-field label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin: 0 0 5px; }
+    .hs-evt { min-width: 240px; flex: 1 1 240px; max-width: 360px; }
+    .hs-input { width: 100%; height: 38px; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 0 12px; font: 13px 'Inter', sans-serif; background: #fff; }
+    .hs-input:focus, .hs-msbtn:focus { outline: none; border-color: var(--hs-teal); box-shadow: 0 0 0 3px rgba(0,146,179,.14); }
+    .hs-hide { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border: 1.5px solid #dfe9f1; background: #f4f8fb; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: #475569; cursor: pointer; margin: 0; }
+    .hs-hide input { width: 16px; height: 16px; accent-color: var(--hs-navy); } .hs-hide:has(input:checked) { background: #e8f6fa; border-color: var(--hs-teal); color: #0a6f87; }
+    .hs-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hs-ms { position: relative; }
+    .hs-msbtn { width: 100%; height: 38px; display: flex; align-items: center; justify-content: space-between; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #fff; padding: 0 12px; font: 600 13px 'Inter', sans-serif; color: #1e293b; cursor: pointer; }
+    .hs-msbtn i { color: var(--hs-navy); }
+    .hs-mspanel { display: none; position: absolute; z-index: 50; left: 0; right: 0; top: calc(100% + 6px); background: #fff; border: 1px solid #dbe3ec; border-radius: 12px; box-shadow: 0 16px 36px rgba(15,23,42,.2); padding: 10px; min-width: 280px; }
+    .hs-mspanel.open { display: block; }
+    .hs-msactions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .hs-msactions button { height: 34px; border: none; border-radius: 8px; color: #fff; font: 700 12.5px 'Inter', sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .hs-all { background: #43a047; } .hs-none { background: #d9534f; }
+    .hs-mslist { max-height: 280px; overflow-y: auto; border-top: 1px solid #e8eef4; padding-top: 6px; }
+    .hs-mslist label { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 7px; font-size: 13px; color: #334155; cursor: pointer; margin: 0; font-weight: 500; }
+    .hs-mslist label:hover { background: #f1f6fb; } .hs-mslist input { width: 16px; height: 16px; accent-color: var(--hs-navy); }
+
+    .hs-resultbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .hs-count { font-size: 15px; color: #334155; } .hs-count b { color: var(--hs-navy); font-size: 17px; }
+    .hs-pager { display: flex; gap: 6px; align-items: center; }
+    .hs-pager button { min-width: 34px; height: 34px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #fff; color: #475569; font: 700 12.5px 'Inter', sans-serif; cursor: pointer; }
+    .hs-pager button:hover:not(:disabled) { border-color: var(--hs-teal); color: var(--hs-teal); }
+    .hs-pager button.on { background: var(--hs-teal); border-color: var(--hs-teal); color: #fff; } .hs-pager button:disabled { opacity: .4; cursor: not-allowed; }
+    .hs-thead, .hs-row { display: grid; grid-template-columns: 250px minmax(0, 1fr) 210px; }
+    .hs-thead { background: var(--hs-navy); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; border-radius: 10px 10px 0 0; }
+    .hs-thead > div { padding: 10px 16px; text-align: center; }
+
+    .hs-ev { margin-top: 14px; border: 1px solid #d9e4ee; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 2px 8px rgba(15,23,42,.05); animation: hsIn .3s ease both; transition: box-shadow .18s; }
+    .hs-ev:hover { box-shadow: 0 8px 22px rgba(0,39,94,.12); }
+    .hs-band { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; padding: 10px 16px; background: #f4f7fb; border-bottom: 1px solid #e3eaf2; }
+    .hs-band label { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #8a97ab; margin: 0 0 2px; }
+    .hs-band b { font-size: 12.5px; color: #1e293b; font-weight: 700; }
+    .hs-pnrcode { display: inline-block; background: #00b4e0; color: #fff !important; padding: 2px 10px; border-radius: 5px; letter-spacing: .5px; font-size: 13px !important; }
+    .hs-band .hs-push { margin-left: auto; text-align: right; }
+    .hs-row { background: #fbfdff; }
+    .hs-date { padding: 13px 16px; border-left: 4px solid #43a047; font-size: 12px; line-height: 1.7; color: #1e293b; }
+    .hs-date .hs-d { font-size: 18px; font-weight: 800; color: #0f172a; line-height: 1.3; display: block; }
+    .hs-date .hs-tz { color: #94a3b8; font-weight: 600; } .hs-date .hs-dm1 { color: #00a3cc; font-weight: 700; }
+    .hs-desc { padding: 13px 18px; border-left: 1px solid #e3eaf2; border-right: 1px solid #e3eaf2; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; font-weight: 600; line-height: 1.7; color: #1e293b; word-break: break-word; }
+    .hs-type { padding: 13px 14px; display: flex; align-items: center; justify-content: center; }
+    .hs-chip { padding: 5px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; text-align: center; line-height: 1.3; background: #e2e8f0; color: #334155; }
+    .hs-chip.ticket { background: #fef3c7; color: #92400e; } .hs-chip.file { background: #dbeafe; color: #1e40af; } .hs-chip.fmod { background: #e0e7ff; color: #3730a3; }
+    .hs-chip.nest { background: #ede9fe; color: #5b21b6; } .hs-chip.time { background: #ffedd5; color: #9a3412; } .hs-chip.sched { background: #ccfbf1; color: #115e59; }
+    .hs-chip.create { background: #d1fae5; color: #065f46; } .hs-chip.closed { background: #fee2e2; color: #991b1b; } .hs-chip.opened { background: #dcfce7; color: #166534; }
+    .hs-empty { margin-top: 14px; text-align: center; padding: 46px 16px; color: #94a3b8; border: 2px dashed #dbe3ec; border-radius: 14px; background: #fafcfe; } .hs-empty i { display: block; font-size: 30px; margin-bottom: 10px; color: #cbd5e1; }
+    @media (max-width: 900px) { .hs-thead { display: none; } .hs-row { grid-template-columns: 1fr; } .hs-desc { border: none; border-top: 1px solid #e3eaf2; } .hs-band .hs-push { margin-left: 0; text-align: left; } .hs-page { padding: 16px 12px 50px; } }
+}
+
+/* ===== React port additions: full-height page, per-cabin stacked cells ===== */
+.fl-page { display: flex; flex-direction: column; height: calc(100vh - var(--topbar-height) - 40px); min-height: 480px; }
+.fl-page .split-layout { flex: 1 1 auto; min-height: 0; align-items: stretch; }
+.fl-page .flight-list-container { min-height: 0; }
+.fl-page .fl-cabin-line { min-height: 20px; line-height: 20px; }
+.fl-page .fl-cabin-total { margin-top: 3px; padding-top: 3px; border-top: 1px dashed #cbd5e1; font-weight: 700; }
+.fl-page .flight-list-table td { vertical-align: top; }
+.fl-page .action-btn.more { width: 28px; padding: 0; }
+.fl-page .action-btn.more::after { display: none; }
+.fl-page .modal-btn.confirm:disabled { opacity: .6; cursor: wait; }
+.fl-page .state-tag { font-size: 10px; padding: 1px 6px; border-radius: 4px; }
+.fl-page .e-ticket-badge { margin-left: 4px; font-size: 11px; font-weight: 700; color: #1565c0; cursor: help; }

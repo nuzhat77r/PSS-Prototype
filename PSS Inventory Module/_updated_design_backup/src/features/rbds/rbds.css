@@ -1,0 +1,12 @@
+/* Page frame for RBDs Setup: the prototype's <main> is a fixed-height, 20px-padded flex column. */
+.rbd-page {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--topbar-height));
+  margin: -14px;
+  padding: 20px;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: rgba(248, 250, 252, 0.95);
+}
+.rbd-page .modal-overlay { position: fixed; }

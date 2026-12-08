@@ -1,0 +1,1236 @@
+{
+ "members": [
+  {
+   "id": "FFP10001",
+   "first": "Adam",
+   "last": "Jones",
+   "email": "adam.j@mail.com",
+   "tier": "Silver",
+   "miles": 12800,
+   "status": "Active",
+   "joined": "2022-03-12",
+   "lastActivity": "2025-11-20",
+   "phone": "123-456-7890",
+   "dob": "1985-04-12",
+   "nationality": "Bangladeshi",
+   "passport": "AB1234567",
+   "lastAdminAction": "2025-12-08",
+   "lastAdmin": "ADM001",
+   "idNumber": "ABC12345",
+   "lastAdminActionDate": "2025-12-08"
+  },
+  {
+   "id": "FFP10002",
+   "first": "Beth",
+   "last": "Smith",
+   "email": "b.smith@corp.com",
+   "tier": "Platinum",
+   "miles": 56780,
+   "status": "Active",
+   "joined": "2019-08-22",
+   "lastActivity": "2025-12-01",
+   "phone": "987-654-3210",
+   "dob": "1992-11-20",
+   "nationality": "American",
+   "passport": "US9876543",
+   "lastAdminAction": "2025-11-25",
+   "lastAdmin": "ADM005",
+   "idNumber": "DEF67890",
+   "lastAdminActionDate": "2025-11-25"
+  },
+  {
+   "id": "FFP10003",
+   "first": "Chris",
+   "last": "Evans",
+   "email": "cevans@live.com",
+   "tier": "Gold",
+   "miles": 32900,
+   "status": "Active",
+   "joined": "2020-01-05",
+   "lastActivity": "2025-10-15",
+   "phone": "555-123-4567",
+   "dob": "1978-01-05",
+   "nationality": "Emirati",
+   "passport": "AE5432100",
+   "lastAdminAction": "2025-10-15",
+   "lastAdmin": "ADM010",
+   "idNumber": "GHI11223",
+   "lastAdminActionDate": "2025-10-15"
+  },
+  {
+   "id": "FFP10004",
+   "first": "Diana",
+   "last": "King",
+   "email": "diana.k@test.com",
+   "tier": "Titanium",
+   "miles": 98120,
+   "status": "Active",
+   "joined": "2017-06-14",
+   "lastActivity": "2025-12-05",
+   "phone": "444-999-0000",
+   "dob": "1999-07-28",
+   "nationality": "Indian",
+   "passport": "IN1122334",
+   "lastAdminAction": "2025-12-05",
+   "lastAdmin": "ADM001",
+   "idNumber": "JKL44556",
+   "lastAdminActionDate": "2025-12-05"
+  },
+  {
+   "id": "FFP10005",
+   "first": "Ethan",
+   "last": "Morris",
+   "email": "e.morris@co.uk",
+   "tier": "Gold",
+   "miles": 41200,
+   "status": "Active",
+   "joined": "2021-09-07",
+   "lastActivity": "2025-09-01",
+   "phone": "333-222-1111",
+   "dob": "1965-03-03",
+   "nationality": "British",
+   "passport": "UK3344556",
+   "lastAdminAction": "2025-10-10",
+   "lastAdmin": "ADM002",
+   "idNumber": "MNO77889",
+   "lastAdminActionDate": "2025-10-10"
+  },
+  {
+   "id": "FFP10006",
+   "first": "Fiona",
+   "last": "Nelson",
+   "email": "fiona.n@web.de",
+   "tier": "Silver",
+   "miles": 1500,
+   "status": "Active",
+   "joined": "2023-11-30",
+   "lastActivity": "2025-12-10",
+   "phone": "111-000-9999",
+   "dob": "1988-10-10",
+   "nationality": "German",
+   "passport": "DE7788990",
+   "lastAdminAction": "2025-08-01",
+   "lastAdmin": "ADM003",
+   "idNumber": "PQR00112",
+   "lastAdminActionDate": "2025-08-01"
+  },
+  {
+   "id": "FFP10007",
+   "first": "George",
+   "last": "Olsen",
+   "email": "golsen@outlook.com",
+   "tier": "Platinum",
+   "miles": 75000,
+   "status": "Active",
+   "joined": "2018-02-28",
+   "lastActivity": "2025-11-10",
+   "phone": "222-333-4444",
+   "dob": "1975-02-14",
+   "nationality": "American",
+   "passport": "US6677889",
+   "lastAdminAction": "2025-11-10",
+   "lastAdmin": "ADM005",
+   "idNumber": "STU33445",
+   "lastAdminActionDate": "2025-11-10"
+  },
+  {
+   "id": "FFP10008",
+   "first": "Hannah",
+   "last": "Parker",
+   "email": "hannah.p@test.org",
+   "tier": "Silver",
+   "miles": 9900,
+   "status": "Active",
+   "joined": "2022-07-19",
+   "lastActivity": "2025-12-08",
+   "phone": "777-888-9999",
+   "dob": "1995-06-30",
+   "nationality": "Russian",
+   "passport": "RU9900112",
+   "lastAdminAction": "2025-09-20",
+   "lastAdmin": "ADM010",
+   "idNumber": "VWX66778",
+   "lastAdminActionDate": "2025-09-20"
+  },
+  {
+   "id": "FFP10009",
+   "first": "Igor",
+   "last": "Quinn",
+   "email": "iquinn@mail.net",
+   "tier": "Titanium",
+   "miles": 120000,
+   "status": "Active",
+   "joined": "2015-04-11",
+   "lastActivity": "2025-10-01",
+   "phone": "000-111-2222",
+   "dob": "1980-12-01",
+   "nationality": "Bangladeshi",
+   "passport": "AB9988776",
+   "lastAdminAction": "2025-11-01",
+   "lastAdmin": "ADM004",
+   "idNumber": "YZA99001",
+   "lastAdminActionDate": "2025-11-01"
+  },
+  {
+   "id": "FFP10010",
+   "first": "Jasmine",
+   "last": "Reed",
+   "email": "jreed@mail.co",
+   "tier": "Silver",
+   "miles": 5000,
+   "status": "Inactive",
+   "joined": "2023-02-14",
+   "lastActivity": "2025-11-05",
+   "phone": "888-777-6666",
+   "dob": "2000-08-18",
+   "nationality": "Bangladeshi",
+   "passport": "AB1122000",
+   "lastAdminAction": "2025-12-01",
+   "lastAdmin": "ADM001",
+   "idNumber": "BCD22334",
+   "lastAdminActionDate": "2025-12-01"
+  },
+  {
+   "id": "FFP10011",
+   "first": "Kyle",
+   "last": "Scott",
+   "email": "k.scott@pro.net",
+   "tier": "Platinum",
+   "miles": 60000,
+   "status": "Active",
+   "joined": "2019-05-20",
+   "lastActivity": "2025-09-20",
+   "phone": "999-888-7777",
+   "dob": "1970-05-25",
+   "nationality": "Thai",
+   "passport": "TH2345678",
+   "lastAdminAction": "2025-11-28",
+   "lastAdmin": "ADM005",
+   "idNumber": "EFG55667",
+   "lastAdminActionDate": "2025-09-20"
+  },
+  {
+   "id": "FFP10012",
+   "first": "Laura",
+   "last": "Taylor",
+   "email": "ltaylor@work.com",
+   "tier": "Gold",
+   "miles": 25000,
+   "status": "Active",
+   "joined": "2024-06-01",
+   "lastActivity": "2025-10-25",
+   "phone": "666-555-4444",
+   "dob": "1990-04-01",
+   "nationality": "Australian",
+   "passport": "AU8765432",
+   "lastAdminAction": "2025-09-01",
+   "lastAdmin": "ADM002",
+   "idNumber": "HIJ88990",
+   "lastAdminActionDate": "2025-10-25"
+  }
+ ],
+ "tiers": [
+  "Blue",
+  "Silver",
+  "Gold",
+  "Platinum",
+  "Titanium"
+ ],
+ "tierColors": {
+  "Blue": {
+   "bg": "#dbeafe",
+   "text": "#1d4ed8",
+   "border": "#3b82f6"
+  },
+  "Silver": {
+   "bg": "#f1f5f9",
+   "text": "#475569",
+   "border": "#94a3b8"
+  },
+  "Gold": {
+   "bg": "#fef9c3",
+   "text": "#854d0e",
+   "border": "#eab308"
+  },
+  "Platinum": {
+   "bg": "#f0fdf4",
+   "text": "#166534",
+   "border": "#22c55e"
+  },
+  "Titanium": {
+   "bg": "#faf5ff",
+   "text": "#6b21a8",
+   "border": "#a855f7"
+  }
+ },
+ "levels": [
+  {
+   "name": "Blue",
+   "minMiles": 0,
+   "maxMiles": 24999,
+   "bonus": "0%",
+   "lounge": false,
+   "priority": false,
+   "upgrades": 0,
+   "extraBaggage": "0kg",
+   "companions": 0
+  },
+  {
+   "name": "Silver",
+   "minMiles": 25000,
+   "maxMiles": 49999,
+   "bonus": "25%",
+   "lounge": false,
+   "priority": true,
+   "upgrades": 1,
+   "extraBaggage": "5kg",
+   "companions": 1
+  },
+  {
+   "name": "Gold",
+   "minMiles": 50000,
+   "maxMiles": 99999,
+   "bonus": "50%",
+   "lounge": true,
+   "priority": true,
+   "upgrades": 2,
+   "extraBaggage": "10kg",
+   "companions": 2
+  },
+  {
+   "name": "Platinum",
+   "minMiles": 100000,
+   "maxMiles": 199999,
+   "bonus": "75%",
+   "lounge": true,
+   "priority": true,
+   "upgrades": 4,
+   "extraBaggage": "15kg",
+   "companions": 3
+  },
+  {
+   "name": "Titanium",
+   "minMiles": 200000,
+   "maxMiles": 999999,
+   "bonus": "100%",
+   "lounge": true,
+   "priority": true,
+   "upgrades": 8,
+   "extraBaggage": "20kg",
+   "companions": 4
+  }
+ ],
+ "awards": [
+  {
+   "id": "AWD001",
+   "name": "Free Economy Ticket (Domestic)",
+   "miles": 15000,
+   "category": "Flight",
+   "status": "Active",
+   "redemptions": 2140,
+   "validDays": 365,
+   "eligibleTiers": [
+    "Blue",
+    "Silver",
+    "Gold",
+    "Platinum",
+    "Titanium"
+   ]
+  },
+  {
+   "id": "AWD002",
+   "name": "Free Economy Ticket (Regional)",
+   "miles": 25000,
+   "category": "Flight",
+   "status": "Active",
+   "redemptions": 1240,
+   "validDays": 365,
+   "eligibleTiers": [
+    "Silver",
+    "Gold",
+    "Platinum",
+    "Titanium"
+   ]
+  },
+  {
+   "id": "AWD003",
+   "name": "Business Class Upgrade",
+   "miles": 15000,
+   "category": "Upgrade",
+   "status": "Active",
+   "redemptions": 890,
+   "validDays": 180,
+   "eligibleTiers": [
+    "Gold",
+    "Platinum",
+    "Titanium"
+   ]
+  },
+  {
+   "id": "AWD004",
+   "name": "Airport Lounge Access (1 day)",
+   "miles": 5000,
+   "category": "Lounge",
+   "status": "Active",
+   "redemptions": 3450,
+   "validDays": 90,
+   "eligibleTiers": [
+    "Silver",
+    "Gold",
+    "Platinum",
+    "Titanium"
+   ]
+  },
+  {
+   "id": "AWD005",
+   "name": "Partner Hotel Night",
+   "miles": 20000,
+   "category": "Hotel",
+   "status": "Active",
+   "redemptions": 620,
+   "validDays": 365,
+   "eligibleTiers": [
+    "Gold",
+    "Platinum",
+    "Titanium"
+   ]
+  },
+  {
+   "id": "AWD006",
+   "name": "Car Rental Day",
+   "miles": 8000,
+   "category": "Car",
+   "status": "Inactive",
+   "redemptions": 210,
+   "validDays": 180,
+   "eligibleTiers": [
+    "Gold",
+    "Platinum",
+    "Titanium"
+   ]
+  },
+  {
+   "id": "AWD007",
+   "name": "Free Intercontinental Ticket",
+   "miles": 60000,
+   "category": "Flight",
+   "status": "Active",
+   "redemptions": 180,
+   "validDays": 365,
+   "eligibleTiers": [
+    "Platinum",
+    "Titanium"
+   ]
+  },
+  {
+   "id": "AWD008",
+   "name": "Extra Baggage Allowance",
+   "miles": 3000,
+   "category": "Baggage",
+   "status": "Active",
+   "redemptions": 980,
+   "validDays": 90,
+   "eligibleTiers": [
+    "Blue",
+    "Silver",
+    "Gold",
+    "Platinum",
+    "Titanium"
+   ]
+  },
+  {
+   "id": "AWD009",
+   "name": "Miles Transfer to Family",
+   "miles": 1000,
+   "category": "Transfer",
+   "status": "Active",
+   "redemptions": 320,
+   "validDays": 365,
+   "eligibleTiers": [
+    "Gold",
+    "Platinum",
+    "Titanium"
+   ]
+  },
+  {
+   "id": "AWD010",
+   "name": "Priority Boarding Pass",
+   "miles": 2500,
+   "category": "Service",
+   "status": "Active",
+   "redemptions": 1100,
+   "validDays": 90,
+   "eligibleTiers": [
+    "Silver",
+    "Gold",
+    "Platinum",
+    "Titanium"
+   ]
+  },
+  {
+   "id": "AWD011",
+   "name": "Name Change Voucher",
+   "miles": 5000,
+   "category": "Service",
+   "status": "Active",
+   "redemptions": 180,
+   "validDays": 180,
+   "eligibleTiers": [
+    "Blue",
+    "Silver",
+    "Gold",
+    "Platinum",
+    "Titanium"
+   ]
+  },
+  {
+   "id": "AWD012",
+   "name": "Free Domestic Ticket (Child)",
+   "miles": 8000,
+   "category": "Flight",
+   "status": "Inactive",
+   "redemptions": 90,
+   "validDays": 365,
+   "eligibleTiers": [
+    "Gold",
+    "Platinum",
+    "Titanium"
+   ]
+  }
+ ],
+ "redemptionRules": [
+  {
+   "id": "RR001",
+   "name": "Standard Flight Redemption",
+   "type": "Flight",
+   "ratio": "1 mile = $0.01",
+   "minMiles": 5000,
+   "expiry": "Never",
+   "status": "Active",
+   "priority": 1
+  },
+  {
+   "id": "RR002",
+   "name": "Peak Season Surcharge",
+   "type": "Flight",
+   "ratio": "1.5x miles req.",
+   "minMiles": 10000,
+   "expiry": "Seasonal",
+   "status": "Active",
+   "priority": 2
+  },
+  {
+   "id": "RR003",
+   "name": "Partner Hotel Redemption",
+   "type": "Hotel",
+   "ratio": "1 mile = $0.008",
+   "minMiles": 8000,
+   "expiry": "12 months",
+   "status": "Active",
+   "priority": 1
+  },
+  {
+   "id": "RR004",
+   "name": "Miles + Cash Combo",
+   "type": "Hybrid",
+   "ratio": "50% miles + cash",
+   "minMiles": 3000,
+   "expiry": "Never",
+   "status": "Active",
+   "priority": 3
+  },
+  {
+   "id": "RR005",
+   "name": "Promo Flash Sale",
+   "type": "Flight",
+   "ratio": "0.8x miles req.",
+   "minMiles": 5000,
+   "expiry": "48 hrs",
+   "status": "Inactive",
+   "priority": 4
+  },
+  {
+   "id": "RR006",
+   "name": "Car Rental Redemption",
+   "type": "Car",
+   "ratio": "1 mile = $0.007",
+   "minMiles": 5000,
+   "expiry": "6 months",
+   "status": "Active",
+   "priority": 1
+  },
+  {
+   "id": "RR007",
+   "name": "Miles Expiry Extension",
+   "type": "Service",
+   "ratio": "500 miles = 1 month",
+   "minMiles": 500,
+   "expiry": "N/A",
+   "status": "Active",
+   "priority": 1
+  },
+  {
+   "id": "RR008",
+   "name": "Companion Ticket Discount",
+   "type": "Flight",
+   "ratio": "0.6x miles req.",
+   "minMiles": 15000,
+   "expiry": "Never",
+   "status": "Active",
+   "priority": 2
+  },
+  {
+   "id": "RR009",
+   "name": "Lounge Partner Redemption",
+   "type": "Lounge",
+   "ratio": "1 mile = $0.006",
+   "minMiles": 3000,
+   "expiry": "3 months",
+   "status": "Inactive",
+   "priority": 1
+  },
+  {
+   "id": "RR010",
+   "name": "Baggage Fee Waiver",
+   "type": "Baggage",
+   "ratio": "2000 miles = 1 waiver",
+   "minMiles": 2000,
+   "expiry": "90 days",
+   "status": "Active",
+   "priority": 1
+  }
+ ],
+ "partners": [
+  {
+   "id": "PRT001",
+   "name": "Sonali Bank",
+   "type": "Banking",
+   "country": "Bangladesh",
+   "earnRate": "1 mile / BDT 50",
+   "redeemRate": "1000 miles = BDT 200",
+   "status": "Active",
+   "since": "2018-01-01"
+  },
+  {
+   "id": "PRT002",
+   "name": "Pan Pacific Hotel",
+   "type": "Hotel",
+   "country": "Bangladesh",
+   "earnRate": "5 miles / USD 1",
+   "redeemRate": "10000 miles = 1 night",
+   "status": "Active",
+   "since": "2019-06-15"
+  },
+  {
+   "id": "PRT003",
+   "name": "Hertz Car Rental",
+   "type": "Car",
+   "country": "Global",
+   "earnRate": "3 miles / USD 1",
+   "redeemRate": "8000 miles = 1 day",
+   "status": "Active",
+   "since": "2020-03-01"
+  },
+  {
+   "id": "PRT004",
+   "name": "Dhaka Regency Hotel",
+   "type": "Hotel",
+   "country": "Bangladesh",
+   "earnRate": "4 miles / USD 1",
+   "redeemRate": "8000 miles = 1 night",
+   "status": "Inactive",
+   "since": "2021-08-10"
+  },
+  {
+   "id": "PRT005",
+   "name": "Grameenphone",
+   "type": "Telecom",
+   "country": "Bangladesh",
+   "earnRate": "1 mile / BDT 100",
+   "redeemRate": "500 miles = BDT 50",
+   "status": "Active",
+   "since": "2022-02-28"
+  },
+  {
+   "id": "PRT006",
+   "name": "Biman Bangladesh Airlines",
+   "type": "Airline",
+   "country": "Bangladesh",
+   "earnRate": "10 miles / USD 1",
+   "redeemRate": "5000 miles = 1 segment",
+   "status": "Active",
+   "since": "2016-01-01"
+  },
+  {
+   "id": "PRT007",
+   "name": "BRAC Bank",
+   "type": "Banking",
+   "country": "Bangladesh",
+   "earnRate": "1 mile / BDT 40",
+   "redeemRate": "800 miles = BDT 200",
+   "status": "Active",
+   "since": "2020-09-01"
+  },
+  {
+   "id": "PRT008",
+   "name": "Radisson Blu Dhaka",
+   "type": "Hotel",
+   "country": "Bangladesh",
+   "earnRate": "6 miles / USD 1",
+   "redeemRate": "12000 miles = 1 night",
+   "status": "Active",
+   "since": "2021-03-15"
+  },
+  {
+   "id": "PRT009",
+   "name": "Enterprise Car Rental",
+   "type": "Car",
+   "country": "Global",
+   "earnRate": "2 miles / USD 1",
+   "redeemRate": "6000 miles = 1 day",
+   "status": "Inactive",
+   "since": "2022-07-01"
+  },
+  {
+   "id": "PRT010",
+   "name": "Pathao",
+   "type": "Retail",
+   "country": "Bangladesh",
+   "earnRate": "1 mile / BDT 80",
+   "redeemRate": "400 miles = BDT 50",
+   "status": "Active",
+   "since": "2023-01-10"
+  },
+  {
+   "id": "PRT011",
+   "name": "Robi Axiata",
+   "type": "Telecom",
+   "country": "Bangladesh",
+   "earnRate": "1 mile / BDT 120",
+   "redeemRate": "600 miles = BDT 60",
+   "status": "Active",
+   "since": "2022-11-01"
+  },
+  {
+   "id": "PRT012",
+   "name": "Singapore Airlines",
+   "type": "Airline",
+   "country": "Singapore",
+   "earnRate": "8 miles / USD 1",
+   "redeemRate": "4000 miles = 1 segment",
+   "status": "Inactive",
+   "since": "2019-05-20"
+  }
+ ],
+ "campaigns": [
+  {
+   "id": "CAM001",
+   "name": "Eid Double Miles",
+   "type": "Double Miles",
+   "startDate": "2025-03-25",
+   "endDate": "2025-04-10",
+   "status": "Expired",
+   "tiers": "All",
+   "desc": "2x miles on all flights during Eid.",
+   "targetCount": 5000,
+   "redemptions": 0,
+   "budget": 100000
+  },
+  {
+   "id": "CAM002",
+   "name": "Summer Bonus Miles",
+   "type": "Bonus Miles",
+   "startDate": "2025-05-01",
+   "endDate": "2025-07-31",
+   "status": "Upcoming",
+   "tiers": "Silver, Gold",
+   "desc": "Extra 500 bonus miles per flight.",
+   "targetCount": 5000,
+   "redemptions": 0,
+   "budget": 100000
+  },
+  {
+   "id": "CAM003",
+   "name": "Titanium Welcome Pack",
+   "type": "Bonus Award",
+   "startDate": "2025-01-01",
+   "endDate": "2025-12-31",
+   "status": "Active",
+   "tiers": "Titanium",
+   "desc": "Free domestic ticket on reaching Titanium.",
+   "targetCount": 5000,
+   "redemptions": 0,
+   "budget": 100000
+  },
+  {
+   "id": "CAM004",
+   "name": "New Member Welcome",
+   "type": "Bonus Miles",
+   "startDate": "2025-01-01",
+   "endDate": "2025-12-31",
+   "status": "Active",
+   "tiers": "Blue (new)",
+   "desc": "500 welcome miles on first enrollment.",
+   "targetCount": 5000,
+   "redemptions": 0,
+   "budget": 100000
+  },
+  {
+   "id": "CAM005",
+   "name": "Ramadan Special",
+   "type": "Double Miles",
+   "startDate": "2025-02-28",
+   "endDate": "2025-03-30",
+   "status": "Expired",
+   "tiers": "All",
+   "desc": "2x miles on all flights during Ramadan.",
+   "targetCount": 15000,
+   "redemptions": 8230,
+   "budget": 500000
+  },
+  {
+   "id": "CAM006",
+   "name": "Gold Fast-Track",
+   "type": "Tier Fast-track",
+   "startDate": "2025-06-01",
+   "endDate": "2025-08-31",
+   "status": "Upcoming",
+   "tiers": "Silver",
+   "desc": "Earn Gold status 30% faster this summer.",
+   "targetCount": 2000,
+   "redemptions": 0,
+   "budget": 200000
+  },
+  {
+   "id": "CAM007",
+   "name": "Partner Hotel 3x Miles",
+   "type": "Partner Promo",
+   "startDate": "2025-04-01",
+   "endDate": "2025-06-30",
+   "status": "Active",
+   "tiers": "Gold & above",
+   "desc": "Triple miles on all partner hotel stays.",
+   "targetCount": 5000,
+   "redemptions": 1450,
+   "budget": 300000
+  },
+  {
+   "id": "CAM008",
+   "name": "Year End Mega Bonus",
+   "type": "Bonus Miles",
+   "startDate": "2025-12-01",
+   "endDate": "2025-12-31",
+   "status": "Upcoming",
+   "tiers": "All",
+   "desc": "5000 bonus miles on any flight in December.",
+   "targetCount": 20000,
+   "redemptions": 0,
+   "budget": 1000000
+  }
+ ],
+ "emds": [
+  {
+   "id": 1,
+   "emdNumber": "EMD-2025-001234",
+   "type": "Service Fee",
+   "points": 1500,
+   "memberId": "FFP10001",
+   "status": "Issued",
+   "pnr": "ABC123",
+   "passenger": "Adam Jones",
+   "issuedDate": "2025-11-10",
+   "reason": "Change fee",
+   "validityStart": "2025-11-10",
+   "validityEnd": "2026-11-10",
+   "ticketNumber": "TKT-001"
+  },
+  {
+   "id": 2,
+   "emdNumber": "EMD-2025-001235",
+   "type": "Upgrade Fee",
+   "points": 3000,
+   "memberId": "FFP10002",
+   "status": "Used",
+   "pnr": "DEF456",
+   "passenger": "Beth Smith",
+   "issuedDate": "2025-11-08",
+   "reason": "Cabin upgrade",
+   "validityStart": "2025-11-08",
+   "validityEnd": "2026-05-08",
+   "ticketNumber": "TKT-002"
+  },
+  {
+   "id": 3,
+   "emdNumber": "EMD-2025-001236",
+   "type": "Baggage Fee",
+   "points": 750,
+   "memberId": "FFP10003",
+   "status": "Voided",
+   "pnr": "GHI789",
+   "passenger": "Chris Evans",
+   "issuedDate": "2025-11-05",
+   "reason": "Excess baggage",
+   "validityStart": "2025-11-05",
+   "validityEnd": "2026-11-05",
+   "ticketNumber": "TKT-003"
+  },
+  {
+   "id": 4,
+   "emdNumber": "EMD-2025-001237",
+   "type": "Ticket Change",
+   "points": 2000,
+   "memberId": "FFP10004",
+   "status": "Issued",
+   "pnr": "JKL012",
+   "passenger": "Diana King",
+   "issuedDate": "2025-11-03",
+   "reason": "Date change",
+   "validityStart": "2025-11-03",
+   "validityEnd": "2026-11-03",
+   "ticketNumber": "TKT-004"
+  },
+  {
+   "id": 5,
+   "emdNumber": "EMD-2025-001238",
+   "type": "Service Fee",
+   "points": 500,
+   "memberId": "FFP10005",
+   "status": "Refunded",
+   "pnr": "MNO345",
+   "passenger": "Ethan Morris",
+   "issuedDate": "2025-11-01",
+   "reason": "Name change",
+   "validityStart": "2025-11-01",
+   "validityEnd": "2026-11-01",
+   "ticketNumber": "TKT-005"
+  },
+  {
+   "id": 6,
+   "emdNumber": "EMD-2025-001239",
+   "type": "Upgrade Fee",
+   "points": 4000,
+   "memberId": "FFP10006",
+   "status": "Expired",
+   "pnr": "PQR678",
+   "passenger": "Fiona Nelson",
+   "issuedDate": "2025-10-28",
+   "reason": "Premium upgrade",
+   "validityStart": "2025-10-28",
+   "validityEnd": "2025-11-28",
+   "ticketNumber": "TKT-006"
+  },
+  {
+   "id": 7,
+   "emdNumber": "EMD-2025-001240",
+   "type": "Miscellaneous",
+   "points": 250,
+   "memberId": "FFP10007",
+   "status": "Issued",
+   "pnr": "STU901",
+   "passenger": "George Olsen",
+   "issuedDate": "2025-10-25",
+   "reason": "Service charge",
+   "validityStart": "2025-10-25",
+   "validityEnd": "2026-10-25",
+   "ticketNumber": "TKT-007"
+  },
+  {
+   "id": 8,
+   "emdNumber": "EMD-2025-001241",
+   "type": "Baggage Fee",
+   "points": 1000,
+   "memberId": "FFP10008",
+   "status": "Used",
+   "pnr": "VWX234",
+   "passenger": "Hannah Parker",
+   "issuedDate": "2025-10-20",
+   "reason": "Overweight baggage",
+   "validityStart": "2025-10-20",
+   "validityEnd": "2026-10-20",
+   "ticketNumber": "TKT-008"
+  }
+ ],
+ "tierChanges": [
+  {
+   "member": "FFP10001",
+   "name": "Adam Jones",
+   "from": "Blue",
+   "to": "Silver",
+   "date": "2024-01-15",
+   "reason": "Miles Threshold",
+   "admin": "SYSTEM"
+  },
+  {
+   "member": "FFP10002",
+   "name": "Beth Smith",
+   "from": "Gold",
+   "to": "Platinum",
+   "date": "2024-03-22",
+   "reason": "Miles Threshold",
+   "admin": "SYSTEM"
+  },
+  {
+   "member": "FFP10004",
+   "name": "Diana King",
+   "from": "Platinum",
+   "to": "Titanium",
+   "date": "2023-11-01",
+   "reason": "Miles Threshold",
+   "admin": "SYSTEM"
+  },
+  {
+   "member": "FFP10010",
+   "name": "Jasmine Reed",
+   "from": "Silver",
+   "to": "Blue",
+   "date": "2025-01-08",
+   "reason": "Inactivity",
+   "admin": "ADM001"
+  },
+  {
+   "member": "FFP10012",
+   "name": "Laura Walsh",
+   "from": "Silver",
+   "to": "Blue",
+   "date": "2024-11-30",
+   "reason": "Policy Breach",
+   "admin": "ADM007"
+  },
+  {
+   "member": "FFP10006",
+   "name": "Fiona Nelson",
+   "from": "Blue",
+   "to": "Silver",
+   "date": "2024-06-12",
+   "reason": "Miles Threshold",
+   "admin": "SYSTEM"
+  },
+  {
+   "member": "FFP10009",
+   "name": "Igor Quinn",
+   "from": "Platinum",
+   "to": "Titanium",
+   "date": "2024-09-05",
+   "reason": "Miles Threshold",
+   "admin": "SYSTEM"
+  }
+ ],
+ "tierHistory": [
+  {
+   "id": "FFP10002",
+   "name": "Beth Smith",
+   "tier": "Platinum",
+   "start": "2025-04-01",
+   "end": "Active",
+   "source": "Qualified by Segment (40 Segments)",
+   "metrics": "40 Segments / 150,000 Miles"
+  },
+  {
+   "id": "FFP10002",
+   "name": "Beth Smith",
+   "tier": "Gold",
+   "start": "2024-04-01",
+   "end": "2025-03-31",
+   "source": "Qualified by Miles (85,000 Miles)",
+   "metrics": "85,000 Miles"
+  },
+  {
+   "id": "FFP10002",
+   "name": "Beth Smith",
+   "tier": "Silver",
+   "start": "2023-04-01",
+   "end": "2024-03-31",
+   "source": "Initial Qualification",
+   "metrics": "25,000 Miles"
+  },
+  {
+   "id": "FFP10001",
+   "name": "Adam Jones",
+   "tier": "Silver",
+   "start": "2025-01-01",
+   "end": "Active",
+   "source": "Manual Promotion (Compensation)",
+   "metrics": "30,000 Miles"
+  },
+  {
+   "id": "FFP10001",
+   "name": "Adam Jones",
+   "tier": "Blue",
+   "start": "2022-10-10",
+   "end": "2024-12-31",
+   "source": "Initial Enrollment",
+   "metrics": "N/A"
+  },
+  {
+   "id": "FFP10009",
+   "name": "Igor Quinn",
+   "tier": "Titanium",
+   "start": "2025-01-01",
+   "end": "Active",
+   "source": "Qualified by Segment (28 Segments)",
+   "metrics": "28 Segments / 100,000 Miles"
+  },
+  {
+   "id": "FFP10009",
+   "name": "Igor Quinn",
+   "tier": "Platinum",
+   "start": "2024-01-01",
+   "end": "2024-12-31",
+   "source": "Requalified",
+   "metrics": "50,000 Miles"
+  },
+  {
+   "id": "FFP10009",
+   "name": "Igor Quinn",
+   "tier": "Blue",
+   "start": "2022-05-01",
+   "end": "2023-12-31",
+   "source": "Initial Enrollment",
+   "metrics": "N/A"
+  }
+ ],
+ "programmeRules": {
+  "earning": "Earning Rules - US-Bangla Skystar FFP\n\n1. Miles Accrual\n   - Economy Class: 1 mile per 1 km flown\n   - Business Class: 1.5 miles per 1 km flown\n   - Tier Bonuses apply on top of base miles earned\n\n2. Qualifying Flights\n   - Only US-Bangla Airlines operated flights qualify\n   - Codeshare flights on BS metal qualify at 50%\n   - Partner airline flights: per partner agreement\n\n3. Partner Earning\n   - Banking partners: as per individual partner rates\n   - Hotel stays: 5 miles per USD 1 spent (select properties)\n   - Car rentals: 3 miles per USD 1 spent\n\n4. Expiry Policy\n   - Miles expire after 36 months of account inactivity\n   - Activity includes any earn or redeem transaction",
+  "redemption": "Redemption Rules - US-Bangla Skystar FFP\n\n1. Flight Redemptions\n   - Minimum redemption: 5,000 miles\n   - Economy domestic: 15,000 miles\n   - Economy regional: 25,000 miles\n   - Business class: 40,000 miles\n\n2. Non-Flight Redemptions\n   - Hotel nights from 10,000 miles per night\n   - Car rentals from 8,000 miles per day\n   - Lounge access from 5,000 miles per visit\n\n3. Miles + Cash\n   - Combine miles with cash for partial redemptions\n   - Minimum 3,000 miles required for Miles + Cash\n\n4. Restrictions\n   - No refunds or exchanges on redeemed awards\n   - Redemptions subject to availability",
+  "tier": "Tier Rules - US-Bangla Skystar FFP\n\n1. Tier Qualification\n   - Blue:     0 - 24,999 qualifying miles\n   - Silver:   25,000 - 49,999 qualifying miles\n   - Gold:     50,000 - 99,999 qualifying miles\n   - Platinum: 100,000 - 199,999 qualifying miles\n   - Titanium: 200,000+ qualifying miles\n\n2. Tier Period\n   - Annual qualification period: Jan 1 - Dec 31\n   - Tier status valid for following calendar year\n\n3. Tier Downgrade\n   - Members re-qualified at end of each year\n   - Insufficient miles result in tier downgrade\n   - One-year grace period for Platinum & above",
+  "partners": "Partner Rules - US-Bangla Skystar FFP\n\n1. Earning with Partners\n   - Banking: transactional earning per partner rate\n   - Hotels: per stay earning at participating properties\n   - Car rentals: per day earning with partner fleets\n\n2. Redemption with Partners\n   - Subject to partner availability and restrictions\n   - Booking via US-Bangla channels recommended\n   - Partner redemptions are non-refundable\n\n3. Partner Enrolment\n   - Members must register for partner programs separately\n   - Retro-claims accepted within 6 months",
+  "general": "General Terms - US-Bangla Skystar FFP\n\n1. Programme Administration\n   - US-Bangla Airlines reserves the right to modify programme rules at any time\n   - Changes take effect upon publication on official website\n   - Members will be notified of significant changes by email\n\n2. Member Obligations\n   - Members must provide accurate personal information\n   - One account per person; duplicate accounts will be merged or closed\n   - Members must be 18 years or older\n\n3. Fraud & Misuse\n   - Any fraudulent activity will result in account suspension\n   - US-Bangla reserves the right to audit any account\n   - Illegally obtained miles will be forfeited"
+ },
+ "legacyAudit": [
+  {
+   "id": "AUD001",
+   "admin": "ADM001",
+   "action": "Tier Change",
+   "target": "FFP10010",
+   "detail": "Silver → Blue (Inactivity)",
+   "timestamp": "2025-01-08 10:22:14",
+   "ip": "192.168.1.10"
+  },
+  {
+   "id": "AUD002",
+   "admin": "ADM002",
+   "action": "Miles Credit",
+   "target": "FFP10001",
+   "detail": "+3200 miles (Flight BS401)",
+   "timestamp": "2025-04-10 14:05:33",
+   "ip": "192.168.1.11"
+  },
+  {
+   "id": "AUD003",
+   "admin": "ADM003",
+   "action": "Member Created",
+   "target": "FFP10006",
+   "detail": "New enrollment - Blue tier",
+   "timestamp": "2025-04-12 09:18:00",
+   "ip": "192.168.1.12"
+  },
+  {
+   "id": "AUD004",
+   "admin": "SYSTEM",
+   "action": "Auto Tier Up",
+   "target": "FFP10009",
+   "detail": "Platinum → Titanium (threshold)",
+   "timestamp": "2024-09-05 00:00:01",
+   "ip": "SYSTEM"
+  },
+  {
+   "id": "AUD005",
+   "admin": "ADM001",
+   "action": "EMD Void",
+   "target": "EMD003456",
+   "detail": "Rebooking Fee voided",
+   "timestamp": "2025-04-19 16:44:55",
+   "ip": "192.168.1.10"
+  },
+  {
+   "id": "AUD006",
+   "admin": "ADM007",
+   "action": "Suspend Member",
+   "target": "FFP10012",
+   "detail": "Account suspended (policy)",
+   "timestamp": "2025-09-01 11:30:00",
+   "ip": "192.168.1.17"
+  },
+  {
+   "id": "AUD007",
+   "admin": "ADM002",
+   "action": "Miles Credit",
+   "target": "FFP10003",
+   "detail": "+2500 miles (Retro-claim BS201)",
+   "timestamp": "2025-04-20 09:15:00",
+   "ip": "192.168.1.11"
+  },
+  {
+   "id": "AUD008",
+   "admin": "ADM003",
+   "action": "Partner Added",
+   "target": "PRT006",
+   "detail": "Biman Bangladesh Airlines added",
+   "timestamp": "2025-04-18 14:22:30",
+   "ip": "192.168.1.12"
+  },
+  {
+   "id": "AUD009",
+   "admin": "ADM001",
+   "action": "Award Updated",
+   "target": "AWD003",
+   "detail": "Miles changed 15000→12000",
+   "timestamp": "2025-04-17 11:00:00",
+   "ip": "192.168.1.10"
+  },
+  {
+   "id": "AUD010",
+   "admin": "SYSTEM",
+   "action": "Auto Tier Up",
+   "target": "FFP10011",
+   "detail": "Silver → Gold (threshold met)",
+   "timestamp": "2025-04-15 00:00:01",
+   "ip": "SYSTEM"
+  },
+  {
+   "id": "AUD011",
+   "admin": "ADM005",
+   "action": "EMD Issued",
+   "target": "EMD-2025-001242",
+   "detail": "Service Fee 2000pts for FFP10007",
+   "timestamp": "2025-04-14 16:30:00",
+   "ip": "192.168.1.15"
+  },
+  {
+   "id": "AUD012",
+   "admin": "ADM004",
+   "action": "Rule Created",
+   "target": "RR007",
+   "detail": "Miles Expiry Extension rule added",
+   "timestamp": "2025-04-12 10:45:00",
+   "ip": "192.168.1.14"
+  },
+  {
+   "id": "AUD013",
+   "admin": "ADM007",
+   "action": "Member Created",
+   "target": "FFP10012",
+   "detail": "New enrollment - Blue tier",
+   "timestamp": "2025-04-10 09:00:00",
+   "ip": "192.168.1.17"
+  },
+  {
+   "id": "AUD014",
+   "admin": "ADM002",
+   "action": "Tier Change",
+   "target": "FFP10005",
+   "detail": "Gold → Platinum (manual promotion)",
+   "timestamp": "2025-04-08 13:20:00",
+   "ip": "192.168.1.11"
+  },
+  {
+   "id": "AUD015",
+   "admin": "SYSTEM",
+   "action": "Campaign Start",
+   "target": "CAM007",
+   "detail": "Partner Hotel 3x Miles campaign live",
+   "timestamp": "2025-04-01 00:00:00",
+   "ip": "SYSTEM"
+  }
+ ]
+}

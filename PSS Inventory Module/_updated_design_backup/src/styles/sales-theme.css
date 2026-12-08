@@ -1,0 +1,355 @@
+/*
+ * Ocean Blue look-and-feel (shared with pss_sales, its default theme) applied on top of the module styles.
+ * Visual only: no layout or behaviour changes. The same file is used by the Inventory and Pricing UIs.
+ * Selectors start with `html body` so they also win over the feature stylesheets loaded later by each page.
+ */
+:root {
+  /* Sales tokens (pss_sales/src/index.css :root) */
+  --s-primary: #0c4a6e;
+  --s-primary-mid: #0369a1;
+  --s-primary-bright: #0ea5e9;
+  --s-primary-dark: #082f49;
+  --s-primary-light: #f0f9ff;
+  --s-primary-glow: rgba(14, 165, 233, 0.18);
+  --s-accent: #06b6d4;
+  --s-bg-page: #f2f8fc;
+  --s-bg-surface: #f8fcff;
+  --s-text-main: #082f49;
+  --s-text-secondary: #4b5563;
+  --s-text-muted: #9ca3af;
+  --s-border: #e0f2fe;
+  --s-border-strong: #bae6fd;
+  --s-header-gradient: linear-gradient(135deg, #082f49 0%, #0c4a6e 50%, #0369a1 100%);
+  --s-sidebar-gradient: linear-gradient(180deg, #082f49 0%, #0c4a6e 100%);
+  --s-shadow-sm: 0 2px 6px -1px rgba(8, 47, 73, 0.08), 0 1px 3px -1px rgba(8, 47, 73, 0.05);
+  --s-shadow: 0 6px 20px -4px rgba(8, 47, 73, 0.12), 0 2px 8px -2px rgba(8, 47, 73, 0.08);
+  --s-shadow-lg: 0 16px 40px -8px rgba(8, 47, 73, 0.18), 0 6px 16px -4px rgba(8, 47, 73, 0.1);
+  --s-font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --s-font-sans: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* The module tokens, re-pointed at the Sales palette (names and meanings kept). */
+  --primary: #0c4a6e;
+  --primary-light: #0369a1; /* module meaning: the lighter partner of --primary in gradients/hover */
+  --primary-dark: #082f49;
+  --info: #0ea5e9;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --dark: #082f49;
+  --sidebar-bg: var(--s-sidebar-gradient);
+  --header-highlight-bg: transparent;
+  --hover-bg: rgba(255, 255, 255, 0.1);
+  --hover-border: rgba(255, 255, 255, 0.6);
+  --text-grey: rgba(255, 255, 255, 0.72);
+  --bg-body: var(--s-bg-page);
+  --border-color: var(--s-border);
+  --gray-50: #f8fcff;
+  --gray-100: #ecf5fb;
+  --gray-200: #e0f2fe;
+  --gray-300: #bae6fd;
+  --topbar-bg: var(--s-header-gradient);
+  --topbar-height: 56px;
+  --topbar-shadow: 0 2px 16px -4px rgba(8, 47, 73, 0.4);
+  --sidebar-width: 236px;
+  --sidebar-collapsed-width: 64px;
+  --radius: 12px;
+  --card-shadow: var(--s-shadow-sm);
+
+  /* Bootstrap (react-bootstrap modals, dropdowns, alerts, links) */
+  --bs-primary: #0369a1;
+  --bs-primary-rgb: 3, 105, 161;
+  --bs-link-color: #0ea5e9;
+  --bs-link-color-rgb: 14, 165, 233;
+  --bs-link-hover-color: #06b6d4;
+  --bs-link-hover-color-rgb: 6, 182, 212;
+  --bs-body-font-family: var(--s-font-sans);
+  --bs-body-color: #082f49;
+  --bs-border-color: #e0f2fe;
+  --bs-focus-ring-color: rgba(14, 165, 233, 0.25);
+}
+
+/* ---------- Base typography ---------- */
+html body {
+  font-family: var(--s-font-sans);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--s-text-main);
+  background-color: var(--s-bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html body ::selection { background: var(--s-primary-glow); color: var(--s-primary-dark); }
+
+/* ---------- Sidebar (Sales .sidebar-dark + .nav-item) ---------- */
+html body .sidebar { background: var(--s-sidebar-gradient); box-shadow: 4px 0 24px -4px rgba(8, 47, 73, 0.3); }
+html body .sidebar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); }
+html body .sidebar-brand { min-height: var(--topbar-height); padding: 10px 14px; background: rgba(0, 0, 0, 0.15); border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+html body .sidebar-brand-text { font-family: var(--s-font-display); font-size: 15px; font-weight: 800; letter-spacing: 0.04em; }
+html body .sidebar-toggle { width: 30px; height: 30px; border-radius: 8px; color: rgba(255, 255, 255, 0.6); font-size: 15px; }
+html body .sidebar-toggle:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+html body .sidebar-menu { padding: 8px 8px 20px; gap: 2px; }
+
+html body .submodule-header,
+html body .submodule-toggle {
+  margin: 14px 0 4px; padding: 4px 10px;
+  background: transparent; box-shadow: none;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+}
+html body .submodule-header:first-child { margin-top: 4px; }
+html body .submodule-toggle:hover { color: rgba(255, 255, 255, 0.75); }
+
+html body .feature-link {
+  gap: 0; padding: 8px 12px; border: none; border-radius: 8px;
+  font-size: 0.8125rem; font-weight: 500; color: rgba(255, 255, 255, 0.72);
+  transition: all 0.15s ease;
+}
+html body .feature-link i { opacity: 0.85; }
+html body .feature-link:hover { padding-left: 12px; background: rgba(255, 255, 255, 0.1); color: #fff; }
+html body .feature-link.active { background: rgba(255, 255, 255, 0.15); color: #fff; font-weight: 600; box-shadow: inset 3px 0 0 rgba(255, 255, 255, 0.6); }
+
+html body .submenu-items { margin: 2px 0 4px 22px; padding-left: 10px; border-left: 1px solid rgba(255, 255, 255, 0.1); }
+html body .submenu-item {
+  margin: 1px 0; padding: 6px 8px; border: none; border-radius: 6px;
+  font-size: 0.75rem; color: rgba(255, 255, 255, 0.55);
+}
+html body .submenu-item:hover { background: rgba(255, 255, 255, 0.05); color: rgba(255, 255, 255, 0.85); }
+html body .submenu-item.active { background: rgba(255, 255, 255, 0.1); color: #fff; font-weight: 600; }
+html body .nav-pending-dot { background: rgba(255, 255, 255, 0.3); }
+html body .sidebar.collapsed .feature-link { padding: 9px; }
+html body .sidebar.collapsed .feature-link:hover { padding-left: 9px; }
+
+/* ---------- Top bar (Sales .header-dark) ---------- */
+html body .top-bar { background: var(--s-header-gradient); box-shadow: var(--topbar-shadow); padding: 0 16px; }
+html body .module-buttons { gap: 2px; padding: 0; }
+/* Module links carry inline pastel colours: the Sales header shows them as white text on the gradient. */
+html body .module-btn {
+  height: 32px; gap: 8px; padding: 0 12px;
+  background: transparent !important; color: rgba(255, 255, 255, 0.6) !important;
+  border: none !important; border-radius: 6px;
+  font-size: 0.75rem; font-weight: 500;
+  transition: all 0.15s ease;
+}
+html body .module-btn i { width: auto; font-size: 13px; }
+html body .module-btn:hover:not(:disabled) { transform: none; box-shadow: none; background: rgba(255, 255, 255, 0.1) !important; color: #fff !important; }
+html body .module-btn.active { position: relative; background: rgba(255, 255, 255, 0.15) !important; color: #fff !important; font-weight: 700; }
+html body .module-btn.active::after {
+  content: ''; position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%);
+  width: 50px; height: 2.5px; border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8 0%, #0ea5e9 100%); box-shadow: 0 2px 10px rgba(56, 189, 248, 0.6);
+}
+html body .module-btn:disabled { opacity: 0.4; }
+
+html body .admin-login { min-width: 0; padding: 4px 6px 4px 12px; gap: 10px; background: transparent; border: none; border-left: 1px solid rgba(255, 255, 255, 0.15); border-radius: 0; }
+html body .admin-icon { width: 28px; height: 28px; font-size: 12px; background: linear-gradient(135deg, #22d3ee, #0ea5e9); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2); }
+html body .admin-name { font-size: 0.75rem; font-weight: 600; color: #fff; }
+html body .admin-status { font-size: 0.625rem; color: rgba(255, 255, 255, 0.5); }
+html body .status-dot { background: #34d399; }
+
+/* Anything else placed in the top bar (e.g. a data-source badge) reads on the dark header. */
+html body .top-bar .badge,
+html body .top-bar .ref-source { border-color: rgba(255, 255, 255, 0.25); }
+
+/* ---------- Content area ---------- */
+html body .main-content { padding: 18px 20px; }
+html body .page-title { font-family: var(--s-font-display); font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; color: var(--s-text-main); }
+html body .page-title i { color: var(--s-primary-bright); }
+html body .page-subtitle { color: var(--s-text-secondary); }
+
+html body .panel { background: #fff; border: 1px solid var(--s-border); border-radius: 12px; box-shadow: var(--s-shadow-sm); transition: box-shadow 0.2s ease, border-color 0.2s ease; }
+html body .panel:hover { box-shadow: var(--s-shadow); border-color: var(--s-border-strong); }
+html body .panel-title { font-family: var(--s-font-display); font-weight: 700; color: var(--s-primary); }
+html body .panel-title i { color: var(--s-primary-bright); }
+
+/* Section titles get the Sales .section-header accent. */
+html body .form-section-title {
+  padding: 7px 10px; border: none; border-left: 3px solid var(--s-primary-mid); border-radius: 0;
+  background: linear-gradient(90deg, var(--s-primary-light) 0%, transparent 100%);
+  font-size: 0.72rem; letter-spacing: 0.08em; color: var(--s-primary);
+}
+
+/* ---------- Buttons (Sales .btn-primary) ---------- */
+html body .btn-app { border-radius: 6px; font-size: 0.8125rem; font-weight: 600; padding: 8px 16px; }
+html body .btn-app:hover:not(:disabled) { transform: translateY(-1px); }
+html body .btn-app-primary { background: linear-gradient(135deg, var(--s-primary-mid), var(--s-primary-bright)); color: #fff; border: none; box-shadow: 0 4px 12px -2px var(--s-primary-glow); }
+html body .btn-app-primary:hover:not(:disabled) { background: linear-gradient(135deg, var(--s-primary-mid), var(--s-primary-bright)); box-shadow: 0 8px 20px -4px rgba(14, 165, 233, 0.35); }
+html body .btn-app-info { background: var(--s-primary-light); color: var(--s-primary-mid); border-color: var(--s-border-strong); }
+html body .btn-app-info:hover:not(:disabled) { background: #e0f2fe; box-shadow: none; }
+html body .btn-app-outline { background: #fff; border-color: var(--s-border-strong); color: var(--s-primary-mid); }
+html body .btn-app-outline:hover:not(:disabled) { background: var(--s-primary-light); border-color: var(--s-primary-bright); }
+html body .btn-sm-app { padding: 5px 11px; font-size: 0.78rem; }
+
+html body .btn-primary { --bs-btn-bg: #0369a1; --bs-btn-border-color: #0369a1; --bs-btn-hover-bg: #075985; --bs-btn-hover-border-color: #075985; --bs-btn-active-bg: #0c4a6e; --bs-btn-active-border-color: #0c4a6e; --bs-btn-disabled-bg: #0369a1; --bs-btn-disabled-border-color: #0369a1; }
+html body .btn-outline-primary { --bs-btn-color: #0369a1; --bs-btn-border-color: #0369a1; --bs-btn-hover-bg: #0369a1; --bs-btn-hover-border-color: #0369a1; --bs-btn-active-bg: #0369a1; }
+
+/* ---------- Inputs (Sales .input) ---------- */
+html body .input-app,
+html body .chip-input {
+  background: #fff; border: 1px solid var(--s-border-strong); border-radius: 6px; color: var(--s-text-main);
+}
+html body .input-app { height: 2.25rem; font-size: 0.8125rem; }
+html body .input-app:focus,
+html body .chip-input:focus-within { border-color: var(--s-primary-bright); box-shadow: 0 0 0 3px var(--s-primary-glow); }
+html body .input-app.is-invalid, html body .chip-input.is-invalid { border-color: #dc2626; background: #fef2f2; }
+html body .textarea-app { height: auto; }
+html body .form-control:focus, html body .form-select:focus, html body .form-check-input:focus { border-color: var(--s-primary-bright); box-shadow: 0 0 0 3px var(--s-primary-glow); }
+html body .form-check-input:checked { background-color: #0369a1; border-color: #0369a1; }
+html body input[type='checkbox'], html body input[type='radio'] { accent-color: #0369a1; }
+
+/* Labels: Sales uses small uppercase labels. */
+html body .filter-group label,
+html body .form-label-app,
+html body .field > label:not(.check-row),
+html body .field > .field-label {
+  font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--s-text-secondary);
+}
+html body .field-hint { color: var(--s-text-muted); }
+
+/* ---------- Tables (Sales .data-table) ---------- */
+html body .table-app thead th {
+  background: var(--s-primary-light); color: var(--s-text-secondary);
+  font-size: 0.6875rem; letter-spacing: 0.08em;
+  border-bottom: 2px solid var(--s-border-strong);
+}
+html body .table-app tbody td { color: var(--s-text-main); border-top-color: var(--s-border); }
+html body .table-app tbody tr:hover { background: var(--s-primary-light); }
+html body .table-app tr.row-selected td { background: #e0f2fe; }
+html body .table-footer { background: var(--s-bg-surface); border-top-color: var(--s-border); }
+html body .pagination-btn { border-color: var(--s-border); border-radius: 6px; }
+html body .pagination-btn:hover:not(:disabled):not(.active) { background: var(--s-primary-light); border-color: var(--s-primary-bright); color: var(--s-primary-mid); }
+html body .pagination-btn.active { background: linear-gradient(135deg, var(--s-primary-mid), var(--s-primary-bright)); border-color: transparent; }
+
+html body .grid-table th,
+html body .tl-table th { background: var(--s-primary-light); color: var(--s-text-secondary); border-bottom-color: var(--s-border-strong); letter-spacing: 0.06em; }
+html body .grid-table td, html body .tl-table td { border-bottom-color: var(--s-border); }
+html body .grid-wrap, html body .tl-table-wrap { border-color: var(--s-border); }
+
+html body .table { --bs-table-hover-bg: var(--s-primary-light); }
+html body .table > thead { --bs-table-bg: var(--s-primary-light); --bs-table-color: var(--s-text-secondary); }
+
+/* ---------- Badges (Sales .badge) ---------- */
+html body .status-badge { padding: 3px 10px; border-radius: 999px; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; }
+html body .status-active { background: #dcfce7; color: #166534; }
+html body .status-warning { background: #fef9c3; color: #854d0e; }
+html body .status-info { background: var(--s-primary-light); color: var(--s-primary); }
+html body .rbd-letter { background: linear-gradient(135deg, var(--s-primary-mid), var(--s-primary-bright)); }
+html body .tl-tab.active .tl-count, html body .day-btn.on { background: var(--s-primary-mid); border-color: var(--s-primary-mid); }
+html body .tl-tab.active { color: var(--s-primary-mid); }
+html body .code-chip.known, html body .market-chip.intl, html body .tier-public { background: var(--s-primary-light); color: var(--s-primary-mid); }
+
+/* ---------- Modals, side panels, dropdowns ---------- */
+html body .modal-content { border: none; border-radius: 16px; overflow: hidden; box-shadow: var(--s-shadow-lg); }
+html body .modal-app .modal-header,
+html body .sp-header { background: var(--s-header-gradient); color: #fff; border-bottom: none; }
+html body .modal-app .modal-title { font-family: var(--s-font-display); font-weight: 700; }
+html body .modal-app .form-label { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--s-text-secondary); }
+html body .modal-footer { background: var(--s-bg-surface); border-top-color: var(--s-border); }
+html body .sp-footer { background: var(--s-bg-surface); border-top-color: var(--s-border); }
+html body .side-panel { border-radius: 12px; }
+html body .dropdown-menu { border-color: var(--s-border); border-radius: 10px; box-shadow: var(--s-shadow); }
+html body .dropdown-item.active, html body .dropdown-item:active { background: #0369a1; }
+html body .ss-list { border-color: var(--s-border-strong); border-radius: 10px; box-shadow: var(--s-shadow); }
+html body .ss-option.active { background: var(--s-primary-light); }
+html body .ss-option.selected { background: #e0f2fe; color: var(--s-primary-mid); }
+html body .detail-item dt { color: var(--s-primary); }
+
+/* Selected cards and options */
+html body .target-row.selected,
+html body .route-option.on { background: var(--s-primary-light); border-color: var(--s-primary-bright); }
+html body .target-row.selected { box-shadow: inset 3px 0 0 var(--s-primary-mid); }
+
+/* ---------- Toasts ---------- */
+html body .toast-app { border-radius: 10px; box-shadow: var(--s-shadow-lg); }
+
+/* ---------- Pricing extras (no effect in Inventory) ---------- */
+html body .kpi .kpi-value { font-family: var(--s-font-display); color: var(--s-primary); }
+html body a.kpi:hover { border-color: var(--s-primary-bright); }
+html body .check-pill { border-color: var(--s-border-strong); }
+html body .fare-calc { background: var(--s-primary-dark); }
+
+/* Module accent colours replaced by the Sales indigo */
+html body .dash-section-title i { color: var(--s-primary-bright); }
+html body .category-item.active { background: var(--s-primary-light); color: var(--s-primary-mid); }
+
+/* ==========================================================================
+   OCEAN BLUE: flowing gradients and gentle motion (visual only).
+   Turned off for anyone whose system asks for reduced motion.
+   ========================================================================== */
+:root {
+  --ocean-flow: linear-gradient(115deg, #051c33 0%, #0b3a5e 22%, #0369a1 44%, #0891b2 60%, #0b3a5e 80%, #051c33 100%);
+  --ocean-depth: linear-gradient(180deg, #051c33 0%, #0b3a5e 35%, #075985 70%, #0e7490 100%);
+}
+
+@keyframes ocean-flow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes ocean-depth { 0% { background-position: 50% 0%; } 50% { background-position: 50% 100%; } 100% { background-position: 50% 0%; } }
+@keyframes ocean-sweep { 0% { background-position: -60% 0; } 100% { background-position: 160% 0; } }
+@keyframes ocean-aurora {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(4%, 3%, 0) scale(1.08); }
+  66% { transform: translate3d(-3%, 5%, 0) scale(0.96); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes ocean-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes ocean-glow { 0%, 100% { box-shadow: 0 2px 10px rgba(34, 211, 238, 0.45); } 50% { box-shadow: 0 2px 16px rgba(34, 211, 238, 0.9); } }
+@keyframes ocean-sheen { from { left: -60%; } to { left: 130%; } }
+
+/* Top bar: flowing gradient with a light sweep along its bottom edge. */
+html body .top-bar {
+  background: var(--ocean-flow);
+  background-size: 300% 300%;
+  animation: ocean-flow 16s ease infinite;
+}
+html body .top-bar::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(103, 232, 249, 0.9) 50%, transparent 100%) no-repeat;
+  background-size: 40% 100%;
+  animation: ocean-sweep 6s linear infinite;
+}
+html body .module-btn.active::after { background: linear-gradient(90deg, #67e8f9 0%, #22d3ee 100%); animation: ocean-glow 3s ease-in-out infinite; bottom: -12px; }
+
+/* Sidebar: deep-water gradient drifting slowly. */
+html body .sidebar {
+  background: var(--ocean-depth);
+  background-size: 100% 250%;
+  animation: ocean-depth 22s ease infinite;
+}
+html body .feature-link.active { background: linear-gradient(90deg, rgba(34, 211, 238, 0.28), rgba(255, 255, 255, 0.08)); box-shadow: inset 3px 0 0 #67e8f9; }
+
+/* Page: soft aurora glows moving behind the content. */
+html body { background-color: #f2f8fc; }
+html body::before {
+  content: ''; position: fixed; inset: -10%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 15% 10%, rgba(14, 165, 233, 0.14), transparent 70%),
+    radial-gradient(35% 30% at 85% 15%, rgba(6, 182, 212, 0.12), transparent 70%),
+    radial-gradient(45% 40% at 60% 95%, rgba(3, 105, 161, 0.10), transparent 70%);
+  animation: ocean-aurora 28s ease-in-out infinite;
+}
+
+/* Cards rise in when a page opens. */
+html body .panel { animation: ocean-rise 0.45s ease-out both; }
+html body .panel { transition: box-shadow 0.25s ease, border-color 0.25s ease; }
+
+/* Primary buttons: ocean gradient with a sheen on hover. */
+html body .btn-app-primary {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #0369a1 0%, #0ea5e9 55%, #06b6d4 100%);
+  background-size: 200% 200%; background-position: 0% 50%;
+  transition: background-position 0.5s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+html body .btn-app-primary:hover:not(:disabled) { background: linear-gradient(135deg, #0369a1 0%, #0ea5e9 55%, #06b6d4 100%); background-size: 200% 200%; background-position: 100% 50%; }
+html body .btn-app-primary::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg); opacity: 0;
+}
+html body .btn-app-primary:hover:not(:disabled)::after { opacity: 1; animation: ocean-sheen 0.9s ease; }
+
+/* Pop-up and side-panel headers flow like the top bar. */
+html body .modal-app .modal-header,
+html body .sp-header { background: var(--ocean-flow); background-size: 300% 300%; animation: ocean-flow 16s ease infinite; }
+html body .modal.show .modal-dialog { animation: ocean-rise 0.3s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  html body *, html body *::before, html body *::after, html body::before { animation: none !important; transition: none !important; }
+}

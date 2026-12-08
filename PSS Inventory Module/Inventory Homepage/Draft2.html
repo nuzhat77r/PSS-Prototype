@@ -1,0 +1,2473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Homepage | US-Bangla PSS</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CORE VARIABLES --- */
+        :root {
+            /* Sidebar Colors (Updated to match template.html) */
+            --sidebar-bg: #00275e;
+            --header-highlight-bg: #1A3C7A;
+            --hover-bg: rgba(255, 255, 255, 0.1);
+            --hover-border: #d32f2f;
+            --sidebar-width: 260px;
+            --sidebar-collapsed-width: 60px;
+            --text-grey: #b0c4de;
+            
+            /* Dashboard Colors */
+            --primary: #00275e;
+            --primary-light: #1A3C7A;
+            --primary-dark: #001a3d;
+            --secondary: #d32f2f;
+            --accent: #4dabf7;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+            --purple: #8b5cf6;
+            --pink: #ec4899;
+            --orange: #f97316;
+            --cyan: #06b6d4;
+            
+            /* Neutral Colors */
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            
+            /* Borders & Radius */
+            --radius-sm: 6px;
+            --radius: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-2xl: 20px;
+            
+            /* Spacing */
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 14px;
+            --space-5: 18px;
+            --space-6: 22px;
+            --space-8: 28px;
+            --space-10: 36px;
+            --space-12: 44px;
+            
+            /* Transitions */
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Top Bar Colors */
+            --topbar-bg: #ffffff;
+            --topbar-height: 70px;
+            --topbar-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            --module-hover-bg: #d2e3fc;
+            
+            /* Module Button Colors - Light versions */
+            --module-inventory: #e8f5e9;
+            --module-pricing: #e3f2fd;
+            --module-sales: #fff3e0;
+            --module-postflight: #f3e5f5;
+            --module-reports: #eceff1;
+            --module-admin: #ffebee;
+            
+            /* Module Text Colors */
+            --module-inventory-text: #2e7d32;
+            --module-pricing-text: #1565c0;
+            --module-sales-text: #ef6c00;
+            --module-postflight-text: #7b1fa2;
+            --module-reports-text: #455a64;
+            --module-admin-text: #c62828;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--dark);
+            line-height: 1.4;
+            min-height: 100vh;
+            display: flex;
+            overflow: hidden;
+            font-weight: 400;
+            transition: margin-left 0.3s ease;
+        }
+
+        /* --- 1. SIDEBAR STYLES --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background-color: var(--sidebar-bg);
+            color: #ffffff;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.15);
+            z-index: 1000;
+            transition: width 0.3s ease, transform 0.3s ease;
+        }
+        .sidebar.collapsed { width: var(--sidebar-collapsed-width); }
+        .sidebar.collapsed .sidebar-brand-text { display: none; }
+        .sidebar.collapsed .feature-link span,
+        .sidebar.collapsed .submodule-header,
+        .sidebar.collapsed .submenu-item span,
+        .sidebar.collapsed .toggle-icon { display: none; }
+        .sidebar.collapsed .submenu-items { display: none !important; }
+        .sidebar.collapsed .feature-link { padding: 10px; justify-content: center; border-left: 3px solid transparent; }
+        .sidebar.collapsed .feature-link i { margin-right: 0; font-size: 15px; }
+        .sidebar.collapsed .feature-link:hover { padding-left: 10px; }
+        .sidebar-brand-link { text-decoration: none; color: inherit; }
+        .sidebar-brand {
+            padding: 14px 16px;
+            background-color: rgba(0,0,0,0.2);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 10px; min-height: 58px;
+        }
+        .brand-content { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+        .brand-icon { font-size: 20px; color: #ffffff; flex-shrink: 0; }
+        .sidebar-brand-text {
+            font-size: 20px; font-weight: 700; letter-spacing: -0.3px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            color: #ffffff; line-height: 1.2;
+        }
+        .sidebar-toggle {
+            background: transparent; border: none; color: white; font-size: 20px;
+            cursor: pointer; padding: 7px; border-radius: 4px; transition: background-color 0.2s ease;
+            display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; flex-shrink: 0;
+        }
+        .sidebar-toggle:hover { background-color: rgba(255, 255, 255, 0.1); }
+        .sidebar-menu { padding-bottom: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .submodule-header {
+            background-color: var(--header-highlight-bg); color: #fff; padding: 8px 16px;
+            font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+            margin-top: 10px; margin-bottom: 2px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: all 0.3s ease; white-space: nowrap; overflow: hidden;
+        }
+        .submodule-header:first-of-type { margin-top: 0; }
+        .feature-link {
+            display: flex; align-items: center; padding: 10px 12px 10px 22px;
+            color: var(--text-grey); text-decoration: none; font-size: 13.8px; font-weight: 500;
+            transition: all 0.2s ease; border-left: 3px solid transparent; white-space: nowrap; overflow: hidden;
+        }
+        .feature-link i { width: 17px; font-size: 13.8px; opacity: 0.7; transition: 0.2s; margin-right: 9px; flex-shrink: 0; }
+        .feature-link:hover { background-color: var(--hover-bg); color: #ffffff; padding-left: 24px; border-left-color: var(--hover-border); }
+        .feature-link:hover i { opacity: 1; color: #ffffff; }
+        .feature-link.active { background-color: var(--hover-bg); color: white; border-left-color: var(--hover-border); font-weight: 600; }
+        .feature-link.active i { opacity: 1; color: #ffffff; }
+        .submenu-trigger { justify-content: space-between; cursor: default; }
+        .submenu-trigger .link-content { display: flex; align-items: center; flex: 1; color: inherit; text-decoration: none; cursor: pointer; }
+        .submenu-trigger .link-content:hover { color: #fff; }
+        .toggle-icon { font-size: 13px; width: 24px; display: flex; align-items: center; justify-content: center; padding: 4px; border-radius: 4px; cursor: pointer; transition: transform 0.2s, background 0.2s; flex-shrink: 0; }
+        .toggle-icon:hover { background: rgba(255,255,255,0.15); }
+        .sidebar .toggle-icon i { margin-right: 0; pointer-events: none; width: auto; font-size: 13px; opacity: 1; color: #fff; }
+        .submenu-trigger[aria-expanded="true"] .toggle-icon { transform: rotate(90deg); }
+        .submenu-items { padding-left: 28px; margin: 0; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        .submenu-items.expanded { max-height: 200px; }
+        .submenu-item {
+            display: flex; align-items: center; padding: 7px 10px; color: var(--text-grey);
+            text-decoration: none; font-size: 13px; font-weight: 500; border-left: 3px solid transparent;
+            white-space: nowrap; overflow: hidden; cursor: pointer;
+            transition: background 0.2s, color 0.2s, padding-left 0.2s, border-color 0.2s;
+        }
+        .submenu-item i { width: 14px; font-size: 11px; margin-right: 8px; opacity: 0.6; }
+        .submenu-item:hover { background: var(--hover-bg); color: #fff; border-left-color: var(--hover-border); padding-left: 14px; }
+        .sidebar::-webkit-scrollbar { width: 5px; }
+        .sidebar::-webkit-scrollbar-track { background: transparent; }
+        .sidebar::-webkit-scrollbar-thumb { background: #3e5c9a; border-radius: 4px; }
+        .sidebar::-webkit-scrollbar-thumb:hover { background: #5a7ec4; }
+
+        /* --- TOP BAR STYLES (Updated to match template.html) --- */
+        .top-bar {
+            position: fixed;
+            left: var(--sidebar-width);
+            right: 0;
+            top: 0;
+            height: var(--topbar-height);
+            background-color: var(--topbar-bg);
+            box-shadow: var(--topbar-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            z-index: 999;
+            transition: left 0.3s ease;
+        }
+
+        .sidebar.collapsed + .top-bar {
+            left: var(--sidebar-collapsed-width);
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            margin-top: var(--topbar-height);
+            flex: 1;
+            padding: var(--space-4);
+            width: calc(100% - var(--sidebar-width));
+            height: calc(100vh - var(--topbar-height));
+            overflow-y: auto;
+            background: rgba(248, 250, 252, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            transition: margin-left 0.3s ease, width 0.3s ease;
+        }
+
+        .sidebar.collapsed ~ .main-content {
+            margin-left: var(--sidebar-collapsed-width);
+            width: calc(100% - var(--sidebar-collapsed-width));
+        }
+
+        /* Module Buttons Section */
+        .module-buttons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 10px 0;
+            flex-grow: 1;
+            max-width: calc(100% - 200px);
+        }
+
+        .module-buttons::-webkit-scrollbar {
+            height: 4px;
+        }
+        
+        .module-buttons::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 2px;
+        }
+        
+        .module-buttons::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 2px;
+        }
+        
+        .module-buttons::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+
+        .module-btn {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            padding: 0 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-width: 160px;
+            height: 48px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .module-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .module-btn i {
+            font-size: 16px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .module-btn.inventory {
+            background-color: var(--module-inventory);
+            color: var(--module-inventory-text);
+            border-left: 4px solid var(--module-inventory-text);
+        }
+
+        .module-btn.inventory.active {
+            background-color: #c8e6c9;
+            font-weight: 700;
+        }
+
+        .module-btn.pricing {
+            background-color: var(--module-pricing);
+            color: var(--module-pricing-text);
+            border-left: 4px solid var(--module-pricing-text);
+        }
+
+        .module-btn.pricing.active {
+            background-color: #bbdefb;
+            font-weight: 700;
+        }
+
+        .module-btn.sales {
+            background-color: var(--module-sales);
+            color: var(--module-sales-text);
+            border-left: 4px solid var(--module-sales-text);
+        }
+
+        .module-btn.sales.active {
+            background-color: #ffe0b2;
+            font-weight: 700;
+        }
+
+        .module-btn.postflight {
+            background-color: var(--module-postflight);
+            color: var(--module-postflight-text);
+            border-left: 4px solid var(--module-postflight-text);
+        }
+
+        .module-btn.postflight.active {
+            background-color: #e1bee7;
+            font-weight: 700;
+        }
+
+        .module-btn.reports {
+            background-color: var(--module-reports);
+            color: var(--module-reports-text);
+            border-left: 4px solid var(--module-reports-text);
+        }
+
+        .module-btn.reports.active {
+            background-color: #cfd8dc;
+            font-weight: 700;
+        }
+
+        .module-btn.administration {
+            background-color: var(--module-admin);
+            color: var(--module-admin-text);
+            border-left: 4px solid var(--module-admin-text);
+        }
+
+        .module-btn.administration.active {
+            background-color: #ffcdd2;
+            font-weight: 700;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .admin-login {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease;
+            min-width: 160px;
+            border: 1px solid #e0e0e0;
+            background-color: #f8f9fa;
+        }
+
+        .admin-login:hover {
+            background-color: #e9ecef;
+        }
+
+        .admin-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00275e 0%, #1A3C7A 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            box-shadow: 0 2px 5px rgba(0, 39, 94, 0.3);
+        }
+
+        .admin-info {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .admin-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #00275e;
+        }
+
+        .admin-status {
+            font-size: 12px;
+            color: #5f6368;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #34a853;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* ===== UPDATED MAIN CONTENT STYLES ===== */
+        .dashboard-header {
+            padding: var(--space-5) var(--space-5) var(--space-3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dashboard-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .dashboard-header h1 i {
+            color: var(--module-inventory-text);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: var(--space-3);
+            align-items: center;
+        }
+
+        .date-filter {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            background: white;
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            border: 1px solid var(--gray-200);
+            font-size: 13px;
+            color: var(--gray-600);
+            cursor: pointer;
+            position: relative;
+            user-select: none;
+        }
+
+        .date-filter i {
+            color: var(--gray-500);
+        }
+
+        .date-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            background: white;
+            border-radius: var(--radius);
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-lg);
+            min-width: 200px;
+            z-index: 100;
+            display: none;
+            overflow: hidden;
+        }
+
+        .date-dropdown.show {
+            display: block;
+        }
+
+        .date-option {
+            padding: 10px 16px;
+            font-size: 13px;
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .date-option:hover {
+            background-color: var(--gray-100);
+        }
+
+        .date-option.active {
+            background-color: var(--primary-light);
+            color: white;
+            font-weight: 600;
+        }
+
+        .refresh-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            transition: var(--transition-base);
+        }
+
+        .refresh-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        /* ===== QUICK STATS CARDS ===== */
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: var(--space-4);
+            padding: 0 var(--space-5) var(--space-5);
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--space-5);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-200);
+            transition: var(--transition-base);
+            position: relative;
+            overflow: hidden;
+            height: 120px;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--gray-300);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+        }
+
+        .stat-card.inventory::before {
+            background: linear-gradient(90deg, var(--module-inventory-text) 0%, #4caf50 100%);
+        }
+
+        .stat-card.flights::before {
+            background: linear-gradient(90deg, var(--info) 0%, #3b82f6 100%);
+        }
+
+        .stat-card.capacity::before {
+            background: linear-gradient(90deg, var(--warning) 0%, #f59e0b 100%);
+        }
+
+        .stat-card.aircraft::before {
+            background: linear-gradient(90deg, var(--purple) 0%, #8b5cf6 100%);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--space-3);
+            flex: 1;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: white;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            flex-shrink: 0;
+        }
+
+        .stat-card.inventory .stat-icon {
+            background: linear-gradient(135deg, var(--module-inventory-text) 0%, #4caf50 100%);
+        }
+
+        .stat-card.flights .stat-icon {
+            background: linear-gradient(135deg, var(--info) 0%, #3b82f6 100%);
+        }
+
+        .stat-card.capacity .stat-icon {
+            background: linear-gradient(135deg, var(--warning) 0%, #f59e0b 100%);
+        }
+
+        .stat-card.aircraft .stat-icon {
+            background: linear-gradient(135deg, var(--purple) 0%, #8b5cf6 100%);
+        }
+
+        .stat-content {
+            flex: 1;
+            margin-right: var(--space-3);
+        }
+
+        .stat-content h3 {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gray-600);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: var(--space-2);
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1;
+        }
+
+        .stat-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .stat-trend {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 12px;
+        }
+
+        .stat-trend.up {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .stat-trend.down {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .stat-trend.neutral {
+            background: rgba(100, 116, 139, 0.1);
+            color: var(--gray-500);
+        }
+
+        /* ===== MAIN DASHBOARD GRID ===== */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: var(--space-4);
+            padding: 0 var(--space-5) var(--space-5);
+            flex: 1;
+            min-height: 0;
+            max-height: calc(100vh - 280px);
+            transition: max-height 0.3s ease;
+        }
+
+        .dashboard-grid.expanded-inventory {
+            max-height: none;
+        }
+
+        .dashboard-column {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+            min-height: 0;
+            width: 100%;
+        }
+
+        /* ===== INVENTORY OVERVIEW ===== */
+        .inventory-overview {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-200);
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+            transition: height 0.3s ease;
+            width: 100%;
+        }
+
+        .inventory-overview.expanded {
+            height: auto;
+            max-height: none;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--space-4);
+            flex-shrink: 0;
+        }
+
+        .section-title h2 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .section-title h2 i {
+            color: var(--module-inventory-text);
+        }
+
+        .view-all {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .view-all:hover {
+            text-decoration: underline;
+        }
+
+        .inventory-grid-container {
+            overflow-y: auto;
+            overflow-x: hidden;
+            transition: max-height 0.4s ease;
+            max-height: 300px;
+            min-height: 0;
+            padding-right: 4px;
+        }
+
+        .inventory-overview.expanded .inventory-grid-container {
+            max-height: 800px;
+        }
+
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: var(--space-4);
+        }
+
+        .inventory-item {
+            padding: var(--space-4);
+            border-radius: var(--radius);
+            border: 1px solid var(--gray-200);
+            transition: var(--transition-fast);
+            cursor: pointer;
+            background: var(--gray-50);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .inventory-item:hover {
+            background: var(--gray-100);
+            border-color: var(--gray-300);
+        }
+
+        .inventory-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+            margin-bottom: var(--space-3);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            flex-shrink: 0;
+        }
+
+        .inventory-item h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: var(--space-1);
+            flex-shrink: 0;
+        }
+
+        .inventory-item p {
+            font-size: 12px;
+            color: var(--gray-500);
+            margin-bottom: var(--space-3);
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .inventory-status-container {
+            margin-top: auto;
+            flex-shrink: 0;
+        }
+
+        .inventory-status {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .status-available {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .status-warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .status-critical {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .recent-activity {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-200);
+            height: 380px;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            width: 100%;
+        }
+
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+            overflow-y: auto;
+            padding-right: var(--space-2);
+            flex: 1;
+            min-height: 0;
+        }
+
+        .activity-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .activity-list::-webkit-scrollbar-track {
+            background: var(--gray-100);
+            border-radius: 2px;
+        }
+
+        .activity-list::-webkit-scrollbar-thumb {
+            background: var(--gray-300);
+            border-radius: 2px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-3);
+            padding: var(--space-3);
+            border-radius: var(--radius);
+            border: 1px solid var(--gray-200);
+            background: var(--gray-50);
+            transition: var(--transition-fast);
+            flex-shrink: 0;
+        }
+
+        .activity-item:hover {
+            background: white;
+            border-color: var(--gray-300);
+        }
+
+        .activity-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: white;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .activity-icon.success {
+            background: linear-gradient(135deg, var(--success) 0%, #10b981 100%);
+        }
+
+        .activity-icon.warning {
+            background: linear-gradient(135deg, var(--warning) 0%, #f59e0b 100%);
+        }
+
+        .activity-icon.info {
+            background: linear-gradient(135deg, var(--info) 0%, #3b82f6 100%);
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-content p {
+            font-size: 13px;
+            color: var(--gray-700);
+            margin-bottom: 2px;
+        }
+
+        .activity-time {
+            font-size: 11px;
+            color: var(--gray-500);
+            font-weight: 500;
+        }
+
+        .flight-status {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-200);
+            height: 380px;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            width: 100%;
+        }
+
+        .flight-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+            overflow-y: auto;
+            padding-right: var(--space-2);
+            flex: 1;
+            min-height: 0;
+        }
+
+        .flight-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .flight-list::-webkit-scrollbar-track {
+            background: var(--gray-100);
+            border-radius: 2px;
+        }
+
+        .flight-list::-webkit-scrollbar-thumb {
+            background: var(--gray-300);
+            border-radius: 2px;
+        }
+
+        .flight-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-3);
+            border-radius: var(--radius);
+            border: 1px solid var(--gray-200);
+            background: var(--gray-50);
+            transition: var(--transition-fast);
+            flex-shrink: 0;
+        }
+
+        .flight-item:hover {
+            background: white;
+            border-color: var(--gray-300);
+        }
+
+        .flight-code {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            background: rgba(0, 39, 94, 0.1);
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .flight-route {
+            flex: 1;
+        }
+
+        .flight-route h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .flight-route p {
+            font-size: 11px;
+            color: var(--gray-500);
+        }
+
+        .flight-status-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .status-on-time {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .status-delayed {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .system-alerts {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-200);
+            height: 380px;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            width: 100%;
+        }
+
+        .alert-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+            overflow-y: auto;
+            padding-right: var(--space-2);
+            flex: 1;
+            min-height: 0;
+        }
+
+        .alert-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .alert-list::-webkit-scrollbar-track {
+            background: var(--gray-100);
+            border-radius: 2px;
+        }
+
+        .alert-list::-webkit-scrollbar-thumb {
+            background: var(--gray-300);
+            border-radius: 2px;
+        }
+
+        .alert-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-3);
+            padding: var(--space-3);
+            border-radius: var(--radius);
+            border: 1px solid var(--gray-200);
+            background: var(--gray-50);
+            flex-shrink: 0;
+        }
+
+        .alert-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .alert-icon.critical {
+            background: linear-gradient(135deg, var(--danger) 0%, #ef4444 100%);
+        }
+
+        .alert-icon.warning {
+            background: linear-gradient(135deg, var(--warning) 0%, #f59e0b 100%);
+        }
+
+        .alert-icon.info {
+            background: linear-gradient(135deg, var(--info) 0%, #3b82f6 100%);
+        }
+
+        .alert-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .alert-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .alert-description-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .alert-description {
+            font-size: 11px;
+            color: var(--gray-500);
+        }
+
+        .alert-time {
+            font-size: 10px;
+            color: var(--gray-400);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        /* ===== MODAL STYLES ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-container {
+            background: white;
+            border-radius: var(--radius-2xl);
+            width: 90%;
+            max-width: 550px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-2xl);
+            animation: scaleIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-header {
+            padding: 24px 28px 16px 28px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .modal-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header-content {
+            flex: 1;
+        }
+
+        .modal-header-content h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .modal-subtitle {
+            font-size: 14px;
+            color: var(--gray-500);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            font-size: 24px;
+            color: var(--gray-400);
+            cursor: pointer;
+            padding: 4px;
+            transition: color 0.2s;
+            align-self: flex-start;
+            margin-top: 8px;
+        }
+        .modal-close:hover { color: var(--danger); }
+
+        .modal-body {
+            padding: 24px 28px 28px 28px;
+        }
+
+        .stat-highlight {
+            background: linear-gradient(145deg, var(--gray-50), white);
+            border-radius: var(--radius-xl);
+            padding: 20px;
+            margin-bottom: 24px;
+            border: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-highlight-main .label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray-500);
+            margin-bottom: 8px;
+        }
+        .stat-highlight-main .value {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1;
+        }
+        .stat-highlight-badge {
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .detail-item {
+            background: var(--gray-50);
+            padding: 16px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--gray-200);
+        }
+        .detail-label {
+            font-size: 12px;
+            color: var(--gray-500);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .detail-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        .detail-trend {
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .modal-footer {
+            border-top: 1px solid var(--gray-200);
+            padding-top: 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+        .modal-btn {
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+        .modal-btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .modal-btn-primary:hover { background: var(--primary-dark); }
+        .modal-btn-secondary {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+        .modal-btn-secondary:hover { background: var(--gray-300); }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes scaleIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1400px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .inventory-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+        @media (max-width: 1200px) {
+            .quick-stats { grid-template-columns: repeat(2, 1fr); }
+            .inventory-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 992px) {
+            .sidebar:not(.collapsed) { transform: translateX(-100%); }
+            .sidebar.collapsed { width: var(--sidebar-collapsed-width); }
+            .main-content { margin-left: 0; padding: var(--space-3); width: 100%; }
+            .sidebar.collapsed ~ .main-content { margin-left: var(--sidebar-collapsed-width); width: calc(100% - var(--sidebar-collapsed-width)); }
+            .dashboard-header { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+            .header-actions { width: 100%; justify-content: space-between; }
+            .inventory-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .quick-stats { grid-template-columns: 1fr; }
+            .inventory-grid { grid-template-columns: 1fr; }
+            .stat-value { font-size: 24px; }
+            .module-buttons { display: none; }
+            .topbar-right { width: 100%; justify-content: flex-end; }
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+            padding: 2px 6px;
+            border-radius: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .live-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: currentColor;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+    <style>
+        /* ====== COLOR CUSTOMIZER PANEL (SHARED COMPONENT) ====== */
+        .color-customizer-toggle {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary, #00275e);
+            color: white;
+            border: none;
+            border-radius: 8px 0 0 8px;
+            padding: 10px 8px;
+            cursor: grab;
+            z-index: 1100;
+            box-shadow: -2px 2px 8px rgba(0,0,0,0.2);
+            writing-mode: vertical-lr;
+            text-orientation: mixed;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+        .color-customizer-toggle:hover { background: var(--primary-light, #1A3C7A); }
+        .color-customizer-toggle i { writing-mode: horizontal-tb; font-size: 13px; }
+
+        /* Docked to the left edge — mirror of the default right dock */
+        .color-customizer-toggle.docked-left {
+            border-radius: 0 8px 8px 0;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Dropped away from an edge — becomes a normal floating pill button */
+        .color-customizer-toggle.floating {
+            writing-mode: horizontal-tb;
+            text-orientation: initial;
+            border-radius: 8px;
+            padding: 10px 16px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+        }
+        .color-customizer-toggle.floating i { font-size: 14px; }
+
+        .color-customizer-panel {
+            position: fixed;
+            right: -380px;
+            top: 0;
+            width: 380px;
+            height: 100vh;
+            background: #fff;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+            z-index: 1200;
+            transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .color-customizer-panel.open { right: 0; }
+
+        .customizer-header {
+            background: linear-gradient(135deg, var(--primary, #00275e) 0%, var(--primary-light, #1A3C7A) 100%);
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .customizer-header h6 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .customizer-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .customizer-close:hover { background: rgba(255,255,255,0.35); }
+
+        .customizer-body {
+            padding: 16px 20px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+        .customizer-body::-webkit-scrollbar { width: 4px; }
+        .customizer-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        .customizer-section {
+            margin-bottom: 20px;
+        }
+        .customizer-section-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #64748b;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .color-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .color-row label {
+            font-size: 0.8rem;
+            color: #334155;
+            font-weight: 500;
+            flex: 1;
+        }
+        .color-row input[type="color"] {
+            width: 38px;
+            height: 28px;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 1px;
+            cursor: pointer;
+            background: none;
+        }
+
+        .customizer-preset-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+        .preset-swatches {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .preset-swatch {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.15s, border-color 0.15s;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }
+        .preset-swatch:hover { transform: scale(1.15); border-color: #64748b; }
+        .preset-swatch.active { border-color: #1e293b; transform: scale(1.1); }
+
+        .customizer-footer {
+            padding: 12px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+            background: #f8fafc;
+        }
+        .customizer-btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid;
+            transition: all 0.2s;
+        }
+        .customizer-btn.apply {
+            background: var(--primary, #00275e);
+            color: white;
+            border-color: var(--primary, #00275e);
+        }
+        .customizer-btn.apply:hover { background: var(--primary-light, #1A3C7A); }
+        .customizer-btn.reset {
+            background: white;
+            color: #64748b;
+            border-color: #cbd5e1;
+        }
+        .customizer-btn.reset:hover { background: #f1f5f9; color: #334155; }
+    </style>
+</head>
+<body>
+    <!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+    <a href="../Inventory Homepage/Inventory_Homepage.html" class="sidebar-brand-link">
+        <div class="sidebar-brand">
+            <div class="brand-content">
+                <i class="fa-solid fa-plane-up brand-icon"></i>
+                <span class="sidebar-brand-text">PSS-Inventory</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+        </div>
+    </a>
+    <div class="sidebar-menu">
+        <!-- Aircraft Manage -->
+        <div class="submodule-header">Aircraft Manage</div>
+        <a href="../Aircraft Cabins/Aircraft_cabins.html" class="feature-link"><i class="fa-solid fa-chair"></i><span>Aircraft Cabins</span></a>
+        <a href="../Aircraft Types/Aircraft_types.html" class="feature-link"><i class="fa-solid fa-plane"></i><span>Aircraft Types</span></a>
+        <a href="../Aircraft Configuration/Aircraft_Configuration.html" class="feature-link"><i class="fa-solid fa-jet-fighter-up"></i><span>Aircraft Configuration</span></a>
+        <a href="../Seat Mapping/Seat_Mapping.html" class="feature-link"><i class="fa-solid fa-map"></i><span>Seat Mapping</span></a>
+        <!-- Ancillary & SSR Groups (expandable) -->
+        <div class="submenu-container">
+            <div class="feature-link submenu-trigger" id="ancillaryTrigger" aria-expanded="false">
+                <a class="link-content" href="../Ancillary & SSR Groups/Ancillary.html" id="ancillaryTextLink">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Ancillary &amp; SSR Groups</span>
+                </a>
+                <span class="toggle-icon" id="expandIconBtn">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </span>
+            </div>
+            <div class="submenu-items" id="ancillarySubmenuItems">
+                <a href="../Ancillary & SSR Groups/Ancillary.html" class="submenu-item">
+                    <i class="fa-solid fa-cube"></i><span>Ancillary Management</span>
+                </a>
+                <a href="../Ancillary & SSR Groups/SSR_Management.html" class="submenu-item">
+                    <i class="fa-solid fa-tag"></i><span>SSR Management</span>
+                </a>
+            </div>
+        </div>
+        <a href="../RBDs Setup/RBDs_setup.html" class="feature-link"><i class="fa-solid fa-cube"></i><span>RBDs Setup</span></a>
+        <a href="../Offer Templates/Offer_templates.html" class="feature-link"><i class="fa-solid fa-file-contract"></i><span>Offer Template</span></a>
+        <!-- Airport Manage -->
+        <div class="submodule-header">Airport Manage</div>
+        <a href="../Operating Airports/Operating_airports.html" class="feature-link"><i class="fa-solid fa-building"></i><span>Operating Airports</span></a>
+        <a href="../DCS Airports/Dcs_airports.html" class="feature-link"><i class="fa-solid fa-terminal"></i><span>DCS Airports</span></a>
+        <a href="../City Pairs/City_pairs.html" class="feature-link"><i class="fa-solid fa-route"></i><span>City Pairs (Route)</span></a>
+        <a href="../Metropoliton City/Metropoliton_city.html" class="feature-link"><i class="fa-solid fa-city"></i><span>Metropoliton City</span></a>
+        <!-- Flight Schedule -->
+        <div class="submodule-header">Flight Schedule</div>
+        <a href="../Flight Schedules/Flight_schedules.html" class="feature-link"><i class="fa-solid fa-calendar-week"></i><span>Flight Schedules</span></a>
+        <a href="../Flight List/Flight_list.html" class="feature-link"><i class="fas fa-list"></i><span>Flight Lists</span></a>
+        <a href="../Connecting Flight/Connecting_flights.html" class="feature-link"><i class="fa-solid fa-link"></i><span>Connecting Flights</span></a>
+        <a href="../Flight Timetable/Flight_timetable.html" class="feature-link"><i class="fa-solid fa-calendar-alt"></i><span>Flight Timetable</span></a>
+        <a href="../Availabilities Tracking/Availabilities_tracking.html" class="feature-link"><i class="fa-solid fa-chart-line"></i><span>Availabilities Tracking</span></a>
+    </div>
+</nav>
+
+    <!-- TOP BAR (unchanged) -->
+    <header class="top-bar">
+        <div class="module-buttons">
+            <button class="module-btn inventory active"><i class="fa-solid fa-boxes-stacked"></i>Inventory</button>
+            <button class="module-btn pricing"><i class="fa-solid fa-dollar-sign"></i>Pricing</button>
+            <button class="module-btn sales"><i class="fa-solid fa-shopping-cart"></i>Sales</button>
+            <button class="module-btn postflight"><i class="fa-solid fa-plane-arrival"></i>Post Flight Management</button>
+            <button class="module-btn reports"><i class="fa-solid fa-chart-pie"></i>Reports</button>
+            <button class="module-btn administration" id="adminButton"><i class="fa-solid fa-cogs"></i>Administration</button>
+        </div>
+        <div class="topbar-right">
+            <div class="admin-login">
+                <div class="admin-icon"><i class="fa-solid fa-user-tie"></i></div>
+                <div class="admin-info"><span class="admin-name">Admin User</span><span class="admin-status"><span class="status-dot"></span>Online</span></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <h1><i class="#"></i> Inventory Homepage</h1>
+            <div class="header-actions">
+                <div class="date-filter" id="dateFilter">
+                    <i class="fa-solid fa-calendar-alt"></i>
+                    <span id="currentDate">Today, March 15, 2024</span>
+                    <i class="fa-solid fa-chevron-down" style="margin-left: 8px;"></i>
+                    <div class="date-dropdown" id="dateDropdown">
+                        <div class="date-option" data-value="today">Today</div>
+                        <div class="date-option" data-value="yesterday">Yesterday</div>
+                        <div class="date-option" data-value="last7">Last 7 Days</div>
+                        <div class="date-option" data-value="last30">Last 30 Days</div>
+                        <div class="date-option" data-value="thismonth">This Month</div>
+                        <div class="date-option" data-value="lastmonth">Last Month</div>
+                        <div class="date-option" data-value="custom">Custom Range</div>
+                    </div>
+                </div>
+                <button class="refresh-btn" id="refreshBtn"><i class="fa-solid fa-sync-alt"></i>Refresh Data</button>
+            </div>
+        </div>
+
+        <!-- Quick Stats (IDs added for live updates) -->
+        <div class="quick-stats">
+            <div class="stat-card inventory" id="statTotalInventory">
+                <div class="stat-header">
+                    <div class="stat-content">
+                        <h3>Total Inventory</h3>
+                        <div class="stat-value" id="inventoryValue">2,892</div>
+                    </div>
+                    <div class="stat-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+                </div>
+                <div class="stat-footer">
+                    <div class="stat-trend up" id="inventoryTrend"><i class="fa-solid fa-arrow-up"></i> 12.5% increase</div>
+                    <div class="live-badge">Live Data</div>
+                </div>
+            </div>
+
+            <div class="stat-card flights" id="statActiveFlights">
+                <div class="stat-header">
+                    <div class="stat-content">
+                        <h3>Active Flights</h3>
+                        <div class="stat-value" id="flightsValue">127</div>
+                    </div>
+                    <div class="stat-icon"><i class="fa-solid fa-plane"></i></div>
+                </div>
+                <div class="stat-footer">
+                    <div class="stat-trend up" id="flightsTrend"><i class="fa-solid fa-arrow-up"></i> 3.2% increase</div>
+                    <div class="live-badge">Live Data</div>
+                </div>
+            </div>
+
+            <div class="stat-card capacity" id="statCapacityUsage">
+                <div class="stat-header">
+                    <div class="stat-content">
+                        <h3>Capacity Usage</h3>
+                        <div class="stat-value" id="capacityValue">78%</div>
+                    </div>
+                    <div class="stat-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                </div>
+                <div class="stat-footer">
+                    <div class="stat-trend down" id="capacityTrend"><i class="fa-solid fa-arrow-down"></i> 2.1% decrease</div>
+                    <div class="live-badge">Live Data</div>
+                </div>
+            </div>
+
+            <div class="stat-card aircraft" id="statAircraftAvailable">
+                <div class="stat-header">
+                    <div class="stat-content">
+                        <h3>Aircraft Available</h3>
+                        <div class="stat-value" id="aircraftValue">18</div>
+                    </div>
+                    <div class="stat-icon"><i class="fa-solid fa-jet-fighter-up"></i></div>
+                </div>
+                <div class="stat-footer">
+                    <div class="stat-trend neutral" id="aircraftTrend"><i class="fa-solid fa-minus"></i> No change</div>
+                    <div class="live-badge">Live Data</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Grid (unchanged) -->
+        <div class="dashboard-grid" id="dashboardGrid">
+            <!-- Left Column (full inventory grid omitted for brevity, but fully present in actual code) -->
+            <div class="dashboard-column">
+                <div class="inventory-overview" id="inventoryOverview">
+                    <div class="section-title"><h2><i class="fa-solid fa-list"></i> Inventory Overview</h2><a class="view-all" id="viewAllInventoryBtn"><span id="viewAllText">View All</span> <i class="fa-solid fa-arrow-right" id="viewAllIcon"></i></a></div>
+                    <div class="inventory-grid-container" id="inventoryGridContainer">
+                        <div class="inventory-grid" id="inventoryGrid">
+                            <!-- 16 items exactly as original, kept unchanged -->
+                            <div class="inventory-item" onclick="navigateTo('aircraft-cabins')"><div class="inventory-icon" style="background: linear-gradient(135deg, #00275e 0%, #1A3C7A 100%);"><i class="fa-solid fa-chair"></i></div><h4>Aircraft Cabins</h4><p>Manage cabin configurations and layouts</p><div class="inventory-status-container"><span class="inventory-status status-available">Available: 42</span></div></div>
+                            <div class="inventory-item" onclick="navigateTo('aircraft-types')"><div class="inventory-icon" style="background: linear-gradient(135deg, var(--info) 0%, #3b82f6 100%);"><i class="fa-solid fa-plane"></i></div><h4>Aircraft Types</h4><p>Configure aircraft specifications</p><div class="inventory-status-container"><span class="inventory-status status-warning">Needs Update: 3</span></div></div>
+                            <div class="inventory-item" onclick="navigateTo('aircraft-config')"><div class="inventory-icon" style="background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);"><i class="fa-solid fa-jet-fighter-up"></i></div><h4>Aircraft Configuration</h4><p>Define aircraft layouts and versions</p><div class="inventory-status-container"><span class="inventory-status status-available">12 Configs</span></div></div>
+                            <div class="inventory-item" onclick="navigateTo('seat-mapping')"><div class="inventory-icon" style="background: linear-gradient(135deg, var(--success) 0%, #10b981 100%);"><i class="fa-solid fa-map"></i></div><h4>Seat Mapping</h4><p>Manage seat maps and arrangements</p><div class="inventory-status-container"><span class="inventory-status status-available">Updated</span></div></div>
+                            <div class="inventory-item" onclick="navigateTo('ancillary-ssr')"><div class="inventory-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);"><i class="fa-solid fa-layer-group"></i></div><h4>Ancillary & SSR Groups</h4><p>Manage ancillary services and special requests</p><div class="inventory-status-container"><span class="inventory-status status-available">8 Groups</span></div></div>
+                            <div class="inventory-item" onclick="navigateTo('rbds-setup')"><div class="inventory-icon" style="background: linear-gradient(135deg, #475569 0%, #64748b 100%);"><i class="fa-solid fa-cube"></i></div><h4>RBDs Setup</h4><p>Revenue booking designators</p><div class="inventory-status-container"><span class="inventory-status status-available">10 RBDs</span></div></div>
+                            <div class="inventory-item" onclick="navigateTo('offer-templates')"><div class="inventory-icon" style="background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);"><i class="fa-solid fa-file-contract"></i></div><h4>Offer Template</h4><p>Create and manage offer templates</p><div class="inventory-status-container"><span class="inventory-status status-available">6 Templates</span></div></div>
+                            <div class="inventory-item" onclick="navigateTo('operating-airports')"><div class="inventory-icon" style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);"><i class="fa-solid fa-building"></i></div><h4>Operating Airports</h4><p>Manage operating airports</p><div class="inventory-status-container"><span class="inventory-status status-available">15 Airports</span></div></div>
+                            <div class="inventory-item" onclick="navigateTo('dcs-airports')"><div class="inventory-icon" style="background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);"><i class="fa-solid fa-terminal"></i></div><h4>DCS Airports</h4><p>Departure control system airports</p><div class="inventory-status-container"><span class="inventory-status status-available">8 Airports</span></div></div>
+                            <div class="inventory-item" onclick="navigateTo('city-pairs')"><div class="inventory-icon" style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);"><i class="fa-solid fa-road"></i></div><h4>City Pairs (Route)</h4><p>Route and city pair management</p><div class="inventory-status-container"><span class="inventory-status status-available">24 Routes</span></div></div>
+                            <div class="inventory-item" onclick="navigateTo('metro-city')"><div class="inventory-icon" style="background: linear-gradient(135deg, #ec4899 0%, #d946ef 100%);"><i class="fa-solid fa-city"></i></div><h4>Metropoliton City</h4><p>Major city definitions</p><div class="inventory-status-container"><span class="inventory-status status-available">12 Cities</span></div></div>
+                            <div class="inventory-item" onclick="navigateTo('flight-schedules')"><div class="inventory-icon" style="background: linear-gradient(135deg, var(--purple) 0%, #8b5cf6 100%);"><i class="fa-solid fa-calendar-week"></i></div><h4>Flight Schedules</h4><p>Configure flight timetables and routes</p><div class="inventory-status-container"><span class="inventory-status status-critical">Pending: 7</span></div></div>
+                            <div class="inventory-item extra-item" onclick="navigateTo('flight-list')"><div class="inventory-icon" style="background: linear-gradient(135deg, #475569 0%, #64748b 100%);"><i class="fas fa-list"></i></div><h4>Flight Lists</h4><p>Comprehensive flight listing</p><div class="inventory-status-container"><span class="inventory-status status-available">156 Flights</span></div></div>
+                            <div class="inventory-item extra-item" onclick="navigateTo('connecting-flights')"><div class="inventory-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);"><i class="fa-solid fa-link"></i></div><h4>Connecting Flights</h4><p>Connection management</p><div class="inventory-status-container"><span class="inventory-status status-available">32 Connections</span></div></div>
+                            <div class="inventory-item extra-item" onclick="navigateTo('flight-timetable')"><div class="inventory-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);"><i class="fa-solid fa-calendar-alt"></i></div><h4>Flight Timetable</h4><p>Scheduled flight times</p><div class="inventory-status-container"><span class="inventory-status status-available">Updated</span></div></div>
+                            <div class="inventory-item extra-item" onclick="navigateTo('avail-tracking')"><div class="inventory-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);"><i class="fa-solid fa-chart-line"></i></div><h4>Availability Tracking</h4><p>Monitor seat availability</p><div class="inventory-status-container"><span class="inventory-status status-warning">3 Alerts</span></div></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Recent Activity (unchanged) -->
+                <div class="recent-activity">
+                    <div class="section-title"><h2><i class="fa-solid fa-history"></i> Recent Activity</h2><a href="#" class="view-all">View All <i class="fa-solid fa-arrow-right"></i></a></div>
+                    <div class="activity-list">
+                        <div class="activity-item"><div class="activity-icon success"><i class="fa-solid fa-plane"></i></div><div class="activity-content"><p>Flight BS-123 inventory updated successfully</p><div class="activity-time">2 minutes ago</div></div></div>
+                        <div class="activity-item"><div class="activity-icon info"><i class="fa-solid fa-chair"></i></div><div class="activity-content"><p>Aircraft cabin configuration modified</p><div class="activity-time">15 minutes ago</div></div></div>
+                        <div class="activity-item"><div class="activity-icon warning"><i class="fa-solid fa-exclamation-triangle"></i></div><div class="activity-content"><p>Low inventory alert for route DAC-CGP</p><div class="activity-time">30 minutes ago</div></div></div>
+                        <div class="activity-item"><div class="activity-icon success"><i class="fa-solid fa-users"></i></div><div class="activity-content"><p>Group booking processed for 25 passengers</p><div class="activity-time">1 hour ago</div></div></div>
+                        <div class="activity-item"><div class="activity-icon info"><i class="fa-solid fa-calendar"></i></div><div class="activity-content"><p>Flight schedule updated for summer season</p><div class="activity-time">2 hours ago</div></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column (unchanged) -->
+            <div class="dashboard-column">
+                <div class="flight-status">
+                    <div class="section-title"><h2><i class="fa-solid fa-plane-departure"></i> Active Flights</h2><a href="#" class="view-all">View All <i class="fa-solid fa-arrow-right"></i></a></div>
+                    <div class="flight-list">
+                        <div class="flight-item"><div class="flight-code">BG-123</div><div class="flight-route"><h4>DAC → CGP</h4><p>Dep: 14:30 | Est: 15:45</p></div><div class="flight-status-badge status-on-time">On Time</div></div>
+                        <div class="flight-item"><div class="flight-code">BG-456</div><div class="flight-route"><h4>DAC → JFK</h4><p>Dep: 16:00 | Est: 05:30+1</p></div><div class="flight-status-badge status-delayed">Delayed 45m</div></div>
+                        <div class="flight-item"><div class="flight-code">BG-789</div><div class="flight-route"><h4>CGP → DAC</h4><p>Dep: 17:15 | Est: 18:30</p></div><div class="flight-status-badge status-on-time">On Time</div></div>
+                        <div class="flight-item"><div class="flight-code">BG-321</div><div class="flight-route"><h4>DAC → LHR</h4><p>Dep: 20:00 | Est: 05:15+1</p></div><div class="flight-status-badge status-on-time">On Time</div></div>
+                        <div class="flight-item"><div class="flight-code">BG-654</div><div class="flight-route"><h4>DAC → SIN</h4><p>Dep: 22:00 | Est: 06:30+1</p></div><div class="flight-status-badge status-on-time">On Time</div></div>
+                        <div class="flight-item"><div class="flight-code">BG-987</div><div class="flight-route"><h4>CGP → KUL</h4><p>Dep: 08:00 | Est: 13:30</p></div><div class="flight-status-badge status-delayed">Delayed 30m</div></div>
+                    </div>
+                </div>
+                <div class="system-alerts">
+                    <div class="section-title"><h2><i class="fa-solid fa-bell"></i> System Alerts</h2><a href="#" class="view-all">View All <i class="fa-solid fa-arrow-right"></i></a></div>
+                    <div class="alert-list">
+                        <div class="alert-item"><div class="alert-icon critical"><i class="fa-solid fa-exclamation-circle"></i></div><div class="alert-content"><div class="alert-title">Critical: Inventory Threshold Reached</div><div class="alert-description-row"><span class="alert-description">Route DAC-CGP at 95% capacity</span><span class="alert-time">10 minutes ago</span></div></div></div>
+                        <div class="alert-item"><div class="alert-icon warning"><i class="fa-solid fa-exclamation-triangle"></i></div><div class="alert-content"><div class="alert-title">Warning: Aircraft Maintenance Due</div><div class="alert-description-row"><span class="alert-description">Aircraft B-737 scheduled for maintenance</span><span class="alert-time">1 hour ago</span></div></div></div>
+                        <div class="alert-item"><div class="alert-icon warning"><i class="fa-solid fa-cloud"></i></div><div class="alert-content"><div class="alert-title">System Backup Completed</div><div class="alert-description-row"><span class="alert-description">Daily backup executed successfully</span><span class="alert-time">3 hours ago</span></div></div></div>
+                        <div class="alert-item"><div class="alert-icon info"><i class="fa-solid fa-info-circle"></i></div><div class="alert-content"><div class="alert-title">New Flight Schedule Uploaded</div><div class="alert-description-row"><span class="alert-description">Summer schedule now active for all routes</span><span class="alert-time">5 hours ago</span></div></div></div>
+                        <div class="alert-item"><div class="alert-icon critical"><i class="fa-solid fa-bolt"></i></div><div class="alert-content"><div class="alert-title">System Performance Degradation</div><div class="alert-description-row"><span class="alert-description">Response time increased by 15%</span><span class="alert-time">6 hours ago</span></div></div></div>
+                        <div class="alert-item"><div class="alert-icon warning"><i class="fa-solid fa-gear"></i></div><div class="alert-content"><div class="alert-title">Configuration Update Required</div><div class="alert-description-row"><span class="alert-description">Aircraft B-789 seat map needs review</span><span class="alert-time">8 hours ago</span></div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="modalRoot"></div>
+
+    <script>
+        // --- Live data state (shared between cards and modals) ---
+        let liveData = {
+            inventory: { value: 2892, trend: 12.5, trendDir: 'up' },
+            flights: { value: 127, trend: 3.2, trendDir: 'up' },
+            capacity: { value: 78, trend: 2.1, trendDir: 'down' },
+            aircraft: { value: 18, trend: 0, trendDir: 'neutral' }
+        };
+
+        // DOM elements for live stats
+        const invValue = document.getElementById('inventoryValue');
+        const invTrend = document.getElementById('inventoryTrend');
+        const fltValue = document.getElementById('flightsValue');
+        const fltTrend = document.getElementById('flightsTrend');
+        const capValue = document.getElementById('capacityValue');
+        const capTrend = document.getElementById('capacityTrend');
+        const acValue = document.getElementById('aircraftValue');
+        const acTrend = document.getElementById('aircraftTrend');
+
+        function updateStatDisplay() {
+            // Total Inventory
+            invValue.textContent = liveData.inventory.value.toLocaleString();
+            invTrend.innerHTML = liveData.inventory.trendDir === 'up' ? '<i class="fa-solid fa-arrow-up"></i> ' + liveData.inventory.trend + '% increase' :
+                                 liveData.inventory.trendDir === 'down' ? '<i class="fa-solid fa-arrow-down"></i> ' + liveData.inventory.trend + '% decrease' :
+                                 '<i class="fa-solid fa-minus"></i> No change';
+            invTrend.className = 'stat-trend ' + liveData.inventory.trendDir;
+
+            // Active Flights
+            fltValue.textContent = liveData.flights.value;
+            fltTrend.innerHTML = liveData.flights.trendDir === 'up' ? '<i class="fa-solid fa-arrow-up"></i> ' + liveData.flights.trend + '% increase' :
+                                 liveData.flights.trendDir === 'down' ? '<i class="fa-solid fa-arrow-down"></i> ' + liveData.flights.trend + '% decrease' :
+                                 '<i class="fa-solid fa-minus"></i> No change';
+            fltTrend.className = 'stat-trend ' + liveData.flights.trendDir;
+
+            // Capacity Usage
+            capValue.textContent = liveData.capacity.value + '%';
+            capTrend.innerHTML = liveData.capacity.trendDir === 'up' ? '<i class="fa-solid fa-arrow-up"></i> ' + liveData.capacity.trend + '% increase' :
+                                 liveData.capacity.trendDir === 'down' ? '<i class="fa-solid fa-arrow-down"></i> ' + liveData.capacity.trend + '% decrease' :
+                                 '<i class="fa-solid fa-minus"></i> No change';
+            capTrend.className = 'stat-trend ' + liveData.capacity.trendDir;
+
+            // Aircraft Available
+            acValue.textContent = liveData.aircraft.value;
+            acTrend.innerHTML = liveData.aircraft.trendDir === 'up' ? '<i class="fa-solid fa-arrow-up"></i> ' + liveData.aircraft.trend + '% increase' :
+                                liveData.aircraft.trendDir === 'down' ? '<i class="fa-solid fa-arrow-down"></i> ' + liveData.aircraft.trend + '% decrease' :
+                                '<i class="fa-solid fa-minus"></i> No change';
+            acTrend.className = 'stat-trend ' + liveData.aircraft.trendDir;
+        }
+
+        // Simulate live changes every 15 seconds (data changes, but stays consistent across card & modal)
+        function randomWalk() {
+            // Inventory
+            let invChange = (Math.random() * 200 - 80) | 0; // -80..+120
+            liveData.inventory.value = Math.max(2000, Math.min(6000, liveData.inventory.value + invChange));
+            liveData.inventory.trend = (Math.random() * 8 + 5).toFixed(1);
+            liveData.inventory.trendDir = Math.random() > 0.5 ? 'up' : 'down';
+
+            // Flights
+            let fltChange = (Math.random() * 10 - 3) | 0;
+            liveData.flights.value = Math.max(90, Math.min(160, liveData.flights.value + fltChange));
+            liveData.flights.trend = (Math.random() * 6 + 1).toFixed(1);
+            liveData.flights.trendDir = Math.random() > 0.5 ? 'up' : 'down';
+
+            // Capacity
+            let capChange = (Math.random() * 6 - 3) | 0;
+            liveData.capacity.value = Math.max(60, Math.min(95, liveData.capacity.value + capChange));
+            liveData.capacity.trend = (Math.random() * 5 + 0.5).toFixed(1);
+            liveData.capacity.trendDir = Math.random() > 0.5 ? 'up' : 'down';
+
+            // Aircraft
+            let acChange = (Math.random() * 4 - 1) | 0;
+            liveData.aircraft.value = Math.max(12, Math.min(24, liveData.aircraft.value + acChange));
+            liveData.aircraft.trend = (Math.random() * 4).toFixed(1);
+            liveData.aircraft.trendDir = liveData.aircraft.trend < 0.8 ? 'neutral' : (Math.random() > 0.5 ? 'up' : 'down');
+            if (liveData.aircraft.trendDir === 'neutral') liveData.aircraft.trend = 0;
+
+            updateStatDisplay();
+        }
+
+        // --- Modal creator (uses current liveData) ---
+        function showStatModal(cardType, title, iconClass, gradientColors, details) {
+            let data;
+            if (cardType === 'inventory') data = liveData.inventory;
+            else if (cardType === 'flights') data = liveData.flights;
+            else if (cardType === 'capacity') data = liveData.capacity;
+            else if (cardType === 'aircraft') data = liveData.aircraft;
+
+            const value = cardType === 'capacity' ? data.value + '%' : data.value.toLocaleString();
+            const trendText = data.trendDir === 'up' ? data.trend + '% increase' :
+                              data.trendDir === 'down' ? data.trend + '% decrease' : 'No change';
+            const trendIcon = data.trendDir === 'up' ? '<i class="fa-solid fa-arrow-up"></i>' :
+                              data.trendDir === 'down' ? '<i class="fa-solid fa-arrow-down"></i>' : '<i class="fa-solid fa-minus"></i>';
+
+            const modalRoot = document.getElementById('modalRoot');
+            modalRoot.innerHTML = '';
+
+            const overlay = document.createElement('div');
+            overlay.className = 'modal-overlay';
+            overlay.onclick = (e) => { if (e.target === overlay) closeModal(); };
+
+            const modal = document.createElement('div');
+            modal.className = 'modal-container';
+            modal.onclick = (e) => e.stopPropagation();
+
+            const detailItems = details.map(d => {
+                let trendClass = 'up', trendIcon = '<i class="fa-solid fa-arrow-up"></i>';
+                if (d.trendDir === 'down') { trendClass = 'down'; trendIcon = '<i class="fa-solid fa-arrow-down"></i>'; }
+                else if (d.trendDir === 'neutral') { trendClass = 'neutral'; trendIcon = '<i class="fa-solid fa-minus"></i>'; }
+                return `<div class="detail-item"><div class="detail-label"><i class="${d.icon}"></i> ${d.label}</div><div class="detail-number">${d.value} <span class="detail-trend ${trendClass}">${trendIcon} ${d.trend}</span></div></div>`;
+            }).join('');
+
+            modal.innerHTML = `
+                <div class="modal-header">
+                    <div class="modal-icon" style="background: linear-gradient(145deg, ${gradientColors[0]}, ${gradientColors[1]});">
+                        <i class="${iconClass}"></i>
+                    </div>
+                    <div class="modal-header-content">
+                        <h2>${title}</h2>
+                        <div class="modal-subtitle">
+                            <span class="live-badge">Live Data</span>
+                            <span>Updated just now</span>
+                        </div>
+                    </div>
+                    <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-times"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="stat-highlight">
+                        <div class="stat-highlight-main">
+                            <div class="label">Current ${title}</div>
+                            <div class="value">${value}</div>
+                        </div>
+                        <div class="stat-highlight-badge stat-trend ${data.trendDir}">
+                            ${trendIcon} ${trendText}
+                        </div>
+                    </div>
+                    <div class="detail-grid">
+                        ${detailItems}
+                    </div>
+                    <div class="modal-footer">
+                        <button class="modal-btn modal-btn-secondary" onclick="closeModal()">Close</button>
+                        <button class="modal-btn modal-btn-primary" onclick="window.location.href='#'; closeModal();">View detailed report</button>
+                    </div>
+                </div>
+            `;
+
+            overlay.appendChild(modal);
+            modalRoot.appendChild(overlay);
+        }
+
+        window.closeModal = function() {
+            document.getElementById('modalRoot').innerHTML = '';
+        };
+
+        // --- Click handlers using live data ---
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCurrentDate();
+
+            document.getElementById('statTotalInventory').addEventListener('click', () => showStatModal(
+                'inventory', 'Total Inventory', 'fa-solid fa-boxes-stacked', ['#2e7d32', '#4caf50'],
+                [
+                    { icon: 'fa-solid fa-chair', label: 'Aircraft Cabins', value: '42', trend: '+3', trendDir: 'up' },
+                    { icon: 'fa-solid fa-plane', label: 'Aircraft Types', value: '8', trend: '0', trendDir: 'neutral' },
+                    { icon: 'fa-solid fa-cube', label: 'RBDs', value: '10', trend: '+2', trendDir: 'up' },
+                    { icon: 'fa-solid fa-file-contract', label: 'Templates', value: '6', trend: '+1', trendDir: 'up' }
+                ]
+            ));
+
+            document.getElementById('statActiveFlights').addEventListener('click', () => showStatModal(
+                'flights', 'Active Flights', 'fa-solid fa-plane', ['#3b82f6', '#1e3a8a'],
+                [
+                    { icon: 'fa-solid fa-clock', label: 'On-Time', value: '98', trend: '+5%', trendDir: 'up' },
+                    { icon: 'fa-solid fa-exclamation-triangle', label: 'Delayed', value: '21', trend: '-2%', trendDir: 'down' },
+                    { icon: 'fa-solid fa-chart-line', label: 'Load Factor', value: '82%', trend: '+3%', trendDir: 'up' },
+                    { icon: 'fa-solid fa-ban', label: 'Cancelled', value: '2', trend: '-1', trendDir: 'down' }
+                ]
+            ));
+
+            document.getElementById('statCapacityUsage').addEventListener('click', () => showStatModal(
+                'capacity', 'Capacity Usage', 'fa-solid fa-chart-pie', ['#f59e0b', '#b45309'],
+                [
+                    { icon: 'fa-solid fa-chair', label: 'Occupied Seats', value: '6,245', trend: '+124', trendDir: 'up' },
+                    { icon: 'fa-solid fa-wheelchair', label: 'Available Seats', value: '1,876', trend: '-56', trendDir: 'down' },
+                    { icon: 'fa-solid fa-plane', label: 'Flights at 100%', value: '15', trend: '+3', trendDir: 'up' },
+                    { icon: 'fa-solid fa-chart-simple', label: 'Avg per Flight', value: '146', trend: '-2', trendDir: 'down' }
+                ]
+            ));
+
+            document.getElementById('statAircraftAvailable').addEventListener('click', () => showStatModal(
+                'aircraft', 'Aircraft Available', 'fa-solid fa-jet-fighter-up', ['#8b5cf6', '#6d28d9'],
+                [
+                    { icon: 'fa-solid fa-wrench', label: 'In Maintenance', value: '4', trend: '+1', trendDir: 'up' },
+                    { icon: 'fa-solid fa-check-circle', label: 'Ready', value: '14', trend: '-1', trendDir: 'down' },
+                    { icon: 'fa-solid fa-clock', label: 'Next Due', value: '3 days', trend: '', trendDir: 'neutral' },
+                    { icon: 'fa-solid fa-calendar', label: 'This Week', value: '22', trend: '+2', trendDir: 'up' }
+                ]
+            ));
+
+            // --- all other original functionality preserved ---
+            const sidebar = document.getElementById('sidebar');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const dateFilter = document.getElementById('dateFilter');
+            const dateDropdown = document.getElementById('dateDropdown');
+            const dateOptions = document.querySelectorAll('.date-option');
+            const refreshBtn = document.getElementById('refreshBtn');
+            const viewAllBtn = document.getElementById('viewAllInventoryBtn');
+            const inventoryOverview = document.getElementById('inventoryOverview');
+            const dashboardGrid = document.getElementById('dashboardGrid');
+            const viewAllText = document.getElementById('viewAllText');
+            const viewAllIcon = document.getElementById('viewAllIcon');
+
+            viewAllBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const isExpanded = inventoryOverview.classList.toggle('expanded');
+                dashboardGrid.classList.toggle('expanded-inventory', isExpanded);
+                viewAllText.innerText = isExpanded ? 'Show Less' : 'View All';
+                viewAllIcon.className = isExpanded ? 'fa-solid fa-arrow-up' : 'fa-solid fa-arrow-right';
+            });
+
+            // ── Ancillary text click → navigate ──
+            document.getElementById('ancillaryTextLink').addEventListener('click', function(e) {
+                e.stopPropagation();
+                document.querySelectorAll('.feature-link, .submenu-item').forEach(el => el.classList.remove('active'));
+                this.closest('.submenu-trigger').classList.add('active');
+            });
+
+            // ── Toggle icon → expand / collapse submenu ──
+            document.getElementById('expandIconBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const trigger = document.getElementById('ancillaryTrigger');
+                const items   = document.getElementById('ancillarySubmenuItems');
+                const expanded = trigger.getAttribute('aria-expanded') === 'true';
+                trigger.setAttribute('aria-expanded', !expanded);
+                items.classList.toggle('expanded', !expanded);
+            });
+
+            // ── Submenu item navigation ──
+            document.getElementById('ancillarySubmenuItems').addEventListener('click', function(e) {
+                const item = e.target.closest('.submenu-item');
+                if (!item) return;
+                e.preventDefault();
+                e.stopPropagation();
+                document.querySelectorAll('.feature-link, .submenu-item').forEach(el => el.classList.remove('active'));
+                item.classList.add('active');
+                window.location.href = item.getAttribute('href');
+            });
+
+            // ── Sidebar collapse ──
+            sidebarToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const collapsed = sidebar.classList.toggle('collapsed');
+                const icon = this.querySelector('i');
+                icon.classList.toggle('fa-chevron-left', !collapsed);
+                icon.classList.toggle('fa-chevron-right', collapsed);
+                localStorage.setItem('sidebarCollapsed', collapsed);
+            });
+
+            // Restore saved state
+            if (localStorage.getItem('sidebarCollapsed') === 'true') {
+                sidebar.classList.add('collapsed');
+                sidebarToggle.querySelector('i').classList.replace('fa-chevron-left', 'fa-chevron-right');
+            }
+
+            document.getElementById('adminButton').addEventListener('click', function() {
+                window.location.href = '../../PSS Admin Module/Homepage/Homepage.html';
+            });
+
+            refreshBtn.addEventListener('click', function() {
+                refreshBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Refreshing...';
+                setTimeout(() => {
+                    randomWalk(); // update live data
+                    refreshBtn.innerHTML = '<i class="fa-solid fa-sync-alt"></i> Refresh Data';
+                    showNotification('Data refreshed successfully');
+                }, 800);
+            });
+
+            dateFilter.addEventListener('click', function(e) { e.stopPropagation(); dateDropdown.classList.toggle('show'); });
+            dateOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    dateOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    dateDropdown.classList.remove('show');
+                    showNotification(`Showing data for: ${this.textContent}`);
+                });
+            });
+            document.addEventListener('click', () => dateDropdown.classList.remove('show'));
+            dateDropdown.addEventListener('click', e => e.stopPropagation());
+
+            // start live simulation
+            setInterval(randomWalk, 15000);
+        });
+
+        function updateCurrentDate() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', options);
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `position: fixed; top: 100px; right: 20px; background: var(--success); color: white; padding: 12px 20px; border-radius: var(--radius); box-shadow: var(--shadow-lg); z-index: 2000; animation: slideIn 0.3s ease; font-weight: 600; font-size: 14px;`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            setTimeout(() => { notification.style.animation = 'slideOut 0.3s ease'; setTimeout(() => notification.remove(), 300); }, 3000);
+        }
+
+        function navigateTo(section) { showNotification('Opening ' + section.replace('-', ' ') + '...'); }
+
+        // slide animations (already in style)
+    </script>
+
+    <!-- COLOR CUSTOMIZER TOGGLE -->
+    <button class="color-customizer-toggle" id="customizerToggleBtn" title="Customize Theme">
+        <i class="fa-solid fa-palette"></i>
+        THEME
+    </button>
+
+    <!-- COLOR CUSTOMIZER PANEL -->
+    <div class="color-customizer-panel" id="customizerPanel">
+        <div class="customizer-header">
+            <h6><i class="fa-solid fa-palette"></i> Color Customizer</h6>
+            <button class="customizer-close" id="customizerClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="customizer-body">
+            <!-- Presets -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Theme Presets</div>
+                <div class="preset-swatches" id="presetSwatches">
+                    <div class="preset-swatch active" data-preset="navy" style="background:#00275e" title="Navy Blue (Default)"></div>
+                    <div class="preset-swatch" data-preset="teal" style="background:#0d6e6e" title="Teal"></div>
+                    <div class="preset-swatch" data-preset="slate" style="background:#1e293b" title="Dark Slate"></div>
+                    <div class="preset-swatch" data-preset="emerald" style="background:#065f46" title="Emerald"></div>
+                    <div class="preset-swatch" data-preset="crimson" style="background:#7f1d1d" title="Crimson"></div>
+                    <div class="preset-swatch" data-preset="purple" style="background:#4c1d95" title="Purple"></div>
+                    <div class="preset-swatch" data-preset="indigo" style="background:#312e81" title="Indigo"></div>
+                    <div class="preset-swatch" data-preset="orange" style="background:#7c2d12" title="Burnt Orange"></div>
+                    <div class="preset-swatch" data-preset="rose" style="background:#9f1239" title="Rose"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Sidebar</div>
+                <div class="color-row">
+                    <label>Sidebar Background</label>
+                    <input type="color" id="cc-sidebar-bg" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Header Highlight</label>
+                    <input type="color" id="cc-header-highlight" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Hover Border</label>
+                    <input type="color" id="cc-hover-border" value="#d32f2f">
+                </div>
+            </div>
+
+            <!-- Primary Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Primary Brand</div>
+                <div class="color-row">
+                    <label>Primary Color</label>
+                    <input type="color" id="cc-primary" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Primary Light</label>
+                    <input type="color" id="cc-primary-light" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Table Header</label>
+                    <input type="color" id="cc-table-header" value="#00275e">
+                </div>
+            </div>
+
+            <!-- Status Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Status Colors</div>
+                <div class="color-row">
+                    <label>Success</label>
+                    <input type="color" id="cc-success" value="#10b981">
+                </div>
+                <div class="color-row">
+                    <label>Warning</label>
+                    <input type="color" id="cc-warning" value="#f59e0b">
+                </div>
+                <div class="color-row">
+                    <label>Danger</label>
+                    <input type="color" id="cc-danger" value="#ef4444">
+                </div>
+            </div>
+
+            <!-- Page Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Page & Content</div>
+                <div class="color-row">
+                    <label>Page Background</label>
+                    <input type="color" id="cc-bg-body" value="#f4f7fa">
+                </div>
+                <div class="color-row">
+                    <label>Day Box Selected</label>
+                    <input type="color" id="cc-day-selected" value="#00275e">
+                </div>
+            </div>
+        </div>
+        <div class="customizer-footer">
+            <button class="customizer-btn reset" id="customizerReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <button class="customizer-btn apply" id="customizerApply"><i class="fa-solid fa-check"></i> Apply & Save</button>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        const COLOR_PREFS_KEY = 'colorPreferences';
+
+        const presetThemes = {
+            navy:    { sidebar: '#00275e', headerHL: '#1A3C7A', primary: '#00275e', primaryLight: '#1A3C7A', hoverBorder: '#d32f2f', tableHeader: '#00275e', daySelected: '#00275e' },
+            teal:    { sidebar: '#0d4d4d', headerHL: '#0d6e6e', primary: '#0d6e6e', primaryLight: '#0d9488', hoverBorder: '#f59e0b', tableHeader: '#0d4d4d', daySelected: '#0d6e6e' },
+            slate:   { sidebar: '#0f172a', headerHL: '#1e293b', primary: '#1e293b', primaryLight: '#334155', hoverBorder: '#3b82f6', tableHeader: '#0f172a', daySelected: '#1e293b' },
+            emerald: { sidebar: '#052e16', headerHL: '#065f46', primary: '#065f46', primaryLight: '#047857', hoverBorder: '#f59e0b', tableHeader: '#052e16', daySelected: '#065f46' },
+            crimson: { sidebar: '#450a0a', headerHL: '#7f1d1d', primary: '#7f1d1d', primaryLight: '#991b1b', hoverBorder: '#f59e0b', tableHeader: '#450a0a', daySelected: '#7f1d1d' },
+            purple:  { sidebar: '#2e1065', headerHL: '#4c1d95', primary: '#4c1d95', primaryLight: '#5b21b6', hoverBorder: '#f59e0b', tableHeader: '#2e1065', daySelected: '#4c1d95' },
+            indigo:  { sidebar: '#1e1b4b', headerHL: '#312e81', primary: '#312e81', primaryLight: '#3730a3', hoverBorder: '#f59e0b', tableHeader: '#1e1b4b', daySelected: '#312e81' },
+            orange:  { sidebar: '#431407', headerHL: '#7c2d12', primary: '#7c2d12', primaryLight: '#9a3412', hoverBorder: '#3b82f6', tableHeader: '#431407', daySelected: '#7c2d12' },
+            rose:     { sidebar: '#4c0519', headerHL: '#9f1239', primary: '#9f1239', primaryLight: '#be123c', hoverBorder: '#f59e0b', tableHeader: '#4c0519', daySelected: '#9f1239' }
+        };
+
+        function applyCSSVars(prefs) {
+            const root = document.documentElement;
+            if (prefs.sidebar)      root.style.setProperty('--sidebar-bg', prefs.sidebar);
+            if (prefs.headerHL)     root.style.setProperty('--header-highlight-bg', prefs.headerHL);
+            if (prefs.primary)      root.style.setProperty('--primary', prefs.primary);
+            if (prefs.primaryLight) root.style.setProperty('--primary-light', prefs.primaryLight);
+            if (prefs.hoverBorder)  root.style.setProperty('--hover-border', prefs.hoverBorder);
+            if (prefs.success)      root.style.setProperty('--success', prefs.success);
+            if (prefs.warning)      root.style.setProperty('--warning', prefs.warning);
+            if (prefs.danger)       root.style.setProperty('--danger', prefs.danger);
+            if (prefs.bgBody)       root.style.setProperty('--bg-body', prefs.bgBody);
+            if (prefs.daySelected)  root.style.setProperty('--day-box-selected', prefs.daySelected);
+            // Update table header gradient via CSS variable workaround
+            if (prefs.tableHeader) {
+                document.querySelectorAll('.table-custom thead th').forEach(th => {
+                    th.style.background = `linear-gradient(180deg, ${prefs.tableHeader} 0%, ${prefs.primary || prefs.tableHeader} 100%)`;
+                });
+            }
+        }
+
+        function syncInputsToPrefs(prefs) {
+            if (prefs.sidebar)      document.getElementById('cc-sidebar-bg').value = prefs.sidebar;
+            if (prefs.headerHL)     document.getElementById('cc-header-highlight').value = prefs.headerHL;
+            if (prefs.hoverBorder)  document.getElementById('cc-hover-border').value = prefs.hoverBorder;
+            if (prefs.primary)      document.getElementById('cc-primary').value = prefs.primary;
+            if (prefs.primaryLight) document.getElementById('cc-primary-light').value = prefs.primaryLight;
+            if (prefs.tableHeader)  document.getElementById('cc-table-header').value = prefs.tableHeader;
+            if (prefs.success)      document.getElementById('cc-success').value = prefs.success;
+            if (prefs.warning)      document.getElementById('cc-warning').value = prefs.warning;
+            if (prefs.danger)       document.getElementById('cc-danger').value = prefs.danger;
+            if (prefs.bgBody)       document.getElementById('cc-bg-body').value = prefs.bgBody;
+            if (prefs.daySelected)  document.getElementById('cc-day-selected').value = prefs.daySelected;
+        }
+
+        function getInputPrefs() {
+            return {
+                sidebar:      document.getElementById('cc-sidebar-bg').value,
+                headerHL:     document.getElementById('cc-header-highlight').value,
+                hoverBorder:  document.getElementById('cc-hover-border').value,
+                primary:      document.getElementById('cc-primary').value,
+                primaryLight: document.getElementById('cc-primary-light').value,
+                tableHeader:  document.getElementById('cc-table-header').value,
+                success:      document.getElementById('cc-success').value,
+                warning:      document.getElementById('cc-warning').value,
+                danger:       document.getElementById('cc-danger').value,
+                bgBody:       document.getElementById('cc-bg-body').value,
+                daySelected:  document.getElementById('cc-day-selected').value,
+            };
+        }
+
+        // Load saved color prefs
+        try {
+            const saved = localStorage.getItem(COLOR_PREFS_KEY);
+            if (saved) { const p = JSON.parse(saved); applyCSSVars(p); syncInputsToPrefs(p); }
+        } catch(e) {}
+
+        // Make the color customizer toggle draggable anywhere on the page.
+        // Docks (vertical tab) when dropped near the left/right edge, otherwise
+        // becomes a free-floating horizontal button wherever it's placed.
+        (function() {
+            const btn = document.getElementById('customizerToggleBtn');
+            const DRAG_POS_KEY = 'colorCustomizerTogglePos';
+            const EDGE_DOCK_THRESHOLD = 40;
+            let dragging = false, moved = false, startX = 0, startY = 0, startLeft = 0, startTop = 0;
+
+            function clamp(value, max) {
+                if (typeof value !== 'number' || !isFinite(value)) value = 0;
+                if (typeof max !== 'number' || !isFinite(max)) max = 0;
+                return Math.max(0, Math.min(value, max));
+            }
+
+            function isValidPos(pos) {
+                if (!pos || typeof pos !== 'object') return false;
+                if (pos.mode !== 'left' && pos.mode !== 'right' && pos.mode !== 'floating') return false;
+                if (typeof pos.top !== 'number' || !isFinite(pos.top)) return false;
+                if (pos.mode === 'floating' && (typeof pos.left !== 'number' || !isFinite(pos.left))) return false;
+                return true;
+            }
+
+            function applyPosition(pos) {
+                btn.classList.remove('docked-left', 'floating');
+                btn.style.transform = 'none';
+                const top = clamp(pos.top, window.innerHeight - btn.offsetHeight);
+                if (pos.mode === 'left') {
+                    btn.style.left = '0px';
+                    btn.style.right = 'auto';
+                    btn.style.top = top + 'px';
+                    btn.classList.add('docked-left');
+                } else if (pos.mode === 'right') {
+                    btn.style.right = '0px';
+                    btn.style.left = 'auto';
+                    btn.style.top = top + 'px';
+                } else {
+                    const left = clamp(pos.left, window.innerWidth - btn.offsetWidth);
+                    btn.style.left = left + 'px';
+                    btn.style.right = 'auto';
+                    btn.style.top = top + 'px';
+                    btn.classList.add('floating');
+                }
+            }
+
+            try {
+                const raw = localStorage.getItem(DRAG_POS_KEY);
+                if (raw) {
+                    const saved = JSON.parse(raw);
+                    if (isValidPos(saved)) {
+                        applyPosition(saved);
+                    } else {
+                        localStorage.removeItem(DRAG_POS_KEY);
+                    }
+                }
+            } catch (e) {
+                try { localStorage.removeItem(DRAG_POS_KEY); } catch (e2) {}
+            }
+
+            btn.addEventListener('mousedown', function(e) {
+                dragging = true;
+                moved = false;
+                const rect = btn.getBoundingClientRect();
+                startX = e.clientX;
+                startY = e.clientY;
+                startLeft = rect.left;
+                startTop = rect.top;
+                // Switch to free left/top positioning while dragging
+                btn.style.left = startLeft + 'px';
+                btn.style.right = 'auto';
+                btn.style.top = startTop + 'px';
+                btn.style.transform = 'none';
+                btn.style.transition = 'none';
+                btn.style.cursor = 'grabbing';
+                document.body.style.userSelect = 'none';
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', function(e) {
+                if (!dragging) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+                const newLeft = clamp(startLeft + dx, window.innerWidth - btn.offsetWidth);
+                const newTop = clamp(startTop + dy, window.innerHeight - btn.offsetHeight);
+                btn.style.left = newLeft + 'px';
+                btn.style.top = newTop + 'px';
+                // Live preview of the mode it will snap to on drop
+                if (newLeft <= EDGE_DOCK_THRESHOLD) {
+                    btn.classList.add('docked-left');
+                    btn.classList.remove('floating');
+                } else if (window.innerWidth - (newLeft + btn.offsetWidth) <= EDGE_DOCK_THRESHOLD) {
+                    btn.classList.remove('docked-left', 'floating');
+                } else {
+                    btn.classList.add('floating');
+                    btn.classList.remove('docked-left');
+                }
+            });
+
+            document.addEventListener('mouseup', function() {
+                if (!dragging) return;
+                dragging = false;
+                btn.style.transition = '';
+                btn.style.cursor = 'grab';
+                document.body.style.userSelect = '';
+                if (moved) {
+                    const rect = btn.getBoundingClientRect();
+                    let pos;
+                    if (rect.left <= EDGE_DOCK_THRESHOLD) {
+                        pos = { mode: 'left', top: rect.top };
+                    } else if (window.innerWidth - rect.right <= EDGE_DOCK_THRESHOLD) {
+                        pos = { mode: 'right', top: rect.top };
+                    } else {
+                        pos = { mode: 'floating', top: rect.top, left: rect.left };
+                    }
+                    applyPosition(pos);
+                    try { localStorage.setItem(DRAG_POS_KEY, JSON.stringify(pos)); } catch (e) {}
+                }
+            });
+
+            btn.addEventListener('click', function(e) {
+                if (moved) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    moved = false;
+                }
+            }, true);
+        })();
+
+        document.getElementById('customizerToggleBtn').addEventListener('click', () => {
+            document.getElementById('customizerPanel').classList.toggle('open');
+        });
+        document.getElementById('customizerClose').addEventListener('click', () => {
+            document.getElementById('customizerPanel').classList.remove('open');
+        });
+
+        // Preset swatches
+        document.querySelectorAll('.preset-swatch').forEach(swatch => {
+            swatch.addEventListener('click', function() {
+                document.querySelectorAll('.preset-swatch').forEach(s => s.classList.remove('active'));
+                this.classList.add('active');
+                const theme = presetThemes[this.dataset.preset];
+                if (theme) { applyCSSVars(theme); syncInputsToPrefs(theme); }
+            });
+        });
+
+        // Live preview on color input change
+        document.querySelectorAll('.customizer-body input[type="color"]').forEach(inp => {
+            inp.addEventListener('input', () => applyCSSVars(getInputPrefs()));
+        });
+
+        // Apply & Save
+        document.getElementById('customizerApply').addEventListener('click', () => {
+            const prefs = getInputPrefs();
+            applyCSSVars(prefs);
+            localStorage.setItem(COLOR_PREFS_KEY, JSON.stringify(prefs));
+            document.getElementById('customizerPanel').classList.remove('open');
+        });
+
+        // Reset
+        document.getElementById('customizerReset').addEventListener('click', () => {
+            localStorage.removeItem(COLOR_PREFS_KEY);
+            const defaults = presetThemes.navy;
+            applyCSSVars({ ...defaults, success: '#10b981', warning: '#f59e0b', danger: '#ef4444', bgBody: '#f4f7fa', daySelected: '#00275e' });
+            syncInputsToPrefs({ ...defaults, success: '#10b981', warning: '#f59e0b', danger: '#ef4444', bgBody: '#f4f7fa', daySelected: '#00275e' });
+            document.querySelectorAll('.preset-swatch').forEach(s => s.classList.remove('active'));
+            document.querySelector('[data-preset="navy"]').classList.add('active');
+        });
+    })();
+    </script>
+</body>
+</html>

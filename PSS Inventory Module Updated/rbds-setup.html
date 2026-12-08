@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>RBD Configuration | US-Bangla Inventory</title>
+    <link rel="stylesheet" href="css/rbds-setup.css">
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+        <a href="index.html" class="sidebar-brand-link">
+            <div class="sidebar-brand">
+                <div class="brand-content">
+                    <i class="fa-solid fa-plane-up brand-icon"></i>
+                    <span class="sidebar-brand-text">PSS-Inventory</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+        </a>
+
+        <div class="sidebar-menu">
+            <!-- Aircraft Manage -->
+            <div class="submodule-header">Aircraft Manage</div>
+            <a href="aircraft-cabins.html" class="feature-link"><i class="fa-solid fa-chair"></i><span>Aircraft Cabins</span></a>
+            <a href="aircraft-types.html" class="feature-link"><i class="fa-solid fa-plane"></i><span>Aircraft Types</span></a>
+            <a href="aircraft-configuration.html" class="feature-link"><i class="fa-solid fa-jet-fighter-up"></i><span>Aircraft Configuration</span></a>
+            <a href="seat-mapping.html" class="feature-link"><i class="fa-solid fa-map"></i><span>Seat Mapping</span></a>
+
+            <!-- Ancillary & SSR Groups (expandable) -->
+            <div class="submenu-container">
+                <div class="feature-link submenu-trigger" id="ancillaryTrigger" aria-expanded="false">
+                    <a class="link-content" href="ancillary-management.html" id="ancillaryTextLink">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Ancillary &amp; SSR Groups</span>
+                    </a>
+                    <span class="toggle-icon" id="expandIconBtn">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </span>
+                </div>
+                <div class="submenu-items" id="ancillarySubmenuItems">
+                    <a href="ancillary-management.html" class="submenu-item" id="ancillaryManagementLink">
+                        <i class="fa-solid fa-cube"></i><span>Ancillary Management</span>
+                    </a>
+                    <a href="ssr-management.html" class="submenu-item" id="ssrManagementLink">
+                        <i class="fa-solid fa-tag"></i><span>SSR Management</span>
+                    </a>
+                </div>
+            </div>
+
+            <a href="rbds-setup.html" class="feature-link active"><i class="fa-solid fa-cube"></i><span>RBDs Setup</span></a>
+            <a href="offer-template.html" class="feature-link"><i class="fa-solid fa-file-contract"></i><span>Offer Template</span></a>
+
+            <!-- Airport Manage -->
+            <div class="submodule-header">Airport Manage</div>
+            <a href="operating-airports.html" class="feature-link"><i class="fa-solid fa-building"></i><span>Operating Airports</span></a>
+            <a href="dcs-airports.html" class="feature-link"><i class="fa-solid fa-terminal"></i><span>DCS Airports</span></a>
+            <a href="city-pairs.html" class="feature-link"><i class="fa-solid fa-route"></i><span>City Pairs (Route)</span></a>
+            <a href="metropoliton-city.html" class="feature-link"><i class="fa-solid fa-city"></i><span>Metropoliton City</span></a>
+
+            <!-- Flight Schedule -->
+            <div class="submodule-header">Flight Schedule</div>
+            <a href="flight-schedules.html" class="feature-link"><i class="fa-solid fa-calendar-week"></i><span>Flight Schedules</span></a>
+            <a href="flight-lists.html" class="feature-link"><i class="fas fa-list"></i><span>Flight Lists</span></a>
+            <a href="connecting-flights.html" class="feature-link"><i class="fa-solid fa-link"></i><span>Connecting Flights</span></a>
+            <a href="flight-timetable.html" class="feature-link"><i class="fa-solid fa-calendar-alt"></i><span>Flight Timetable</span></a>
+            <a href="availabilities-tracking.html" class="feature-link"><i class="fa-solid fa-chart-line"></i><span>Availabilities Tracking</span></a>
+        </div>
+    </nav>
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <div class="module-buttons">
+            <button class="module-btn inventory active">
+                <i class="fa-solid fa-boxes-stacked"></i>Inventory
+            </button>
+            <button class="module-btn pricing">
+                <i class="fa-solid fa-dollar-sign"></i>Pricing
+            </button>
+            <button class="module-btn sales">
+                <i class="fa-solid fa-shopping-cart"></i>Sales
+            </button>
+            <button class="module-btn postflight">
+                <i class="fa-solid fa-plane-arrival"></i>Post Flight Management
+            </button>
+            <button class="module-btn reports">
+                <i class="fa-solid fa-chart-pie"></i>Reports
+            </button>
+            <button class="module-btn administration" id="adminButton">
+                <i class="fa-solid fa-cogs"></i>Administration
+            </button>
+        </div>
+        <div class="topbar-right">
+            <div class="admin-login">
+                <div class="admin-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div class="admin-info">
+                    <span class="admin-name">Admin User</span>
+                    <span class="admin-status">
+                        <span class="status-dot"></span>Online
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- DEFAULT VIEW: Consolidated header with Add button before search -->
+        <div class="full-table-container" id="fullTableContainer">
+            <div class="table-title-bar">
+                <h2 class="table-title">RBD Configuration</h2>
+                <div class="title-actions-group">
+                    <button class="btn-add" id="addRbdBtn">
+                        <i class="fas fa-plus"></i>Add New RBD
+                    </button>
+                    <div class="search-box" id="searchBoxContainer">
+                        <input type="text" id="searchInput" placeholder="Search by Name, RBD Code, RBD Level...">
+                        <i class="fas fa-search search-icon" id="searchToggle"></i>
+                        <div class="search-dropdown" id="searchDropdown">
+                            <label><input type="checkbox" id="searchByName" checked>Name</label>
+                            <label><input type="checkbox" id="searchByRBD" checked>RBD Code</label>
+                            <label><input type="checkbox" id="searchByLevel" checked>RBD Level</label>
+                        </div>
+                    </div>
+                    <div class="level-range">
+                        <label for="levelMin">Class level between:</label>
+                        <input type="number" id="levelMin" min="1" step="1" inputmode="numeric" aria-label="Minimum class level">
+                        <span>and</span>
+                        <input type="number" id="levelMax" min="1" step="1" inputmode="numeric" aria-label="Maximum class level">
+                    </div>
+                    <div class="status-filter">
+                        <label for="statusFilter">Status:</label>
+                        <select id="statusFilter" class="status-select">
+                            <option value="all">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="deactivated">Deactivated</option>
+                        </select>
+                    </div>
+                    <button class="btn-secondary" id="activityLogsBtn">
+                        <i class="fas fa-history"></i>Activity Logs
+                    </button>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="rbd-table">
+                    <thead>
+                        <tr>
+                            <th>
+                                <div class="sortable-header" data-sort="name">
+                                    RBD Name
+                                    <div class="sort-icons">
+                                        <i class="fas fa-caret-up sort-icon" data-direction="asc"></i>
+                                        <i class="fas fa-caret-down sort-icon" data-direction="desc"></i>
+                                    </div>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="sortable-header" data-sort="rbd">
+                                    RBD Code
+                                    <div class="sort-icons">
+                                        <i class="fas fa-caret-up sort-icon" data-direction="asc"></i>
+                                        <i class="fas fa-caret-down sort-icon" data-direction="desc"></i>
+                                    </div>
+                                </div>
+                            </th>
+                            <th class="level-header">
+                                <div class="sortable-header" data-sort="level">
+                                    <i class="fas fa-info-circle level-info-icon" id="levelInfoIcon"></i>
+                                    RBD Level
+                                    <div class="sort-icons">
+                                        <i class="fas fa-caret-up sort-icon" data-direction="asc"></i>
+                                        <i class="fas fa-caret-down sort-icon" data-direction="desc"></i>
+                                    </div>
+                                </div>
+                                <div class="level-info-tooltip" id="levelInfoTooltip">
+                                    <div class="tooltip-header">
+                                        <i class="fas fa-tag"></i> RBD Level Guide
+                                    </div>
+                                    <div class="tooltip-body">
+                                        <div class="tooltip-section">
+                                            <div class="tooltip-section-title">Pricing & Accessibility</div>
+                                            <div class="tooltip-grid">
+                                                <div class="tooltip-grid-item"><span class="tooltip-label">0 – 50</span><span class="tooltip-value">Public classes (BO, FO, Extranet)</span></div>
+                                                <div class="tooltip-grid-item"><span class="tooltip-label">51 – 85</span><span class="tooltip-value">Private for vendors (BO, EA)</span></div>
+                                                <div class="tooltip-grid-item"><span class="tooltip-label">86 – 99</span><span class="tooltip-value">Private for company only (BO)</span></div>
+                                                <div class="tooltip-grid-item"><span class="tooltip-label">100+</span><span class="tooltip-value">Private for specific users</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="tooltip-note">
+                                            <strong><i class="fas fa-star"></i> RBD (GDS):</strong> Level 1 = first position, level 2 = second, etc.
+                                        </div>
+                                    </div>
+                                </div>
+                            </th>
+                            <th>Broadcast to GDS</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+            <div class="pagination-container">
+                <div class="pagination-info" id="pageInfo">Showing 1 to 15 of 26 entries</div>
+                <div class="pagination-controls">
+                    <button class="pagination-btn" id="firstPage"><i class="fas fa-angle-double-left"></i></button>
+                    <button class="pagination-btn" id="prevPage"><i class="fas fa-angle-left"></i></button>
+                    <div class="pagination-numbers" id="pageNumbers"></div>
+                    <button class="pagination-btn" id="nextPage"><i class="fas fa-angle-right"></i></button>
+                    <button class="pagination-btn" id="lastPage"><i class="fas fa-angle-double-right"></i></button>
+                    <div><span>Go to:</span><input type="number" min="1" class="page-input" id="pageInput"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPLIT VIEW (same structure as before, but with updated header styling) -->
+        <div class="split-view-container" id="splitViewContainer">
+            <div class="left-panel">
+                <div class="table-container" id="tableContainer">
+                    <div class="table-title-bar">
+                        <h2 class="table-title">RBD Configuration</h2>
+                        <div class="title-actions-group">
+                            <button class="btn-add" id="addRbdBtnSplit">
+                                <i class="fas fa-plus"></i>Add New RBD
+                            </button>
+                            <div class="search-box" id="searchBoxContainerSplit">
+                                <input type="text" id="searchInputSplit" placeholder="Search by Name, RBD Code, RBD Level...">
+                                <i class="fas fa-search search-icon" id="searchToggleSplit"></i>
+                                <div class="search-dropdown" id="searchDropdownSplit">
+                                    <label><input type="checkbox" id="searchByNameSplit" checked>Name</label>
+                                    <label><input type="checkbox" id="searchByRBDSplit" checked>RBD Code</label>
+                                    <label><input type="checkbox" id="searchByLevelSplit" checked>RBD Level</label>
+                                </div>
+                            </div>
+                            <div class="level-range">
+                                <label for="levelMinSplit">Class level between:</label>
+                                <input type="number" id="levelMinSplit" min="1" step="1" inputmode="numeric" aria-label="Minimum class level">
+                                <span>and</span>
+                                <input type="number" id="levelMaxSplit" min="1" step="1" inputmode="numeric" aria-label="Maximum class level">
+                            </div>
+                            <div class="status-filter">
+                                <label for="statusFilterSplit">Status:</label>
+                                <select id="statusFilterSplit" class="status-select">
+                                    <option value="all">All Status</option>
+                                    <option value="active">Active</option>
+                                    <option value="deactivated">Deactivated</option>
+                                </select>
+                            </div>
+                            <button class="btn-secondary" id="activityLogsBtnSplit"><i class="fas fa-history"></i>Activity Logs</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="rbd-table">
+                            <thead>
+                                <tr>
+                                    <th><div class="sortable-header" data-sort="name">RBD Name<div class="sort-icons"><i class="fas fa-caret-up sort-icon"></i><i class="fas fa-caret-down sort-icon"></i></div></div></th>
+                                    <th><div class="sortable-header" data-sort="rbd">RBD Code<div class="sort-icons"><i class="fas fa-caret-up sort-icon"></i><i class="fas fa-caret-down sort-icon"></i></div></div></th>
+                                    <th class="level-header"><div class="sortable-header" data-sort="level"><i class="fas fa-info-circle level-info-icon"></i>RBD Level<div class="sort-icons"><i class="fas fa-caret-up sort-icon"></i><i class="fas fa-caret-down sort-icon"></i></div></div></th>
+                                    <th>Broadcast to GDS</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBodySplit"></tbody>
+                        </table>
+                    </div>
+                    <div class="pagination-container">
+                        <div class="pagination-info" id="pageInfoSplit">Showing 1 to 15 of 26 entries</div>
+                        <div class="pagination-controls">
+                            <button class="pagination-btn" id="firstPageSplit"><i class="fas fa-angle-double-left"></i></button>
+                            <button class="pagination-btn" id="prevPageSplit"><i class="fas fa-angle-left"></i></button>
+                            <div class="pagination-numbers" id="pageNumbersSplit"></div>
+                            <button class="pagination-btn" id="nextPageSplit"><i class="fas fa-angle-right"></i></button>
+                            <button class="pagination-btn" id="lastPageSplit"><i class="fas fa-angle-double-right"></i></button>
+                            <div><span>Go to:</span><input type="number" min="1" class="page-input" id="pageInputSplit"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="right-panel" id="rightPanel">
+                <div class="form-panel-header">
+                    <h2 class="form-panel-title" id="formPanelTitle"><i class="fas fa-plus-circle"></i>Add New RBD</h2>
+                    <button class="close-form-btn" id="closeFormBtn"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="form-panel-content">
+                    <div class="full-form-container">
+                        <form id="fullRbdForm">
+                            <div class="full-form-section section-class-mod">
+                                <h3 class="full-section-title"><i class="fas fa-edit"></i>Class Modification</h3>
+                                <div class="full-form-grid">
+                                    <div class="full-form-group"><label for="fullRbdName" class="full-form-label required">RBD Name</label><input type="text" id="fullRbdName" class="full-form-control" placeholder="e.g., Premium Economy" required></div>
+                                    <div class="full-form-group"><label for="fullRbdCode" class="full-form-label required">RBD Code</label><input type="text" id="fullRbdCode" class="full-form-control" placeholder="e.g., A" required maxlength="1" style="text-transform: uppercase;"></div>
+                                    <div class="full-form-group"><label for="fullRbdLevel" class="full-form-label with-info required">RBD Level<i class="fas fa-info-circle full-form-info-icon" id="fullFormLevelInfoIcon"></i></label><input type="number" id="fullRbdLevel" class="full-form-control" placeholder="0-200" required min="0" max="200"><div class="form-level-info-tooltip side-tip" id="fullFormLevelInfoTooltip"><div class="tooltip-header"><i class="fas fa-tag"></i> RBD Level Guide</div><div class="tooltip-body"><div class="tooltip-section"><div class="tooltip-section-title">Pricing &amp; Accessibility</div><div class="tooltip-grid"><div class="tooltip-grid-item"><span class="tooltip-label">0 – 50</span><span class="tooltip-value">Public classes (BO, FO, Extranet)</span></div><div class="tooltip-grid-item"><span class="tooltip-label">51 – 85</span><span class="tooltip-value">Private for vendors (BO, EA)</span></div><div class="tooltip-grid-item"><span class="tooltip-label">86 – 99</span><span class="tooltip-value">Private for company only (BO)</span></div><div class="tooltip-grid-item"><span class="tooltip-label">100+</span><span class="tooltip-value">Private for specific users</span></div></div></div><div class="tooltip-note"><strong><i class="fas fa-star"></i> RBD (GDS):</strong> Level 1 = first position, level 2 = second, etc.</div></div></div></div>
+                                    <div class="full-form-group"><label for="fullBroadcastGDS" class="full-form-label required">Broadcast to GDS</label><select id="fullBroadcastGDS" class="full-form-control" required><option value="" selected disabled>Yes / No</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+                                    <div class="full-form-group"><label for="fullStatus" class="full-form-label required">Status</label><select id="fullStatus" class="full-form-control" required><option value="" selected disabled>Active / Deactivated</option><option value="active">Active</option><option value="deactivated">Deactivated</option></select></div>
+                                    <div class="full-form-group"><label for="fullFfpClass" class="full-form-label required">FFP Class</label><select id="fullFfpClass" class="full-form-control" required><option value="" selected disabled>No FFP / FFP only</option><option value="No FFP">No FFP</option><option value="FFP only">FFP only</option></select></div>
+                                    <div class="full-form-group span-2"><label for="fullMaxAvailability" class="full-form-label" title="Maximum Availability Displayed in Booking Engine">Max Availability in Booking Engine</label><input type="number" id="fullMaxAvailability" class="full-form-control" placeholder="Enter number" min="0"></div>
+                                </div>
+                            </div>
+                            <div class="full-form-section">
+                                <div class="combinability-header-section">
+                                    <div class="combinability-header">
+                                        <div class="combinability-header-left"><h3>Combinability Type:</h3><div class="dropdown-container"><select class="dropdown-select" id="fullCombinabilitySelect"><option>Not Applicable</option><option>Not Combinable</option><option>Fully Combinable</option><option>Partially Combinable</option><option>Combination Only</option></select></div></div>
+                                        <div class="combinability-header-right"><button type="button" class="templates-btn" id="fullTemplatesButton"><i class="fas fa-copy"></i>Templates</button><button type="button" class="history-btn" id="fullHistoryButton"><i class="fas fa-history"></i>History</button></div>
+                                    </div>
+                                </div>
+                                <div class="template-name-field"><div class="template-name-input-group"><input type="text" id="templateNameInput" class="template-name-input" placeholder="No template selected" readonly><button type="button" class="edit-template-btn" id="editTemplateBtn"><i class="fas fa-edit"></i>Edit Template</button></div></div>
+                                <div class="template-config-header"><div class="template-config-title-row"><h3 class="template-config-title"><i class="fas fa-clock"></i>Time Limit Template Configuration</h3><div class="time-limit-toggle"><button type="button" class="tl-toggle-btn tl-enable active" id="tlEnableBtn"><i class="fas fa-check-circle"></i>Enable</button><button type="button" class="tl-toggle-btn tl-disable" id="tlDisableBtn"><i class="fas fa-ban"></i>Disable</button></div></div><div class="template-channels-selection"><button type="button" class="template-channel-btn active" data-channel="backOffice"><i class="fas fa-building"></i>Back Office</button><button type="button" class="template-channel-btn" data-channel="frontOffice"><i class="fas fa-desktop"></i>Front Office</button><button type="button" class="template-channel-btn" data-channel="extranetAgency"><i class="fas fa-network-wired"></i>Extranet Agency</button><button type="button" class="template-channel-btn" data-channel="gds"><i class="fas fa-globe"></i>GDS</button></div></div>
+                                <div class="current-channel-indicator"><span>Currently editing: <strong id="currentChannelName">Back Office</strong> settings</span><button type="button" class="copy-backoffice-btn" id="copyBackOfficeBtn"><i class="fas fa-copy"></i>Copy from Back Office</button></div>
+                                <div id="backOfficeContent" class="combinability-content active"><div class="combined-table-container"><table class="combined-table" id="backOfficeCombinedTable"><thead><tr><th colspan="2">Booking Period Before Flight</th><th colspan="2">Time Limit</th><th></th></tr><tr><th>From</th><th>To</th><th>After Booking</th><th>Before Flight</th><th></th></tr></thead><tbody id="backOfficeTableBody"></tbody></table><button type="button" class="add-row-btn readonly" id="backOfficeAddRowBtn"><i class="fas fa-plus"></i>Add New Row</button></div><div class="channel-actions"><button type="button" class="delete-channel-btn readonly" id="backOfficeDeleteBtn"><i class="fas fa-trash"></i>Delete Back Office Data</button><button type="button" class="edit-channel-btn" id="backOfficeEditBtn" data-channel="backOffice"><i class="fas fa-edit"></i>Edit Back Office</button><button type="button" class="save-channel-btn readonly" id="backOfficeSaveBtn"><i class="fas fa-save"></i>Save Back Office</button></div></div>
+                                <div id="frontOfficeContent" class="combinability-content"><div class="combined-table-container"><table class="combined-table" id="frontOfficeCombinedTable"><thead><tr><th colspan="2">Booking Period Before Flight</th><th colspan="2">Time Limit</th><th></th></tr><tr><th>From</th><th>To</th><th>After Booking</th><th>Before Flight</th><th></th></tr></thead><tbody id="frontOfficeTableBody"></tbody></table><button type="button" class="add-row-btn readonly" id="frontOfficeAddRowBtn"><i class="fas fa-plus"></i>Add New Row</button></div><div class="channel-actions"><button type="button" class="delete-channel-btn readonly" id="frontOfficeDeleteBtn"><i class="fas fa-trash"></i>Delete Front Office Data</button><button type="button" class="edit-channel-btn" id="frontOfficeEditBtn" data-channel="frontOffice"><i class="fas fa-edit"></i>Edit Front Office</button><button type="button" class="save-channel-btn readonly" id="frontOfficeSaveBtn"><i class="fas fa-save"></i>Save Front Office</button></div></div>
+                                <div id="extranetAgencyContent" class="combinability-content"><div class="combined-table-container"><table class="combined-table" id="extranetAgencyCombinedTable"><thead><tr><th colspan="2">Booking Period Before Flight</th><th colspan="2">Time Limit</th><th></th></tr><tr><th>From</th><th>To</th><th>After Booking</th><th>Before Flight</th><th></th></tr></thead><tbody id="extranetAgencyTableBody"></tbody></table><button type="button" class="add-row-btn readonly" id="extranetAgencyAddRowBtn"><i class="fas fa-plus"></i>Add New Row</button></div><div class="channel-actions"><button type="button" class="delete-channel-btn readonly" id="extranetAgencyDeleteBtn"><i class="fas fa-trash"></i>Delete Extranet Agency Data</button><button type="button" class="edit-channel-btn" id="extranetAgencyEditBtn" data-channel="extranetAgency"><i class="fas fa-edit"></i>Edit Extranet Agency</button><button type="button" class="save-channel-btn readonly" id="extranetAgencySaveBtn"><i class="fas fa-save"></i>Save Extranet Agency</button></div></div>
+                                <div id="gdsContent" class="combinability-content"><div class="combined-table-container"><table class="combined-table" id="gdsCombinedTable"><thead><tr><th colspan="2">Booking Period Before Flight</th><th colspan="2">Time Limit</th><th></th></tr><tr><th>From</th><th>To</th><th>After Booking</th><th>Before Flight</th><th></th></tr></thead><tbody id="gdsTableBody"></tbody></table><button type="button" class="add-row-btn readonly" id="gdsAddRowBtn"><i class="fas fa-plus"></i>Add New Row</button></div><div class="channel-actions"><button type="button" class="delete-channel-btn readonly" id="gdsDeleteBtn"><i class="fas fa-trash"></i>Delete GDS Data</button><button type="button" class="edit-channel-btn" id="gdsEditBtn" data-channel="gds"><i class="fas fa-edit"></i>Edit GDS</button><button type="button" class="save-channel-btn readonly" id="gdsSaveBtn"><i class="fas fa-save"></i>Save GDS</button></div></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="rbd-audit-info" id="rbdAuditInfo" style="display:none;">
+                    <div class="rbd-audit-line"><i class="fas fa-circle-plus"></i><span>Created <strong id="rbdCreatedOn">-</strong> by</span><span class="rbd-audit-badge" id="rbdCreatedBy">-</span></div>
+                    <div class="rbd-audit-line"><i class="fas fa-pen"></i><span>Modified <strong id="rbdModifiedOn">-</strong> by</span><span class="rbd-audit-badge" id="rbdModifiedBy">-</span></div>
+                </div>
+                <div class="form-actions-split"><button type="button" class="btn-cancel-split" id="fullCancelFormBtn"><i class="fas fa-times"></i>Cancel</button><button type="button" class="btn-save-split" id="fullSaveRbdBtn"><i class="fas fa-save"></i>Add RBD</button></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODALS -->
+    <div class="modal-overlay" id="deleteModal"><div class="modal-content"><div class="modal-header"><div class="modal-icon"><i class="fas fa-exclamation-triangle"></i></div><h3 class="modal-title">Confirm Deletion</h3><button class="modal-close" id="closeDeleteModal"><i class="fas fa-times"></i></button></div><p class="modal-message" id="modalMessage">Are you sure you want to delete this RBD? This action cannot be undone.</p><div class="modal-actions"><button class="btn-modal btn-modal-cancel" id="cancelDelete">Cancel</button><button class="btn-modal btn-modal-delete" id="confirmDelete">Delete</button></div></div></div>
+
+    <div class="modal-overlay" id="activityLogModal"><div class="modal-content" style="max-width: 860px; padding: 0; border-radius: 16px; overflow: hidden;">
+        <div class="al-modal-header">
+            <div class="al-header-top">
+                <div class="al-header-title-wrap">
+                    <div class="al-header-icon"><i class="fas fa-history"></i></div>
+                    <div>
+                        <div class="al-header-title">Activity Log</div>
+                        <div class="al-header-sub">Track all RBD configuration changes</div>
+                    </div>
+                </div>
+                <button class="al-close-btn" id="closeActivityLogModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="al-summary-badges">
+                <div class="al-badge al-badge-added"><i class="fas fa-plus"></i> Added <span id="alCountAdded">0</span></div>
+                <div class="al-badge al-badge-edited"><i class="fas fa-edit"></i> Edited <span id="alCountEdited">0</span></div>
+                <div class="al-badge al-badge-deleted"><i class="fas fa-trash"></i> Deleted <span id="alCountDeleted">0</span></div>
+                <div class="al-badge al-badge-export"><i class="fas fa-download"></i> Exports <span id="alCountExport">0</span></div>
+            </div>
+        </div>
+        <div class="al-filter-bar">
+            <div class="al-filter-tabs">
+                <button class="al-filter-tab active" data-filter="all">All</button>
+                <button class="al-filter-tab" data-filter="created">Added</button>
+                <button class="al-filter-tab" data-filter="updated">Edited</button>
+                <button class="al-filter-tab" data-filter="deleted">Deleted</button>
+                <button class="al-filter-tab" data-filter="export">Export</button>
+            </div>
+            <div class="al-search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="alSearchInput" placeholder="Search logs...">
+            </div>
+        </div>
+        <div class="al-cards-list" id="activityLogCardsList">
+            <div style="text-align:center; padding: 30px; color: #94a3b8;">Loading logs...</div>
+        </div>
+        <div class="al-modal-footer">
+            <span class="al-entry-count" id="alEntryCount">0 entries</span>
+            <button class="al-export-btn" id="downloadActivityLogBtn"><i class="fas fa-download"></i> Export Log</button>
+        </div>
+    </div></div>
+
+    <div class="modal-overlay history-modal" id="historyModal"><div class="modal-content history-modal-content">
+        <div class="history-modal-header">
+            <div class="history-header-left">
+                <div class="history-header-icon"><i class="fas fa-clock-rotate-left"></i></div>
+                <div>
+                    <div class="history-modal-title">Time Limit History</div>
+                    <div class="history-modal-sub">Audit trail of booking-period and time-limit changes</div>
+                </div>
+            </div>
+            <button class="history-modal-close" id="closeHistoryModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="history-modal-body">
+            <div class="history-filters">
+                <div class="history-filter-group">
+                    <select id="historyChannelFilter"><option value="all">All channels</option><option value="BackOffice">Back Office</option><option value="FrontOffice">Front Office</option><option value="Extranet">Extranet</option><option value="GDS">GDS</option></select>
+                    <div class="history-search"><i class="fas fa-search"></i><input type="text" id="historySearchInput" placeholder="Search creator or modifier..." autocomplete="off"></div>
+                </div>
+                <span class="history-total">Total entries: <strong id="historyTotalCount">19</strong></span>
+            </div>
+            <div class="history-table-wrapper"><table class="history-table"><thead><tr><th>Distribution<br>Channel</th><th>Time Frame<br>From</th><th>Time Frame<br>To</th><th>Limit Before<br>Flight</th><th>Limit After<br>Booking</th><th>Creator</th><th>Created</th><th>Modifier</th><th>Modified</th></tr></thead><tbody id="historyTableBody"></tbody></table></div>
+            <div class="history-footer"><button class="download-history-btn" id="downloadHistoryBtn"><i class="fas fa-download"></i> Download full history (Excel)</button></div>
+        </div>
+    </div></div>
+    <div class="modal-overlay templates-modal" id="templatesModal"><div class="modal-content"><div class="modal-header"><h3 class="modal-title"><i class="fas fa-layer-group"></i> Template Management</h3><button class="modal-close" id="closeTemplatesModal"><i class="fas fa-times"></i></button></div><div class="new-template-section"><input type="text" id="newTemplateName" class="new-template-input" placeholder="New template name, e.g. Corporate Standard" maxlength="60"><button type="button" id="createTemplateBtn" class="new-template-btn"><i class="fas fa-plus-circle"></i> Create Template</button></div><div class="template-toolbar"><div class="template-search"><i class="fas fa-search"></i><input type="text" id="templateSearchInput" placeholder="Search templates..." autocomplete="off"></div><span class="template-count" id="templateCount"></span></div><div class="templates-grid" id="templatesList"></div><div class="modal-footer-actions"><span class="template-selected-label" id="templateSelectedLabel"></span><button class="btn-modal btn-modal-secondary" id="cancelTemplatesModal">Cancel</button><button class="btn-modal btn-modal-primary" id="selectTemplateBtn">Select Template</button></div></div></div>
+
+    <div class="modal-overlay" id="saveChannelModal"><div class="modal-content dc-modal">
+        <div class="dc-icon sc-icon" id="scIcon"><i class="fas fa-floppy-disk"></i></div>
+        <h3 class="dc-title" id="scTitle">Save changes?</h3>
+        <p class="dc-text" id="scText"></p>
+        <ul class="sc-errors" id="scErrors" style="display:none;"></ul>
+        <div class="dc-actions">
+            <button type="button" class="dc-btn dc-cancel" id="scCancelBtn">Cancel</button>
+            <button type="button" class="dc-btn sc-confirm" id="scConfirmBtn"><i class="fas fa-check"></i> Yes, Save</button>
+        </div>
+    </div></div>
+    <div class="modal-overlay" id="deleteChannelModal"><div class="modal-content dc-modal">
+        <div class="dc-icon"><i class="fas fa-trash-can"></i></div>
+        <h3 class="dc-title" id="dcTitle">Delete channel data?</h3>
+        <p class="dc-text" id="dcText"></p>
+        <div class="dc-note"><i class="fas fa-triangle-exclamation"></i> This action cannot be undone.</div>
+        <div class="dc-actions">
+            <button type="button" class="dc-btn dc-cancel" id="dcCancelBtn">Cancel</button>
+            <button type="button" class="dc-btn dc-confirm" id="dcConfirmBtn"><i class="fas fa-trash"></i> Yes, Delete</button>
+        </div>
+    </div></div>
+    
+    
+    
+
+    <!-- COLOR CUSTOMIZER TOGGLE -->
+    <button class="color-customizer-toggle" id="customizerToggleBtn" title="Customize Theme">
+        <i class="fa-solid fa-palette"></i>
+        THEME
+    </button>
+
+    <!-- COLOR CUSTOMIZER PANEL -->
+    <div class="color-customizer-panel" id="customizerPanel">
+        <div class="customizer-header">
+            <h6><i class="fa-solid fa-palette"></i> Color Customizer</h6>
+            <button class="customizer-close" id="customizerClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="customizer-body">
+            <!-- Presets -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Theme Presets</div>
+                <div class="preset-swatches" id="presetSwatches">
+                    <div class="preset-swatch active" data-preset="navy" style="background:#00275e" title="Navy Blue (Default)"></div>
+                    <div class="preset-swatch" data-preset="teal" style="background:#0d6e6e" title="Teal"></div>
+                    <div class="preset-swatch" data-preset="slate" style="background:#1e293b" title="Dark Slate"></div>
+                    <div class="preset-swatch" data-preset="emerald" style="background:#065f46" title="Emerald"></div>
+                    <div class="preset-swatch" data-preset="crimson" style="background:#7f1d1d" title="Crimson"></div>
+                    <div class="preset-swatch" data-preset="purple" style="background:#4c1d95" title="Purple"></div>
+                    <div class="preset-swatch" data-preset="indigo" style="background:#312e81" title="Indigo"></div>
+                    <div class="preset-swatch" data-preset="orange" style="background:#7c2d12" title="Burnt Orange"></div>
+                    <div class="preset-swatch" data-preset="rose" style="background:#9f1239" title="Rose"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Sidebar</div>
+                <div class="color-row">
+                    <label>Sidebar Background</label>
+                    <input type="color" id="cc-sidebar-bg" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Header Highlight</label>
+                    <input type="color" id="cc-header-highlight" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Hover Border</label>
+                    <input type="color" id="cc-hover-border" value="#d32f2f">
+                </div>
+            </div>
+
+            <!-- Primary Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Primary Brand</div>
+                <div class="color-row">
+                    <label>Primary Color</label>
+                    <input type="color" id="cc-primary" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Primary Light</label>
+                    <input type="color" id="cc-primary-light" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Table Header</label>
+                    <input type="color" id="cc-table-header" value="#00275e">
+                </div>
+            </div>
+
+            <!-- Status Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Status Colors</div>
+                <div class="color-row">
+                    <label>Success</label>
+                    <input type="color" id="cc-success" value="#10b981">
+                </div>
+                <div class="color-row">
+                    <label>Warning</label>
+                    <input type="color" id="cc-warning" value="#f59e0b">
+                </div>
+                <div class="color-row">
+                    <label>Danger</label>
+                    <input type="color" id="cc-danger" value="#ef4444">
+                </div>
+            </div>
+
+            <!-- Page Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Page & Content</div>
+                <div class="color-row">
+                    <label>Page Background</label>
+                    <input type="color" id="cc-bg-body" value="#f4f7fa">
+                </div>
+                <div class="color-row">
+                    <label>Day Box Selected</label>
+                    <input type="color" id="cc-day-selected" value="#00275e">
+                </div>
+            </div>
+        </div>
+        <div class="customizer-footer">
+            <button class="customizer-btn reset" id="customizerReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <button class="customizer-btn apply" id="customizerApply"><i class="fa-solid fa-check"></i> Apply & Save</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="js/rbds-setup.js"></script>
+</body>
+</html>

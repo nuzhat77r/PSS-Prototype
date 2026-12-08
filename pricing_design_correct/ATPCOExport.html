@@ -1,0 +1,3377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATPCO Export - US-Bangla Airlines PSS</title>
+    <link rel="stylesheet" href="https://cdn.webix.com/edge/webix.css" type="text/css"> 
+    <script src="https://cdn.webix.com/edge/webix.js" type="text/javascript"></script>
+    <link rel="stylesheet" href="https://cdn.materialdesignicons.com/5.4.55/css/materialdesignicons.min.css">
+    
+    <style>
+        /* --- RESPONSIVE THEME --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { 
+            width: 100%; 
+            height: 100%; 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            overflow-x: hidden;
+            background-color: var(--bg-page);
+        }
+        #app_container { 
+            width: 100%; 
+            min-height: 100vh; 
+            background-color: var(--bg-page); 
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Top Navigation Bar - Blue text */
+        .main_header { 
+            background: var(--bg-card); 
+            border-bottom: 1px solid var(--border); 
+            height: 55px; 
+            display: flex; 
+            align-items: center; 
+            padding: 0 20px; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            z-index: 1000; 
+            flex-shrink: 0;
+        }
+        .logo { color: var(--primary-mid); font-weight: 700; font-size: 16px; width: 150px; }
+        .nav_spacer { flex: 1; }
+        .nav_button { 
+            background: transparent; 
+            border: none; 
+            color: var(--primary-mid);
+            padding: 8px 12px; 
+            margin: 0 2px; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            font-size: 13px; 
+            display: flex; 
+            align-items: center; 
+            gap: 6px; 
+        }
+        .nav_button:hover { 
+            background: var(--primary-light); 
+            color: var(--primary-mid); 
+        }
+        .nav_button.active { 
+            background: var(--primary-light); 
+            color: var(--primary-mid); 
+            font-weight: 600; 
+            border-bottom: 2px solid var(--accent);
+        }
+        .nav_icon { 
+            margin-right: 5px; 
+            font-size: 16px; 
+            color: var(--primary-mid);
+        }
+        .header_icon { 
+            font-size: 20px; 
+            color: var(--primary-mid);
+            margin-left: 15px; 
+            cursor: pointer; 
+        }
+        
+        /* Sidebar - Blue background */
+        .main_sidebar { 
+            position: fixed; 
+            top: 55px; 
+            left: 0; 
+            bottom: 0; 
+            width: 260px; 
+            background: linear-gradient(180deg, var(--primary-mid) 0%, var(--primary) 100%);
+            border-right: 1px solid var(--primary); 
+            z-index: 999; 
+            overflow-y: auto; 
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .main_sidebar.collapsed { width: 60px; }
+        
+        /* Mobile sidebar handling */
+        @media (max-width: 768px) {
+            .main_sidebar {
+                width: 260px;
+                transform: translateX(-100%);
+            }
+            .main_sidebar.mobile-open {
+                transform: translateX(0);
+            }
+            .main_sidebar.collapsed {
+                width: 60px;
+                transform: translateX(-100%);
+            }
+            .main_sidebar.collapsed.mobile-open {
+                transform: translateX(0);
+            }
+        }
+        
+        .sidebar_header { 
+            padding: 15px; 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+            color: var(--bg-card);
+            font-weight: 700; 
+            font-size: 14px; 
+            white-space: nowrap; 
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 55px;
+        }
+        
+        /* Sidebar toggle button - on right side */
+        .sidebar_toggle_header { 
+            background: transparent; 
+            border: none; 
+            color: var(--bg-card); 
+            cursor: pointer; 
+            font-size: 20px; 
+            padding: 5px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+        }
+        
+        .sidebar_toggle_header:hover { 
+            background: rgba(255, 255, 255, 0.1); 
+        }
+        
+        .sidebar_header_text {
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Clean collapsed sidebar - only icons */
+        .main_sidebar.collapsed .sidebar_header {
+            padding: 15px;
+            justify-content: center;
+        }
+        
+        .main_sidebar.collapsed .sidebar_header_text {
+            display: none;
+        }
+        
+        .sidebar_menu { 
+            padding: 10px 0;
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        /* Menu items - white text on blue background */
+        .menu_item { 
+            padding: 12px 15px; 
+            color: var(--bg-card);
+            cursor: pointer; 
+            font-size: 13px; 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            border-left: 3px solid transparent; 
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        /* Menu items when collapsed */
+        .main_sidebar.collapsed .menu_item {
+            padding: 16px 0;
+            justify-content: center;
+        }
+        
+        /* Menu item HOVER - Light Orange (rgba(255,255,255,0.12)) */
+        .menu_item:hover { 
+            background: rgba(255,255,255,0.12);
+            color: var(--bg-card); 
+        }
+        
+        /* Menu item ACTIVE (when clicked) - Dark Orange (var(--accent)) */
+        .menu_item.active { 
+            background: var(--accent);
+            color: var(--bg-card); 
+            border-left: 3px solid var(--accent);
+            font-weight: 600; 
+        }
+        
+        .menu_item.active .menu_icon {
+            color: var(--bg-card);
+        }
+        
+        .menu_item.active .menu_expand_icon {
+            color: var(--bg-card);
+        }
+        
+        /* Keep dark orange on hover for active items */
+        .menu_item.active:hover { 
+            background: var(--accent);
+            color: var(--bg-card); 
+        }
+        
+        .menu_item.expanded { 
+            background: rgba(255,255,255,0.08);
+        }
+        .menu_item.expanded .menu_expand_icon {
+            transform: rotate(90deg);
+        }
+        
+        .menu_item_text { 
+            flex: 1; 
+            white-space: nowrap; 
+            overflow: hidden;
+        }
+        .main_sidebar.collapsed .menu_item_text { 
+            display: none; 
+        }
+        
+        .menu_icon { 
+            font-size: 18px; 
+            min-width: 24px; 
+            text-align: center; 
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .main_sidebar.collapsed .menu_icon {
+            font-size: 20px;
+            margin: 0;
+            min-width: auto;
+        }
+        
+        .menu_expand_icon { 
+            font-size: 16px; 
+            transition: transform 0.3s ease;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        .main_sidebar.collapsed .menu_expand_icon { 
+            display: none; 
+        }
+        
+        /* Submenu */
+        .submenu { 
+            display: none;
+            position: static;
+            min-width: auto;
+            background: rgba(0, 0, 0, 0.1);
+            border: none;
+            box-shadow: none;
+            padding: 0 0 0 30px;
+            margin-top: 0;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .submenu.expanded {
+            display: block;
+        }
+        
+        /* Hide submenu when sidebar is collapsed */
+        .main_sidebar.collapsed .submenu {
+            display: none !important;
+        }
+        
+        .submenu_item { 
+            padding: 8px 15px; 
+            color: rgba(255, 255, 255, 0.8);
+            cursor: pointer; 
+            font-size: 12px; 
+            text-decoration: none; 
+            display: block; 
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            border-left: 2px solid transparent;
+            margin-left: -2px;
+        }
+        
+        /* Submenu item HOVER - Light Orange (rgba(255,255,255,0.12)) */
+        .submenu_item:hover { 
+            background: rgba(255,255,255,0.12);
+            color: var(--bg-card); 
+        }
+        
+        /* Submenu item ACTIVE (when clicked) - Dark Orange (var(--accent)) */
+        .submenu_item.active { 
+            background: var(--accent);
+            color: var(--bg-card); 
+            font-weight: 600; 
+            border-left: 2px solid var(--accent);
+        }
+        
+        /* Keep dark orange on hover for active items */
+        .submenu_item.active:hover { 
+            background: var(--accent);
+            color: var(--bg-card); 
+        }
+        
+        /* Main Content Area */
+        .main_content { 
+            margin-left: 260px; 
+            margin-top: 55px; 
+            padding: 20px; 
+            min-height: calc(100vh - 55px); 
+            background: var(--bg-page); 
+            overflow-y: auto; 
+            transition: margin-left 0.3s ease;
+            flex: 1;
+        }
+        .main_content.collapsed { 
+            margin-left: 60px; 
+        }
+        
+        /* Mobile content adjustments */
+        @media (max-width: 768px) {
+            .main_content {
+                margin-left: 0;
+                padding: 15px;
+            }
+            .main_content.collapsed {
+                margin-left: 0;
+            }
+        }
+        
+        /* Mobile overlay for sidebar */
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            top: 55px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 998;
+        }
+        
+        .mobile-overlay.active {
+            display: block;
+        }
+        
+        /* Page Header - Slim */
+        .page_header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 20px; 
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .page_title { 
+            color: var(--primary-mid); 
+            font-weight: 700; 
+            font-size: 20px; 
+            margin: 0;
+        }
+        
+        /* Action buttons in header - Slim */
+        .header_actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        /* Create button - Slim */
+        .create_button {
+            background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+        
+        .create_button:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            transform: translateY(-1px);
+        }
+        
+        /* Export button - Slim */
+        .export_button {
+            background: transparent;
+            color: var(--primary-mid);
+            border: 1px solid var(--primary-mid);
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+        
+        .export_button:hover {
+            background: var(--primary-mid);
+            color: white;
+            transform: translateY(-1px);
+        }
+        
+        /* Export Parameters Card */
+        .parameters_card { 
+            background: var(--bg-card); 
+            border-radius: 6px; 
+            border: 1px solid var(--border); 
+            padding: 15px; 
+            margin-bottom: 20px; 
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .parameters_card_title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-mid);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .parameters_row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .parameters_group {
+            flex: 1;
+            min-width: 180px;
+            position: relative;
+        }
+        
+        /* Form elements - Slim */
+        .form_label { 
+            font-size: 11px; 
+            color: var(--text-muted); 
+            font-weight: 600; 
+            text-transform: uppercase; 
+            display: block; 
+            margin-bottom: 5px; 
+            letter-spacing: 0.5px;
+        }
+        .form_input, .form_select { 
+            width: 100%; 
+            padding: 7px 10px; 
+            border: 1px solid var(--border); 
+            border-radius: 4px; 
+            font-size: 13px; 
+            background-color: white;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 16px;
+            cursor: pointer;
+        }
+        
+        .form_input:focus, .form_select:focus {
+            outline: none;
+            border-color: var(--primary-mid);
+            box-shadow: 0 0 0 2px rgba(26, 82, 118, 0.1);
+        }
+        
+        /* Custom Multi-Select Dropdown */
+        .custom-multiselect {
+            position: relative;
+            width: 100%;
+        }
+        
+        .multiselect-toggle {
+            width: 100%;
+            padding: 7px 10px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: white;
+            text-align: left;
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--text-secondary);
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .multiselect-toggle:hover {
+            border-color: var(--border-strong);
+        }
+        
+        .multiselect-toggle:focus {
+            outline: none;
+            border-color: var(--primary-mid);
+            box-shadow: 0 0 0 2px rgba(26, 82, 118, 0.1);
+        }
+        
+        .multiselect-toggle .placeholder {
+            color: var(--text-muted);
+        }
+        
+        .multiselect-toggle .selected-count {
+            background: var(--primary-mid);
+            color: white;
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 10px;
+            margin-left: 5px;
+        }
+        
+        .multiselect-toggle .selected-items {
+            font-size: 11px;
+            color: var(--primary-mid);
+            font-weight: 600;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex: 1;
+            text-align: left;
+        }
+        
+        .multiselect-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            margin-top: 2px;
+        }
+        
+        .multiselect-dropdown.active {
+            display: block;
+        }
+        
+        .multiselect-search {
+            padding: 8px;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 1;
+        }
+        
+        .multiselect-search input {
+            width: 100%;
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        
+        .multiselect-search input:focus {
+            outline: none;
+            border-color: var(--primary-mid);
+        }
+        
+        .multiselect-options {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+        
+        .multiselect-option {
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            border-bottom: 1px solid var(--bg-surface);
+        }
+        
+        .multiselect-option:hover {
+            background-color: var(--bg-page);
+        }
+        
+        .multiselect-option:last-child {
+            border-bottom: none;
+        }
+        
+        .multiselect-option input[type="checkbox"] {
+            margin: 0;
+            cursor: pointer;
+        }
+        
+        .multiselect-option label {
+            flex: 1;
+            cursor: pointer;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .multiselect-actions {
+            padding: 8px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 8px;
+            background: var(--bg-page);
+        }
+        
+        .multiselect-select-all,
+        .multiselect-clear-all {
+            flex: 1;
+            padding: 6px;
+            border: none;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .multiselect-select-all {
+            background: var(--primary-mid);
+            color: white;
+        }
+        
+        .multiselect-select-all:hover {
+            background: var(--primary);
+        }
+        
+        .multiselect-clear-all {
+            background: var(--bg-surface);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+        
+        .multiselect-clear-all:hover {
+            background: var(--border);
+        }
+        
+        .multiselect-chevron {
+            font-size: 16px;
+            color: var(--text-muted);
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+        
+        .multiselect-toggle.active .multiselect-chevron {
+            transform: rotate(180deg);
+        }
+        
+        /* Export and Clear buttons - Slim */
+        .export_action_button {
+            background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        .export_action_button:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            transform: translateY(-1px);
+        }
+        
+        .clear_button {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        .clear_button:hover {
+            background: var(--bg-page);
+            border-color: var(--border-strong);
+        }
+        
+        /* Export Files Card */
+        .files_card { 
+            background: var(--bg-card); 
+            border-radius: 6px; 
+            border: 1px solid var(--border); 
+            overflow: hidden; 
+            margin-bottom: 20px; 
+            display: flex; 
+            flex-direction: column;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        
+        .files_card_header {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border);
+            background: var(--primary-mid); /* Blue background for header */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .files_card_title {
+            color: white; /* White text on blue background */
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        /* Table Container - Fixed Alignment */
+        .table_container { 
+            flex: 1; 
+            overflow-x: auto; 
+            position: relative;
+        }
+        .data_table { 
+            width: 100%; 
+            border-collapse: collapse;
+            table-layout: auto;
+            min-width: 800px;
+        }
+        .table_header { 
+            background: var(--bg-page);
+            position: sticky; 
+            top: 0; 
+            z-index: 10; 
+        }
+        .table_header th { 
+            padding: 10px 8px; 
+            text-align: left; 
+            color: var(--primary-mid); /* Blue color for headers */
+            font-weight: 600; 
+            font-size: 11px; 
+            text-transform: uppercase; 
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+        
+        /* Table body rows with box shadow */
+        .table_body tr { 
+            transition: all 0.3s ease;
+            border-bottom: 1px solid var(--bg-surface);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2px;
+        }
+        
+        .table_body tr:hover {
+            background-color: var(--bg-page);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        .table_body td { 
+            padding: 12px 8px; 
+            color: var(--text-secondary); 
+            font-size: 12px; 
+            white-space: nowrap;
+            font-weight: 500;
+            vertical-align: middle;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            height: 48px;
+        }
+        
+        /* Fixed column widths for proper alignment */
+        .col_id {
+            width: 40px;
+            text-align: center;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 11px;
+            padding-left: 15px !important;
+        }
+        
+        .col_filename {
+            width: 350px;
+        }
+        
+        .col_filename .filename-text {
+            color: var(--primary-mid); /* Blue color for filename */
+            font-weight: 700;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .col_filename .filename-text:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        .col_date {
+            width: 140px;
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+        
+        .col_size {
+            width: 100px;
+            text-align: right;
+            padding-right: 20px !important;
+        }
+        
+        .col_download {
+            width: 100px;
+            text-align: center;
+        }
+        
+        .col_action {
+            width: 80px;
+            text-align: center;
+        }
+        
+        /* Ensure table header alignment matches cells */
+        .table_header .col_size {
+            text-align: right;
+            padding-right: 20px !important;
+        }
+        
+        .table_header .col_download,
+        .table_header .col_action,
+        .table_header .col_id {
+            text-align: center;
+        }
+        
+        /* Action links - SLIM */
+        .action_link {
+            color: var(--primary-mid);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 11px;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 3px;
+            background: rgba(26, 82, 118, 0.1);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .action_link:hover {
+            background: rgba(26, 82, 118, 0.2);
+            text-decoration: none;
+        }
+        
+        /* Delete link */
+        .delete_link {
+            color: #dc2626;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 11px;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 3px;
+            background: rgba(220, 38, 38, 0.1);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .delete_link:hover {
+            background: rgba(220, 38, 38, 0.2);
+            text-decoration: none;
+            color: #b91c1c;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            border-top: 1px solid var(--border);
+            background: var(--bg-page);
+        }
+        
+        .pagination_info {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        
+        .pagination_controls {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+        
+        .pagination_button {
+            background: white;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 4px 8px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        
+        .pagination_button:hover:not(:disabled) {
+            background: var(--primary-mid);
+            color: white;
+            border-color: var(--primary-mid);
+        }
+        
+        .pagination_button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .pagination_numbers {
+            display: flex;
+            gap: 3px;
+        }
+        
+        .page_number {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+        
+        .page_number:hover {
+            background: var(--bg-page);
+            border-color: var(--border-strong);
+        }
+        
+        .page_number.active {
+            background: var(--primary-mid);
+            color: white;
+            border-color: var(--primary-mid);
+        }
+        
+        .page_number.active:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        /* Rows per page selector - Slim */
+        .rows_per_page {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: 10px;
+        }
+        
+        .rows_select {
+            padding: 3px 6px;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: white;
+        }
+        
+        /* No data message */
+        .no_data_message {
+            text-align: center;
+            padding: 30px 15px;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+        }
+        
+        /* Results count - Slim */
+        .results_count {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+            background: rgba(26, 82, 118, 0.1);
+            padding: 3px 8px;
+            border-radius: 10px;
+        }
+        
+        /* Tooltip styles for menu items when collapsed */
+        .main_sidebar.collapsed .menu_item::after {
+            content: attr(data-title);
+            position: absolute;
+            left: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-mid);
+            color: white;
+            padding: 5px 8px;
+            border-radius: 3px;
+            font-size: 10px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+            z-index: 1001;
+            pointer-events: none;
+            margin-left: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .main_sidebar.collapsed .menu_item:hover::after {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Prevent horizontal scroll in sidebar */
+        .main_sidebar {
+            overflow-x: hidden;
+        }
+        
+        .sidebar_menu {
+            overflow-x: hidden;
+        }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1100;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-page);
+        }
+        
+        .modal-title {
+            color: var(--primary-mid);
+            font-weight: 700;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            background: var(--bg-surface);
+            color: #dc2626;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            background: var(--bg-page);
+        }
+        
+        .modal-button {
+            background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-button:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        }
+        
+        .modal-button.secondary {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+        
+        .modal-button.secondary:hover {
+            background: var(--bg-page);
+        }
+        
+        /* Loading indicator */
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid var(--primary-mid);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Checkbox */
+        .checkbox_label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .checkbox_input {
+            margin: 0;
+            cursor: pointer;
+        }
+        
+        /* Rows per page styling in blue header */
+        .rows_per_page span {
+            color: white;
+        }
+        
+        .rows_select {
+            color: var(--primary-mid);
+            background: white;
+        }
+        
+        /* Close dropdown when clicking outside */
+        .dropdown-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 999;
+            display: none;
+        }
+        
+        .dropdown-backdrop.active {
+            display: block;
+        }
+        
+        /* Highlight new rows */
+        .new-file-row {
+            animation: highlightRow 2s ease-out;
+            background-color: rgba(26, 82, 118, 0.05);
+        }
+        
+        @keyframes highlightRow {
+            0% { background-color: rgba(26, 82, 118, 0.2); }
+            100% { background-color: rgba(26, 82, 118, 0.05); }
+        }
+        
+        /* Export Parameters Summary */
+        .parameters_summary {
+            background: var(--bg-page);
+            border-radius: 4px;
+            padding: 10px 12px;
+            margin-top: 10px;
+            font-size: 11px;
+            color: var(--text-muted);
+            border-left: 3px solid var(--primary-mid);
+        }
+        
+        .parameters_summary_title {
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--primary-mid);
+        }
+        
+        .parameters_summary_content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .summary_item {
+            background: white;
+            padding: 3px 8px;
+            border-radius: 3px;
+            border: 1px solid var(--border);
+            font-size: 10px;
+        }
+    
+        /* index.css theme variables */
+:root, :root[data-theme='indigo'] {
+  --primary:       #312e81;      /* Deep Indigo */
+  --primary-mid:   #4338ca;      /* Indigo 700  */
+  --primary-bright:#6366f1;      /* Indigo 500  */
+  --primary-dark:  #1e1b4b;      /* Indigo 950  */
+  --primary-light: #eef2ff;      /* Indigo 50   */
+  --primary-glow:  rgba(99,102,241,0.18);
+
+  --accent:        #7c3aed;      /* Violet 600  */
+  --accent-light:  #ede9fe;      /* Violet 100  */
+  --accent-bright: #8b5cf6;      /* Violet 500  */
+
+  --cyan:          #0891b2;      /* Cyan 600    */
+  --cyan-light:    #ecfeff;
+
+  --success:       #059669;
+  --warning:       #d97706;
+  --danger:        #dc2626;
+
+  --bg-page:       #f5f5ff;      /* Very faint indigo tint */
+  --bg-card:       #ffffff;
+  --bg-surface:    #fafaff;
+
+  --text-main:     #1e1b4b;
+  --text-secondary:#4b5563;
+  --text-muted:    #9ca3af;
+
+  --border:        #e0e7ff;      /* Indigo 100  */
+  --border-strong: #c7d2fe;      /* Indigo 200  */
+
+  --radius:        12px;
+  --radius-sm:     6px;
+  --radius-lg:     16px;
+  --radius-xl:     20px;
+
+  --shadow-xs:  0 1px 2px 0 rgba(30,27,75,0.06);
+  --shadow-sm:  0 2px 6px -1px rgba(30,27,75,0.08), 0 1px 3px -1px rgba(30,27,75,0.05);
+  --shadow:     0 6px 20px -4px rgba(30,27,75,0.12), 0 2px 8px -2px rgba(30,27,75,0.08);
+  --shadow-lg:  0 16px 40px -8px rgba(30,27,75,0.18), 0 6px 16px -4px rgba(30,27,75,0.10);
+  --shadow-xl:  0 24px 60px -12px rgba(30,27,75,0.25), 0 10px 24px -6px rgba(30,27,75,0.14);
+  --shadow-glow:0 0 0 3px var(--primary-glow);
+
+  /* ─── Typography ──────────────────────────────── */
+  /* Font families */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-sans:    'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* Type scale */
+  --text-2xs:  0.625rem;   /* 10px */
+  --text-xs:   0.6875rem;  /* 11px */
+  --text-sm:   0.8125rem;  /* 13px */
+  --text-base: 0.875rem;   /* 14px */
+  --text-md:   0.9375rem;  /* 15px */
+  --text-lg:   1.0625rem;  /* 17px */
+  --text-xl:   1.25rem;    /* 20px */
+  --text-2xl:  1.5rem;     /* 24px */
+  --text-3xl:  1.875rem;   /* 30px */
+  --text-4xl:  2.25rem;    /* 36px */
+  --text-5xl:  3rem;       /* 48px */
+
+  /* Line heights */
+  --leading-tight:  1.2;
+  --leading-snug:   1.35;
+  --leading-normal: 1.55;
+  --leading-relaxed:1.7;
+
+  /* Letter spacing */
+  --tracking-tighter: -0.03em;
+  --tracking-tight:   -0.015em;
+  --tracking-normal:   0;
+  --tracking-wide:     0.03em;
+  --tracking-wider:    0.06em;
+  --tracking-widest:   0.12em;
+
+  /* Weights */
+  --weight-light:     300;
+  --weight-normal:    400;
+  --weight-medium:    500;
+  --weight-semibold:  600;
+  --weight-bold:      700;
+  --weight-extrabold: 800;
+  --weight-black:     900;
+
+  --ambient-1:  rgba(99, 102, 241, 0.12);
+  --ambient-2:  rgba(124, 58, 237, 0.09);
+  --ambient-3:  rgba(8, 145, 178, 0.08);
+
+  /* Header gradient */
+  --header-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);
+  --sidebar-gradient: linear-gradient(180deg, #1e1b4b 0%, #312e81 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(135deg, #312e81 0%, #4338ca 100%);
+  --card-stat-1: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+  --card-stat-2: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  --card-stat-3: linear-gradient(135deg, #059669 0%, #065f46 100%);
+  --card-stat-4: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+  --card-action-active: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+  --card-action-bg: #f5f5ff;
+  --card-action-border: #e0e7ff;
+
+  --header-height: 48px;
+  --drawer-width: 220px;
+}
+
+/* ============================================
+   SAPPHIRE OCEAN — Alternate theme
+   ============================================ */
+:root[data-theme='ocean'] {
+  --primary:       #0c4a6e;
+  --primary-mid:   #0369a1;
+  --primary-bright:#0ea5e9;
+  --primary-dark:  #082f49;
+  --primary-light: #f0f9ff;
+  --primary-glow:  rgba(14,165,233,0.18);
+  --accent:        #0891b2;
+  --accent-light:  #cffafe;
+  --bg-page:       #f0f9ff;
+  --bg-card:       #ffffff;
+  --text-main:     #0c4a6e;
+  --text-secondary:#334155;
+  --border:        #bae6fd;
+  --border-strong: #7dd3fc;
+  --ambient-1: rgba(14, 165, 233, 0.12);
+  --ambient-2: rgba(8, 145, 178, 0.09);
+  --ambient-3: rgba(12, 74, 110, 0.07);
+  --header-gradient: linear-gradient(135deg, #082f49 0%, #0c4a6e 50%, #0369a1 100%);
+  --sidebar-gradient: linear-gradient(180deg, #082f49 0%, #0c4a6e 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%);
+  --card-stat-1: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  --card-stat-2: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+  --card-stat-3: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+  --card-stat-4: linear-gradient(135deg, #075985 0%, #0c4a6e 100%);
+  --card-action-active: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  --card-action-bg: #f0f9ff;
+  --card-action-border: #bae6fd;
+}
+
+/* ============================================
+   SKY HIGH — New theme from Figma design
+   ============================================ */
+:root[data-theme='sky'] {
+  --primary:       #0c4a6e;      /* Sky 900 */
+  --primary-mid:   #0369a1;      /* Sky 800 */
+  --primary-bright:#0284c7;      /* Sky 700 */
+  --primary-dark:  #075985;      /* Blue 800 */
+  --primary-light: #f0f9ff;      /* Sky 50 */
+  --primary-glow:  rgba(2, 132, 199, 0.18);
+  
+  --accent:        #38bdf8;      /* Sky 400 */
+  --accent-light:  #e0f2fe;      /* Sky 100 */
+  --accent-bright: #06b6d4;      /* Cyan 500 */
+  
+  --bg-page:       #f8fafc;      /* Slate 50 */
+  --bg-card:       #ffffff;
+  --bg-surface:    #f1f5f9;      /* Slate 100 */
+  
+  --text-main:     #0c4a6e;      /* Sky 900 */
+  --text-secondary:#334155;      /* Slate 700 */
+  --text-muted:    #64748b;      /* Slate 500 */
+  
+  --border:        #e2e8f0;      /* Slate 200 */
+  --border-strong: #cbd5e1;      /* Slate 300 */
+  
+  --ambient-1: rgba(2, 132, 199, 0.12);
+  --ambient-2: rgba(56, 189, 248, 0.09);
+  --ambient-3: rgba(12, 74, 110, 0.07);
+  
+  --header-gradient: linear-gradient(90deg, #0a3652 0%, #0C4A6E 50%, #0284C7 100%);
+  --sidebar-gradient: linear-gradient(180deg, #0a3652 0%, #0C4A6E 50%, #0369A1 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #0369A1 0%, #0284C7 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #0369A1 0%, #0EA5E9 100%);
+  --card-stat-2: linear-gradient(135deg, #0891B2 0%, #06B6D4 100%);
+  --card-stat-3: linear-gradient(135deg, #0369A1 0%, #38BDF8 100%);
+  --card-stat-4: linear-gradient(135deg, #0C4A6E 0%, #075985 100%);
+  --card-action-active: linear-gradient(180deg, #0369A1, #0EA5E9);
+  --card-action-bg: #f0f9ff;
+  --card-action-border: #bae6fd;
+  
+}
+
+.bg-fixed-sky {
+  background: #f0f9ff;
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(199,98%,48%,0.15) 0, transparent 50%), 
+    radial-gradient(at 50% 0%, hsla(187,92%,45%,0.05) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, hsla(199,98%,48%,0.15) 0, transparent 50%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.header-wave-container {
+  position: relative;
+  overflow: hidden;
+  background: var(--dash-header);
+}
+
+.header-wave-container::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: var(--dash-header-wave);
+  background-size: cover;
+  background-position: center bottom;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.header-wave-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f8fafc' fill-opacity='1' d='M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,149.3C672,149,768,203,864,218.7C960,235,1056,213,1152,186.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* ============================================
+   EMERALD EXECUTIVE — Alternate theme
+   ============================================ */
+:root[data-theme='emerald'] {
+  --primary:       #064e3b;
+  --primary-mid:   #065f46;
+  --primary-bright:#10b981;
+  --primary-dark:  #022c22;
+  --primary-light: #ecfdf5;
+  --primary-glow:  rgba(16,185,129,0.18);
+  --accent:        #0891b2;
+  --accent-light:  #cffafe;
+  --bg-page:       #f0fdf4;
+  --bg-card:       #ffffff;
+  --text-main:     #064e3b;
+  --text-secondary:#374151;
+  --border:        #a7f3d0;
+  --border-strong: #6ee7b7;
+  --ambient-1: rgba(16, 185, 129, 0.12);
+  --ambient-2: rgba(6, 78, 59, 0.09);
+  --ambient-3: rgba(8, 145, 178, 0.07);
+  --header-gradient: linear-gradient(135deg, #022c22 0%, #064e3b 50%, #065f46 100%);
+  --sidebar-gradient: linear-gradient(180deg, #022c22 0%, #064e3b 100%);
+}
+
+/* ============================================
+   LUSH FOREST — From new design
+   ============================================ */
+:root[data-theme='forest'] {
+  --primary:       #064e3b;
+  --primary-mid:   #047857;
+  --primary-bright:#10b981;
+  --primary-dark:  #022c22;
+  --primary-light: #ecfdf5;
+  --primary-glow:  rgba(16,185,129,0.18);
+  --accent:        #34d399;
+  --accent-light:  #d1fae5;
+  --accent-bright: #14b8a6;
+  --bg-page:       #f0fdf4;
+  --bg-card:       #ffffff;
+  --bg-surface:    #f2fbf6;
+  --text-main:     #064e3b;
+  --text-secondary:#374151;
+  --text-muted:    #6b7280;
+  --border:        #a7f3d0;
+  --border-strong: #6ee7b7;
+  --ambient-1: rgba(16, 185, 129, 0.12);
+  --ambient-2: rgba(52, 211, 153, 0.09);
+  --ambient-3: rgba(6, 78, 59, 0.07);
+  --header-gradient: linear-gradient(90deg, #022c22 0%, #064e3b 50%, #047857 100%);
+  --sidebar-gradient: linear-gradient(180deg, #022c22 0%, #064e3b 50%, #047857 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #047857 0%, #10b981 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #047857 0%, #10b981 100%);
+  --card-stat-2: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  --card-stat-3: linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%);
+  --card-stat-4: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
+  --card-action-active: linear-gradient(180deg, #047857, #10b981);
+  --card-action-bg: #ecfdf5;
+  --card-action-border: #a7f3d0;
+  
+}
+
+/* ============================================
+   MONOCHROME — Black, White, and Gray
+   ============================================ */
+:root[data-theme='mono'] {
+  --primary:       #111827;      /* Gray 900 */
+  --primary-mid:   #374151;      /* Gray 700 */
+  --primary-bright:#6b7280;      /* Gray 500 */
+  --primary-dark:  #030712;      /* Gray 950 */
+  --primary-light: #f3f4f6;      /* Gray 100 */
+  --primary-glow:  rgba(0, 0, 0, 0.15);
+  
+  --accent:        #4b5563;      /* Gray 600 */
+  --accent-light:  #e5e7eb;      /* Gray 200 */
+  --accent-bright: #9ca3af;      /* Gray 400 */
+  
+  --bg-page:       #f9fafb;      /* Gray 50 */
+  --bg-card:       #ffffff;
+  --bg-surface:    #f3f4f6;      /* Gray 100 */
+  
+  --text-main:     #111827;      /* Gray 900 */
+  --text-secondary:#4b5563;      /* Gray 600 */
+  --text-muted:    #9ca3af;      /* Gray 400 */
+  
+  --border:        #e5e7eb;      /* Gray 200 */
+  --border-strong: #d1d5db;      /* Gray 300 */
+  
+  --ambient-1: rgba(0, 0, 0, 0.08);
+  --ambient-2: rgba(75, 85, 99, 0.06);
+  --ambient-3: rgba(156, 163, 175, 0.04);
+  
+  --header-gradient: linear-gradient(90deg, #030712 0%, #111827 50%, #374151 100%);
+  --sidebar-gradient: linear-gradient(180deg, #030712 0%, #111827 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #111827 0%, #4b5563 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #111827 0%, #4b5563 100%);
+  --card-stat-2: linear-gradient(135deg, #374151 0%, #6b7280 100%);
+  --card-stat-3: linear-gradient(135deg, #4b5563 0%, #9ca3af 100%);
+  --card-stat-4: linear-gradient(135deg, #030712 0%, #111827 100%);
+  --card-action-active: linear-gradient(180deg, #111827, #4b5563);
+  --card-action-bg: #f9fafb;
+--card-action-bg: #f9fafb;
+  --card-action-border: #e5e7eb;
+  
+}
+
+/* ============================================
+   AMETHYST — White and Purple
+   ============================================ */
+:root[data-theme='amethyst'] {
+  --primary:       #ffffff;      /* White */
+  --primary-mid:   #f5f3ff;      /* Violet 50 */
+  --primary-bright:#ede9fe;      /* Violet 100 */
+  --primary-dark:  #ddd6fe;      /* Violet 200 */
+  --primary-light: #ffffff;      /* White */
+  --primary-glow:  rgba(124, 58, 237, 0.15);
+  
+  --accent:        #7c3aed;      /* Violet 600 */
+  --accent-light:  #f5f3ff;      /* Violet 50 */
+  --accent-bright: #8b5cf6;      /* Violet 500 */
+  
+  --bg-page:       #ffffff;      
+  --bg-card:       #ffffff;      
+  --bg-surface:    #f5f3ff;      /* Violet 50 */
+  
+  --text-main:     #4c1d95;      /* Violet 900 */
+  --text-secondary:#5b21b6;      /* Violet 800 */
+  --text-muted:    #6d28d9;      /* Violet 700 */
+  
+  --border:        #ede9fe;      /* Violet 100 */
+  --border-strong: #c4b5fd;      /* Violet 300 */
+  
+  --ambient-1: rgba(124, 58, 237, 0.10); 
+  --ambient-2: rgba(109, 40, 217, 0.08); 
+  --ambient-3: rgba(139, 92, 246, 0.06); 
+  
+  --header-gradient: linear-gradient(90deg, #ffffff 0%, #f5f3ff 50%, #ede9fe 100%);
+  --sidebar-gradient: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+
+  /* Dashboard Specifics - Rich Violet Content */
+  --dash-header: linear-gradient(90deg, #6d28d9 0%, #8b5cf6 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%);
+  --card-stat-2: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%);
+  --card-stat-3: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  --card-stat-4: linear-gradient(135deg, #5b21b6 0%, #6d28d9 100%);
+  --card-action-active: linear-gradient(180deg, #8b5cf6, #a78bfa);
+  --card-action-bg: #f5f3ff;
+  --card-action-border: #c4b5fd;
+  
+}
+
+/* ============================================
+   SUNRISE — White with Yellow Undertones
+   ============================================ */
+:root[data-theme='sunrise'] {
+  --primary:       #ffffff;      /* White */
+  --primary-mid:   #fefce8;      /* Yellow 50 */
+  --primary-bright:#fef9c3;      /* Yellow 100 */
+  --primary-dark:  #fde047;      /* Yellow 300 */
+  --primary-light: #ffffff;      /* White */
+  --primary-glow:  rgba(250, 204, 21, 0.2);
+  
+  --accent:        #eab308;      /* Yellow 500 */
+  --accent-light:  #fefce8;      /* Yellow 50 */
+  --accent-bright: #ca8a04;      /* Yellow 600 */
+  
+  --bg-page:       #ffffff;      
+  --bg-card:       #ffffff;      
+  --bg-surface:    #fefce8;      /* Yellow 50 */
+  
+  --text-main:     #422006;      /* Amber 950 */
+  --text-secondary:#713f12;      /* Amber 900 */
+  --text-muted:    #a16207;      /* Yellow 700 */
+  
+  --border:        #fef08a;      /* Yellow 200 */
+  --border-strong: #fde047;      /* Yellow 300 */
+  
+  --ambient-1: rgba(234, 179, 8, 0.08);  /* Yellow */
+  --ambient-2: rgba(250, 204, 21, 0.06); 
+  --ambient-3: rgba(253, 224, 71, 0.04); 
+  
+  --header-gradient: linear-gradient(90deg, #ffffff 0%, #fefce8 50%, #fef9c3 100%);
+  --sidebar-gradient: linear-gradient(180deg, #ffffff 0%, #fefce8 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #ffffff 0%, #fefce8 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #ffffff 0%, #fefce8 100%);
+  --card-stat-2: linear-gradient(135deg, #fefce8 0%, #fef9c3 100%);
+  --card-stat-3: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%);
+  --card-stat-4: linear-gradient(135deg, #ffffff 0%, #fef9c3 100%);
+  --card-action-active: linear-gradient(180deg, #fef9c3, #fde047);
+  --card-action-bg: #fefce8;
+  --card-action-border: #fef08a;
+  
+}
+
+/* OVERRIDES FOR HARDCODED TEXT-WHITE IN SIDEBAR & HEADER FOR LIGHT THEMES */
+:root[data-theme='sunrise'] .header-dark,
+:root[data-theme='amethyst'] .header-dark,
+:root[data-theme='sunrise'] .sidebar-dark,
+:root[data-theme='amethyst'] .sidebar-dark {
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white,
+:root[data-theme='amethyst'] .header-dark .text-white,
+:root[data-theme='sunrise'] .sidebar-dark .text-white,
+:root[data-theme='amethyst'] .sidebar-dark .text-white {
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .text-white,
+:root[data-theme='sunrise'] .card .text-white,
+:root[data-theme='sunrise'] .card-header-dark .text-white {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/90,
+:root[data-theme='amethyst'] .header-dark .text-white\/90 {
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .text-white\/90 {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/70,
+:root[data-theme='amethyst'] .header-dark .text-white\/70 {
+  color: var(--text-secondary) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .text-white\/70,
+:root[data-theme='sunrise'] .card .text-white\/70 {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/60,
+:root[data-theme='amethyst'] .header-dark .text-white\/60,
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/60,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/60 {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/50,
+:root[data-theme='amethyst'] .header-dark .text-white\/50,
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/50,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/50 {
+  color: var(--text-muted) !important;
+}
+:root[data-theme='sunrise'] .card .text-white\/50 {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .text-white\/40,
+:root[data-theme='amethyst'] .header-dark .text-white\/40,
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/40,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/40 {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .text-white\/30,
+:root[data-theme='amethyst'] .sidebar-dark .text-white\/30 {
+  color: var(--text-muted) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .bg-white\/10,
+:root[data-theme='amethyst'] .header-dark .bg-white\/10,
+:root[data-theme='sunrise'] .sidebar-dark .bg-white\/10,
+:root[data-theme='amethyst'] .sidebar-dark .bg-white\/10,
+:root[data-theme='sunrise'] .sidebar-dark .bg-white\/5,
+:root[data-theme='amethyst'] .sidebar-dark .bg-white\/5,
+:root[data-theme='sunrise'] .header-dark .bg-white\/15,
+:root[data-theme='amethyst'] .header-dark .bg-white\/15,
+:root[data-theme='sunrise'] .sidebar-dark .bg-white\/15,
+:root[data-theme='amethyst'] .sidebar-dark .bg-white\/15 {
+  background-color: var(--primary-dark) !important;
+  color: var(--text-main) !important;
+}
+:root[data-theme='sunrise'] .card .bg-white\/20,
+:root[data-theme='sunrise'] .header-wave-container .bg-white\/20 {
+  background-color: var(--primary-dark) !important;
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .border-white\/10,
+:root[data-theme='amethyst'] .sidebar-dark .border-white\/10,
+:root[data-theme='sunrise'] .header-dark .border-white\/15,
+:root[data-theme='amethyst'] .header-dark .border-white\/15 {
+  border-color: var(--border-strong) !important;
+}
+:root[data-theme='sunrise'] .header-wave-container .border-white\/30,
+:root[data-theme='sunrise'] .card .border-white\/10 {
+  border-color: var(--border-strong) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .fill-white,
+:root[data-theme='amethyst'] .header-dark .fill-white {
+  fill: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .nav-item,
+:root[data-theme='amethyst'] .sidebar-dark .nav-item {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .sidebar-dark .nav-item:hover,
+:root[data-theme='amethyst'] .sidebar-dark .nav-item:hover,
+:root[data-theme='sunrise'] .sidebar-dark .nav-item.active,
+:root[data-theme='amethyst'] .sidebar-dark .nav-item.active {
+  color: var(--text-main) !important;
+  background-color: var(--primary-glow) !important;
+}
+
+:root[data-theme='sunrise'] .header-dark .nav-active-bar,
+:root[data-theme='amethyst'] .header-dark .nav-active-bar {
+  background-color: var(--accent) !important;
+}
+
+/* Quick Action Button Overrides for Light Themes */
+:root[data-theme='sunrise'] .quick-action-btn .icon-box,
+:root[data-theme='amethyst'] .quick-action-btn .icon-box {
+  background: var(--primary-dark) !important;
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .quick-action-btn:hover,
+:root[data-theme='amethyst'] .quick-action-btn:hover {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme='sunrise'] .quick-action-btn:hover .sub-text,
+:root[data-theme='amethyst'] .quick-action-btn:hover .sub-text {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='sunrise'] .quick-action-btn:hover .icon-box,
+:root[data-theme='amethyst'] .quick-action-btn:hover .icon-box {
+  background: rgba(255, 255, 255, 0.4) !important;
+  color: var(--text-main) !important;
+}
+
+/* ============================================
+   BURGUNDY — Midnight
+   ============================================ */
+:root[data-theme='midnight'] {
+  --primary:       #831843;      /* Pink 900 */
+  --primary-mid:   #9d174d;      /* Pink 800 */
+  --primary-bright:#be185d;      /* Pink 700 */
+  --primary-dark:  #500724;      /* Pink 950 */
+  --primary-light: #fdf2f8;      /* Pink 50 */
+  --primary-glow:  rgba(190, 24, 93, 0.18);
+  
+  --accent:        #db2777;      /* Pink 600 */
+  --accent-light:  #fce7f3;      /* Pink 100 */
+  --accent-bright: #e11d48;      /* Rose 600 */
+  
+  --bg-page:       #fff1f2;      /* Rose 50 */
+  --bg-card:       #ffffff;
+  --bg-surface:    #ffe4e6;      /* Rose 100 */
+  
+  --text-main:     #4c0519;      /* Rose 950 */
+  --text-secondary:#881337;      /* Rose 900 */
+  --text-muted:    #9f1239;      /* Rose 800 */
+  
+  --border:        #fecdd3;      /* Rose 200 */
+  --border-strong: #fda4af;      /* Rose 300 */
+  
+  --ambient-1: rgba(190, 24, 93, 0.12);
+  --ambient-2: rgba(225, 29, 72, 0.09);
+  --ambient-3: rgba(157, 23, 77, 0.07);
+  
+  --header-gradient: linear-gradient(90deg, #500724 0%, #831843 50%, #9d174d 100%);
+  --sidebar-gradient: linear-gradient(180deg, #500724 0%, #831843 100%);
+
+  /* Dashboard Specifics */
+  --dash-header: linear-gradient(90deg, #831843 0%, #be185d 100%);
+  
+  --card-stat-1: linear-gradient(135deg, #831843 0%, #be185d 100%);
+  --card-stat-2: linear-gradient(135deg, #9d174d 0%, #db2777 100%);
+  --card-stat-3: linear-gradient(135deg, #be185d 0%, #e11d48 100%);
+  --card-stat-4: linear-gradient(135deg, #500724 0%, #831843 100%);
+  --card-action-active: linear-gradient(180deg, #831843, #be185d);
+  --card-action-bg: #fff1f2;
+  --card-action-border: #fecdd3;
+  
+}
+
+        /* ══════════════════════════════════════════════════════════
+           THEME OVERRIDES — wires every element to CSS variables
+           ══════════════════════════════════════════════════════════ */
+
+        /* Page background */
+        html, body, #app_container {
+            background-color: var(--bg-page) !important;
+        }
+
+        /* ── TOP HEADER ── */
+        .main_header {
+            background: var(--header-gradient) !important;
+            border-bottom: 1px solid rgba(0,0,0,0.10) !important;
+        }
+        .logo, .nav_button, .nav_icon, .header_icon {
+            color: rgba(255,255,255,0.92) !important;
+        }
+        .nav_button { background: transparent !important; }
+        .nav_button:hover {
+            background: rgba(255,255,255,0.12) !important;
+            color: #ffffff !important;
+        }
+        .nav_button.active {
+            background: rgba(255,255,255,0.15) !important;
+            color: #ffffff !important;
+            border-bottom: 2px solid var(--accent) !important;
+            border-radius: 0 !important;
+            font-weight: 600 !important;
+        }
+
+        /* ── SIDEBAR ── */
+        .main_sidebar {
+            background: var(--sidebar-gradient) !important;
+            border-right: 1px solid rgba(0,0,0,0.12) !important;
+        }
+        .sidebar_header, .sidebar_header_text {
+            color: #ffffff !important;
+            border-bottom-color: rgba(255,255,255,0.12) !important;
+        }
+        .sidebar_toggle_header { color: rgba(255,255,255,0.7) !important; }
+        .menu_item, .menu_item_text, .submenu_item,
+        .menu_icon, .menu_expand_icon {
+            color: rgba(255,255,255,0.82) !important;
+        }
+        .menu_item:hover, .submenu_item:hover {
+            background: rgba(255,255,255,0.12) !important;
+            color: #ffffff !important;
+        }
+        .menu_item.active, .submenu_item.active {
+            background: rgba(255,255,255,0.20) !important;
+            color: #ffffff !important;
+            border-left-color: var(--accent) !important;
+        }
+        .menu_item.active .menu_icon,
+        .menu_item.active .menu_item_text,
+        .menu_item.active .menu_expand_icon { color: #ffffff !important; }
+        .menu_item.expanded { background: rgba(255,255,255,0.06) !important; }
+        .main_sidebar.collapsed .menu_item::after {
+            background: var(--primary) !important;
+        }
+        .sidebar_section_title {
+            color: rgba(255,255,255,0.50) !important;
+        }
+
+        /* ── CARDS & CONTENT ── */
+        .card, .form_card, .search_card, .rules_card,
+        .table_card, .fare_card, .content_card, .panel {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+        }
+        .card-body, .card_body, .form_body { background: var(--bg-card) !important; }
+
+        /* ── DARK SECTION HEADER BARS ── */
+        .card-header, .card_header {
+            background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%) !important;
+            border-bottom-color: var(--primary) !important;
+        }
+        .card-title, .card_title { color: #ffffff !important; }
+
+        /* ── PAGE HEADER ── */
+        .page_header {
+            background: var(--bg-card) !important;
+            border-bottom-color: var(--border) !important;
+        }
+        .page_title, .page_header h1, .page_header h2 {
+            color: var(--primary-mid) !important;
+        }
+        .page_subtitle, .breadcrumb, .meta_info { color: var(--text-muted) !important; }
+
+        /* ── FORM SECTIONS ── */
+        .form_section, .form-section {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+        }
+        .form_section_title, .section_title, .section-title,
+        .compact_section_title, .search_section_title {
+            color: var(--primary-mid) !important;
+            border-bottom-color: var(--border) !important;
+        }
+        .section_title .mdi { color: var(--primary-mid) !important; }
+        .section_subtitle, .form_section_title { color: var(--text-secondary) !important; }
+        .section_label { color: var(--text-secondary) !important; }
+
+        /* ── TABLE ── */
+        table thead th, .sector_table th, .table_header {
+            background: var(--bg-surface) !important;
+            color: var(--text-secondary) !important;
+            border-color: var(--border-strong) !important;
+        }
+        table tbody td, .sector_table td {
+            color: var(--text-main) !important;
+            border-bottom-color: var(--border) !important;
+        }
+        table tbody tr:nth-child(even) { background: var(--bg-surface) !important; }
+        table tbody tr:hover { background: var(--primary-light) !important; }
+
+        /* ── INPUTS ── */
+        input, select, textarea {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+            color: var(--text-main) !important;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary-mid) !important;
+            box-shadow: 0 0 0 3px var(--primary-glow) !important;
+            outline: none !important;
+        }
+        label { color: var(--text-secondary) !important; }
+        input[type="checkbox"] { accent-color: var(--primary-mid) !important; }
+
+        /* ── BUTTONS ── */
+        .save_button, .btn_primary, .primary_btn {
+            background: var(--primary-mid) !important;
+            border-color: var(--primary-mid) !important;
+            color: #ffffff !important;
+        }
+        .save_button:hover { background: var(--primary) !important; }
+        .back_button, .secondary_button {
+            background: var(--bg-card) !important;
+            color: var(--text-secondary) !important;
+            border-color: var(--border-strong) !important;
+        }
+        .back_button:hover { background: var(--bg-surface) !important; }
+
+        /* ── INFO BOXES ── */
+        .info_box, .notice, .alert_info, [class*="info_notice"] {
+            background: var(--primary-light) !important;
+            border-left-color: var(--primary-bright) !important;
+            color: var(--primary) !important;
+        }
+
+        /* ── DROPDOWNS / MULTI-SELECT ── */
+        .multi_select_dropdown, .dropdown_menu, .select_dropdown {
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+        }
+        .multi_select_item { border-bottom-color: var(--border) !important; color: var(--text-secondary) !important; }
+        .multi_select_label { color: var(--text-secondary) !important; }
+        .multi_select_item:hover { background: var(--primary-light) !important; }
+
+        /* ── MODAL ── */
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary) 100%) !important;
+            color: #ffffff !important;
+        }
+        .modal-body, .modal-content { background: var(--bg-card) !important; }
+
+        /* ── TABS ── */
+        .tab_item.active, .nav_tab.active {
+            color: var(--primary-mid) !important;
+            border-bottom-color: var(--primary-mid) !important;
+        }
+
+        /* ══════════════════════════════════════════════════════
+           SUNRISE — amber dark header/sidebar (CSS vars are white)
+           ══════════════════════════════════════════════════════ */
+        :root[data-theme='sunrise'] .main_header {
+            background: linear-gradient(90deg, #78350f 0%, #92400e 50%, #b45309 100%) !important;
+        }
+        :root[data-theme='sunrise'] .main_sidebar {
+            background: linear-gradient(180deg, #78350f 0%, #92400e 100%) !important;
+        }
+        :root[data-theme='sunrise'] .card-header,
+        :root[data-theme='sunrise'] .card_header {
+            background: linear-gradient(135deg, #92400e 0%, #b45309 100%) !important;
+        }
+        :root[data-theme='sunrise'] .save_button { background: #92400e !important; }
+        :root[data-theme='sunrise'] .save_button:hover { background: #78350f !important; }
+        :root[data-theme='sunrise'] .section_title,
+        :root[data-theme='sunrise'] .section_title .mdi,
+        :root[data-theme='sunrise'] .compact_section_title,
+        :root[data-theme='sunrise'] .page_title { color: #92400e !important; }
+        :root[data-theme='sunrise'] .form_section_title { color: #92400e !important; }
+        :root[data-theme='sunrise'] input:focus,
+        :root[data-theme='sunrise'] select:focus { border-color: #92400e !important; box-shadow: 0 0 0 3px rgba(146,64,14,0.15) !important; }
+
+        /* ══════════════════════════════════════════════════════
+           AMETHYST — violet dark header/sidebar (CSS vars are white)
+           ══════════════════════════════════════════════════════ */
+        :root[data-theme='amethyst'] .main_header {
+            background: linear-gradient(90deg, #3b0764 0%, #581c87 50%, #6d28d9 100%) !important;
+        }
+        :root[data-theme='amethyst'] .main_sidebar {
+            background: linear-gradient(180deg, #3b0764 0%, #581c87 100%) !important;
+        }
+        :root[data-theme='amethyst'] .card-header,
+        :root[data-theme='amethyst'] .card_header {
+            background: linear-gradient(135deg, #581c87 0%, #6d28d9 100%) !important;
+        }
+        :root[data-theme='amethyst'] .save_button { background: #581c87 !important; }
+        :root[data-theme='amethyst'] .save_button:hover { background: #3b0764 !important; }
+        :root[data-theme='amethyst'] .section_title,
+        :root[data-theme='amethyst'] .section_title .mdi,
+        :root[data-theme='amethyst'] .compact_section_title,
+        :root[data-theme='amethyst'] .page_title { color: #581c87 !important; }
+        :root[data-theme='amethyst'] .form_section_title { color: #581c87 !important; }
+
+        /* ── Theme Picker FAB ── */
+        .theme-fab { position:fixed; bottom:24px; right:24px; z-index:99999; display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+        .theme-picker-panel { display:none; align-items:center; gap:8px; background:rgba(15,15,15,0.82); backdrop-filter:blur(14px); border-radius:50px; padding:8px 12px; box-shadow:0 8px 32px rgba(0,0,0,0.35); }
+        .theme-picker-panel.open { display:flex; }
+        .tp-circle { width:28px; height:28px; border-radius:50%; cursor:pointer; flex-shrink:0; border:2.5px solid transparent; transition:transform 0.15s,border-color 0.15s; }
+        .tp-circle:hover { transform:scale(1.18); }
+        .tp-circle.active { border-color:#fff; box-shadow:0 0 0 2px rgba(255,255,255,0.35); }
+        .tp-x { width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,0.15); border:none; cursor:pointer; color:#fff; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:background 0.15s; }
+        .tp-x:hover { background:rgba(255,255,255,0.28); }
+        .tp-fab { width:40px; height:40px; border-radius:50%; background:var(--primary-mid,#1a5276); border:2px solid rgba(255,255,255,0.25); cursor:pointer; color:#fff; font-size:17px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,0.28); transition:transform 0.2s; }
+        .tp-fab:hover { transform:scale(1.08); }
+
+        </style>
+</head>
+<body>
+    <div id="app_container">
+        <div class="main_header">
+            <div class="logo">US-BANGLA PSS</div>
+            <div class="nav_spacer"></div>
+            <button class="nav_button"><span class="mdi mdi-briefcase-outline nav_icon"></span>Inventory</button>
+            <button class="nav_button active"><span class="mdi mdi-tag-outline nav_icon"></span>Pricing</button>
+            <button class="nav_button"><span class="mdi mdi-chart-line nav_icon"></span>Sales</button>
+            <button class="nav_button"><span class="mdi mdi-monitor nav_icon"></span>DCS</button>
+            <button class="nav_button"><span class="mdi mdi-account-group-outline nav_icon"></span>FFP</button>
+            <button class="nav_button"><span class="mdi mdi-file-outline nav_icon"></span>Reports</button>
+            <button class="nav_button"><span class="mdi mdi-cog-outline nav_icon"></span>Administration</button>
+            <div class="nav_spacer"></div>
+            <span class="mdi mdi-bell-outline header_icon"></span>
+            <span class="mdi mdi-account-circle-outline header_icon"></span>
+        </div>
+        
+        <!-- Mobile overlay for closing sidebar -->
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+        
+        <div class="main_sidebar" id="main_sidebar">
+            <div class="sidebar_header">
+                <div class="sidebar_header_text">
+                    <span>PRICING MODULE</span>
+                </div>
+                <button class="sidebar_toggle_header" id="sidebar_toggle_header" title="Toggle Sidebar">
+                    <span class="mdi mdi-menu" id="sidebar_toggle_icon"></span>
+                </button>
+            </div>
+            <div class="sidebar_menu">
+                <!-- Classes Management -->
+                <div class="menu_item" id="menu_classes">
+                    <span class="mdi mdi-seat-recline-extra menu_icon"></span>
+                    <span class="menu_item_text">Classes Management</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu" id="submenu_classes">
+                    <a href="ListOfRules.html" class="submenu_item">List of Rules</a>
+                    <a href="CreateRules.html" class="submenu_item">Create Rules</a>
+                    <a href="ListOfFareClass.html" class="submenu_item">List of Fare Class</a>
+                    <a href="CreateNewFareClass.html" class="submenu_item">Create New Fare Class</a>
+                    <a href="TimeLimitManagement.html" class="submenu_item">Time Limit Management</a>
+                    <a href="WebClasses.html" class="submenu_item">Web Classes</a>
+                </div>
+                
+                <!-- Fares Management -->
+                <div class="menu_item" id="menu_fares">
+                    <span class="mdi mdi-tag-multiple-outline menu_icon"></span>
+                    <span class="menu_item_text">Fares Management</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu" id="submenu_fares">
+                    <a href="FareClassList.html" class="submenu_item">Fare Class List</a>
+                    <a href="ViewFares.html" class="submenu_item">View Fares</a>
+                    <a href="ExportFares.html" class="submenu_item">Export Fares</a>
+                    <a href="FaresGlobalModification.html" class="submenu_item">Fares Global Modification</a>
+                    <a href="FaresCheck.html" class="submenu_item">Fares Check</a>
+                </div>
+                
+                <!-- Taxes & Penalties -->
+                <div class="menu_item" id="menu_taxes">
+                    <span class="mdi mdi-file-percent-outline menu_icon"></span>
+                    <span class="menu_item_text">Taxes & Penalties</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu" id="submenu_taxes">
+                    <a href="TaxesSetup.html" class="submenu_item">Taxes Setup</a>
+                    <a href="TaxesGlobalModification.html" class="submenu_item">Taxes Global Modification</a>
+                    <a href="ExemptionOfTaxesOnFarebasis.html" class="submenu_item">Exemption of Taxes on Fareclass</a>
+                    <a href="TaxesSimulation.html" class="submenu_item">Taxes Simulation</a>
+                    <a href="PenaltySetup.html" class="submenu_item">Penalty Setup</a>
+                    <a href="PenaltyWaiverSetup.html" class="submenu_item">Penalty Waiver Setup</a>
+                    <a href="PenaltyCopy.html" class="submenu_item">Copy Penalty from Fare Class</a>
+                </div>
+                
+                <!-- Other Settings -->
+                <div class="menu_item expanded active" id="menu_others">
+                    <span class="mdi mdi-cog-transfer-outline menu_icon"></span>
+                    <span class="menu_item_text">Other Settings</span>
+                    <span class="mdi mdi-chevron-right menu_expand_icon"></span>
+                </div>
+                <div class="submenu expanded" id="submenu_others">
+                    <a href="ExchangeRate.html" class="submenu_item">Exchange Rate</a>
+                    <a href="CurrencyConversionRestrictions.html" class="submenu_item">Currency Conversion Restrictions</a>
+                    <a href="PassengerTypes.html" class="submenu_item">Passenger Types</a>
+                    <a href="GenerateATPCO.html" class="submenu_item">Generate ATPCO</a>
+                    <a href="ATPCOExport.html" class="submenu_item active">ATPCO Export</a>
+                    <a href="OtherServices.html" class="submenu_item">Other Services</a>
+                    <a href="Ancillaries.html" class="submenu_item">Ancillaries</a>
+                    <a href="TourCode.html" class="submenu_item">Tour Code</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main_content" id="main_content">
+            <!-- Page Header -->
+            <div class="page_header">
+                <h1 class="page_title">ATPCO Export</h1>
+                <div class="header_actions">
+                    <button class="export_button" id="refresh_button">
+                        <span class="mdi mdi-refresh"></span>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Export Parameters Card -->
+            <div class="parameters_card">
+                <div class="parameters_card_title">
+                    <span class="mdi mdi-tune"></span>
+                    Export Parameters
+                </div>
+                
+                <div class="parameters_row">
+                    <div class="parameters_group">
+                        <label class="form_label">Period</label>
+                        <select class="form_select" id="period_select">
+                            <option value="">Select Period</option>
+                            <option value="summer2020">Summer Season 2020</option>
+                            <option value="winter2020-2021">Winter Season 2020-2021</option>
+                            <option value="summer2019">Summer Season 2019</option>
+                            <option value="custom">Custom Period</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="parameters_row">
+                    <div class="parameters_group">
+                        <label class="form_label">Departure Airport</label>
+                        <div class="custom-multiselect" id="departure_multiselect">
+                            <button type="button" class="multiselect-toggle" id="departure_toggle">
+                                <span class="placeholder">Select departure airports...</span>
+                                <span class="multiselect-chevron mdi mdi-chevron-down"></span>
+                            </button>
+                            <div class="multiselect-dropdown" id="departure_dropdown">
+                                <div class="multiselect-search">
+                                    <input type="text" id="departure_search" placeholder="Search airports...">
+                                </div>
+                                <ul class="multiselect-options" id="departure_options">
+                                    <!-- Options will be populated by JavaScript -->
+                                </ul>
+                                <div class="multiselect-actions">
+                                    <button type="button" class="multiselect-select-all" id="departure_select_all">Select All</button>
+                                    <button type="button" class="multiselect-clear-all" id="departure_clear_all">Clear All</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="parameters_group">
+                        <label class="form_label">Arrival Airport</label>
+                        <div class="custom-multiselect" id="arrival_multiselect">
+                            <button type="button" class="multiselect-toggle" id="arrival_toggle">
+                                <span class="placeholder">Select arrival airports...</span>
+                                <span class="multiselect-chevron mdi mdi-chevron-down"></span>
+                            </button>
+                            <div class="multiselect-dropdown" id="arrival_dropdown">
+                                <div class="multiselect-search">
+                                    <input type="text" id="arrival_search" placeholder="Search airports...">
+                                </div>
+                                <ul class="multiselect-options" id="arrival_options">
+                                    <!-- Options will be populated by JavaScript -->
+                                </ul>
+                                <div class="multiselect-actions">
+                                    <button type="button" class="multiselect-select-all" id="arrival_select_all">Select All</button>
+                                    <button type="button" class="multiselect-clear-all" id="arrival_clear_all">Clear All</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="parameters_row">
+                    <div class="parameters_group">
+                        <label class="checkbox_label">
+                            <input type="checkbox" class="checkbox_input" id="include_published_fares" checked>
+                            <span>Include published fares</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="parameters_summary" id="parameters_summary">
+                    <div class="parameters_summary_title">Export Summary:</div>
+                    <div class="parameters_summary_content" id="summary_content">
+                        <span class="summary_item">No parameters selected</span>
+                    </div>
+                </div>
+                
+                <div class="parameters_row" style="margin-top: 15px;">
+                    <div class="parameters_group" style="display: flex; gap: 8px; align-items: center;">
+                        <button class="export_action_button" id="create_export_button">
+                            <span class="mdi mdi-export"></span>
+                            Create ATPCO Export
+                        </button>
+                        <button class="clear_button" id="clear_parameters_button">
+                            <span class="mdi mdi-refresh"></span>
+                            Clear Parameters
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Files Table Card -->
+            <div class="files_card" id="files_table_card">
+                <div class="files_card_header">
+                    <div class="files_card_title" id="table_title">
+                        <span class="mdi mdi-file-export"></span>
+                        ATPCO Export Files
+                    </div>
+                    <div class="rows_per_page">
+                        <span>Rows:</span>
+                        <select class="rows_select" id="rows_per_page">
+                            <option value="10">10</option>
+                            <option value="25" selected>25</option>
+                            <option value="50">50</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="table_container">
+                    <table class="data_table">
+                        <thead class="table_header">
+                            <tr>
+                                <th class="col_id">#</th>
+                                <th class="col_filename">File name</th>
+                                <th class="col_date">Date of creation</th>
+                                <th class="col_size">Size (byte)</th>
+                                <th class="col_download">Download</th>
+                                <th class="col_action">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="table_body" id="files_table_body">
+                            <!-- Table rows will be inserted here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="pagination" id="pagination_container">
+                    <div class="pagination_info" id="pagination_info"></div>
+                    <div class="pagination_controls">
+                        <button class="pagination_button" id="prev_page">
+                            <span class="mdi mdi-chevron-left"></span>
+                            Prev
+                        </button>
+                        <div class="pagination_numbers" id="page_numbers"></div>
+                        <button class="pagination_button" id="next_page">
+                            Next
+                            <span class="mdi mdi-chevron-right"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span class="mdi mdi-alert-circle-outline"></span>
+                    Confirm Delete
+                </div>
+                <button class="modal-close" id="closeDeleteModal">
+                    <span class="mdi mdi-close"></span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this ATPCO export file? This action cannot be undone.</p>
+                <p id="delete_file_name" style="font-weight: 600; margin-top: 10px;"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-button secondary" id="cancelDelete">Cancel</button>
+                <button class="modal-button" id="confirmDelete">
+                    <span class="mdi mdi-delete"></span>
+                    Delete File
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Progress Modal -->
+    <div class="modal-overlay" id="exportProgressModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span class="mdi mdi-export"></span>
+                    ATPCO Export in Progress
+                </div>
+            </div>
+            <div class="modal-body">
+                <p>Please wait while the ATPCO export file is being generated...</p>
+                <div style="text-align: center; margin: 20px 0;">
+                    <div class="loading" style="margin: 0 auto; width: 40px; height: 40px; border-width: 3px;"></div>
+                </div>
+                <p style="text-align: center; color: #64748b; font-size: 12px;">This may take a few moments depending on the amount of data.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Backdrop for closing dropdowns -->
+    <div class="dropdown-backdrop" id="dropdownBackdrop"></div>
+
+    <script>
+        // Airport data
+        const airports = [
+            { code: "DAC", name: "Dhaka, Bangladesh" },
+            { code: "CGP", name: "Chittagong, Bangladesh" },
+            { code: "JSR", name: "Jessore, Bangladesh" },
+            { code: "ZYL", name: "Sylhet, Bangladesh" },
+            { code: "BKK", name: "Bangkok, Thailand" },
+            { code: "KUL", name: "Kuala Lumpur, Malaysia" },
+            { code: "DOH", name: "Doha, Qatar" },
+            { code: "DXB", name: "Dubai, UAE" }
+        ];
+
+        // ATPCO Export files data
+        let atpcoFiles = [
+            { 
+                id: 1,
+                fileName: "dupPublishATPCO-[6207-]142727.xls", 
+                dateCreated: "26/08/2025 12:43:37", 
+                size: "51200", 
+                downloadUrl: "#",
+                period: "winter2020-2021",
+                departureAirports: ["DAC"],
+                arrivalAirports: ["BKK"]
+            },
+            { 
+                id: 2,
+                fileName: "dupPublishATPCO-[6207-]142702.xls", 
+                dateCreated: "26/08/2025 12:43:37", 
+                size: "51200", 
+                downloadUrl: "#",
+                period: "winter2020-2021",
+                departureAirports: ["DAC", "CGP"],
+                arrivalAirports: ["DXB"]
+            },
+            { 
+                id: 3,
+                fileName: "dupPublishATPCO-25102020-27032021_Winter_Season_2020-2021[6207-].xls", 
+                dateCreated: "26/08/2025 12:43:37", 
+                size: "51200", 
+                downloadUrl: "#",
+                period: "winter2020-2021",
+                departureAirports: ["DAC"],
+                arrivalAirports: ["KUL", "BKK"]
+            },
+            { 
+                id: 4,
+                fileName: "dupPublishATPCO-[6207-].xls", 
+                dateCreated: "26/08/2025 12:43:37", 
+                size: "51200", 
+                downloadUrl: "#",
+                period: "summer2020",
+                departureAirports: ["CGP"],
+                arrivalAirports: ["DOH"]
+            },
+            { 
+                id: 5,
+                fileName: "dupPublishATPCO-25102020-27032021_Winter_Season_2020-2021[-6207].xls", 
+                dateCreated: "26/08/2025 12:43:37", 
+                size: "43008", 
+                downloadUrl: "#",
+                period: "winter2020-2021",
+                departureAirports: ["JSR", "ZYL"],
+                arrivalAirports: ["BKK", "KUL"]
+            },
+            { 
+                id: 6,
+                fileName: "dupPublishATPCO-.xls", 
+                dateCreated: "26/08/2025 12:43:37", 
+                size: "76800", 
+                downloadUrl: "#",
+                period: "summer2019",
+                departureAirports: ["DAC"],
+                arrivalAirports: ["DXB", "DOH"]
+            },
+            { 
+                id: 7,
+                fileName: "dupPublishATPCO-25102020-27032021_Winter_Season_2020-2021.xls", 
+                dateCreated: "26/08/2025 12:43:37", 
+                size: "76800", 
+                downloadUrl: "#",
+                period: "winter2020-2021",
+                departureAirports: ["DAC", "CGP", "JSR"],
+                arrivalAirports: ["BKK", "KUL", "DXB"]
+            },
+            { 
+                id: 8,
+                fileName: "PublishATPCO-29032020-24102020_Summer_Season_2020[6707-6207].xls", 
+                dateCreated: "26/08/2025 12:43:37", 
+                size: "21504", 
+                downloadUrl: "#",
+                period: "summer2020",
+                departureAirports: ["DAC"],
+                arrivalAirports: ["BKK"]
+            },
+            { 
+                id: 9,
+                fileName: "PublishATPCO-31032019-26102019_Summer_Season_2019[,6207-,6707].xls", 
+                dateCreated: "26/08/2025 12:43:37", 
+                size: "22528", 
+                downloadUrl: "#",
+                period: "summer2019",
+                departureAirports: ["DAC", "CGP"],
+                arrivalAirports: ["DXB", "DOH"]
+            },
+            { 
+                id: 10,
+                fileName: "PublishATPCO-32418 PM.xls", 
+                dateCreated: "26/08/2025 12:43:37", 
+                size: "13824", 
+                downloadUrl: "#",
+                period: "summer2020",
+                departureAirports: ["ZYL"],
+                arrivalAirports: ["KUL"]
+            },
+            { 
+                id: 11,
+                fileName: "PublishATPCO-32356 PM.xls", 
+                dateCreated: "26/08/2025 12:43:37", 
+                size: "13824", 
+                downloadUrl: "#",
+                period: "summer2020",
+                departureAirports: ["JSR"],
+                arrivalAirports: ["BKK"]
+            },
+            { 
+                id: 12,
+                fileName: "PublishATPCO-32322 PM.xls", 
+                dateCreated: "26/08/2025 12:43:37", 
+                size: "13824", 
+                downloadUrl: "#",
+                period: "summer2019",
+                departureAirports: ["DAC"],
+                arrivalAirports: ["DXB"]
+            },
+            { 
+                id: 13,
+                fileName: "PublishATPCO-32313 PM.xls", 
+                dateCreated: "26/08/2025 12:43:37", 
+                size: "13824", 
+                downloadUrl: "#",
+                period: "summer2019",
+                departureAirports: ["CGP"],
+                arrivalAirports: ["DOH"]
+            },
+            { 
+                id: 14,
+                fileName: "PublishATPCO-.xls", 
+                dateCreated: "26/08/2025 12:43:37", 
+                size: "13824", 
+                downloadUrl: "#",
+                period: "summer2020",
+                departureAirports: ["DAC"],
+                arrivalAirports: ["BKK"]
+            }
+        ];
+
+        // Multi-select state
+        let departureSelected = [];
+        let arrivalSelected = [];
+        let filteredDepartureAirports = [...airports];
+        let filteredArrivalAirports = [...airports];
+
+        // Pagination state
+        let filteredFiles = [...atpcoFiles];
+        let currentPage = 1;
+        let rowsPerPage = 25;
+        let totalPages = 1;
+        let currentDeleteId = null;
+
+        // Generate a new file ID
+        function generateFileId() {
+            return atpcoFiles.length > 0 ? Math.max(...atpcoFiles.map(f => f.id)) + 1 : 1;
+        }
+
+        // Format current date for file creation
+        function getCurrentDateTime() {
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = now.getFullYear();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            
+            return `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
+        }
+
+        // Get period display name
+        function getPeriodDisplayName(periodValue) {
+            switch(periodValue) {
+                case 'summer2020': return 'Summer Season 2020';
+                case 'winter2020-2021': return 'Winter Season 2020-2021';
+                case 'summer2019': return 'Summer Season 2019';
+                case 'custom': return 'Custom Period';
+                default: return 'Not specified';
+            }
+        }
+
+        // Generate filename based on selections
+        function generateFilename() {
+            const periodSelect = document.getElementById('period_select');
+            const period = periodSelect.value;
+            const includePublished = document.getElementById('include_published_fares').checked;
+            const timestamp = new Date().getTime();
+            
+            let filename = includePublished ? 'PublishATPCO' : 'dupPublishATPCO';
+            
+            if (period) {
+                const periodName = getPeriodDisplayName(period);
+                filename += `-${periodName.replace(/\s+/g, '_')}`;
+            }
+            
+            if (departureSelected.length > 0 || arrivalSelected.length > 0) {
+                const deps = departureSelected.length > 0 ? departureSelected.join('-') : '';
+                const arrs = arrivalSelected.length > 0 ? arrivalSelected.join('-') : '';
+                filename += `-[${deps}-${arrs}]`;
+            }
+            
+            filename += `-${timestamp}.xls`;
+            
+            return filename;
+        }
+
+        // Generate file size based on selections
+        function generateFileSize() {
+            let baseSize = 10240; // 10KB base
+            baseSize += departureSelected.length * 2048;
+            baseSize += arrivalSelected.length * 2048;
+            
+            const periodSelect = document.getElementById('period_select');
+            if (periodSelect.value) baseSize += 10240;
+            
+            const includePublished = document.getElementById('include_published_fares').checked;
+            if (includePublished) baseSize += 5120;
+            
+            return baseSize.toString();
+        }
+
+        // Update parameters summary
+        function updateParametersSummary() {
+            const summaryContent = document.getElementById('summary_content');
+            const periodSelect = document.getElementById('period_select');
+            const includePublished = document.getElementById('include_published_fares').checked;
+            
+            let summaryItems = [];
+            
+            // Period
+            if (periodSelect.value) {
+                summaryItems.push(`<span class="summary_item">Period: ${getPeriodDisplayName(periodSelect.value)}</span>`);
+            }
+            
+            // Departure airports
+            if (departureSelected.length > 0) {
+                const departureCodes = departureSelected.join(', ');
+                summaryItems.push(`<span class="summary_item">Departure: ${departureCodes}</span>`);
+            }
+            
+            // Arrival airports
+            if (arrivalSelected.length > 0) {
+                const arrivalCodes = arrivalSelected.join(', ');
+                summaryItems.push(`<span class="summary_item">Arrival: ${arrivalCodes}</span>`);
+            }
+            
+            // Include published fares
+            summaryItems.push(`<span class="summary_item">Published Fares: ${includePublished ? 'Included' : 'Excluded'}</span>`);
+            
+            // File type
+            const fileType = includePublished ? 'Published ATPCO' : 'Duplicate ATPCO';
+            summaryItems.push(`<span class="summary_item">File Type: ${fileType}</span>`);
+            
+            if (summaryItems.length > 0) {
+                summaryContent.innerHTML = summaryItems.join('');
+            } else {
+                summaryContent.innerHTML = '<span class="summary_item">No parameters selected</span>';
+            }
+        }
+
+        // Export function - creates a new ATPCO file
+        function createATPCOExport() {
+            // Validate that at least some parameters are selected
+            const periodSelect = document.getElementById('period_select');
+            if (!periodSelect.value) {
+                alert('Please select a period for the export.');
+                return;
+            }
+            
+            if (departureSelected.length === 0 && arrivalSelected.length === 0) {
+                const confirmExport = confirm('No airports selected. Export will include all airports. Continue?');
+                if (!confirmExport) return;
+            }
+            
+            // Show progress modal
+            const exportModal = document.getElementById('exportProgressModal');
+            exportModal.classList.add('active');
+            
+            // Simulate export process (2 seconds)
+            setTimeout(() => {
+                // Create new file entry
+                const newFile = {
+                    id: generateFileId(),
+                    fileName: generateFilename(),
+                    dateCreated: getCurrentDateTime(),
+                    size: generateFileSize(),
+                    downloadUrl: "#",
+                    period: periodSelect.value,
+                    departureAirports: [...departureSelected],
+                    arrivalAirports: [...arrivalSelected]
+                };
+                
+                // Add to beginning of array
+                atpcoFiles.unshift(newFile);
+                
+                // Reset to first page and refresh
+                currentPage = 1;
+                filteredFiles = [...atpcoFiles];
+                renderATPCOTable();
+                
+                // Close progress modal
+                exportModal.classList.remove('active');
+                
+                // Show success message
+                alert(`ATPCO export file created successfully!\n\nFile: ${newFile.fileName}\nSize: ${formatFileSize(newFile.size)}\nAdded to the list.`);
+                
+                // Highlight the new row
+                const newRow = document.querySelector(`tr:first-child`);
+                if (newRow) {
+                    newRow.classList.add('new-file-row');
+                    setTimeout(() => {
+                        newRow.classList.remove('new-file-row');
+                    }, 2000);
+                }
+                
+                // Clear parameters after export
+                clearParameters();
+            }, 2000);
+        }
+
+        // Clear all parameters
+        function clearParameters() {
+            document.getElementById('period_select').value = '';
+            
+            departureSelected = [];
+            arrivalSelected = [];
+            
+            // Update UI for multi-selects
+            document.querySelectorAll('.multiselect-option input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            
+            // Update toggle buttons
+            const departureToggle = document.getElementById('departure_toggle');
+            const arrivalToggle = document.getElementById('arrival_toggle');
+            
+            departureToggle.querySelector('.placeholder').textContent = 'Select departure airports...';
+            departureToggle.querySelector('.placeholder').style.display = 'inline';
+            const departureItems = departureToggle.querySelector('.selected-items');
+            if (departureItems) departureItems.remove();
+            const departureCount = departureToggle.querySelector('.selected-count');
+            if (departureCount) departureCount.remove();
+            
+            arrivalToggle.querySelector('.placeholder').textContent = 'Select arrival airports...';
+            arrivalToggle.querySelector('.placeholder').style.display = 'inline';
+            const arrivalItems = arrivalToggle.querySelector('.selected-items');
+            if (arrivalItems) arrivalItems.remove();
+            const arrivalCount = arrivalToggle.querySelector('.selected-count');
+            if (arrivalCount) arrivalCount.remove();
+            
+            document.getElementById('include_published_fares').checked = true;
+            
+            // Update summary
+            updateParametersSummary();
+        }
+
+        // Custom Multi-Select Functions
+        function initializeMultiSelect(selectId, optionsId, toggleId, dropdownId, searchId, selectAllId, clearAllId, selectedArray, filteredArray) {
+            const toggle = document.getElementById(toggleId);
+            const dropdown = document.getElementById(dropdownId);
+            const searchInput = document.getElementById(searchId);
+            const selectAllBtn = document.getElementById(selectAllId);
+            const clearAllBtn = document.getElementById(clearAllId);
+            const optionsContainer = document.getElementById(optionsId);
+
+            // Populate options
+            function populateOptions() {
+                optionsContainer.innerHTML = '';
+                filteredArray.forEach(airport => {
+                    const li = document.createElement('li');
+                    li.className = 'multiselect-option';
+                    li.innerHTML = `
+                        <input type="checkbox" id="${selectId}_${airport.code}" value="${airport.code}">
+                        <label for="${selectId}_${airport.code}">${airport.code} - ${airport.name}</label>
+                    `;
+                    
+                    const checkbox = li.querySelector('input');
+                    checkbox.checked = selectedArray.includes(airport.code);
+                    
+                    checkbox.addEventListener('change', function() {
+                        if (this.checked) {
+                            if (!selectedArray.includes(airport.code)) {
+                                selectedArray.push(airport.code);
+                            }
+                        } else {
+                            const index = selectedArray.indexOf(airport.code);
+                            if (index > -1) {
+                                selectedArray.splice(index, 1);
+                            }
+                        }
+                        updateToggleText();
+                        updateParametersSummary();
+                    });
+                    
+                    optionsContainer.appendChild(li);
+                });
+            }
+
+            // Update toggle button text
+            function updateToggleText() {
+                const placeholder = toggle.querySelector('.placeholder');
+                const selectedItemsContainer = toggle.querySelector('.selected-items');
+                
+                // Remove existing selected items container
+                if (selectedItemsContainer) {
+                    selectedItemsContainer.remove();
+                }
+                
+                if (selectedArray.length === 0) {
+                    placeholder.textContent = `Select ${selectId.includes('departure') ? 'departure' : 'arrival'} airports...`;
+                    placeholder.style.display = 'inline';
+                } else {
+                    placeholder.style.display = 'none';
+                    
+                    // Create container for selected items
+                    const itemsContainer = document.createElement('span');
+                    itemsContainer.className = 'selected-items';
+                    
+                    // Show selected airport codes
+                    const selectedCodes = selectedArray.map(code => code).join(', ');
+                    itemsContainer.textContent = selectedCodes;
+                    
+                    // Add count badge
+                    const countSpan = document.createElement('span');
+                    countSpan.className = 'selected-count';
+                    countSpan.textContent = selectedArray.length;
+                    
+                    // Clear existing content and add new elements
+                    toggle.innerHTML = '';
+                    toggle.appendChild(placeholder);
+                    toggle.appendChild(itemsContainer);
+                    toggle.appendChild(countSpan);
+                    toggle.appendChild(document.querySelector('.multiselect-chevron'));
+                }
+            }
+
+            // Filter options based on search
+            function filterOptions(searchTerm) {
+                filteredArray = airports.filter(airport => 
+                    airport.code.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    airport.name.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+                populateOptions();
+            }
+
+            // Toggle dropdown
+            function toggleDropdown() {
+                const isActive = dropdown.classList.contains('active');
+                const backdrop = document.getElementById('dropdownBackdrop');
+                
+                // Close all other dropdowns
+                document.querySelectorAll('.multiselect-dropdown.active').forEach(d => {
+                    if (d !== dropdown) {
+                        d.classList.remove('active');
+                        d.previousElementSibling.classList.remove('active');
+                    }
+                });
+                
+                if (!isActive) {
+                    dropdown.classList.add('active');
+                    toggle.classList.add('active');
+                    backdrop.classList.add('active');
+                    searchInput.focus();
+                } else {
+                    dropdown.classList.remove('active');
+                    toggle.classList.remove('active');
+                    backdrop.classList.remove('active');
+                }
+            }
+
+            // Select all options
+            function selectAll() {
+                selectedArray.length = 0;
+                airports.forEach(airport => {
+                    selectedArray.push(airport.code);
+                });
+                populateOptions();
+                updateToggleText();
+                updateParametersSummary();
+            }
+
+            // Clear all selections
+            function clearAll() {
+                selectedArray.length = 0;
+                populateOptions();
+                updateToggleText();
+                updateParametersSummary();
+            }
+
+            // Initialize
+            populateOptions();
+            updateToggleText();
+
+            // Event listeners
+            toggle.addEventListener('click', toggleDropdown);
+            
+            searchInput.addEventListener('input', function() {
+                filterOptions(this.value);
+            });
+            
+            selectAllBtn.addEventListener('click', selectAll);
+            clearAllBtn.addEventListener('click', clearAll);
+
+            // Close dropdown when clicking outside
+            document.getElementById('dropdownBackdrop').addEventListener('click', function() {
+                dropdown.classList.remove('active');
+                toggle.classList.remove('active');
+                this.classList.remove('active');
+            });
+
+            // Close dropdown with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && dropdown.classList.contains('active')) {
+                    dropdown.classList.remove('active');
+                    toggle.classList.remove('active');
+                    document.getElementById('dropdownBackdrop').classList.remove('active');
+                }
+            });
+        }
+
+        function renderATPCOTable() {
+            const tbody = document.getElementById('files_table_body');
+            tbody.innerHTML = '';
+            
+            // Calculate pagination
+            const startIndex = (currentPage - 1) * rowsPerPage;
+            const endIndex = startIndex + rowsPerPage;
+            const paginatedFiles = filteredFiles.slice(startIndex, endIndex);
+            totalPages = Math.ceil(filteredFiles.length / rowsPerPage);
+            
+            // Update pagination info
+            document.getElementById('pagination_info').textContent = 
+                `Showing ${startIndex + 1} to ${Math.min(endIndex, filteredFiles.length)} of ${filteredFiles.length} entries`;
+            
+            if (paginatedFiles.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td colspan="6" class="no_data_message">
+                        <span class="mdi mdi-database-search" style="font-size: 24px; margin-bottom: 8px; display: block; color: #94a3b8;"></span>
+                        No ATPCO export files found.
+                    </td>
+                `;
+                tbody.appendChild(row);
+                
+                // Hide pagination if no data
+                document.getElementById('pagination_container').style.display = 'none';
+                return;
+            } else {
+                document.getElementById('pagination_container').style.display = 'flex';
+            }
+            
+            paginatedFiles.forEach((file, index) => {
+                const row = document.createElement('tr');
+                const serialNo = startIndex + index + 1;
+                
+                row.innerHTML = `
+                    <td class="col_id">${serialNo}</td>
+                    <td class="col_filename">
+                        <div class="filename-text">${file.fileName}</div>
+                    </td>
+                    <td class="col_date">
+                        <div>${file.dateCreated}</div>
+                    </td>
+                    <td class="col_size">
+                        <div style="text-align: right;">${formatFileSize(file.size)}</div>
+                    </td>
+                    <td class="col_download">
+                        <a href="${file.downloadUrl}" class="action_link" title="Download File" download="${file.fileName}">
+                            <span class="mdi mdi-download"></span>
+                            Download
+                        </a>
+                    </td>
+                    <td class="col_action">
+                        <a href="#" class="delete_link delete-file" data-id="${file.id}" title="Delete File">
+                            <span class="mdi mdi-delete"></span>
+                            Delete
+                        </a>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            // Render pagination controls
+            renderPaginationControls();
+            
+            // Add event listeners for delete buttons
+            addTableEventListeners();
+        }
+
+        function addTableEventListeners() {
+            // Delete file links
+            document.querySelectorAll('.delete-file').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const id = parseInt(this.getAttribute('data-id'));
+                    showDeleteModal(id);
+                });
+            });
+            
+            // File name click (for future expansion)
+            document.querySelectorAll('.filename-text').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // Could add preview functionality here
+                });
+            });
+            
+            // Download links
+            document.querySelectorAll('.action_link[download]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const filename = this.getAttribute('download');
+                    alert(`Downloading file: ${filename}\n\nNote: This is a demo. In a real application, this would download the actual file.`);
+                });
+            });
+        }
+
+        function renderPaginationControls() {
+            const pageNumbersContainer = document.getElementById('page_numbers');
+            pageNumbersContainer.innerHTML = '';
+            
+            // Calculate page range to show
+            let startPage = Math.max(1, currentPage - 2);
+            let endPage = Math.min(totalPages, currentPage + 2);
+            
+            // Adjust if we're near the start
+            if (currentPage <= 3) {
+                endPage = Math.min(5, totalPages);
+            }
+            
+            // Adjust if we're near the end
+            if (currentPage >= totalPages - 2) {
+                startPage = Math.max(1, totalPages - 4);
+            }
+            
+            // Create page number buttons
+            for (let i = startPage; i <= endPage; i++) {
+                const pageButton = document.createElement('div');
+                pageButton.className = 'page_number';
+                if (i === currentPage) {
+                    pageButton.classList.add('active');
+                }
+                pageButton.textContent = i;
+                pageButton.addEventListener('click', () => {
+                    currentPage = i;
+                    renderATPCOTable();
+                });
+                pageNumbersContainer.appendChild(pageButton);
+            }
+            
+            // Update button states
+            document.getElementById('prev_page').disabled = currentPage === 1;
+            document.getElementById('next_page').disabled = currentPage === totalPages;
+            
+            // Add event listeners to pagination buttons
+            document.getElementById('prev_page').onclick = () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderATPCOTable();
+                }
+            };
+            
+            document.getElementById('next_page').onclick = () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderATPCOTable();
+                }
+            };
+        }
+
+        function formatFileSize(bytes) {
+            bytes = parseInt(bytes);
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function showDeleteModal(id) {
+            const file = atpcoFiles.find(f => f.id === id);
+            if (!file) return;
+            
+            currentDeleteId = id;
+            document.getElementById('delete_file_name').textContent = file.fileName;
+            document.getElementById('deleteModal').classList.add('active');
+        }
+
+        function deleteFile() {
+            if (!currentDeleteId) return;
+            
+            // Remove file from array
+            atpcoFiles = atpcoFiles.filter(file => file.id !== currentDeleteId);
+            filteredFiles = filteredFiles.filter(file => file.id !== currentDeleteId);
+            
+            // Re-render table
+            renderATPCOTable();
+            closeDeleteModal();
+            
+            // Show confirmation message
+            alert('File deleted successfully.');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.remove('active');
+            currentDeleteId = null;
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize custom multi-selects
+            initializeMultiSelect(
+                'departure',
+                'departure_options',
+                'departure_toggle',
+                'departure_dropdown',
+                'departure_search',
+                'departure_select_all',
+                'departure_clear_all',
+                departureSelected,
+                filteredDepartureAirports
+            );
+            
+            initializeMultiSelect(
+                'arrival',
+                'arrival_options',
+                'arrival_toggle',
+                'arrival_dropdown',
+                'arrival_search',
+                'arrival_select_all',
+                'arrival_clear_all',
+                arrivalSelected,
+                filteredArrivalAirports
+            );
+            
+            // Initial render with all files
+            renderATPCOTable();
+            
+            // Update parameters summary
+            updateParametersSummary();
+            
+            // Set up sidebar and navigation
+            const sidebar = document.getElementById('main_sidebar');
+            const content = document.getElementById('main_content');
+            const toggleBtn = document.getElementById('sidebar_toggle_header');
+            const toggleIcon = document.getElementById('sidebar_toggle_icon');
+            const mobileOverlay = document.getElementById('mobileOverlay');
+            const isMobile = window.innerWidth <= 768;
+            
+            // Add data-title attributes for tooltips
+            document.querySelectorAll('.menu_item').forEach(menuItem => {
+                const menuText = menuItem.querySelector('.menu_item_text');
+                if (menuText) {
+                    menuItem.setAttribute('data-title', menuText.textContent);
+                }
+            });
+            
+            // Menu state management
+            const menuState = {
+                'menu_classes': false,
+                'menu_fares': false,
+                'menu_taxes': false,
+                'menu_others': true
+            };
+            
+            // Menu functionality
+            function toggleMenu(menuId) {
+                const menuItem = document.getElementById(menuId);
+                const submenu = document.getElementById(`submenu_${menuId.split('_')[1]}`);
+                
+                if (!menuItem || !submenu) return;
+                
+                if (menuState[menuId]) {
+                    menuItem.classList.remove('expanded');
+                    submenu.classList.remove('expanded');
+                    menuState[menuId] = false;
+                } else {
+                    // Close all other menus
+                    Object.keys(menuState).forEach(key => {
+                        if (key !== menuId && menuState[key]) {
+                            document.getElementById(key).classList.remove('expanded');
+                            document.getElementById(`submenu_${key.split('_')[1]}`).classList.remove('expanded');
+                            menuState[key] = false;
+                        }
+                    });
+                    
+                    menuItem.classList.add('expanded');
+                    submenu.classList.add('expanded');
+                    menuState[menuId] = true;
+                }
+            }
+            
+            // Set up menu click handlers
+            document.querySelectorAll('.menu_item').forEach(menuItem => {
+                const menuId = menuItem.id;
+                menuItem.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    toggleMenu(menuId);
+                });
+            });
+            
+            // Initialize sidebar state
+            if (isMobile) {
+                sidebar.classList.add('collapsed');
+                content.classList.add('collapsed');
+            } else {
+                sidebar.classList.remove('collapsed');
+                content.classList.remove('collapsed');
+            }
+            
+            // Toggle sidebar
+            function toggleSidebar() {
+                if (isMobile) {
+                    sidebar.classList.toggle('mobile-open');
+                    mobileOverlay.classList.toggle('active');
+                    
+                    if (sidebar.classList.contains('mobile-open')) {
+                        toggleIcon.classList.remove('mdi-menu');
+                        toggleIcon.classList.add('mdi-close');
+                    } else {
+                        toggleIcon.classList.remove('mdi-close');
+                        toggleIcon.classList.add('mdi-menu');
+                    }
+                } else {
+                    sidebar.classList.toggle('collapsed');
+                    content.classList.toggle('collapsed');
+                    
+                    if (sidebar.classList.contains('collapsed')) {
+                        toggleIcon.classList.remove('mdi-menu');
+                        toggleIcon.classList.add('mdi-chevron-right');
+                    } else {
+                        toggleIcon.classList.remove('mdi-chevron-right');
+                        toggleIcon.classList.add('mdi-menu');
+                    }
+                }
+            }
+            
+            // Event listeners
+            toggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleSidebar();
+            });
+            
+            mobileOverlay.addEventListener('click', () => {
+                if (isMobile) {
+                    sidebar.classList.remove('mobile-open');
+                    mobileOverlay.classList.remove('active');
+                    toggleIcon.classList.remove('mdi-close');
+                    toggleIcon.classList.add('mdi-menu');
+                }
+            });
+            
+            // Export and Clear functionality
+            document.getElementById('create_export_button').addEventListener('click', createATPCOExport);
+            document.getElementById('clear_parameters_button').addEventListener('click', clearParameters);
+            document.getElementById('refresh_button').addEventListener('click', () => {
+                filteredFiles = [...atpcoFiles];
+                currentPage = 1;
+                renderATPCOTable();
+            });
+            
+            // Update summary when parameters change
+            document.getElementById('period_select').addEventListener('change', updateParametersSummary);
+            document.getElementById('include_published_fares').addEventListener('change', updateParametersSummary);
+            
+            // Rows per page change
+            document.getElementById('rows_per_page').addEventListener('change', function() {
+                rowsPerPage = parseInt(this.value);
+                currentPage = 1;
+                renderATPCOTable();
+            });
+            
+            // Modal functionality
+            document.getElementById('closeDeleteModal').addEventListener('click', closeDeleteModal);
+            document.getElementById('cancelDelete').addEventListener('click', closeDeleteModal);
+            document.getElementById('confirmDelete').addEventListener('click', deleteFile);
+            
+            // Close modals when clicking outside
+            document.querySelectorAll('.modal-overlay').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        if (this.id === 'deleteModal') closeDeleteModal();
+                        if (this.id === 'exportProgressModal') this.classList.remove('active');
+                    }
+                });
+            });
+            
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                const newIsMobile = window.innerWidth <= 768;
+                if (isMobile !== newIsMobile) {
+                    window.location.reload();
+                }
+            });
+        });
+    </script>
+        <div class="theme-fab">
+            <div class="theme-picker-panel" id="tpPanel">
+                <div class="tp-circle" data-theme="mono" style="background:#111827" title="Mono" onclick="pssSet('mono')"></div>
+                <div class="tp-circle" data-theme="midnight" style="background:#831843" title="Midnight" onclick="pssSet('midnight')"></div>
+                <div class="tp-circle" data-theme="indigo" style="background:#312e81" title="Indigo" onclick="pssSet('indigo')"></div>
+                <div class="tp-circle" data-theme="ocean" style="background:#0c4a6e" title="Ocean" onclick="pssSet('ocean')"></div>
+                <div class="tp-circle" data-theme="emerald" style="background:#064e3b" title="Emerald" onclick="pssSet('emerald')"></div>
+                <div class="tp-circle" data-theme="forest" style="background:#10b981" title="Forest" onclick="pssSet('forest')"></div>
+                <div class="tp-circle" data-theme="sky" style="background:#0284c7" title="Sky" onclick="pssSet('sky')"></div>
+                <div class="tp-circle" data-theme="amethyst" style="background:#7c3aed" title="Amethyst" onclick="pssSet('amethyst')"></div>
+                <div class="tp-circle" data-theme="sunrise" style="background:#eab308" title="Sunrise" onclick="pssSet('sunrise')"></div>
+                <button class="tp-x" onclick="document.getElementById('tpPanel').classList.remove('open')">&#x2715;</button>
+            </div>
+            <button class="tp-fab" onclick="document.getElementById('tpPanel').classList.toggle('open')" title="Theme">
+                <span class="mdi mdi-palette-outline"></span>
+            </button>
+        </div>
+    <script>
+        (function(){
+            var t = localStorage.getItem('pss_theme') || 'sky';
+            document.documentElement.setAttribute('data-theme', t);
+            document.addEventListener('DOMContentLoaded', function(){
+                document.querySelectorAll('.tp-circle').forEach(function(el){
+                    el.classList.toggle('active', el.getAttribute('data-theme') === t);
+                });
+            });
+        })();
+        function pssSet(name){
+            document.documentElement.setAttribute('data-theme', name);
+            localStorage.setItem('pss_theme', name);
+            document.querySelectorAll('.tp-circle').forEach(function(el){
+                el.classList.toggle('active', el.getAttribute('data-theme') === name);
+            });
+            document.getElementById('tpPanel').classList.remove('open');
+        }
+    </script>
+</body>
+</html>

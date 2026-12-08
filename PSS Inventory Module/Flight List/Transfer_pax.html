@@ -1,0 +1,3129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passenger Transfer | US-Bangla Inventory</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* --- CORE VARIABLES (unchanged) --- */
+        :root {
+            --sidebar-bg: #00275e;
+            --header-highlight-bg: #1A3C7A;
+            --hover-bg: rgba(255, 255, 255, 0.1);
+            --hover-border: #d32f2f;
+            --sidebar-width: 260px;
+            --sidebar-collapsed-width: 60px;
+            --navy-blue: #00275e;
+            --text-grey: #b0c4de;
+            
+            --bg-body: #f4f7fa;
+            --card-bg: #ffffff;
+            --text-main: #333;
+            --border-color: #e2e8f0;
+            --input-bg: #f8fafc;
+            
+            --topbar-bg: #ffffff;
+            --topbar-height: 70px;
+            --topbar-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            --module-hover-bg: #d2e3fc;
+            
+            --module-inventory: #e8f5e9;
+            --module-pricing: #e3f2fd;
+            --module-sales: #fff3e0;
+            --module-postflight: #f3e5f5;
+            --module-reports: #eceff1;
+            --module-admin: #ffebee;
+            
+            --module-inventory-text: #2e7d32;
+            --module-pricing-text: #1565c0;
+            --module-sales-text: #ef6c00;
+            --module-postflight-text: #7b1fa2;
+            --module-reports-text: #455a64;
+            --module-admin-text: #c62828;
+
+            --original-flight-bg: #e8f5e9;
+            --destination-flight-bg: #e3f2fd;
+            --original-border: #2e7d32;
+            --destination-border: #1565c0;
+            --transfer-button-bg: #001f3f;
+            
+            --pnr-drag-bg: #e1f0fa;
+            --table-header-bg: #f0f4f8;
+            --table-header-text: #00275e;
+            --table-header-border: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            margin: 0;
+            padding: 0;
+            display: flex; 
+            min-height: 100vh;
+            transition: margin-left 0.3s ease;
+            overflow: hidden;
+        }
+
+        /* --- SIDEBAR STYLES --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background-color: var(--sidebar-bg);
+            color: #ffffff;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.15);
+            z-index: 1000;
+            transition: width 0.3s ease, transform 0.3s ease;
+        }
+
+        .sidebar.collapsed { width: var(--sidebar-collapsed-width); }
+
+        .sidebar.collapsed .sidebar-brand-text { display: none; }
+
+        .sidebar.collapsed .feature-link span,
+        .sidebar.collapsed .submodule-header,
+        .sidebar.collapsed .submenu-item span,
+        .sidebar.collapsed .toggle-icon { display: none; }
+        .sidebar.collapsed .submenu-items { display: none !important; }
+
+        .sidebar.collapsed .feature-link {
+            padding: 10px;
+            justify-content: center;
+            border-left: 3px solid transparent;
+        }
+        .sidebar.collapsed .feature-link i { margin-right: 0; font-size: 15px; }
+        .sidebar.collapsed .feature-link:hover { padding-left: 10px; }
+
+        .sidebar-brand-link { text-decoration: none; color: inherit; }
+        .sidebar-brand {
+            padding: 14px 16px;
+            background-color: rgba(0,0,0,0.2);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            min-height: 58px;
+        }
+        .brand-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 0;
+        }
+        .brand-icon { font-size: 20px; color: #ffffff; flex-shrink: 0; }
+        .sidebar-brand-text {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+        .sidebar-toggle {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 7px;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+        }
+        .sidebar-toggle:hover { background-color: rgba(255, 255, 255, 0.1); }
+        .sidebar-menu { padding-bottom: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+
+        /* Sub-Module Headers */
+        .submodule-header {
+            background-color: var(--header-highlight-bg);
+            color: #fff;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+            margin-bottom: 2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        .submodule-header:first-of-type { margin-top: 0; }
+
+        /* Feature Links */
+        .feature-link {
+            display: flex;
+            align-items: center;
+            padding: 10px 12px 10px 22px;
+            color: var(--text-grey);
+            text-decoration: none;
+            font-size: 13.8px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        .feature-link i {
+            width: 17px;
+            font-size: 13.8px;
+            opacity: 0.7;
+            transition: 0.2s;
+            margin-right: 9px;
+            flex-shrink: 0;
+        }
+        .feature-link:hover {
+            background-color: var(--hover-bg);
+            color: #ffffff;
+            padding-left: 24px;
+            border-left-color: var(--hover-border);
+        }
+        .feature-link:hover i { opacity: 1; color: #ffffff; }
+        .feature-link.active {
+            background-color: var(--hover-bg);
+            color: white;
+            border-left-color: var(--hover-border);
+            font-weight: 600;
+        }
+        .feature-link.active i { opacity: 1; color: #ffffff; }
+
+        /* Submenu */
+        .submenu-trigger { justify-content: space-between; cursor: default; }
+        .submenu-trigger .link-content {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .submenu-trigger .link-content:hover { color: #fff; }
+        .toggle-icon {
+            font-size: 13px;
+            width: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            flex-shrink: 0;
+        }
+        .toggle-icon:hover { background: rgba(255,255,255,0.15); }
+        .sidebar .toggle-icon i { margin-right: 0; pointer-events: none; width: auto; font-size: 13px; opacity: 1; color: #fff; }
+        .submenu-trigger[aria-expanded="true"] .toggle-icon { transform: rotate(90deg); }
+        .submenu-items {
+            padding-left: 28px;
+            margin: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .submenu-items.expanded { max-height: 200px; }
+        .submenu-item {
+            display: flex;
+            align-items: center;
+            padding: 7px 10px;
+            color: var(--text-grey);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+            white-space: nowrap;
+            overflow: hidden;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, padding-left 0.2s, border-color 0.2s;
+        }
+        .submenu-item i { width: 14px; font-size: 11px; margin-right: 8px; opacity: 0.6; }
+        .submenu-item:hover {
+            background: var(--hover-bg);
+            color: #fff;
+            border-left-color: var(--hover-border);
+            padding-left: 14px;
+        }
+
+        /* Scrollbar */
+        .sidebar::-webkit-scrollbar { width: 5px; }
+        .sidebar::-webkit-scrollbar-track { background: transparent; }
+        .sidebar::-webkit-scrollbar-thumb { background: #3e5c9a; border-radius: 4px; }
+        .sidebar::-webkit-scrollbar-thumb:hover { background: #5a7ec4; }
+
+        /* --- TOP BAR STYLES (unchanged) --- */
+        .top-bar {
+            position: fixed;
+            left: var(--sidebar-width);
+            right: 0;
+            top: 0;
+            height: var(--topbar-height);
+            background-color: var(--topbar-bg);
+            box-shadow: var(--topbar-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            z-index: 999;
+            transition: left 0.3s ease;
+        }
+        .sidebar.collapsed + .top-bar { left: var(--sidebar-collapsed-width); }
+        .main-content {
+            margin-left: var(--sidebar-width);
+            margin-top: var(--topbar-height);
+            flex-grow: 1;
+            padding: 20px;
+            background-color: var(--bg-body);
+            transition: margin-left 0.3s ease;
+            min-height: calc(100vh - var(--topbar-height));
+            overflow: hidden;
+        }
+        .sidebar.collapsed + .top-bar + .main-content { margin-left: var(--sidebar-collapsed-width); }
+
+        .module-buttons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 10px 0;
+            flex-grow: 1;
+            max-width: calc(100% - 200px);
+        }
+        .module-btn {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            padding: 0 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-width: 160px;
+            height: 48px;
+            text-align: left;
+        }
+        .module-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        .module-btn i { font-size: 16px; width: 24px; text-align: center; }
+        .module-btn.inventory {
+            background-color: var(--module-inventory);
+            color: var(--module-inventory-text);
+            border-left: 4px solid var(--module-inventory-text);
+        }
+        .module-btn.inventory.active { background-color: #c8e6c9; font-weight: 700; }
+        .module-btn.pricing {
+            background-color: var(--module-pricing);
+            color: var(--module-pricing-text);
+            border-left: 4px solid var(--module-pricing-text);
+        }
+        .module-btn.pricing.active { background-color: #bbdefb; font-weight: 700; }
+        .module-btn.sales {
+            background-color: var(--module-sales);
+            color: var(--module-sales-text);
+            border-left: 4px solid var(--module-sales-text);
+        }
+        .module-btn.sales.active { background-color: #ffe0b2; font-weight: 700; }
+        .module-btn.postflight {
+            background-color: var(--module-postflight);
+            color: var(--module-postflight-text);
+            border-left: 4px solid var(--module-postflight-text);
+        }
+        .module-btn.postflight.active { background-color: #e1bee7; font-weight: 700; }
+        .module-btn.reports {
+            background-color: var(--module-reports);
+            color: var(--module-reports-text);
+            border-left: 4px solid var(--module-reports-text);
+        }
+        .module-btn.reports.active { background-color: #cfd8dc; font-weight: 700; }
+        .module-btn.administration {
+            background-color: var(--module-admin);
+            color: var(--module-admin-text);
+            border-left: 4px solid var(--module-admin-text);
+        }
+        .module-btn.administration.active { background-color: #ffcdd2; font-weight: 700; }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .admin-login {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease;
+            min-width: 160px;
+            border: 1px solid #e0e0e0;
+            background-color: #f8f9fa;
+        }
+        .admin-login:hover { background-color: #e9ecef; }
+        .admin-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00275e 0%, #1A3C7A 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            box-shadow: 0 2px 5px rgba(0, 39, 94, 0.3);
+        }
+        .admin-info {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .admin-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #00275e;
+        }
+        .admin-status {
+            font-size: 12px;
+            color: #5f6368;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #34a853;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* --- CONTENT HEADER (unchanged) --- */
+        .content-header {
+            padding: 10px 0 15px 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .content-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--sidebar-bg);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .content-title i {
+            color: var(--hover-border);
+            font-size: 22px;
+        }
+        .transfer-summary {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            background: #e6f0fa;
+            padding: 8px 20px;
+            border-radius: 40px;
+            border: 1px solid #bbd6fb;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.3px;
+        }
+        .transfer-summary i {
+            color: #1565c0;
+            font-size: 18px;
+        }
+        .back-to-list-btn {
+            background: var(--sidebar-bg);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 22px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 6px rgba(0,39,94,0.2);
+            white-space: nowrap;
+        }
+        .back-to-list-btn:hover {
+            background: #1A3C7A;
+        }
+
+        /* --- TRANSFER CONTAINER LAYOUT (unchanged) --- */
+        .transfer-container {
+            display: flex;
+            gap: 10px;
+            height: calc(100vh - var(--topbar-height) - 120px);
+            width: 100%;
+        }
+        .flight-section {
+            flex: 1;
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            border-top: 3px solid;
+            overflow: hidden;
+            height: 100%;
+        }
+        .original-flight {
+            border-top-color: var(--original-border);
+            background: linear-gradient(to bottom, var(--card-bg) 0%, #f9fdf9 100%);
+        }
+        .destination-flight {
+            border-top-color: var(--destination-border);
+            background: linear-gradient(to bottom, var(--card-bg) 0%, #f7fafe 100%);
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .original-flight .section-title { color: var(--original-border); }
+        .destination-flight .section-title { color: var(--destination-border); }
+        .section-icon { font-size: 16px; }
+
+        /* --- ORIGINAL FLIGHT CONTENT (unchanged) --- */
+        .original-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        .flight-details-container {
+            background: var(--input-bg);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .flight-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .flight-number-large {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--original-border);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .toggle-flight-details {
+            cursor: pointer;
+            font-size: 18px;
+            color: var(--original-border);
+            transition: transform 0.2s;
+        }
+        .toggle-flight-details:hover {
+            color: var(--hover-border);
+        }
+        .flight-date {
+            font-size: 13px;
+            color: #444;
+            font-weight: 600;
+        }
+        .flight-aircraft {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1a1a1a;
+            background: #e9ecef;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid #adb5bd;
+        }
+        .flight-route-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding: 8px;
+            background: white;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+        .route-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #1e293b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+        .route-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0a1c3a;
+        }
+        .route-arrow {
+            font-size: 18px;
+            color: var(--original-border);
+        }
+        .flight-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .stat-item {
+            background: white;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+        }
+        .stat-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #1e293b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 3px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .stat-value { font-size: 14px; font-weight: 700; color: #0d1b3a; display: inline-block; }
+        .total-seats-value { font-size: 14px; font-weight: 700; color: #0d1b3a; }
+        .occupancy-value { font-size: 12px; font-weight: 600; color: #2c3e50; margin-left: 8px; }
+        .confirmed-cancelled-container { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .confirmed-value { font-size: 14px; font-weight: 700; color: #0d1b3a; }
+        .cancelled-value { font-size: 12px; font-weight: 600; color: #2c3e50; }
+        .on-segment-container { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .on-segment-value { font-size: 14px; font-weight: 700; color: #0d1b3a; }
+        .wl-count-value { font-size: 12px; font-weight: 600; color: #2c3e50; }
+        .options-container { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .options-value { font-size: 14px; font-weight: 700; color: #0d1b3a; }
+
+        /* collapsible flight details */
+        .flight-details-collapsible {
+            transition: opacity 0.2s ease, max-height 0.3s ease;
+            overflow: hidden;
+        }
+        .flight-details-collapsible.hidden {
+            display: none;
+        }
+
+        .search-sections-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .search-section { margin-bottom: 0; }
+        .search-section-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #1a2b4a;
+            margin-bottom: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .form-group { margin-bottom: 0; }
+        .form-control, .form-select {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 12px;
+            transition: all 0.3s;
+            background: white;
+            height: 32px;
+        }
+        .form-control:focus, .form-select:focus {
+            outline: none;
+            border-color: #4a90e2;
+            box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.1);
+        }
+        .outbound-checkbox-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            margin-top: 14px;
+            padding-left: 5px;
+        }
+        .checkbox-container input[type="checkbox"] {
+            margin-right: 8px;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+        .checkbox-container label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #1e293b;
+            cursor: pointer;
+            white-space: nowrap;
+            line-height: 1.4;
+        }
+
+        /* Passenger list styles - PNR blocks with checkbox inside header BEFORE text */
+        .passenger-list-subheader {
+            font-size: 15px;
+            font-weight: 700;
+            color: #00275e;
+            margin: 16px 0 10px 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            justify-content: space-between;
+        }
+        .passenger-list-subheader i { color: var(--original-border); }
+        .select-all-container {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #0d3d77;
+            background: #e6f0fa;
+            padding: 4px 10px;
+            border-radius: 16px;
+            cursor: pointer;
+        }
+        .select-all-container input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #00275e;
+            margin-right: 4px;
+            cursor: pointer;
+        }
+        .passenger-list-section {
+            margin-top: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: #ffffff;
+            padding: 12px;
+            font-family: 'Inter', sans-serif;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.03);
+            min-height: 200px;
+            overflow-y: auto;
+        }
+        .pnr-block {
+            background-color: var(--pnr-drag-bg);
+            border-radius: 8px;
+            padding: 12px 10px 12px 12px;
+            margin-bottom: 14px;
+            border: 1px solid #bdd8f0;
+            cursor: grab;
+            transition: box-shadow 0.2s, transform 0.1s;
+            box-shadow: 0 2px 5px rgba(0,40,100,0.1);
+            user-select: text;
+            position: relative;
+        }
+        .pnr-block:active {
+            cursor: grabbing;
+            box-shadow: 0 4px 10px rgba(0,60,130,0.2);
+            transform: scale(1.01);
+        }
+        .pnr-block:last-child { margin-bottom: 0; }
+        .pnr-header {
+            font-weight: 700;
+            font-size: 14px;
+            color: #00275e;
+            background: rgba(255,255,255,0.6);
+            padding: 5px 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #a0c4e5;
+        }
+        .pnr-header-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .pnr-header-checkbox {
+            width: 18px;
+            height: 18px;
+            accent-color: #00275e;
+            cursor: pointer;
+            margin: 0;
+        }
+        .pnr-toggle-icon {
+            cursor: pointer;
+            font-size: 16px;
+            color: #00275e;
+            transition: transform 0.2s;
+            margin-left: 8px;
+            user-select: none;
+        }
+        .pnr-toggle-icon:hover { color: #d32f2f; }
+        .pnr-passengers-container { transition: opacity 0.2s ease; }
+        .pnr-passengers-container.hidden { display: none; }
+        .passenger-row {
+            display: flex;
+            align-items: stretch;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .passenger-row:last-child { margin-bottom: 0; }
+        .passenger-cell {
+            flex: 1;
+            background: white;
+            border-radius: 6px;
+            padding: 8px 6px;
+            border: 1px solid #cbd5e1;
+            font-size: 12px;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            word-break: break-word;
+        }
+        .cell-line { display: block; margin-bottom: 2px; }
+        .cell-line:last-child { margin-bottom: 0; }
+        .flight-status-badge {
+            display: inline-block;
+            background: #00275e;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 12px;
+            margin-left: 8px;
+            font-weight: 600;
+        }
+        .additional-data-placeholder {
+            font-size: 11px; 
+            color: #444; 
+            text-align: center; 
+            padding: 8px; 
+            border: 1px dashed #aaa; 
+            border-radius: 4px; 
+            margin-top: 12px;
+            background: #fcfcfc;
+        }
+
+        /* --- DESTINATION FLIGHT - MODIFIED (table padding & alignment fixed) --- */
+        .destination-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .header-btn-group {
+            display: flex;
+            gap: 8px;
+        }
+        .show-hide-btn, .back-btn {
+            background: var(--sidebar-bg);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .show-hide-btn:hover, .back-btn:hover {
+            background: #1A3C7A;
+        }
+        .back-btn {
+            background: #4a5568;
+        }
+        .back-btn:hover {
+            background: #2d3748;
+        }
+
+        .destination-search-box {
+            background: var(--input-bg);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            transition: all 0.2s ease;
+        }
+        .destination-search-box.hidden {
+            display: none;
+        }
+
+        .flight-number-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .flight-number-row label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e293b;
+            white-space: nowrap;
+        }
+        .flight-number-row .form-control {
+            width: 100%;
+            font-size: 13px;
+            height: 36px;
+            max-width: 100%;
+            flex: 1;
+        }
+        .airports-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .airport-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .airport-field label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #1e293b;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .airport-field .form-select {
+            font-size: 13px;
+            height: 36px;
+            background-color: white;
+        }
+        .date-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0;
+            flex-wrap: wrap;
+        }
+        .date-row span {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e293b;
+            white-space: nowrap;
+        }
+        .date-row .form-control {
+            width: 140px;
+            font-size: 13px;
+            height: 36px;
+        }
+        .search-btn-small {
+            background: var(--sidebar-bg);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 6px 16px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            height: 36px;
+            margin-left: auto;
+        }
+        .search-btn-small:hover { background: #1A3C7A; }
+
+        /* Flight results table - updated for consistent padding and alignment */
+        .flight-results {
+            flex: 1;
+            overflow-x: auto;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: white;
+        }
+        .flight-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 1100px;
+            border: 1px solid #cbd5e1;
+        }
+        .flight-table th,
+        .flight-table td {
+            border: 1px solid #cbd5e1;
+            padding: 8px 6px;
+            vertical-align: middle;
+            color: #000000;
+        }
+        .flight-table th {
+            background: var(--table-header-bg);
+            color: #00275e;
+            border-color: var(--table-header-border);
+            font-weight: 700;
+            white-space: nowrap;
+            font-size: 13px;
+            text-align: center;
+        }
+        .flight-table td {
+            color: #000000;
+            font-size: 13px;
+        }
+        /* Specific column alignments */
+        .flight-table th:nth-child(2),
+        .flight-table td:nth-child(2) {
+            text-align: left;
+        }
+        .flight-table th:nth-child(3),
+        .flight-table td:nth-child(3) {
+            text-align: left;
+        }
+        .flight-table th:nth-child(4),
+        .flight-table td:nth-child(4) {
+            text-align: left;
+        }
+        /* All numeric columns centered */
+        .flight-table th:nth-child(5),
+        .flight-table td:nth-child(5),
+        .flight-table th:nth-child(6),
+        .flight-table td:nth-child(6),
+        .flight-table th:nth-child(7),
+        .flight-table td:nth-child(7),
+        .flight-table th:nth-child(8),
+        .flight-table td:nth-child(8),
+        .flight-table th:nth-child(9),
+        .flight-table td:nth-child(9),
+        .flight-table th:nth-child(10),
+        .flight-table td:nth-child(10),
+        .flight-table th:nth-child(11),
+        .flight-table td:nth-child(11) {
+            text-align: center;
+        }
+        /* Flight info cell - compact and consistent */
+        .flight-info-cell {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            line-height: 1.3;
+            white-space: nowrap;
+        }
+        .flight-num-col {
+            font-weight: 800;
+            color: #000000;
+            font-size: 13px;
+            min-width: 45px;
+        }
+        .flight-details-col {
+            display: flex;
+            flex-direction: column;
+        }
+        .flight-info-route {
+            font-weight: 600;
+            color: #000000;
+            font-size: 13px;
+        }
+        .flight-info-time {
+            color: #000000;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        .date-cell {
+            line-height: 1.3;
+        }
+        .date-day {
+            font-weight: 600;
+            color: #000000;
+            font-size: 13px;
+        }
+        .date-full {
+            color: #000000;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        .aircraft-cell {
+            white-space: normal;
+            line-height: 1.3;
+            color: #000000;
+            font-size: 13px;
+        }
+        .cabin-badge {
+            background: #dbeafe;
+            color: #1e3a8a;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 12px;
+            display: inline-block;
+            font-size: 12px;
+        }
+        .select-btn {
+            background: #0e7c6b;
+            border: 1px solid #0b5e4f;
+            border-radius: 4px;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: white;
+            white-space: nowrap;
+            display: inline-block;
+            margin: 0 auto;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .select-btn:hover {
+            background: #0b5e4f;
+            border-color: #08463b;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .select-btn.selected {
+            background: #1e3c72;
+            border-color: #0f2b4f;
+            color: white;
+        }
+
+        /* Flight detail panel (unchanged) */
+        .flight-detail-panel {
+            flex: 1;
+            overflow-y: auto;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.02);
+            display: none;
+        }
+        .flight-detail-panel.active {
+            display: block;
+        }
+
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 16px;
+        }
+        .stats-table td {
+            border: 1px solid #e2e8f0;
+            padding: 8px 16px;
+            vertical-align: middle;
+            width: 50%;
+        }
+        .stat-label-small {
+            font-size: 10px;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+        .stat-value-num {
+            font-size: 16px;
+            font-weight: 900;
+            color: #0ea5e9;
+            text-align: right;
+        }
+        .stat-value-num-alt {
+            color: #1e293b;
+        }
+        .stat-value-num-emerald {
+            color: #10b981;
+        }
+
+        .leg-dropdown-cell {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px;
+        }
+        .leg-dropdown-select {
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 13px;
+            min-width: 140px;
+            background: white;
+        }
+
+        .detail-clear-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 18px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .detail-clear-btn:hover { background: #b91c1c; }
+        .detail-checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .detail-checkbox-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #0ea5e9;
+        }
+
+        .transfer-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 80px;
+            min-width: 80px;
+        }
+        .transfer-btn {
+            background: var(--transfer-button-bg);
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            box-shadow: 0 2px 4px rgba(0, 31, 63, 0.3);
+            width: 70px;
+            min-height: 50px;
+            justify-content: center;
+            text-align: center;
+            line-height: 1;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+        .transfer-btn.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .transfer-btn:hover {
+            background: #002855;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 6px rgba(0, 31, 63, 0.4);
+        }
+        .transfer-btn i { font-size: 12px; margin-bottom: 2px; }
+        .transfer-btn-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .drop-zone-pnrs {
+            background: #f0f7ff;
+            border: 2px dashed var(--destination-border);
+            border-radius: 8px;
+            padding: 12px;
+            margin: 16px 0;
+            min-height: 120px;
+            transition: background 0.2s;
+            overflow-y: auto;
+            max-height: 300px;
+        }
+        .drop-zone-pnrs .pnr-block {
+            cursor: default;
+            background-color: #d9f0f7;
+            border-color: #3b82f6;
+        }
+        .drop-zone-pnrs .pnr-block:active {
+            transform: none;
+        }
+        .drop-zone-placeholder {
+            color: #4b5563;
+            font-size: 13px;
+            text-align: center;
+            padding: 20px;
+            border-radius: 6px;
+            background: #f9fafb;
+            border: 1px dashed #9ca3af;
+        }
+
+        /* Modal styling (unchanged) */
+        .modal-custom {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(4px);
+        }
+        .modal-content-custom {
+            background: white;
+            border-radius: 20px;
+            width: 550px;
+            max-width: 90%;
+            padding: 28px;
+            box-shadow: 0 30px 60px rgba(0, 20, 40, 0.3);
+            border: 1px solid rgba(21, 101, 192, 0.2);
+            animation: modalAppear 0.2s ease-out;
+        }
+        @keyframes modalAppear {
+            from { opacity: 0.6; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-header-custom {
+            font-size: 22px;
+            font-weight: 800;
+            color: #00275e;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid #eef2f6;
+            padding-bottom: 12px;
+        }
+        .modal-header-custom i {
+            color: #1565c0;
+            font-size: 24px;
+        }
+        .modal-body-custom {
+            margin-bottom: 20px;
+        }
+        .modal-checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f8fafc;
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #e2e8f0;
+        }
+        .modal-checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #1565c0;
+            margin: 0;
+        }
+        .modal-checkbox-item label {
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .modal-field-row {
+            margin-bottom: 18px;
+        }
+        .modal-field-row label {
+            font-weight: 700;
+            font-size: 14px;
+            color: #1e293b;
+            display: block;
+            margin-bottom: 8px;
+            letter-spacing: 0.3px;
+        }
+        .modal-field-row input, .modal-field-row select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 14px;
+            background: #f9fcff;
+            transition: border 0.2s, box-shadow 0.2s;
+        }
+        .modal-field-row select {
+            background: white;
+        }
+        .modal-field-row input:focus, .modal-field-row select:focus {
+            border-color: #1565c0;
+            box-shadow: 0 0 0 3px rgba(21,101,192,0.1);
+            outline: none;
+        }
+        .modal-note {
+            background: #f0f7fa;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #1e3a5f;
+            margin-bottom: 18px;
+            border-left: 4px solid #0b5e4f;
+            font-weight: 500;
+        }
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+        .modal-btn {
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.15s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .modal-btn.cancel {
+            background: #eef2f6;
+            color: #2c3e50;
+        }
+        .modal-btn.cancel:hover {
+            background: #dfe7ef;
+            transform: translateY(-1px);
+        }
+        .modal-btn.confirm {
+            background: linear-gradient(145deg, #00275e, #0f3d7a);
+            color: white;
+            box-shadow: 0 6px 14px rgba(0,39,94,0.35);
+        }
+        .modal-btn.confirm:hover {
+            background: linear-gradient(145deg, #0f3d7a, #1a4f94);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 18px rgba(0,39,94,0.4);
+        }
+
+        @media (max-width: 1200px) {
+            .transfer-container { flex-direction: column; height: auto; min-height: auto; }
+            .flight-section { min-height: 450px; max-height: 600px; width: 100%; }
+            .airports-grid { grid-template-columns: 1fr; gap: 10px; }
+            .date-row { flex-wrap: wrap; }
+            .search-btn-small { margin-left: 0; }
+        }
+    </style>
+    <style>
+        /* ====== COLOR CUSTOMIZER PANEL (SHARED COMPONENT) ====== */
+        .color-customizer-toggle {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary, #00275e);
+            color: white;
+            border: none;
+            border-radius: 8px 0 0 8px;
+            padding: 10px 8px;
+            cursor: grab;
+            z-index: 1100;
+            box-shadow: -2px 2px 8px rgba(0,0,0,0.2);
+            writing-mode: vertical-lr;
+            text-orientation: mixed;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+        .color-customizer-toggle:hover { background: var(--primary-light, #1A3C7A); }
+        .color-customizer-toggle i { writing-mode: horizontal-tb; font-size: 13px; }
+
+        /* Docked to the left edge — mirror of the default right dock */
+        .color-customizer-toggle.docked-left {
+            border-radius: 0 8px 8px 0;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Dropped away from an edge — becomes a normal floating pill button */
+        .color-customizer-toggle.floating {
+            writing-mode: horizontal-tb;
+            text-orientation: initial;
+            border-radius: 8px;
+            padding: 10px 16px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+        }
+        .color-customizer-toggle.floating i { font-size: 14px; }
+
+        .color-customizer-panel {
+            position: fixed;
+            right: -380px;
+            top: 0;
+            width: 380px;
+            height: 100vh;
+            background: #fff;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+            z-index: 1200;
+            transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .color-customizer-panel.open { right: 0; }
+
+        .customizer-header {
+            background: linear-gradient(135deg, var(--primary, #00275e) 0%, var(--primary-light, #1A3C7A) 100%);
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .customizer-header h6 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .customizer-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .customizer-close:hover { background: rgba(255,255,255,0.35); }
+
+        .customizer-body {
+            padding: 16px 20px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+        .customizer-body::-webkit-scrollbar { width: 4px; }
+        .customizer-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        .customizer-section {
+            margin-bottom: 20px;
+        }
+        .customizer-section-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #64748b;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .color-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .color-row label {
+            font-size: 0.8rem;
+            color: #334155;
+            font-weight: 500;
+            flex: 1;
+        }
+        .color-row input[type="color"] {
+            width: 38px;
+            height: 28px;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 1px;
+            cursor: pointer;
+            background: none;
+        }
+
+        .customizer-preset-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+        .preset-swatches {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .preset-swatch {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.15s, border-color 0.15s;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }
+        .preset-swatch:hover { transform: scale(1.15); border-color: #64748b; }
+        .preset-swatch.active { border-color: #1e293b; transform: scale(1.1); }
+
+        .customizer-footer {
+            padding: 12px 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+            background: #f8fafc;
+        }
+        .customizer-btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid;
+            transition: all 0.2s;
+        }
+        .customizer-btn.apply {
+            background: var(--primary, #00275e);
+            color: white;
+            border-color: var(--primary, #00275e);
+        }
+        .customizer-btn.apply:hover { background: var(--primary-light, #1A3C7A); }
+        .customizer-btn.reset {
+            background: white;
+            color: #64748b;
+            border-color: #cbd5e1;
+        }
+        .customizer-btn.reset:hover { background: #f1f5f9; color: #334155; }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR (unchanged) -->
+    <nav class="sidebar" id="sidebar">
+        <a href="../Inventory Homepage/Inventory_Homepage.html" class="sidebar-brand-link">
+            <div class="sidebar-brand">
+                <div class="brand-content">
+                    <i class="fa-solid fa-plane-up brand-icon"></i>
+                    <span class="sidebar-brand-text">PSS-Inventory</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+        </a>
+        <div class="sidebar-menu">
+            <!-- Aircraft Manage -->
+            <div class="submodule-header">Aircraft Manage</div>
+            <a href="../Aircraft Cabins/Aircraft_cabins.html" class="feature-link"><i class="fa-solid fa-chair"></i><span>Aircraft Cabins</span></a>
+            <a href="../Aircraft Types/Aircraft_types.html" class="feature-link"><i class="fa-solid fa-plane"></i><span>Aircraft Types</span></a>
+            <a href="../Aircraft Configuration/Aircraft_Configuration.html" class="feature-link"><i class="fa-solid fa-jet-fighter-up"></i><span>Aircraft Configuration</span></a>
+            <a href="../Seat Mapping/Seat_Mapping.html" class="feature-link"><i class="fa-solid fa-map"></i><span>Seat Mapping</span></a>
+            <!-- Ancillary & SSR Groups (expandable) -->
+            <div class="submenu-container">
+                <div class="feature-link submenu-trigger" id="ancillaryTrigger" aria-expanded="false">
+                    <a class="link-content" href="../Ancillary & SSR Groups/Ancillary.html" id="ancillaryTextLink">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Ancillary &amp; SSR Groups</span>
+                    </a>
+                    <span class="toggle-icon" id="expandIconBtn">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </span>
+                </div>
+                <div class="submenu-items" id="ancillarySubmenuItems">
+                    <a href="../Ancillary & SSR Groups/Ancillary.html" class="submenu-item"><i class="fa-solid fa-cube"></i><span>Ancillary Management</span></a>
+                    <a href="../Ancillary & SSR Groups/SSR_Management.html" class="submenu-item"><i class="fa-solid fa-tag"></i><span>SSR Management</span></a>
+                </div>
+            </div>
+            <a href="../RBDs Setup/RBDs_setup.html" class="feature-link"><i class="fa-solid fa-cube"></i><span>RBDs Setup</span></a>
+            <a href="../Offer Templates/Offer_templates.html" class="feature-link"><i class="fa-solid fa-file-contract"></i><span>Offer Template</span></a>
+
+            <!-- Airport Manage -->
+            <div class="submodule-header">Airport Manage</div>
+            <a href="../Operating Airports/Operating_airports.html" class="feature-link"><i class="fa-solid fa-building"></i><span>Operating Airports</span></a>
+            <a href="../DCS Airports/Dcs_airports.html" class="feature-link"><i class="fa-solid fa-terminal"></i><span>DCS Airports</span></a>
+            <a href="../City Pairs/City_pairs.html" class="feature-link"><i class="fa-solid fa-route"></i><span>City Pairs (Route)</span></a>
+            <a href="../Metropoliton City/Metropoliton_city.html" class="feature-link"><i class="fa-solid fa-city"></i><span>Metropoliton City</span></a>
+
+            <!-- Flight Schedule -->
+            <div class="submodule-header">Flight Schedule</div>
+            <a href="../Flight Schedules/Flight_schedules.html" class="feature-link"><i class="fa-solid fa-calendar-week"></i><span>Flight Schedules</span></a>
+            <a href="../Flight List/Flight_list.html" class="feature-link active"><i class="fas fa-list"></i><span>Flight Lists</span></a>
+            <a href="../Connecting Flight/Connecting_flights.html" class="feature-link"><i class="fa-solid fa-link"></i><span>Connecting Flights</span></a>
+            <a href="../Flight Timetable/Flight_timetable.html" class="feature-link"><i class="fa-solid fa-calendar-alt"></i><span>Flight Timetable</span></a>
+            <a href="../Availabilities Tracking/Availabilities_tracking.html" class="feature-link"><i class="fa-solid fa-chart-line"></i><span>Availabilities Tracking</span></a>
+        </div>
+    </nav>
+
+    <!-- TOP BAR (unchanged) -->
+    <header class="top-bar">
+        <div class="module-buttons">
+            <button class="module-btn inventory active"><i class="fa-solid fa-boxes-stacked"></i>Inventory</button>
+            <button class="module-btn pricing"><i class="fa-solid fa-dollar-sign"></i>Pricing</button>
+            <button class="module-btn sales"><i class="fa-solid fa-shopping-cart"></i>Sales</button>
+            <button class="module-btn postflight"><i class="fa-solid fa-plane-arrival"></i>Post Flight Management</button>
+            <button class="module-btn reports"><i class="fa-solid fa-chart-pie"></i>Reports</button>
+            <button class="module-btn administration" id="adminButton"><i class="fa-solid fa-cogs"></i>Administration</button>
+        </div>
+        <div class="topbar-right">
+            <div class="admin-login">
+                <div class="admin-icon"><i class="fa-solid fa-user-tie"></i></div>
+                <div class="admin-info">
+                    <span class="admin-name">Admin User</span>
+                    <span class="admin-status"><span class="status-dot"></span>Online</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="content-header">
+            <h1 class="content-title"><i class="fa-solid fa-people-arrows"></i>Passenger Transfer</h1>
+            <div class="transfer-summary" id="transferSummary">
+                <i class="fa-solid fa-users"></i> Total: 4 <span style="margin:0 6px;">|</span> Adults: 2 <span style="margin:0 6px;">|</span> Children: 1 <span style="margin:0 6px;">|</span> Infants: 1
+            </div>
+            <button class="back-to-list-btn" id="backToListBtn" onclick="goBackToFlightList()">
+                <i class="fa-solid fa-arrow-left"></i> Back to Flight List
+            </button>
+        </div>
+
+        <div class="transfer-container">
+            <!-- Original Flight Section -->
+            <div class="flight-section original-flight">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fa-solid fa-plane-departure section-icon"></i>Original Flight</h2>
+                </div>
+                <div class="original-content">
+                    <div class="flight-details-container" id="originalFlightDetails">
+                        <div class="flight-header">
+                            <div>
+                                <div class="flight-number-large" id="originalFlightNumber">
+                                    <i class="fa-solid fa-circle-chevron-down toggle-flight-details" onclick="toggleFlightDetails()" id="toggleDetailsIcon"></i>
+                                    <span id="flightNumberDisplay">BS101</span>
+                                </div>
+                                <div class="flight-date" id="originalFlightDate">Mon, 15 Jan 2024</div>
+                            </div>
+                            <div class="flight-aircraft" id="originalFlightAircraft">Airbus A330-300</div>
+                        </div>
+                        <div class="flight-details-collapsible" id="flightDetailsCollapsible">
+                            <div class="flight-route-container">
+                                <div>
+                                    <div class="route-label">ROUTE</div>
+                                    <div class="route-value" id="originalFlightRoute">DAC → CGP</div>
+                                </div>
+                                <i class="fa-solid fa-arrow-right route-arrow"></i>
+                                <div>
+                                    <div class="route-label">DEPARTURE</div>
+                                    <div class="route-value" id="originalFlightTime">09:00 → 09:45 LT</div>
+                                </div>
+                            </div>
+                            <div class="flight-stats-grid">
+                                <div class="stat-item total-seats">
+                                    <div class="stat-label">TOTAL SEATS</div>
+                                    <div class="stat-value">
+                                        <span class="total-seats-value" id="totalSeats">360</span>
+                                        <span class="occupancy-value">OCCUPANCY: <span id="occupancyPercentage">89%</span></span>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">CONFIRMED</div>
+                                    <div class="confirmed-cancelled-container">
+                                        <span class="confirmed-value" id="confirmedPassengers">320</span>
+                                        <span class="cancelled-value">CANCELLED: <span id="cancelledPassengers">12</span></span>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">ON SEGMENT</div>
+                                    <div class="on-segment-container">
+                                        <span class="on-segment-value" id="onSegment">8</span>
+                                        <span class="wl-count-value">WL COUNT: <span id="wlCount">0</span></span>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">OPTIONS</div>
+                                    <div class="options-container">
+                                        <span class="options-value" id="optionsCount">4</span>
+                                        <span class="wl-count-value">WL COUNT: <span id="wlCount2">0</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="search-sections-grid">
+                        <div class="search-section">
+                            <h3 class="search-section-title">Search Flight</h3>
+                            <div class="form-group"><input type="text" class="form-control" id="searchFlight" placeholder="Enter Flight No."></div>
+                        </div>
+                        <div class="search-section">
+                            <h3 class="search-section-title">Leg to Transfer</h3>
+                            <div class="form-group">
+                                <select class="form-control" id="legSelect">
+                                    <option>Select Leg</option>
+                                    <option id="currentLegOption">Current Leg</option>
+                                    <option>Other Leg</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="search-section">
+                            <h3 class="search-section-title">Select Inbound Flights</h3>
+                            <div class="form-group">
+                                <select class="form-control" id="inboundSelect">
+                                    <option>Select Flight</option>
+                                    <option>BS 101 - DAC → CGP</option>
+                                    <option>BS 102 - DAC → JSR</option>
+                                    <option>BS 103 - DAC → ZYL</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="outbound-checkbox-row">
+                        <div class="search-section">
+                            <h3 class="search-section-title">Select Outbound Flights</h3>
+                            <div class="form-group">
+                                <select class="form-control" id="outboundSelect">
+                                    <option>Select Flight</option>
+                                    <option>BS 201 - DAC → CXB</option>
+                                    <option>BS 202 - DAC → RJL</option>
+                                    <option>BS 203 - DAC → SPD</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="displayCancelled">
+                            <label for="displayCancelled">Display cancelled bookings</label>
+                        </div>
+                    </div>
+
+                    <!-- Passenger List (Original) with draggable PNRs and checkbox INSIDE header -->
+                    <div class="passenger-list-subheader">
+                        <span><i class="fa-solid fa-users"></i> Passenger List by PNR</span>
+                        <span class="select-all-container">
+                            <input type="checkbox" id="selectAllPnr" onclick="toggleSelectAll(this)">
+                            <label for="selectAllPnr">Select All PNR</label>
+                        </span>
+                    </div>
+                    <div class="passenger-list-section" id="originalPassengerList">
+                        <!-- PNRs have draggable attribute, event handler, and checkbox inside header left -->
+                        <div class="pnr-block" draggable="true" ondragstart="dragStartHandler(event)" data-pnr-id="pnr1">
+                            <div class="pnr-header">
+                                <span class="pnr-header-left">
+                                    <input type="checkbox" class="pnr-header-checkbox" onclick="updateSelectAll()">
+                                    <span>PNR: 08FVIX • 1 Passenger • WVCNIT</span>
+                                    <span class="flight-status-badge">Departure Flight</span>
+                                </span>
+                                <span class="pnr-toggle-icon" onclick="togglePassengers(this)"><i class="fa-solid fa-chevron-down"></i></span>
+                            </div>
+                            <div class="pnr-passengers-container">
+                                <div class="passenger-row">
+                                    <div class="passenger-cell">
+                                        <span class="cell-line">RAHMAN KHAN</span>
+                                        <span class="cell-line">DOB: 12/05/1990</span>
+                                        <span class="cell-line">Passport: AB123456</span>
+                                    </div>
+                                    <div class="passenger-cell">
+                                        <span class="cell-line">Travel Agency</span>
+                                        <span class="cell-line">Departure Flight</span>
+                                        <span class="cell-line">Ticket: 0981111222333</span>
+                                    </div>
+                                    <div class="passenger-cell">
+                                        <span class="cell-line">Issued (HK)</span>
+                                        <span class="cell-line">Adult: I-KUL6M</span>
+                                        <span class="cell-line">Y-Economy</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pnr-block" draggable="true" ondragstart="dragStartHandler(event)" data-pnr-id="pnr2">
+                            <div class="pnr-header">
+                                <span class="pnr-header-left">
+                                    <input type="checkbox" class="pnr-header-checkbox" onclick="updateSelectAll()">
+                                    <span>PNR: 25HYGU • 3 Passengers • WVCNIT</span>
+                                    <span class="flight-status-badge">Return Flight</span>
+                                </span>
+                                <span class="pnr-toggle-icon" onclick="togglePassengers(this)"><i class="fa-solid fa-chevron-down"></i></span>
+                            </div>
+                            <div class="pnr-passengers-container">
+                                <div class="passenger-row">
+                                    <div class="passenger-cell"><span class="cell-line">FATEMA BEGUM</span><span class="cell-line">DOB: 23/08/1982</span><span class="cell-line">Passport: CD789012</span></div>
+                                    <div class="passenger-cell"><span class="cell-line">Online Agency</span><span class="cell-line">Return Flight</span><span class="cell-line">Ticket: 0982222333444</span></div>
+                                    <div class="passenger-cell"><span class="cell-line">Issued (HK)</span><span class="cell-line">Adult: I-KUL7N</span><span class="cell-line">Y-Economy</span></div>
+                                </div>
+                                <div class="passenger-row">
+                                    <div class="passenger-cell"><span class="cell-line">MOHAMMAD ALI</span><span class="cell-line">DOB: 05/11/1979</span><span class="cell-line">Passport: EF345678</span></div>
+                                    <div class="passenger-cell"><span class="cell-line">Corporate Desk</span><span class="cell-line">Return Flight</span><span class="cell-line">Ticket: 0983333444555</span></div>
+                                    <div class="passenger-cell"><span class="cell-line">Issued (HK)</span><span class="cell-line">Adult: I-KUL8P</span><span class="cell-line">Y-Economy</span></div>
+                                </div>
+                                <div class="passenger-row">
+                                    <div class="passenger-cell"><span class="cell-line">LATIFA AKTER</span><span class="cell-line">DOB: 30/01/1995</span><span class="cell-line">Passport: GH456789</span></div>
+                                    <div class="passenger-cell"><span class="cell-line">Travel Agent</span><span class="cell-line">Return Flight</span><span class="cell-line">Ticket: 0984444555666</span></div>
+                                    <div class="passenger-cell"><span class="cell-line">Issued (HK)</span><span class="cell-line">Adult: I-KUL9Q</span><span class="cell-line">Y-Economy</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="additional-data-section">
+                        <div class="additional-data-placeholder">
+                            <i class="fa-solid fa-plus-circle"></i> Flight details & transfer logs
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="transfer-actions">
+                <button class="transfer-btn" id="transferBtn" onclick="openTransferModal()">
+                    <i class="fa-solid fa-right-left"></i>
+                    <div class="transfer-btn-text"><span>Transfer</span></div>
+                </button>
+            </div>
+
+            <!-- Destination Flight -->
+            <div class="flight-section destination-flight" id="destinationFlightSection" ondragover="handleDragOver(event)" ondrop="handleDropOnZone(event)">
+                <div class="destination-header-row">
+                    <h2 class="section-title"><i class="fa-solid fa-plane-arrival section-icon"></i>Destination Flight</h2>
+                    <div class="header-btn-group">
+                        <button class="show-hide-btn" id="toggleSearchBtn" onclick="toggleSearchBox()"><i class="fa-solid fa-eye-slash"></i> Hide Search</button>
+                        <button class="back-btn" id="backToListBtn" onclick="backToList()" style="display: none;"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                    </div>
+                </div>
+                
+                <!-- Search box container (can be hidden via toggle) -->
+                <div class="destination-search-box" id="destinationSearchBox">
+                    <div class="flight-number-row">
+                        <label>Flight Number:</label>
+                        <input type="text" class="form-control" id="destinationFlightNumber" value="BS202" style="max-width:none;">
+                    </div>
+                    
+                    <div class="airports-grid">
+                        <div class="airport-field">
+                            <label>Departure Airport</label>
+                            <select class="form-select" id="departureAirport">
+                                <option value="">Select Airport</option>
+                                <option value="CGP" selected>Chattogram - CGP</option>
+                                <option value="ABW">Abau - ABW</option>
+                                <option value="ADL">Adelaide - ADL</option>
+                                <option value="AES">Aalesund Vigra - AES</option>
+                                <option value="AKO">Akron Washington - AKO</option>
+                                <option value="AUH">Abu Dhabi, Zayed International Airport - AUH</option>
+                                <option value="BKK">Bangkok - BKK</option>
+                                <option value="BZL">Barishal - BZL</option>
+                                <option value="CAN">Guangzhou - CAN</option>
+                                <option value="CCU">Kolkata - CCU</option>
+                                <option value="CDG">Paris CDG - CDG</option>
+                                <option value="CLA">Comilla - CLA</option>
+                                <option value="CMB">Colombo Katunayake - CMB</option>
+                                <option value="CXB">Cox's Bazar - CXB</option>
+                                <option value="DAC">Dhaka - DAC</option>
+                                <option value="DEL">Delhi, Indira Gandhi Intl - DEL</option>
+                                <option value="DOH">Doha - DOH</option>
+                                <option value="DXB">Dubai Intl - DXB</option>
+                                <option value="HAN">Hanoi Noibai - HAN</option>
+                                <option value="HKG">Hong Kong Intl - HKG</option>
+                                <option value="IRD">Ishurdi - IRD</option>
+                                <option value="JED">Jeddah, King Abdulaziz Intl - JED</option>
+                            </select>
+                        </div>
+                        <div class="airport-field">
+                            <label>Arrival Airport</label>
+                            <select class="form-select" id="arrivalAirport">
+                                <option value="">Select Airport</option>
+                                <option value="DAC" selected>Dhaka - DAC</option>
+                                <option value="ABW">Abau - ABW</option>
+                                <option value="ADL">Adelaide - ADL</option>
+                                <option value="AES">Aalesund Vigra - AES</option>
+                                <option value="AKO">Akron Washington - AKO</option>
+                                <option value="AUH">Abu Dhabi, Zayed International Airport - AUH</option>
+                                <option value="BKK">Bangkok - BKK</option>
+                                <option value="BZL">Barishal - BZL</option>
+                                <option value="CAN">Guangzhou - CAN</option>
+                                <option value="CCU">Kolkata - CCU</option>
+                                <option value="CDG">Paris CDG - CDG</option>
+                                <option value="CGP">Chattogram - CGP</option>
+                                <option value="CLA">Comilla - CLA</option>
+                                <option value="CMB">Colombo Katunayake - CMB</option>
+                                <option value="CXB">Cox's Bazar - CXB</option>
+                                <option value="DEL">Delhi, Indira Gandhi Intl - DEL</option>
+                                <option value="DOH">Doha - DOH</option>
+                                <option value="DXB">Dubai Intl - DXB</option>
+                                <option value="HAN">Hanoi Noibai - HAN</option>
+                                <option value="HKG">Hong Kong Intl - HKG</option>
+                                <option value="IRD">Ishurdi - IRD</option>
+                                <option value="JED">Jeddah, King Abdulaziz Intl - JED</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="date-row">
+                        <span>Departure date between</span>
+                        <input type="date" class="form-control" id="departureDateFrom" value="2026-02-16">
+                        <span>and</span>
+                        <input type="date" class="form-control" id="departureDateTo" value="2026-02-16">
+                        <button class="search-btn-small" id="searchDestinationBtn"><i class="fa-solid fa-search"></i> Search</button>
+                    </div>
+                </div>
+
+                <!-- Flight results table - with fixed padding and centered sub-headers -->
+                <div class="flight-results" id="flightResultsTable">
+                    <table class="flight-table">
+                        <thead>
+                            <tr>
+                                <th rowspan="2">Actions</th>
+                                <th rowspan="2">Flight info</th>
+                                <th rowspan="2">Date</th>
+                                <th rowspan="2">Aircraft</th>
+                                <th rowspan="2">Cabin</th>
+                                <th colspan="2">Tickets</th>
+                                <th colspan="4">Seats</th>
+                            </tr>
+                            <tr>
+                                <th>Issued</th>
+                                <th>Issued WL</th>
+                                <th>Confirmed</th> 
+                                <th>Options</th>
+                                <th>WL</th>
+                                <th>Remaining</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><button class="select-btn" onclick="selectDestinationFlightRow(this)">Select</button></td>
+                                <td class="flight-info-cell">
+                                    <span class="flight-num-col">BS350</span>
+                                    <span class="flight-details-col">
+                                        <span class="flight-info-route">DAC → CXB</span>
+                                        <span class="flight-info-time">07:00 → 07:55 LT</span>
+                                    </span>
+                                </td>
+                                <td class="date-cell">
+                                    <div class="date-day">Mon</div>
+                                    <div class="date-full">09DEC25</div>
+                                </td>
+                                <td class="aircraft-cell">ATR 72-600<br>S2-AKJ</td>
+                                <td><span class="cabin-badge">Y</span></td>
+                                <td>0(0)</td>
+                                <td>0(0)</td>
+                                <td>0(0)</td>
+                                <td>0(0)</td>
+                                <td>0(0)</td>
+                                <td>72/72 0%</td>
+                            </tr>
+                            <tr>
+                                <td><button class="select-btn" onclick="selectDestinationFlightRow(this)">Select</button></td>
+                                <td class="flight-info-cell">
+                                    <span class="flight-num-col">BS106</span>
+                                    <span class="flight-details-col">
+                                        <span class="flight-info-route">CGP → DAC</span>
+                                        <span class="flight-info-time">11:15 → 12:30 LT</span>
+                                    </span>
+                                </td>
+                                <td class="date-cell">
+                                    <div class="date-day">Mon</div>
+                                    <div class="date-full">09DEC25</div>
+                                </td>
+                                <td class="aircraft-cell">ATR 72-600<br>S2-AKJ</td>
+                                <td><span class="cabin-badge">Y</span></td>
+                                <td>0(0)</td>
+                                <td>0(0)</td>
+                                <td>0(0)</td>
+                                <td>0(0)</td>
+                                <td>0(0)</td>
+                                <td>68/72 6%</td>
+                            </tr>
+                            <tr>
+                                <td><button class="select-btn" onclick="selectDestinationFlightRow(this)">Select</button></td>
+                                <td class="flight-info-cell">
+                                    <span class="flight-num-col">BS108</span>
+                                    <span class="flight-details-col">
+                                        <span class="flight-info-route">CGP → DAC</span>
+                                        <span class="flight-info-time">13:35 → 14:50 LT</span>
+                                    </span>
+                                </td>
+                                <td class="date-cell">
+                                    <div class="date-day">Mon</div>
+                                    <div class="date-full">09DEC25</div>
+                                </td>
+                                <td class="aircraft-cell">ATR 72-600<br>S2-AKM</td>
+                                <td><span class="cabin-badge">Y</span></td>
+                                <td>0(0)</td>
+                                <td>0(0)</td>
+                                <td>0(0)</td>
+                                <td>0(0)</td>
+                                <td>0(0)</td>
+                                <td>70/72 3%</td>
+                            </tr>
+                            <tr>
+                                <td><button class="select-btn" onclick="selectDestinationFlightRow(this)">Select</button></td>
+                                <td class="flight-info-cell">
+                                    <span class="flight-num-col">BS344</span>
+                                    <span class="flight-details-col">
+                                        <span class="flight-info-route">DXB → CGP</span>
+                                        <span class="flight-info-time">12:55 → 20:35 LT</span>
+                                    </span>
+                                </td>
+                                <td class="date-cell">
+                                    <div class="date-day">Mon</div>
+                                    <div class="date-full">09DEC25</div>
+                                </td>
+                                <td class="aircraft-cell">Boeing 737-800<br>S2-AJF</td>
+                                <td><span class="cabin-badge">Y</span></td>
+                                <td>0(0)</td>
+                                <td>0(0)</td>
+                                <td>0(0)</td>
+                                <td>0(0)</td>
+                                <td>0(0)</td>
+                                <td>145/152 5%</td>
+                            </tr>
+                            <tr>
+                                <td><button class="select-btn" onclick="selectDestinationFlightRow(this)">Select</button></td>
+                                <td class="flight-info-cell">
+                                    <span class="flight-num-col">BS344</span>
+                                    <span class="flight-details-col">
+                                        <span class="flight-info-route">CGP → DAC</span>
+                                        <span class="flight-info-time">20:35 → 21:50 LT</span>
+                                    </span>
+                                </td>
+                                <td class="date-cell">
+                                    <div class="date-day">Mon</div>
+                                    <div class="date-full">09DEC25</div>
+                                </td>
+                                <td class="aircraft-cell">Boeing 737-800<br>S2-AJF</td>
+                                <td><span class="cabin-badge">Y</span></td>
+                                <td>0(0)</td>
+                                <td>0(0)</td>
+                                <td>0(0)</td>
+                                <td>0(0)</td>
+                                <td>0(0)</td>
+                                <td>180/189 5%</td>
+                            </tr>
+                            <tr>
+                                <td><button class="select-btn" onclick="selectDestinationFlightRow(this)">Select</button></td>
+                                <td class="flight-info-cell">
+                                    <span class="flight-num-col">BS412</span>
+                                    <span class="flight-details-col">
+                                        <span class="flight-info-route">DAC → JSR</span>
+                                        <span class="flight-info-time">16:20 → 17:10 LT</span>
+                                    </span>
+                                </td>
+                                <td class="date-cell">
+                                    <div class="date-day">Tue</div>
+                                    <div class="date-full">10DEC25</div>
+                                </td>
+                                <td class="aircraft-cell">Bombardier Q400<br>S2-ABC</td>
+                                <td><span class="cabin-badge">Y</span></td>
+                                <td>12(2)</td>
+                                <td>3(1)</td>
+                                <td>45(5)</td>
+                                <td>8(2)</td>
+                                <td>2(0)</td>
+                                <td>22/76 29%</td>
+                            </tr>
+                            <tr>
+                                <td><button class="select-btn" onclick="selectDestinationFlightRow(this)">Select</button></td>
+                                <td class="flight-info-cell">
+                                    <span class="flight-num-col">BS507</span>
+                                    <span class="flight-details-col">
+                                        <span class="flight-info-route">CGP → ZYL</span>
+                                        <span class="flight-info-time">09:40 → 10:55 LT</span>
+                                    </span>
+                                </td>
+                                <td class="date-cell">
+                                    <div class="date-day">Wed</div>
+                                    <div class="date-full">11DEC25</div>
+                                </td>
+                                <td class="aircraft-cell">ATR 72-600<br>S2-AKX</td>
+                                <td><span class="cabin-badge">Y</span></td>
+                                <td>8(1)</td>
+                                <td>1(0)</td>
+                                <td>32(2)</td>
+                                <td>5(1)</td>
+                                <td>2(1)</td>
+                                <td>32/72 44%</td>
+                            </tr>
+                            <tr>
+                                <td><button class="select-btn" onclick="selectDestinationFlightRow(this)">Select</button></td>
+                                <td class="flight-info-cell">
+                                    <span class="flight-num-col">BS507</span>
+                                    <span class="flight-details-col">
+                                        <span class="flight-info-route">CGP → ZYL</span>
+                                        <span class="flight-info-time">09:40 → 10:55 LT</span>
+                                    </span>
+                                </td>
+                                <td class="date-cell">
+                                    <div class="date-day">Wed</div>
+                                    <div class="date-full">11DEC25</div>
+                                </td>
+                                <td class="aircraft-cell">ATR 72-600<br>S2-AKX</td>
+                                <td><span class="cabin-badge">Y</span></td>
+                                <td>8(1)</td>
+                                <td>1(0)</td>
+                                <td>32(2)</td>
+                                <td>5(1)</td>
+                                <td>2(1)</td>
+                                <td>32/72 44%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Flight detail panel (initially hidden) -->
+                <div class="flight-detail-panel" id="flightDetailPanel">
+                    <div style="background-color: #0ea5e9; height: 8px; border-radius: 4px 4px 0 0; margin-bottom: 16px;"></div>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; background: #f0f9ff; padding: 8px 12px; border-radius: 6px; margin-bottom: 16px;">
+                        <div style="display: flex; gap: 24px;">
+                            <div><span style="font-size:10px; font-weight:700; color:#0284c7; display:block;">Aircraft</span><span style="font-size:14px; font-weight:700; color:#0c4a6e;" id="detailAircraft">ATR 72-600</span></div>
+                            <div><span style="font-size:10px; font-weight:700; color:#0284c7; display:block;">Departure</span><span style="font-size:14px; font-weight:700; color:#334155;" id="detailDeparture">BS102</span></div>
+                            <div><span style="font-size:10px; font-weight:700; color:#0284c7; display:block;">Route</span><span style="font-size:14px; font-weight:700; background:#e0f2fe; padding:2px 8px; border-radius:12px;" id="detailLeg">CGP - DAC</span></div>
+                        </div>
+                        <div style="display: flex; gap: 16px;">
+                            <div><span style="font-size:10px; font-weight:700; color:#64748b; display:block;">Local Time</span><span style="font-size:12px; font-weight:600; color:#1e293b;" id="detailLT">16/02/2026 08:25</span></div>
+                            <div><span style="font-size:10px; font-weight:700; color:#64748b; display:block;">GMT</span><span style="font-size:12px; font-weight:600; color:#1e293b;" id="detailGMT">02:25</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Statistics table -->
+                    <table class="stats-table">
+                        <tbody>
+                            <tr class="bg-slate-50/50">
+                                <td><div style="display:flex; justify-content:space-between;"><span class="stat-label-small">Confirmed Ticket</span><span class="stat-value-num" id="detailConfirmed">0</span></div></td>
+                                <td><div style="display:flex; justify-content:space-between;"><span class="stat-label-small">Occupancy Rate</span><span class="stat-value-num stat-value-num-emerald" id="detailOccupancy">0%</span></div></td>
+                            </tr>
+                            <tr>
+                                <td><div style="display:flex; justify-content:space-between;"><span class="stat-label-small">Tickets with Cancelled Segment</span><span class="stat-value-num" id="detailCancelled">0</span></div></td>
+                                <td><div style="display:flex; justify-content:space-between;"><span class="stat-label-small">Passenger on this segment (only)</span><div><span class="stat-value-num" id="detailSegmentOnlyNum">0</span><span class="text-[10px] font-bold text-slate-400 uppercase" id="detailSegmentOnlyWl">WL</span></div></div></td>
+                            </tr>
+                            <tr class="bg-slate-50/50">
+                                <td><div style="display:flex; justify-content:space-between;"><span class="stat-label-small">Number of Seats</span><span class="stat-value-num stat-value-num-alt" id="detailSeats">72</span></div></td>
+                                <td><div style="display:flex; justify-content:space-between;"><span class="stat-label-small">Options</span><span class="stat-value-num" id="detailOptionsNum">0</span></div></td>
+                            </tr>
+                            <tr>
+                                <td><div style="display:flex; justify-content:space-between;"><span class="stat-label-small">Of Which (Waitlist)</span><span class="stat-value-num" id="detailOptionsWl">0 WL</span></div></td>
+                                <td style="background:#f0f9ff;">
+                                    <div class="leg-dropdown-cell">
+                                        <span style="font-size:11px; font-weight:600;">Leg to transfer:</span>
+                                        <select id="detailLegDropdown" class="leg-dropdown-select">
+                                            <option value="CGP-DAC">CGP - DAC</option>
+                                            <option value="DAC-CXB">DAC - CXB</option>
+                                            <option value="DXB-CGP">DXB - CGP</option>
+                                            <option value="DAC-JSR">DAC - JSR</option>
+                                            <option value="CGP-ZYL">CGP - ZYL</option>
+                                        </select>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div style="display: flex; align-items: center; gap: 16px; margin-top: 16px;">
+                        <div style="position: relative; flex: 1; display: flex; align-items: center;">
+                            <div style="position: absolute; left: 8px; color: #94a3b8;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></div>
+                            <input type="text" style="width:100%; padding: 8px 8px 8px 32px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; font-size:12px;" placeholder="Search passenger...">
+                            <button style="position: absolute; right: 4px; background:transparent; border:none; color:#0ea5e9;"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></button>
+                        </div>
+                        <button class="detail-clear-btn"><i class="fa-solid fa-eraser"></i> Clear</button>
+                    </div>
+                    <!-- Two checkboxes exactly as before -->
+                    <div style="display: flex; align-items: center; gap: 24px; margin-top: 12px; font-size:12px; font-weight:600;">
+                        <label class="detail-checkbox-item"><input type="checkbox"> Display also cancelled bookings</label>
+                        <label class="detail-checkbox-item"><input type="checkbox"> Hide all passengers already on the flight</label>
+                    </div>
+
+                    <!-- NEW DROP ZONE: just below the two checkboxes (inside detail panel) -->
+                    <div class="drop-zone-pnrs" id="destinationDropZone" ondragover="handleDragOver(event)" ondrop="handleDropOnZone(event)">
+                        <div class="drop-zone-placeholder" id="dropZonePlaceholder">Drag PNR here to transfer</div>
+                        <!-- Dropped PNRs will appear here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Transfer Confirmation Modal (updated as per images) -->
+    <div id="transferModal" class="modal-custom" style="display: none;">
+        <div class="modal-content-custom">
+            <div class="modal-header-custom">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i> Do you confirm the transfer?
+            </div>
+            <div class="modal-body-custom">
+                <!-- 1st: Send email checkbox -->
+                <div class="modal-checkbox-item">
+                    <input type="checkbox" id="sendEmailCheckbox">
+                    <label for="sendEmailCheckbox">Send email to inform passengers of transfer</label>
+                </div>
+
+                <!-- 2nd: Reason text box -->
+                <div class="modal-field-row">
+                    <label>Reason</label>
+                    <input type="text" id="transferReasonInput" placeholder="Reason for transfer" value="Flight cancelled">
+                </div>
+
+                <!-- 3rd: Reason dropdown (options from second image) -->
+                <div class="modal-field-row">
+                    <label>Reason for transfer</label>
+                    <select id="transferReasonDropdown">
+                        <option value="Flight cancelled" selected>Flight cancelled</option>
+                        <option value="Involuntary downgrade">Involuntary downgrade</option>
+                        <option value="Involuntary downgrade (Passenger compensated)">Involuntary downgrade (Passenger compensated)</option>
+                        <option value="Involuntary downgrade (Passenger not compensated)">Involuntary downgrade (Passenger not compensated)</option>
+                        <option value="Involuntary reroute">Involuntary reroute</option>
+                        <option value="Schedule change">Schedule change</option>
+                        <option value="Strike">Strike</option>
+                        <option value="Weather">Weather</option>
+                    </select>
+                </div>
+
+                <!-- 4th: Overbooking checkbox -->
+                <div class="modal-checkbox-item" style="margin-bottom: 0;">
+                    <input type="checkbox" id="allowOverbookingCheckbox" checked>
+                    <label for="allowOverbookingCheckbox">Transfer passengers, adapt the offer to accept all passengers (allow overbooking of flight)</label>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn cancel" onclick="closeTransferModal()">Cancel</button>
+                <button class="modal-btn confirm" onclick="confirmTransfer()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Get URL parameters
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            const regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            const results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
+
+        // Load flight data from URL parameters
+        const flightNumber = getUrlParameter('flight');
+        const route = getUrlParameter('route');
+        const time = getUrlParameter('time');
+        const date = getUrlParameter('date');
+        const aircraft = getUrlParameter('aircraft');
+        const capacity = getUrlParameter('capacity');
+        const booked = getUrlParameter('booked');
+        const ticketed = getUrlParameter('ticketed');
+        const notTicketed = getUrlParameter('notTicketed');
+        const voided = getUrlParameter('voided');
+        const available = getUrlParameter('available');
+        const loadFactor = getUrlParameter('loadFactor');
+        const cabinCode = getUrlParameter('cabinCode');
+        const cabinName = getUrlParameter('cabinName');
+
+        // Context passed when opened from a specific PNR (e.g. New PNR's "Transfer" button)
+        const originPnr = getUrlParameter('pnr');
+        const originAgency = getUrlParameter('agency');
+        const originPaxName = getUrlParameter('paxName');
+        const originPaxType = getUrlParameter('paxType') || 'AD';
+        const originFareBasis = getUrlParameter('fareBasis');
+        const originAdults = getUrlParameter('adults');
+        const originChildren = getUrlParameter('children');
+        const originInfants = getUrlParameter('infants');
+
+        // When arriving from a PNR, swap the static demo passenger list for the real one
+        // and point "Back" at that PNR instead of the generic flight list.
+        function applyPnrContext() {
+            if (!originPnr) return;
+
+            const backBtn = document.getElementById('backToListBtn');
+            if (backBtn) backBtn.innerHTML = '<i class="fa-solid fa-arrow-left"></i> Back to PNR';
+
+            const total = (parseInt(originAdults, 10) || 0) + (parseInt(originChildren, 10) || 0) + (parseInt(originInfants, 10) || 0);
+            const summary = document.getElementById('transferSummary');
+            if (summary && total > 0) {
+                summary.innerHTML = '<i class="fa-solid fa-users"></i> Total: ' + total +
+                    ' <span style="margin:0 6px;">|</span> Adults: ' + (originAdults || 0) +
+                    ' <span style="margin:0 6px;">|</span> Children: ' + (originChildren || 0) +
+                    ' <span style="margin:0 6px;">|</span> Infants: ' + (originInfants || 0);
+            }
+
+            const list = document.getElementById('originalPassengerList');
+            if (list && originPaxName) {
+                const routeLabel = route ? route.replace(/\s*-\s*/, '-') : '';
+                list.innerHTML =
+                    '<div class="pnr-block" draggable="true" ondragstart="dragStartHandler(event)" data-pnr-id="' + originPnr + '">' +
+                        '<div class="pnr-header">' +
+                            '<span class="pnr-header-left">' +
+                                '<input type="checkbox" class="pnr-header-checkbox" onclick="updateSelectAll()">' +
+                                '<span>PNR: ' + originPnr + ' • ' + total + ' Passenger' + (total === 1 ? '' : 's') + ' • ' + (flightNumber || '') + '</span>' +
+                                '<span class="flight-status-badge">Departure Flight</span>' +
+                            '</span>' +
+                            '<span class="pnr-toggle-icon" onclick="togglePassengers(this)"><i class="fa-solid fa-chevron-down"></i></span>' +
+                        '</div>' +
+                        '<div class="pnr-passengers-container">' +
+                            '<div class="passenger-row">' +
+                                '<div class="passenger-cell">' +
+                                    '<span class="cell-line">' + originPaxName + '</span>' +
+                                '</div>' +
+                                '<div class="passenger-cell">' +
+                                    '<span class="cell-line">' + (originAgency || 'Travel Agency') + '</span>' +
+                                    '<span class="cell-line">Departure Flight</span>' +
+                                '</div>' +
+                                '<div class="passenger-cell">' +
+                                    '<span class="cell-line">Option (HK)</span>' +
+                                    '<span class="cell-line">' + originPaxType + ' : ' + (originFareBasis || '') + '</span>' +
+                                    '<span class="cell-line">' + (cabinName || 'Y - Economy') + '</span>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+            }
+        }
+
+        // Populate original flight details with data from Flight List
+        function populateOriginalFlightDetails() {
+            if (flightNumber) {
+                document.getElementById('flightNumberDisplay').textContent = flightNumber;
+            }
+            
+            if (route) {
+                document.getElementById('originalFlightRoute').textContent = route;
+                // Update current leg option
+                const currentLegOption = document.getElementById('currentLegOption');
+                if (currentLegOption) {
+                    currentLegOption.textContent = flightNumber + ' - ' + route;
+                }
+            }
+            
+            if (time) {
+                document.getElementById('originalFlightTime').textContent = time;
+            }
+            
+            if (date) {
+                // Format date if needed (convert from "Mon 09DEC25" to "Mon, 09 Dec 2025")
+                let formattedDate = date;
+                if (date && !date.includes(',')) {
+                    const parts = date.split(' ');
+                    if (parts.length >= 2) {
+                        const dayName = parts[0];
+                        const dateStr = parts[1];
+                        // Parse date like 09DEC25
+                        const day = dateStr.substring(0, 2);
+                        const month = dateStr.substring(2, 5);
+                        const year = '20' + dateStr.substring(5, 7);
+                        formattedDate = `${dayName}, ${day} ${month} ${year}`;
+                    }
+                }
+                document.getElementById('originalFlightDate').textContent = formattedDate;
+            }
+            
+            if (aircraft) {
+                document.getElementById('originalFlightAircraft').textContent = aircraft;
+            }
+            
+            if (capacity) {
+                document.getElementById('totalSeats').textContent = capacity;
+            }
+            
+            if (loadFactor) {
+                document.getElementById('occupancyPercentage').textContent = loadFactor;
+            }
+            
+            // Calculate some values for the stats
+            if (booked) {
+                document.getElementById('confirmedPassengers').textContent = booked;
+            }
+            
+            if (ticketed) {
+                // Use ticketed value or calculate
+                document.getElementById('onSegment').textContent = ticketed || '0';
+            }
+            
+            if (notTicketed) {
+                document.getElementById('optionsCount').textContent = notTicketed || '0';
+            }
+            
+            if (voided) {
+                document.getElementById('cancelledPassengers').textContent = voided || '0';
+            }
+        }
+
+        // Function to go back to Flight List (or the originating PNR) and close current tab
+        function goBackToFlightList() {
+            // First try to close the current tab/window
+            window.close();
+
+            // If window.close() is blocked by browser, redirect as fallback
+            // Use a small timeout to ensure close attempt happens first
+            setTimeout(function() {
+                window.location.href = originPnr
+                    ? ('../../PSS Admin Module/Users/New_PNR.html?agency=' + encodeURIComponent(originAgency || ''))
+                    : 'Flight_list.html';
+            }, 100);
+        }
+
+        // Drag & drop from original PNR - store dragged element(s) - support multi-select
+        let draggedElements = [];
+        let pnrTransferred = false;
+
+        function dragStartHandler(ev) {
+            const pnrBlock = ev.target.closest('.pnr-block');
+            if (!pnrBlock) return;
+            
+            // Determine which PNRs to drag: if multiple checkboxes checked, use those; otherwise just the clicked one.
+            const allPnrBlocks = Array.from(document.querySelectorAll('#originalPassengerList .pnr-block'));
+            const selectedBlocks = allPnrBlocks.filter(block => block.querySelector('.pnr-header-checkbox').checked);
+            
+            if (selectedBlocks.length > 0) {
+                draggedElements = selectedBlocks;
+            } else {
+                // if no checkbox selected, drag only the clicked one (but also check its box for consistency)
+                const cb = pnrBlock.querySelector('.pnr-header-checkbox');
+                if (cb) cb.checked = true;
+                draggedElements = [pnrBlock];
+            }
+            
+            // Store IDs as data
+            const pnrIds = draggedElements.map(el => el.dataset.pnrId).join(',');
+            ev.dataTransfer.setData("text/plain", pnrIds);
+            ev.dataTransfer.effectAllowed = "move";
+        }
+
+        function handleDragOver(ev) {
+            ev.preventDefault();
+        }
+
+        // New drop function targeting the drop zone inside detail panel
+        function handleDropOnZone(ev) {
+            ev.preventDefault();
+            if (!draggedElements || draggedElements.length === 0) return;
+
+            const dropZone = document.getElementById('destinationDropZone');
+            // Remove placeholder if it exists
+            const placeholder = document.getElementById('dropZonePlaceholder');
+            if (placeholder && dropZone.contains(placeholder)) {
+                placeholder.remove();
+            }
+
+            // Clone each dragged PNR and append
+            draggedElements.forEach(original => {
+                const clone = original.cloneNode(true);
+                clone.removeAttribute('draggable');
+                clone.style.cursor = 'default';
+                clone.ondragstart = null;
+                const toggleIcon = clone.querySelector('.pnr-toggle-icon');
+                if (toggleIcon) {
+                    toggleIcon.onclick = function() { togglePassengers(this); };
+                }
+                // Remove checkbox from cloned PNR (not needed in drop zone)
+                const cb = clone.querySelector('.pnr-header-checkbox');
+                if (cb) cb.remove();
+                dropZone.appendChild(clone);
+                
+                // Remove original
+                original.remove();
+            });
+
+            draggedElements = [];
+            pnrTransferred = true;
+            document.getElementById('transferBtn').classList.add('active');
+            
+            // Uncheck select all if any
+            const selectAllChk = document.getElementById('selectAllPnr');
+            if (selectAllChk) selectAllChk.checked = false;
+        }
+
+        // Toggle passenger rows
+        function togglePassengers(iconElement) {
+            const container = iconElement.closest('.pnr-block').querySelector('.pnr-passengers-container');
+            const icon = iconElement.querySelector('i');
+            container.classList.toggle('hidden');
+            if (container.classList.contains('hidden')) {
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-right');
+            } else {
+                icon.classList.remove('fa-chevron-right');
+                icon.classList.add('fa-chevron-down');
+            }
+        }
+
+        // Toggle flight details in original flight
+        function toggleFlightDetails() {
+            const detailsDiv = document.getElementById('flightDetailsCollapsible');
+            const icon = document.getElementById('toggleDetailsIcon');
+            detailsDiv.classList.toggle('hidden');
+            if (detailsDiv.classList.contains('hidden')) {
+                icon.classList.remove('fa-circle-chevron-down');
+                icon.classList.add('fa-circle-chevron-right');
+            } else {
+                icon.classList.remove('fa-circle-chevron-right');
+                icon.classList.add('fa-circle-chevron-down');
+            }
+        }
+
+        // Toggle search box in destination (expand/collapse) - interactive
+        function toggleSearchBox() {
+            const searchBox = document.getElementById('destinationSearchBox');
+            const btn = document.getElementById('toggleSearchBtn');
+            if (searchBox.classList.contains('hidden')) {
+                searchBox.classList.remove('hidden');
+                btn.innerHTML = '<i class="fa-solid fa-eye-slash"></i> Hide Search';
+            } else {
+                searchBox.classList.add('hidden');
+                btn.innerHTML = '<i class="fa-solid fa-eye"></i> Show Search';
+            }
+        }
+
+        // Sidebar toggle
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        sidebarToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            sidebar.classList.toggle('collapsed');
+            const icon = e.currentTarget.querySelector('i');
+            if (sidebar.classList.contains('collapsed')) {
+                icon.classList.remove('fa-chevron-left');
+                icon.classList.add('fa-chevron-right');
+            } else {
+                icon.classList.remove('fa-chevron-right');
+                icon.classList.add('fa-chevron-left');
+            }
+            localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed'));
+        });
+        const savedState = localStorage.getItem('sidebarCollapsed');
+        if (savedState === 'true') {
+            sidebar.classList.add('collapsed');
+            sidebarToggle.querySelector('i').classList.replace('fa-chevron-left', 'fa-chevron-right');
+        }
+
+        // Submenu toggle for Ancillary & SSR Groups
+        const ancillaryTrigger = document.getElementById('ancillaryTrigger');
+        const expandIconBtn = document.getElementById('expandIconBtn');
+        const ancillarySubmenuItems = document.getElementById('ancillarySubmenuItems');
+        if (ancillaryTrigger && expandIconBtn && ancillarySubmenuItems) {
+            expandIconBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const isExpanded = ancillaryTrigger.getAttribute('aria-expanded') === 'true';
+                ancillaryTrigger.setAttribute('aria-expanded', !isExpanded);
+                ancillarySubmenuItems.classList.toggle('expanded', !isExpanded);
+            });
+        }
+
+        // Destination flight row selection and detail panel update
+        let selectedDestinationRow = null;
+        function selectDestinationFlightRow(btn) {
+            if (selectedDestinationRow) {
+                selectedDestinationRow.classList.remove('selected');
+                selectedDestinationRow.textContent = 'Select';
+            }
+            btn.classList.add('selected');
+            btn.textContent = 'Selected';
+            selectedDestinationRow = btn;
+
+            const row = btn.closest('tr');
+            const flightNum = row.querySelector('.flight-num-col').innerText;
+            const route = row.querySelector('.flight-info-route').innerText;
+            const time = row.querySelector('.flight-info-time').innerText;
+            const aircraftFull = row.querySelector('.aircraft-cell').innerHTML.replace('<br>', ' ');
+            const aircraftModel = aircraftFull.split(' ')[0] + ' ' + (aircraftFull.split(' ')[1] || '');
+            const dateFull = row.querySelector('.date-full').innerText;
+            const cells = row.querySelectorAll('td');
+            const remaining = cells[10]?.innerText || '0/72 0%';
+            const seatsMatch = remaining.match(/(\d+)\/(\d+)/);
+            const seatsTotal = seatsMatch ? seatsMatch[2] : '72';
+            const occupancy = remaining.split(' ').pop() || '0%';
+
+            document.getElementById('detailAircraft').innerText = aircraftModel;
+            document.getElementById('detailDeparture').innerText = flightNum;
+            document.getElementById('detailLeg').innerText = route.replace('→', '-');
+            document.getElementById('detailLT').innerText = `${dateFull} ${time.split('→')[0].trim()}`;
+            document.getElementById('detailGMT').innerText = '02:25';
+            document.getElementById('detailConfirmed').innerText = '0';
+            document.getElementById('detailCancelled').innerText = '0';
+            document.getElementById('detailSeats').innerText = seatsTotal;
+            document.getElementById('detailOccupancy').innerText = occupancy;
+            document.getElementById('detailSegmentOnlyNum').innerText = '0';
+            document.getElementById('detailSegmentOnlyWl').innerText = ' WL';
+            document.getElementById('detailOptionsNum').innerText = '0';
+            document.getElementById('detailOptionsWl').innerText = '0 WL';
+
+            const dropdown = document.getElementById('detailLegDropdown');
+            const routeKey = route.replace('→', '-').replace(/\s/g, '');
+            if (Array.from(dropdown.options).some(opt => opt.value === routeKey)) {
+                dropdown.value = routeKey;
+            } else {
+                dropdown.value = 'CGP-DAC';
+            }
+
+            document.getElementById('flightResultsTable').style.display = 'none';
+            document.getElementById('destinationSearchBox').style.display = 'none';
+            document.getElementById('flightDetailPanel').classList.add('active');
+            document.getElementById('backToListBtn').style.display = 'inline-flex';
+            const toggleBtn = document.getElementById('toggleSearchBtn');
+            toggleBtn.innerHTML = '<i class="fa-solid fa-eye"></i> Show Search';
+            document.getElementById('destinationSearchBox').classList.add('hidden');
+        }
+
+        // Back button: return to list view
+        function backToList() {
+            document.getElementById('flightResultsTable').style.display = 'block';
+            document.getElementById('destinationSearchBox').style.display = 'block';
+            document.getElementById('flightDetailPanel').classList.remove('active');
+            document.getElementById('backToListBtn').style.display = 'none';
+            const toggleBtn = document.getElementById('toggleSearchBtn');
+            toggleBtn.innerHTML = '<i class="fa-solid fa-eye-slash"></i> Hide Search';
+            document.getElementById('destinationSearchBox').classList.remove('hidden');
+            if (selectedDestinationRow) {
+                selectedDestinationRow.classList.remove('selected');
+                selectedDestinationRow.textContent = 'Select';
+                selectedDestinationRow = null;
+            }
+        }
+
+        // Modal functions
+        function openTransferModal() {
+            if (!selectedDestinationRow) {
+                alert('Please select a destination flight first.');
+                return;
+            }
+            if (!pnrTransferred) {
+                alert('Please drag PNR(s) to destination before transfer.');
+                return;
+            }
+            document.getElementById('transferModal').style.display = 'flex';
+        }
+
+        function closeTransferModal() {
+            document.getElementById('transferModal').style.display = 'none';
+        }
+
+        function confirmTransfer() {
+            // Gather values (optional use)
+            const sendEmail = document.getElementById('sendEmailCheckbox').checked;
+            const reasonText = document.getElementById('transferReasonInput').value;
+            const reasonDropdown = document.getElementById('transferReasonDropdown').value;
+            const allowOverbooking = document.getElementById('allowOverbookingCheckbox').checked;
+
+            // Silent confirmation
+            pnrTransferred = false;
+            document.getElementById('transferBtn').classList.remove('active');
+
+            closeTransferModal();
+        }
+
+        // Select All functionality
+        function toggleSelectAll(selectAllCheckbox) {
+            const checkboxes = document.querySelectorAll('#originalPassengerList .pnr-header-checkbox');
+            checkboxes.forEach(cb => cb.checked = selectAllCheckbox.checked);
+        }
+        function updateSelectAll() {
+            const allCheckboxes = document.querySelectorAll('#originalPassengerList .pnr-header-checkbox');
+            const selectAllChk = document.getElementById('selectAllPnr');
+            if (selectAllChk) {
+                const allChecked = Array.from(allCheckboxes).every(cb => cb.checked);
+                selectAllChk.checked = allChecked;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Populate with data from URL parameters
+            populateOriginalFlightDetails();
+            applyPnrContext();
+
+            document.getElementById('adminButton').addEventListener('click', function() {
+                window.location.href = '../../PSS Admin Module/Homepage/Homepage.html';
+            });
+            // Ensure flight details are hidden by default
+            document.getElementById('flightDetailsCollapsible').classList.add('hidden');
+            const icon = document.getElementById('toggleDetailsIcon');
+            if (icon) {
+                icon.classList.remove('fa-circle-chevron-down');
+                icon.classList.add('fa-circle-chevron-right');
+            }
+        });
+    </script>
+    <!-- COLOR CUSTOMIZER TOGGLE -->
+    <button class="color-customizer-toggle" id="customizerToggleBtn" title="Customize Theme">
+        <i class="fa-solid fa-palette"></i>
+        THEME
+    </button>
+
+    <!-- COLOR CUSTOMIZER PANEL -->
+    <div class="color-customizer-panel" id="customizerPanel">
+        <div class="customizer-header">
+            <h6><i class="fa-solid fa-palette"></i> Color Customizer</h6>
+            <button class="customizer-close" id="customizerClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="customizer-body">
+            <!-- Presets -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Theme Presets</div>
+                <div class="preset-swatches" id="presetSwatches">
+                    <div class="preset-swatch active" data-preset="navy" style="background:#00275e" title="Navy Blue (Default)"></div>
+                    <div class="preset-swatch" data-preset="teal" style="background:#0d6e6e" title="Teal"></div>
+                    <div class="preset-swatch" data-preset="slate" style="background:#1e293b" title="Dark Slate"></div>
+                    <div class="preset-swatch" data-preset="emerald" style="background:#065f46" title="Emerald"></div>
+                    <div class="preset-swatch" data-preset="crimson" style="background:#7f1d1d" title="Crimson"></div>
+                    <div class="preset-swatch" data-preset="purple" style="background:#4c1d95" title="Purple"></div>
+                    <div class="preset-swatch" data-preset="indigo" style="background:#312e81" title="Indigo"></div>
+                    <div class="preset-swatch" data-preset="orange" style="background:#7c2d12" title="Burnt Orange"></div>
+                    <div class="preset-swatch" data-preset="rose" style="background:#9f1239" title="Rose"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Sidebar</div>
+                <div class="color-row">
+                    <label>Sidebar Background</label>
+                    <input type="color" id="cc-sidebar-bg" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Header Highlight</label>
+                    <input type="color" id="cc-header-highlight" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Hover Border</label>
+                    <input type="color" id="cc-hover-border" value="#d32f2f">
+                </div>
+            </div>
+
+            <!-- Primary Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Primary Brand</div>
+                <div class="color-row">
+                    <label>Primary Color</label>
+                    <input type="color" id="cc-primary" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Primary Light</label>
+                    <input type="color" id="cc-primary-light" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Table Header</label>
+                    <input type="color" id="cc-table-header" value="#00275e">
+                </div>
+            </div>
+
+            <!-- Status Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Status Colors</div>
+                <div class="color-row">
+                    <label>Success</label>
+                    <input type="color" id="cc-success" value="#10b981">
+                </div>
+                <div class="color-row">
+                    <label>Warning</label>
+                    <input type="color" id="cc-warning" value="#f59e0b">
+                </div>
+                <div class="color-row">
+                    <label>Danger</label>
+                    <input type="color" id="cc-danger" value="#ef4444">
+                </div>
+            </div>
+
+            <!-- Page Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Page & Content</div>
+                <div class="color-row">
+                    <label>Page Background</label>
+                    <input type="color" id="cc-bg-body" value="#f4f7fa">
+                </div>
+                <div class="color-row">
+                    <label>Day Box Selected</label>
+                    <input type="color" id="cc-day-selected" value="#00275e">
+                </div>
+            </div>
+        </div>
+        <div class="customizer-footer">
+            <button class="customizer-btn reset" id="customizerReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <button class="customizer-btn apply" id="customizerApply"><i class="fa-solid fa-check"></i> Apply & Save</button>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        const COLOR_PREFS_KEY = 'colorPreferences';
+
+        const presetThemes = {
+            navy:    { sidebar: '#00275e', headerHL: '#1A3C7A', primary: '#00275e', primaryLight: '#1A3C7A', hoverBorder: '#d32f2f', tableHeader: '#00275e', daySelected: '#00275e' },
+            teal:    { sidebar: '#0d4d4d', headerHL: '#0d6e6e', primary: '#0d6e6e', primaryLight: '#0d9488', hoverBorder: '#f59e0b', tableHeader: '#0d4d4d', daySelected: '#0d6e6e' },
+            slate:   { sidebar: '#0f172a', headerHL: '#1e293b', primary: '#1e293b', primaryLight: '#334155', hoverBorder: '#3b82f6', tableHeader: '#0f172a', daySelected: '#1e293b' },
+            emerald: { sidebar: '#052e16', headerHL: '#065f46', primary: '#065f46', primaryLight: '#047857', hoverBorder: '#f59e0b', tableHeader: '#052e16', daySelected: '#065f46' },
+            crimson: { sidebar: '#450a0a', headerHL: '#7f1d1d', primary: '#7f1d1d', primaryLight: '#991b1b', hoverBorder: '#f59e0b', tableHeader: '#450a0a', daySelected: '#7f1d1d' },
+            purple:  { sidebar: '#2e1065', headerHL: '#4c1d95', primary: '#4c1d95', primaryLight: '#5b21b6', hoverBorder: '#f59e0b', tableHeader: '#2e1065', daySelected: '#4c1d95' },
+            indigo:  { sidebar: '#1e1b4b', headerHL: '#312e81', primary: '#312e81', primaryLight: '#3730a3', hoverBorder: '#f59e0b', tableHeader: '#1e1b4b', daySelected: '#312e81' },
+            orange:  { sidebar: '#431407', headerHL: '#7c2d12', primary: '#7c2d12', primaryLight: '#9a3412', hoverBorder: '#3b82f6', tableHeader: '#431407', daySelected: '#7c2d12' },
+            rose:     { sidebar: '#4c0519', headerHL: '#9f1239', primary: '#9f1239', primaryLight: '#be123c', hoverBorder: '#f59e0b', tableHeader: '#4c0519', daySelected: '#9f1239' }
+        };
+
+        function applyCSSVars(prefs) {
+            const root = document.documentElement;
+            if (prefs.sidebar)      root.style.setProperty('--sidebar-bg', prefs.sidebar);
+            if (prefs.headerHL)     root.style.setProperty('--header-highlight-bg', prefs.headerHL);
+            if (prefs.primary)      root.style.setProperty('--primary', prefs.primary);
+            if (prefs.primaryLight) root.style.setProperty('--primary-light', prefs.primaryLight);
+            if (prefs.hoverBorder)  root.style.setProperty('--hover-border', prefs.hoverBorder);
+            if (prefs.success)      root.style.setProperty('--success', prefs.success);
+            if (prefs.warning)      root.style.setProperty('--warning', prefs.warning);
+            if (prefs.danger)       root.style.setProperty('--danger', prefs.danger);
+            if (prefs.bgBody)       root.style.setProperty('--bg-body', prefs.bgBody);
+            if (prefs.daySelected)  root.style.setProperty('--day-box-selected', prefs.daySelected);
+            // Update table header gradient via CSS variable workaround
+            if (prefs.tableHeader) {
+                document.querySelectorAll('.table-custom thead th').forEach(th => {
+                    th.style.background = `linear-gradient(180deg, ${prefs.tableHeader} 0%, ${prefs.primary || prefs.tableHeader} 100%)`;
+                });
+            }
+        }
+
+        function syncInputsToPrefs(prefs) {
+            if (prefs.sidebar)      document.getElementById('cc-sidebar-bg').value = prefs.sidebar;
+            if (prefs.headerHL)     document.getElementById('cc-header-highlight').value = prefs.headerHL;
+            if (prefs.hoverBorder)  document.getElementById('cc-hover-border').value = prefs.hoverBorder;
+            if (prefs.primary)      document.getElementById('cc-primary').value = prefs.primary;
+            if (prefs.primaryLight) document.getElementById('cc-primary-light').value = prefs.primaryLight;
+            if (prefs.tableHeader)  document.getElementById('cc-table-header').value = prefs.tableHeader;
+            if (prefs.success)      document.getElementById('cc-success').value = prefs.success;
+            if (prefs.warning)      document.getElementById('cc-warning').value = prefs.warning;
+            if (prefs.danger)       document.getElementById('cc-danger').value = prefs.danger;
+            if (prefs.bgBody)       document.getElementById('cc-bg-body').value = prefs.bgBody;
+            if (prefs.daySelected)  document.getElementById('cc-day-selected').value = prefs.daySelected;
+        }
+
+        function getInputPrefs() {
+            return {
+                sidebar:      document.getElementById('cc-sidebar-bg').value,
+                headerHL:     document.getElementById('cc-header-highlight').value,
+                hoverBorder:  document.getElementById('cc-hover-border').value,
+                primary:      document.getElementById('cc-primary').value,
+                primaryLight: document.getElementById('cc-primary-light').value,
+                tableHeader:  document.getElementById('cc-table-header').value,
+                success:      document.getElementById('cc-success').value,
+                warning:      document.getElementById('cc-warning').value,
+                danger:       document.getElementById('cc-danger').value,
+                bgBody:       document.getElementById('cc-bg-body').value,
+                daySelected:  document.getElementById('cc-day-selected').value,
+            };
+        }
+
+        // Load saved color prefs
+        try {
+            const saved = localStorage.getItem(COLOR_PREFS_KEY);
+            if (saved) { const p = JSON.parse(saved); applyCSSVars(p); syncInputsToPrefs(p); }
+        } catch(e) {}
+
+        // Make the color customizer toggle draggable anywhere on the page.
+        // Docks (vertical tab) when dropped near the left/right edge, otherwise
+        // becomes a free-floating horizontal button wherever it's placed.
+        (function() {
+            const btn = document.getElementById('customizerToggleBtn');
+            const DRAG_POS_KEY = 'colorCustomizerTogglePos';
+            const EDGE_DOCK_THRESHOLD = 40;
+            let dragging = false, moved = false, startX = 0, startY = 0, startLeft = 0, startTop = 0;
+
+            function clamp(value, max) {
+                if (typeof value !== 'number' || !isFinite(value)) value = 0;
+                if (typeof max !== 'number' || !isFinite(max)) max = 0;
+                return Math.max(0, Math.min(value, max));
+            }
+
+            function isValidPos(pos) {
+                if (!pos || typeof pos !== 'object') return false;
+                if (pos.mode !== 'left' && pos.mode !== 'right' && pos.mode !== 'floating') return false;
+                if (typeof pos.top !== 'number' || !isFinite(pos.top)) return false;
+                if (pos.mode === 'floating' && (typeof pos.left !== 'number' || !isFinite(pos.left))) return false;
+                return true;
+            }
+
+            function applyPosition(pos) {
+                btn.classList.remove('docked-left', 'floating');
+                btn.style.transform = 'none';
+                const top = clamp(pos.top, window.innerHeight - btn.offsetHeight);
+                if (pos.mode === 'left') {
+                    btn.style.left = '0px';
+                    btn.style.right = 'auto';
+                    btn.style.top = top + 'px';
+                    btn.classList.add('docked-left');
+                } else if (pos.mode === 'right') {
+                    btn.style.right = '0px';
+                    btn.style.left = 'auto';
+                    btn.style.top = top + 'px';
+                } else {
+                    const left = clamp(pos.left, window.innerWidth - btn.offsetWidth);
+                    btn.style.left = left + 'px';
+                    btn.style.right = 'auto';
+                    btn.style.top = top + 'px';
+                    btn.classList.add('floating');
+                }
+            }
+
+            try {
+                const raw = localStorage.getItem(DRAG_POS_KEY);
+                if (raw) {
+                    const saved = JSON.parse(raw);
+                    if (isValidPos(saved)) {
+                        applyPosition(saved);
+                    } else {
+                        localStorage.removeItem(DRAG_POS_KEY);
+                    }
+                }
+            } catch (e) {
+                try { localStorage.removeItem(DRAG_POS_KEY); } catch (e2) {}
+            }
+
+            btn.addEventListener('mousedown', function(e) {
+                dragging = true;
+                moved = false;
+                const rect = btn.getBoundingClientRect();
+                startX = e.clientX;
+                startY = e.clientY;
+                startLeft = rect.left;
+                startTop = rect.top;
+                // Switch to free left/top positioning while dragging
+                btn.style.left = startLeft + 'px';
+                btn.style.right = 'auto';
+                btn.style.top = startTop + 'px';
+                btn.style.transform = 'none';
+                btn.style.transition = 'none';
+                btn.style.cursor = 'grabbing';
+                document.body.style.userSelect = 'none';
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', function(e) {
+                if (!dragging) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+                const newLeft = clamp(startLeft + dx, window.innerWidth - btn.offsetWidth);
+                const newTop = clamp(startTop + dy, window.innerHeight - btn.offsetHeight);
+                btn.style.left = newLeft + 'px';
+                btn.style.top = newTop + 'px';
+                // Live preview of the mode it will snap to on drop
+                if (newLeft <= EDGE_DOCK_THRESHOLD) {
+                    btn.classList.add('docked-left');
+                    btn.classList.remove('floating');
+                } else if (window.innerWidth - (newLeft + btn.offsetWidth) <= EDGE_DOCK_THRESHOLD) {
+                    btn.classList.remove('docked-left', 'floating');
+                } else {
+                    btn.classList.add('floating');
+                    btn.classList.remove('docked-left');
+                }
+            });
+
+            document.addEventListener('mouseup', function() {
+                if (!dragging) return;
+                dragging = false;
+                btn.style.transition = '';
+                btn.style.cursor = 'grab';
+                document.body.style.userSelect = '';
+                if (moved) {
+                    const rect = btn.getBoundingClientRect();
+                    let pos;
+                    if (rect.left <= EDGE_DOCK_THRESHOLD) {
+                        pos = { mode: 'left', top: rect.top };
+                    } else if (window.innerWidth - rect.right <= EDGE_DOCK_THRESHOLD) {
+                        pos = { mode: 'right', top: rect.top };
+                    } else {
+                        pos = { mode: 'floating', top: rect.top, left: rect.left };
+                    }
+                    applyPosition(pos);
+                    try { localStorage.setItem(DRAG_POS_KEY, JSON.stringify(pos)); } catch (e) {}
+                }
+            });
+
+            btn.addEventListener('click', function(e) {
+                if (moved) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    moved = false;
+                }
+            }, true);
+        })();
+
+        document.getElementById('customizerToggleBtn').addEventListener('click', () => {
+            document.getElementById('customizerPanel').classList.toggle('open');
+        });
+        document.getElementById('customizerClose').addEventListener('click', () => {
+            document.getElementById('customizerPanel').classList.remove('open');
+        });
+
+        // Preset swatches
+        document.querySelectorAll('.preset-swatch').forEach(swatch => {
+            swatch.addEventListener('click', function() {
+                document.querySelectorAll('.preset-swatch').forEach(s => s.classList.remove('active'));
+                this.classList.add('active');
+                const theme = presetThemes[this.dataset.preset];
+                if (theme) { applyCSSVars(theme); syncInputsToPrefs(theme); }
+            });
+        });
+
+        // Live preview on color input change
+        document.querySelectorAll('.customizer-body input[type="color"]').forEach(inp => {
+            inp.addEventListener('input', () => applyCSSVars(getInputPrefs()));
+        });
+
+        // Apply & Save
+        document.getElementById('customizerApply').addEventListener('click', () => {
+            const prefs = getInputPrefs();
+            applyCSSVars(prefs);
+            localStorage.setItem(COLOR_PREFS_KEY, JSON.stringify(prefs));
+            document.getElementById('customizerPanel').classList.remove('open');
+        });
+
+        // Reset
+        document.getElementById('customizerReset').addEventListener('click', () => {
+            localStorage.removeItem(COLOR_PREFS_KEY);
+            const defaults = presetThemes.navy;
+            applyCSSVars({ ...defaults, success: '#10b981', warning: '#f59e0b', danger: '#ef4444', bgBody: '#f4f7fa', daySelected: '#00275e' });
+            syncInputsToPrefs({ ...defaults, success: '#10b981', warning: '#f59e0b', danger: '#ef4444', bgBody: '#f4f7fa', daySelected: '#00275e' });
+            document.querySelectorAll('.preset-swatch').forEach(s => s.classList.remove('active'));
+            document.querySelector('[data-preset="navy"]').classList.add('active');
+        });
+    })();
+    </script>
+</body>
+</html>

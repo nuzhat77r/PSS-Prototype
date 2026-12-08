@@ -1,0 +1,11 @@
+.info-tip { display: inline-flex; align-items: center; justify-content: center; margin-left: 5px; color: var(--gray-400); font-size: 0.85em; cursor: help; vertical-align: middle; }
+.info-tip:hover, .info-tip:focus-visible { color: var(--primary); outline: none; }
+.app-tooltip {
+  position: fixed; z-index: 3000; pointer-events: none;
+  background: var(--dark); color: #fff; padding: 7px 10px; border-radius: 6px;
+  font-size: 0.78rem; font-weight: 500; line-height: 1.4; text-transform: none; letter-spacing: normal; text-align: left;
+  box-shadow: 0 6px 18px rgba(8, 47, 73, 0.25); white-space: normal; width: max-content;
+}
+.app-tooltip::after { content: ''; position: absolute; left: var(--arrow-x, 10px); margin-left: -5px; border: 5px solid transparent; }
+.app-tooltip.side-top::after { top: 100%; border-top-color: var(--dark); }
+.app-tooltip.side-bottom::after { bottom: 100%; border-bottom-color: var(--dark); }

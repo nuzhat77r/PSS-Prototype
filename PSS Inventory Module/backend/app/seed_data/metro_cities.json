@@ -1,0 +1,254 @@
+[
+  {
+    "code": "LON",
+    "name": "London",
+    "country": "United Kingdom",
+    "continent": "Europe",
+    "airports": [
+      "LHR",
+      "LGW",
+      "STN",
+      "LTN",
+      "LCY",
+      "SEN"
+    ]
+  },
+  {
+    "code": "NYC",
+    "name": "New York",
+    "country": "USA",
+    "continent": "Americas",
+    "airports": [
+      "JFK",
+      "LGA",
+      "EWR",
+      "SWF"
+    ]
+  },
+  {
+    "code": "PAR",
+    "name": "Paris",
+    "country": "France",
+    "continent": "Europe",
+    "airports": [
+      "CDG",
+      "ORY",
+      "BVA"
+    ]
+  },
+  {
+    "code": "TYO",
+    "name": "Tokyo",
+    "country": "Japan",
+    "continent": "Asia",
+    "airports": [
+      "NRT",
+      "HND",
+      "OKO"
+    ]
+  },
+  {
+    "code": "ROM",
+    "name": "Rome",
+    "country": "Italy",
+    "continent": "Europe",
+    "airports": [
+      "FCO",
+      "CIA"
+    ]
+  },
+  {
+    "code": "CHI",
+    "name": "Chicago",
+    "country": "USA",
+    "continent": "Americas",
+    "airports": [
+      "ORD",
+      "MDW",
+      "RFD"
+    ]
+  },
+  {
+    "code": "MIL",
+    "name": "Milan",
+    "country": "Italy",
+    "continent": "Europe",
+    "airports": [
+      "MXP",
+      "LIN",
+      "BGY"
+    ]
+  },
+  {
+    "code": "WAS",
+    "name": "Washington D.C.",
+    "country": "USA",
+    "continent": "Americas",
+    "airports": [
+      "IAD",
+      "DCA",
+      "BWI"
+    ]
+  },
+  {
+    "code": "BER",
+    "name": "Berlin",
+    "country": "Germany",
+    "continent": "Europe",
+    "airports": [
+      "BER",
+      "SXF"
+    ]
+  },
+  {
+    "code": "MOW",
+    "name": "Moscow",
+    "country": "Russia",
+    "continent": "Europe",
+    "airports": [
+      "SVO",
+      "DME",
+      "VKO"
+    ]
+  },
+  {
+    "code": "MAD",
+    "name": "Madrid",
+    "country": "Spain",
+    "continent": "Europe",
+    "airports": [
+      "MAD"
+    ]
+  },
+  {
+    "code": "BCN",
+    "name": "Barcelona",
+    "country": "Spain",
+    "continent": "Europe",
+    "airports": [
+      "BCN"
+    ]
+  },
+  {
+    "code": "FRA",
+    "name": "Frankfurt",
+    "country": "Germany",
+    "continent": "Europe",
+    "airports": [
+      "FRA",
+      "HHN"
+    ]
+  },
+  {
+    "code": "AMS",
+    "name": "Amsterdam",
+    "country": "Netherlands",
+    "continent": "Europe",
+    "airports": [
+      "AMS"
+    ]
+  },
+  {
+    "code": "DXB",
+    "name": "Dubai",
+    "country": "UAE",
+    "continent": "Asia",
+    "airports": [
+      "DXB",
+      "DWC"
+    ]
+  },
+  {
+    "code": "SYD",
+    "name": "Sydney",
+    "country": "Australia",
+    "continent": "Oceania",
+    "airports": [
+      "SYD"
+    ]
+  },
+  {
+    "code": "MEX",
+    "name": "Mexico City",
+    "country": "Mexico",
+    "continent": "Americas",
+    "airports": [
+      "MEX"
+    ]
+  },
+  {
+    "code": "BOM",
+    "name": "Mumbai",
+    "country": "India",
+    "continent": "Asia",
+    "airports": [
+      "BOM"
+    ]
+  },
+  {
+    "code": "PEK",
+    "name": "Beijing",
+    "country": "China",
+    "continent": "Asia",
+    "airports": [
+      "PEK",
+      "PKX"
+    ]
+  },
+  {
+    "code": "SAO",
+    "name": "Sao Paulo",
+    "country": "Brazil",
+    "continent": "Americas",
+    "airports": [
+      "GRU",
+      "CGH"
+    ]
+  },
+  {
+    "code": "JNB",
+    "name": "Johannesburg",
+    "country": "South Africa",
+    "continent": "Africa",
+    "airports": [
+      "JNB"
+    ]
+  },
+  {
+    "code": "IST",
+    "name": "Istanbul",
+    "country": "Turkey",
+    "continent": "Asia",
+    "airports": [
+      "IST",
+      "SAW"
+    ]
+  },
+  {
+    "code": "CAI",
+    "name": "Cairo",
+    "country": "Egypt",
+    "continent": "Africa",
+    "airports": [
+      "CAI"
+    ]
+  },
+  {
+    "code": "CPT",
+    "name": "Cape Town",
+    "country": "South Africa",
+    "continent": "Africa",
+    "airports": [
+      "CPT"
+    ]
+  },
+  {
+    "code": "MEL",
+    "name": "Melbourne",
+    "country": "Australia",
+    "continent": "Oceania",
+    "airports": [
+      "MEL"
+    ]
+  }
+]

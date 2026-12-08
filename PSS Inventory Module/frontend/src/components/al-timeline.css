@@ -1,0 +1,64 @@
+/* Activity-log timeline modal in the app's modal look (flat primary header like .modal-app). Used via components/AlTimelineModal.tsx */
+.al-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1100; display: flex; justify-content: center; align-items: center; padding: 20px; }
+.al-overlay .al-modal { background: #fff; max-width:880px;width:94%;padding:0;border-radius:var(--radius);overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.2);max-height:90vh;display:flex;flex-direction:column; }
+.al-header {background:var(--primary);padding:14px 20px 14px;color:#fff}
+.al-header-top {display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.al-header-left {display:flex;align-items:center;gap:14px}
+.al-header-icon {width:34px;height:34px;background:rgba(255,255,255,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;flex-shrink:0}
+.al-header-text h2 {font-size:1.1rem;font-weight:600;color:#fff;margin:0 0 2px}
+.al-header-text p {font-size:0.82rem;color:rgba(255,255,255,0.7);margin:0}
+.al-close-btn {background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.22);color:#fff;width:30px;height:30px;border-radius:6px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:background 0.2s;flex-shrink:0;position:relative;z-index:10}
+.al-close-btn:hover {background:rgba(255,255,255,0.26)}
+.al-stats-bar {display:flex;gap:10px;flex-wrap:wrap}
+.al-stat {background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.16);border-radius:8px;padding:6px 14px;display:flex;align-items:center;gap:8px}
+.al-stat-icon {font-size:13px}
+.al-stat-icon.added {color:#6ee7b7}
+.al-stat-icon.edited {color:#93c5fd}
+.al-stat-icon.deleted {color:#fca5a5}
+.al-stat-icon.export {color:#fde68a}
+.al-stat-label {font-size:12px;color:rgba(255,255,255,0.6)}
+.al-stat-count {font-size:15px;font-weight:700;color:#fff}
+.al-toolbar {display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--gray-200);background:var(--gray-50);gap:12px;flex-wrap:wrap}
+.al-filter-tabs {display:flex;gap:6px;flex-wrap:wrap}
+.al-filter-tab {padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;border:1.5px solid var(--gray-200);cursor:pointer;transition:all 0.18s;background:#fff;color:var(--gray-500)}
+.al-filter-tab:hover {background:var(--gray-100);border-color:var(--gray-300)}
+.al-filter-tab.f-all {background:var(--primary);color:#fff;border-color:var(--primary)}
+.al-filter-tab.f-added {background:#d1fae5;color:#065f46;border-color:#6ee7b7}
+.al-filter-tab.f-edited {background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+.al-filter-tab.f-deleted {background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+.al-filter-tab.f-export {background:#fef3c7;color:#92400e;border-color:#fde68a}
+.al-search-box {display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--gray-200);border-radius:8px;padding:7px 12px;transition:border-color 0.2s}
+.al-search-box:focus-within {border-color:var(--primary)}
+.al-search-box i {color:var(--gray-400);font-size:13px}
+.al-search-box input {border:none;outline:none;background:transparent;font-size:13px;color:var(--gray-700);width:175px}
+.al-body {flex:1;max-height:380px;overflow-y:auto}
+.al-body::-webkit-scrollbar {width:5px}
+.al-body::-webkit-scrollbar-track {background:var(--gray-100)}
+.al-body::-webkit-scrollbar-thumb {background:var(--gray-300);border-radius:10px}
+.al-timeline {padding:14px 22px;display:flex;flex-direction:column;gap:9px}
+.al-entry {display:flex;align-items:flex-start;gap:14px;background:#fff;border:1px solid var(--gray-200);border-radius:8px;padding:11px 14px;transition:box-shadow 0.18s,border-color 0.18s;animation:al-entry-in 0.28s ease both}
+.al-entry:hover {box-shadow:0 4px 16px rgba(0,0,0,0.07);border-color:var(--gray-300)}
+@keyframes al-entry-in {from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.al-entry-icon {width:36px;height:36px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px}
+.al-entry-icon.added {background:#d1fae5;color:#059669}
+.al-entry-icon.edited {background:#dbeafe;color:#2563eb}
+.al-entry-icon.deleted {background:#fee2e2;color:#dc2626}
+.al-entry-icon.export {background:#fef3c7;color:#d97706}
+.al-entry-body {flex:1;min-width:0}
+.al-entry-top {display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
+.al-badge {padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:0.4px;flex-shrink:0}
+.al-badge.added {background:#d1fae5;color:#065f46}
+.al-badge.edited {background:#dbeafe;color:#1e40af}
+.al-badge.deleted {background:#fee2e2;color:#991b1b}
+.al-badge.export {background:#fef3c7;color:#92400e}
+.al-entry-detail {font-size:12px;color:var(--gray-500);line-height:1.55}
+.al-entry-meta {display:flex;align-items:center;gap:14px;margin-top:6px;flex-wrap:wrap}
+.al-meta-item {display:flex;align-items:center;gap:5px;font-size:11px;color:var(--gray-400)}
+.al-meta-item i {font-size:10px}
+.al-empty {text-align:center;padding:48px 24px;color:var(--gray-400)}
+.al-empty i {font-size:36px;margin-bottom:12px;display:block;color:var(--gray-300)}
+.al-empty p {font-size:14px;margin:0}
+.al-footer {display:flex;align-items:center;justify-content:space-between;padding:13px 22px;border-top:1px solid var(--gray-200);background:var(--gray-50)}
+.al-count-text {font-size:12px;color:var(--gray-400)}
+.al-export-btn {display:flex;align-items:center;gap:7px;padding:8px 16px;background:var(--primary);color:#fff;border:none;border-radius:6px;font-size:0.9rem;font-weight:600;cursor:pointer;transition:background 0.2s}
+.al-export-btn:hover {background:var(--primary-light)}

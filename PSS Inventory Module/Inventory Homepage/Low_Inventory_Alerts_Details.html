@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Low Inventory Alerts Details | US-Bangla PSS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+
+<style>
+:root {
+  --sidebar-bg: #00275e; --header-highlight-bg: #1A3C7A; --hover-bg: rgba(255,255,255,0.1); --hover-border: #d32f2f;
+  --sidebar-width: 260px; --sidebar-collapsed-width: 60px; --text-grey: #b0c4de; --bg-body: #f0f4f8; --card-bg: #ffffff;
+  --text-main: #333; --border-color: #e2e8f0; --primary: #00275e; --primary-light: #1A3C7A; --primary-dark: #001a3d;
+  --secondary: #d32f2f; --accent: #4dabf7; --success: #10b981; --warning: #f59e0b; --danger: #ef4444; --info: #3b82f6;
+  --purple: #8b5cf6; --pink: #ec4899; --orange: #f97316; --cyan: #06b6d4; --dark: #1e293b;
+  --gray-50: #f8fafc; --gray-100: #f1f5f9; --gray-200: #e2e8f0; --gray-300: #cbd5e1; --gray-400: #94a3b8;
+  --gray-500: #64748b; --gray-600: #475569; --gray-700: #334155; --gray-800: #1e293b;
+  --topbar-bg: #ffffff; --topbar-height: 64px; --topbar-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  --module-inventory: #e8f5e9; --module-pricing: #e3f2fd; --module-sales: #fff3e0; --module-postflight: #f3e5f5;
+  --module-reports: #eceff1; --module-admin: #ffebee; --module-inventory-text: #2e7d32; --module-pricing-text: #1565c0;
+  --module-sales-text: #ef6c00; --module-postflight-text: #7b1fa2; --module-reports-text: #455a64; --module-admin-text: #c62828;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg-body);color:var(--dark);line-height:1.35;min-height:100vh;display:flex;font-size:0.87rem;}
+
+.sidebar{width:var(--sidebar-width);height:100vh;background-color:var(--sidebar-bg);color:#fff;position:fixed;left:0;top:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;box-shadow:4px 0 15px rgba(0,0,0,0.15);z-index:1000;transition:width 0.3s ease,transform 0.3s ease;}
+.sidebar.collapsed{width:var(--sidebar-collapsed-width);}
+.sidebar.collapsed .sidebar-brand-text{display:none;}
+.sidebar.collapsed .feature-link span,.sidebar.collapsed .submodule-header,.sidebar.collapsed .submenu-item span,.sidebar.collapsed .toggle-icon{display:none;}
+.sidebar.collapsed .submenu-items{display:none!important;}
+.sidebar.collapsed .feature-link{padding:10px;justify-content:center;border-left:3px solid transparent;}
+.sidebar.collapsed .feature-link i{margin-right:0;font-size:15px;}
+.sidebar.collapsed .feature-link:hover{padding-left:10px;}
+.sidebar-brand-link{text-decoration:none;color:inherit;}
+.sidebar-brand{padding:12px 16px;background-color:rgba(0,0,0,0.2);border-bottom:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;}
+.brand-content{display:flex;align-items:center;gap:10px;flex:1;min-width:0;}
+.brand-icon{font-size:18px;color:#fff;flex-shrink:0;}
+.sidebar-brand-text{font-size:18px;font-weight:700;letter-spacing:-0.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;line-height:1.2;}
+.sidebar-toggle{background:transparent;border:none;color:#fff;font-size:18px;cursor:pointer;padding:6px;border-radius:4px;transition:background-color 0.2s ease;display:flex;align-items:center;justify-content:center;width:30px;height:30px;flex-shrink:0;}
+.sidebar-toggle:hover{background-color:rgba(255,255,255,0.1);}
+.sidebar-menu{padding-bottom:16px;flex-grow:1;display:flex;flex-direction:column;}
+.submodule-header{background-color:var(--header-highlight-bg);color:#fff;padding:6px 16px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-top:8px;margin-bottom:2px;box-shadow:0 2px 4px rgba(0,0,0,0.1);transition:all 0.3s ease;white-space:nowrap;overflow:hidden;}
+.submodule-header:first-of-type{margin-top:0;}
+.feature-link{display:flex;align-items:center;padding:8px 12px 8px 22px;color:var(--text-grey);text-decoration:none;font-size:13px;font-weight:500;transition:all 0.2s ease;border-left:3px solid transparent;white-space:nowrap;overflow:hidden;}
+.feature-link i{width:16px;font-size:13px;opacity:0.7;transition:0.2s;margin-right:9px;flex-shrink:0;}
+.feature-link:hover{background-color:var(--hover-bg);color:#fff;padding-left:24px;border-left-color:var(--hover-border);}
+.feature-link:hover i{opacity:1;color:#fff;}
+.submenu-trigger{justify-content:space-between;cursor:default;}
+.submenu-trigger .link-content{display:flex;align-items:center;flex:1;color:inherit;text-decoration:none;cursor:pointer;}
+.submenu-trigger .link-content:hover{color:#fff;}
+.toggle-icon{font-size:12px;width:22px;display:flex;align-items:center;justify-content:center;padding:4px;border-radius:4px;cursor:pointer;transition:transform 0.2s,background 0.2s;flex-shrink:0;}
+.toggle-icon:hover{background:rgba(255,255,255,0.15);}
+.sidebar .toggle-icon i{margin-right:0;pointer-events:none;width:auto;font-size:12px;opacity:1;color:#fff;}
+.submenu-trigger[aria-expanded="true"] .toggle-icon{transform:rotate(90deg);}
+.submenu-items{padding-left:28px;margin:0;max-height:0;overflow:hidden;transition:max-height 0.3s ease-out;}
+.submenu-items.expanded{max-height:200px;}
+.submenu-item{display:flex;align-items:center;padding:6px 10px;color:var(--text-grey);text-decoration:none;font-size:12px;font-weight:500;border-left:3px solid transparent;white-space:nowrap;overflow:hidden;cursor:pointer;transition:background 0.2s,color 0.2s,padding-left 0.2s,border-color 0.2s;}
+.submenu-item i{width:14px;font-size:11px;margin-right:8px;opacity:0.6;}
+.submenu-item:hover{background:var(--hover-bg);color:#fff;border-left-color:var(--hover-border);padding-left:14px;}
+.sidebar::-webkit-scrollbar{width:5px;}
+.sidebar::-webkit-scrollbar-track{background:transparent;}
+.sidebar::-webkit-scrollbar-thumb{background:#3e5c9a;border-radius:4px;}
+.sidebar::-webkit-scrollbar-thumb:hover{background:#5a7ec4;}
+
+.top-bar{position:fixed;left:var(--sidebar-width);right:0;top:0;height:var(--topbar-height);background:var(--topbar-bg);box-shadow:var(--topbar-shadow);display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:999;transition:left 0.3s ease;}
+.sidebar.collapsed ~ .top-bar{left:var(--sidebar-collapsed-width);}
+.module-buttons{display:flex;align-items:center;gap:10px;overflow-x:auto;padding:8px 0;flex-grow:1;max-width:calc(100% - 270px);}
+.module-buttons::-webkit-scrollbar{height:4px;}
+.module-buttons::-webkit-scrollbar-thumb{background:#c1c1c1;border-radius:2px;}
+.module-btn{display:flex;align-items:center;gap:10px;padding:0 15px;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid rgba(0,0,0,0.08);white-space:nowrap;transition:all 0.3s;cursor:pointer;min-width:145px;height:42px;font-family:'Inter',sans-serif;}
+.module-btn:hover{transform:translateY(-2px);box-shadow:0 6px 12px rgba(0,0,0,0.1);}
+.module-btn i{font-size:14px;width:20px;text-align:center;}
+.module-btn.inventory{background:var(--module-inventory);color:var(--module-inventory-text);border-left:4px solid var(--module-inventory-text);}
+.module-btn.inventory.active{background:#c8e6c9;font-weight:700;}
+.module-btn.pricing{background:var(--module-pricing);color:var(--module-pricing-text);border-left:4px solid var(--module-pricing-text);}
+.module-btn.sales{background:var(--module-sales);color:var(--module-sales-text);border-left:4px solid var(--module-sales-text);}
+.module-btn.postflight{background:var(--module-postflight);color:var(--module-postflight-text);border-left:4px solid var(--module-postflight-text);}
+.module-btn.reports{background:var(--module-reports);color:var(--module-reports-text);border-left:4px solid var(--module-reports-text);}
+.module-btn.administration{background:var(--module-admin);color:var(--module-admin-text);border-left:4px solid var(--module-admin-text);}
+.topbar-right{display:flex;align-items:center;gap:12px;}
+.admin-login{display:flex;align-items:center;gap:10px;cursor:pointer;padding:7px 14px;border-radius:7px;transition:background 0.2s;min-width:140px;border:1px solid #e0e0e0;background:#f8f9fa;}
+.admin-login:hover{background:#e9ecef;}
+.admin-icon{width:32px;height:32px;background:linear-gradient(135deg,#00275e 0%,#1A3C7A 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;box-shadow:0 2px 6px rgba(0,39,94,0.3);}
+.admin-info{display:flex;flex-direction:column;flex-grow:1;}
+.admin-name{font-size:12.5px;font-weight:700;color:#00275e;}
+.admin-status{font-size:10.5px;color:#5f6368;display:flex;align-items:center;gap:5px;}
+.status-dot{width:7px;height:7px;background:#34a853;border-radius:50%;display:inline-block;animation:pulse-green 2s infinite;}
+@keyframes pulse-green{0%,100%{box-shadow:0 0 0 0 rgba(52,168,83,0.4);}50%{box-shadow:0 0 0 4px rgba(52,168,83,0);}}
+
+.main-content{margin-left:var(--sidebar-width);margin-top:var(--topbar-height);flex:1;padding:14px;width:calc(100% - var(--sidebar-width));min-height:calc(100vh - var(--topbar-height));background:#f0f4f8;display:flex;flex-direction:column;gap:10px;transition:all 0.3s ease;}
+.sidebar.collapsed ~ .main-content{margin-left:var(--sidebar-collapsed-width);width:calc(100% - var(--sidebar-collapsed-width));}
+
+.page-header{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:10px;padding:9px 14px;border:1px solid var(--border-color);box-shadow:0 1px 4px rgba(0,0,0,0.04);flex-wrap:wrap;gap:8px;}
+.page-header-left{display:flex;align-items:center;gap:10px;}
+.page-header-icon{width:34px;height:34px;background:linear-gradient(135deg,#ef4444,#dc2626);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;flex-shrink:0;}
+.page-title{font-size:1.05rem;font-weight:800;color:#00275e;letter-spacing:-0.3px;line-height:1.2;}
+.page-subtitle{font-size:0.7rem;color:var(--gray-500);margin-top:1px;display:flex;align-items:center;gap:5px;}
+.page-subtitle a{color:var(--gray-500);text-decoration:none;}
+.page-subtitle a:hover{color:#00275e;text-decoration:underline;}
+.action-buttons{display:flex;gap:6px;}
+.btn-outline-custom{background:#fff;border:1px solid #00275e;color:#00275e;padding:6px 12px;font-weight:600;font-size:12px;border-radius:6px;transition:all 0.25s;display:flex;align-items:center;gap:5px;cursor:pointer;font-family:'Inter',sans-serif;text-decoration:none;}
+.btn-outline-custom:hover{background:#f0f5ff;transform:translateY(-1px);}
+.btn-icon{background:#f1f5f9;border:1px solid #e2e8f0;color:#475569;padding:6px 10px;font-size:12.5px;border-radius:6px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:5px;}
+.btn-icon:hover{background:#e2e8f0;}
+
+.hero-row{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;}
+.hero-card{background:#fff;border:1px solid var(--border-color);border-radius:12px;padding:14px 16px;position:relative;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.04);}
+.hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#ef4444,#dc2626);}
+.hero-label{font-size:10.5px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.5px;display:flex;align-items:center;gap:6px;}
+.hero-label i{color:var(--danger);}
+.hero-value{font-size:2rem;font-weight:800;font-family:'JetBrains Mono',monospace;line-height:1;margin:6px 0;letter-spacing:-0.5px;color:var(--dark);}
+.hero-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:700;background:rgba(239,68,68,0.1);color:var(--danger);}
+.hero-period{font-size:10.5px;color:var(--gray-400);margin-left:5px;}
+.hero-mini-row{display:flex;gap:16px;margin-top:10px;border-top:1px solid var(--border-color);padding-top:9px;flex-wrap:wrap;position:relative;z-index:1;}
+.hero-mini{display:flex;flex-direction:column;}
+.hero-mini-val{font-size:1.02rem;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--danger);}
+.hero-mini-label{font-size:9px;color:var(--gray-400);font-weight:600;text-transform:uppercase;letter-spacing:0.3px;}
+
+.dash-card{background:#fff;border-radius:10px;border:1px solid var(--border-color);box-shadow:0 1px 4px rgba(0,0,0,0.04);overflow:hidden;transition:box-shadow 0.2s;}
+.dash-card:hover{box-shadow:0 4px 16px rgba(0,0,0,0.07);}
+.dash-card-header{padding:8px 14px;border-bottom:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between;background:#fff;flex-wrap:wrap;gap:6px;}
+.dash-card-title{font-size:12px;font-weight:700;color:#00275e;display:flex;align-items:center;gap:6px;}
+.dash-card-title i{color:var(--module-inventory-text);font-size:12px;}
+.dash-card-action{font-size:10.5px;color:var(--info);font-weight:600;}
+.dash-card-body{padding:10px 14px;}
+.chart-wrap{position:relative;width:100%;}
+
+.alert-list{display:flex;flex-direction:column;gap:6px;}
+.alert-item{display:flex;gap:9px;padding:8px 10px;border-radius:8px;background:var(--gray-50);border:1px solid var(--border-color);transition:all 0.2s;}
+.alert-item:hover{border-color:var(--gray-300);background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.06);}
+.alert-ico{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+.ico-crit{background:rgba(239,68,68,0.12);color:var(--danger);}
+.ico-warn{background:rgba(245,158,11,0.12);color:var(--warning);}
+.alert-body{flex:1;}
+.alert-title{font-size:11.5px;font-weight:700;color:var(--dark);}
+.alert-desc{font-size:10.5px;color:var(--gray-500);margin-top:1px;}
+.alert-time{font-size:10px;color:var(--gray-400);white-space:nowrap;padding-top:2px;font-family:'JetBrains Mono',monospace;}
+
+.filter-bar{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--border-color);background:#fafbfc;flex-wrap:wrap;}
+.pill-filter{border:1px solid var(--border-color);background:#fff;color:var(--gray-600);padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;transition:all 0.15s;font-family:'Inter',sans-serif;}
+.pill-filter:hover{border-color:var(--gray-400);}
+.pill-filter.active{background:#00275e;color:#fff;border-color:#00275e;}
+.pill-filter.active.crit-active{background:var(--danger);border-color:var(--danger);}
+.pill-filter.active.warn-active{background:var(--warning);border-color:var(--warning);}
+
+.fleet-tbl{width:100%;border-collapse:collapse;font-size:11.5px;}
+.fleet-tbl th{background:var(--gray-50);color:var(--gray-500);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;padding:6px 10px;border-bottom:1px solid var(--border-color);white-space:nowrap;text-align:left;}
+.fleet-tbl td{padding:6px 10px;border-bottom:1px solid var(--gray-100);vertical-align:middle;}
+.fleet-tbl tr:last-child td{border-bottom:none;}
+.fleet-tbl tr:hover td{background:var(--gray-50);}
+.flight-code{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:11px;color:#00275e;background:#f0f5ff;padding:1px 6px;border-radius:4px;}
+.status-pill{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap;}
+.pill-critical{background:rgba(239,68,68,0.1);color:var(--danger);}
+.pill-warning{background:rgba(245,158,11,0.1);color:var(--warning);}
+.empty-row td{text-align:center;padding:18px;color:var(--gray-400);font-size:11.5px;}
+
+.qa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.qa-btn{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 8px;border-radius:8px;border:1px solid var(--border-color);background:#fff;cursor:pointer;transition:all 0.25s;text-align:center;text-decoration:none;}
+.qa-btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,0.08);border-color:transparent;}
+.qa-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;}
+.qa-label{font-size:10.5px;font-weight:600;color:var(--gray-600);}
+
+.dash-footer{display:flex;justify-content:space-between;align-items:center;padding:6px 2px 10px;border-top:1px solid var(--border-color);font-size:10px;color:var(--gray-400);}
+.count-up{display:inline-block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.dash-card,.hero-card{animation:fadeUp 0.4s ease both;}
+
+@media (max-width:900px){ .hero-row{grid-template-columns:1fr;} .qa-grid{grid-template-columns:1fr 1fr;} }
+@media print{
+  .sidebar,.top-bar,.action-buttons,.filter-bar{display:none!important;}
+  .main-content{margin:0!important;width:100%!important;padding:10px!important;}
+  body{display:block!important;}
+}
+</style>
+</head>
+<body>
+
+<nav class="sidebar" id="sidebar">
+    <a href="../Inventory Homepage/Inventory_Homepage.html" class="sidebar-brand-link">
+        <div class="sidebar-brand">
+            <div class="brand-content">
+                <i class="fa-solid fa-plane-up brand-icon"></i>
+                <span class="sidebar-brand-text">PSS-Inventory</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+        </div>
+    </a>
+    <div class="sidebar-menu">
+        <div class="submodule-header">Aircraft Manage</div>
+        <a href="../Aircraft Cabins/Aircraft_cabins.html" class="feature-link"><i class="fa-solid fa-chair"></i><span>Aircraft Cabins</span></a>
+        <a href="../Aircraft Types/Aircraft_types.html" class="feature-link"><i class="fa-solid fa-plane"></i><span>Aircraft Types</span></a>
+        <a href="../Aircraft Configuration/Aircraft_Configuration.html" class="feature-link"><i class="fa-solid fa-jet-fighter-up"></i><span>Aircraft Configuration</span></a>
+        <a href="../Seat Mapping/Seat_Mapping.html" class="feature-link"><i class="fa-solid fa-map"></i><span>Seat Mapping</span></a>
+        <div class="submenu-container">
+            <div class="feature-link submenu-trigger" id="ancillaryTrigger" aria-expanded="false">
+                <a class="link-content" href="../Ancillary & SSR Groups/Ancillary.html" id="ancillaryTextLink">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Ancillary &amp; SSR Groups</span>
+                </a>
+                <span class="toggle-icon" id="expandIconBtn">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </span>
+            </div>
+            <div class="submenu-items" id="ancillarySubmenuItems">
+                <a href="../Ancillary & SSR Groups/Ancillary.html" class="submenu-item">
+                    <i class="fa-solid fa-cube"></i><span>Ancillary Management</span>
+                </a>
+                <a href="../Ancillary & SSR Groups/SSR_Management.html" class="submenu-item">
+                    <i class="fa-solid fa-tag"></i><span>SSR Management</span>
+                </a>
+            </div>
+        </div>
+        <a href="../RBDs Setup/RBDs_setup.html" class="feature-link"><i class="fa-solid fa-cube"></i><span>RBDs Setup</span></a>
+        <a href="../Offer Templates/Offer_templates.html" class="feature-link"><i class="fa-solid fa-file-contract"></i><span>Offer Template</span></a>
+        <div class="submodule-header">Airport Manage</div>
+        <a href="../Operating Airports/Operating_airports.html" class="feature-link"><i class="fa-solid fa-building"></i><span>Operating Airports</span></a>
+        <a href="../DCS Airports/Dcs_airports.html" class="feature-link"><i class="fa-solid fa-terminal"></i><span>DCS Airports</span></a>
+        <a href="../City Pairs/City_pairs.html" class="feature-link"><i class="fa-solid fa-route"></i><span>City Pairs (Route)</span></a>
+        <a href="../Metropoliton City/Metropoliton_city.html" class="feature-link"><i class="fa-solid fa-city"></i><span>Metropoliton City</span></a>
+        <div class="submodule-header">Flight Schedule</div>
+        <a href="../Flight Schedules/Flight_schedules.html" class="feature-link"><i class="fa-solid fa-calendar-week"></i><span>Flight Schedules</span></a>
+        <a href="../Flight List/Flight_list.html" class="feature-link"><i class="fas fa-list"></i><span>Flight Lists</span></a>
+        <a href="../Connecting Flight/Connecting_flights.html" class="feature-link"><i class="fa-solid fa-link"></i><span>Connecting Flights</span></a>
+        <a href="../Flight Timetable/Flight_timetable.html" class="feature-link"><i class="fa-solid fa-calendar-alt"></i><span>Flight Timetable</span></a>
+        <a href="../Availabilities Tracking/Availabilities_tracking.html" class="feature-link"><i class="fa-solid fa-chart-line"></i><span>Availabilities Tracking</span></a>
+    </div>
+</nav>
+
+<header class="top-bar">
+  <div class="module-buttons">
+    <button class="module-btn inventory active"><i class="fa-solid fa-boxes-stacked"></i>Inventory</button>
+    <button class="module-btn pricing"><i class="fa-solid fa-dollar-sign"></i>Pricing</button>
+    <button class="module-btn sales"><i class="fa-solid fa-shopping-cart"></i>Sales</button>
+    <button class="module-btn postflight"><i class="fa-solid fa-plane-arrival"></i>Post Flight Management</button>
+    <button class="module-btn reports"><i class="fa-solid fa-chart-pie"></i>Reports</button>
+    <button class="module-btn administration" id="adminButton"><i class="fa-solid fa-cogs"></i>Administration</button>
+  </div>
+  <div class="topbar-right">
+    <div class="admin-login">
+      <div class="admin-icon"><i class="fa-solid fa-user-tie"></i></div>
+      <div class="admin-info">
+        <span class="admin-name">Admin User</span>
+        <span class="admin-status"><span class="status-dot"></span>Online</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="main-content" id="mainContent">
+
+  <div class="page-header">
+    <div class="page-header-left">
+      <div class="page-header-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <div>
+        <div class="page-title">Low Inventory Alerts</div>
+        <div class="page-subtitle">
+          <a href="Inventory_Homepage.html">Inventory Dashboard</a>
+          <i class="fa-solid fa-chevron-right" style="font-size:8px;"></i>
+          <span style="color:#00275e;font-weight:600;">Low Inventory Alerts</span>
+        </div>
+      </div>
+    </div>
+    <div class="action-buttons">
+      <a href="Inventory_Homepage.html" class="btn-outline-custom"><i class="fa-solid fa-arrow-left"></i>Back to Dashboard</a>
+      <button class="btn-icon" onclick="window.print()" title="Print this page"><i class="fa-solid fa-print"></i></button>
+    </div>
+  </div>
+
+  <div class="hero-row">
+    <div class="hero-card">
+      <span class="hero-label"><i class="fa-solid fa-triangle-exclamation"></i>Active Low Inventory Alerts</span>
+      <div class="hero-value"><span class="count-up" data-target="4">0</span></div>
+      <div>
+        <span class="hero-badge"><i class="fa-solid fa-arrow-up" style="font-size:9px"></i>2 new</span>
+        <span class="hero-period">since yesterday</span>
+      </div>
+      <div class="hero-mini-row">
+        <div class="hero-mini"><span class="hero-mini-val"><span class="count-up" data-target="2">0</span></span><span class="hero-mini-label">Critical</span></div>
+        <div class="hero-mini"><span class="hero-mini-val"><span class="count-up" data-target="2">0</span></span><span class="hero-mini-label">Warning</span></div>
+        <div class="hero-mini"><span class="hero-mini-val"><span class="count-up" data-target="4">0</span></span><span class="hero-mini-label">Routes Affected</span></div>
+      </div>
+    </div>
+
+    <div class="dash-card">
+      <div class="dash-card-header"><span class="dash-card-title"><i class="fa-solid fa-chart-column"></i>Load Factor vs. 85% Threshold</span></div>
+      <div class="dash-card-body">
+        <div class="chart-wrap" style="height:155px;"><canvas id="loadChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dash-card">
+    <div class="dash-card-header"><span class="dash-card-title"><i class="fa-solid fa-bell"></i>Alert Feed</span></div>
+    <div class="dash-card-body">
+      <div class="alert-list">
+        <div class="alert-item">
+          <div class="alert-ico ico-crit"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div class="alert-body"><div class="alert-title">Inventory threshold reached</div><div class="alert-desc">BS101 DAC-CGP Economy at 96.6% load — 6 seats remaining</div></div>
+          <div class="alert-time">10m</div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-ico ico-crit"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div class="alert-body"><div class="alert-title">Overbooking risk detected</div><div class="alert-desc">BS321 DAC-LHR Business fully booked — waitlist exceeds buffer</div></div>
+          <div class="alert-time">32m</div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-ico ico-warn"><i class="fa-solid fa-clock"></i></div>
+          <div class="alert-body"><div class="alert-title">Approaching capacity threshold</div><div class="alert-desc">BS601 CGP-DAC Economy at 89.3% load</div></div>
+          <div class="alert-time">1h</div>
+        </div>
+        <div class="alert-item">
+          <div class="alert-ico ico-warn"><i class="fa-solid fa-clock"></i></div>
+          <div class="alert-body"><div class="alert-title">Approaching capacity threshold</div><div class="alert-desc">BS612 DAC-MCT Economy at 87.0% load</div></div>
+          <div class="alert-time">3h</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dash-card">
+    <div class="dash-card-header"><span class="dash-card-title"><i class="fa-solid fa-list-check"></i>Flights Below Inventory Threshold</span><span id="shownCount" class="dash-card-action">4 flights</span></div>
+    <div class="filter-bar" id="severityFilter">
+      <button class="pill-filter active" data-sev="all">All (4)</button>
+      <button class="pill-filter" data-sev="critical">Critical (2)</button>
+      <button class="pill-filter" data-sev="warning">Warning (2)</button>
+    </div>
+    <div style="overflow-x:auto;">
+    <table class="fleet-tbl">
+      <thead><tr><th>Flight</th><th>Route</th><th>Date</th><th>Cabin / RBD</th><th>Capacity</th><th>Booked (+WL)</th><th>Available</th><th>Load Factor</th><th>Severity</th><th>Recommended Action</th></tr></thead>
+      <tbody id="alertsTbody"></tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="dash-card">
+    <div class="dash-card-header"><span class="dash-card-title"><i class="fa-solid fa-diagram-project"></i>Related Modules</span></div>
+    <div class="dash-card-body">
+      <div class="qa-grid">
+        <a class="qa-btn" href="../Availabilities Tracking/Availabilities_tracking.html"><div class="qa-icon" style="background:rgba(245,158,11,0.1);color:var(--warning);"><i class="fa-solid fa-chart-line"></i></div><span class="qa-label">Availabilities Tracking</span></a>
+        <a class="qa-btn" href="../Flight List/Flight_list.html"><div class="qa-icon" style="background:rgba(16,185,129,0.1);color:var(--success);"><i class="fa-solid fa-list"></i></div><span class="qa-label">Flight Lists</span></a>
+        <a class="qa-btn" href="../Offer Templates/Settings.html"><div class="qa-icon" style="background:rgba(139,92,246,0.1);color:var(--purple);"><i class="fa-solid fa-cube"></i></div><span class="qa-label">RBD Nesting Setup</span></a>
+        <a class="qa-btn" href="../RBDs Setup/RBDs_setup.html"><div class="qa-icon" style="background:rgba(0,39,94,0.08);color:#00275e;"><i class="fa-solid fa-cube"></i></div><span class="qa-label">RBDs Setup</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="dash-footer">
+    <span>PSS Inventory Module &middot; US-Bangla Airlines</span>
+    <span id="footerTime"></span>
+  </div>
+</main>
+
+<script>
+function updateTime(){
+  const now = new Date();
+  const el = document.getElementById('footerTime');
+  if(el) el.textContent = 'Data refreshes every 60s · ' + now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+}
+updateTime();
+setInterval(updateTime, 1000);
+
+function animateCountUp(el){
+  const target = parseInt(el.dataset.target, 10);
+  const duration = 900;
+  const step = target / (duration / 16);
+  let current = 0;
+  const timer = setInterval(()=>{
+    current = Math.min(current + step, target);
+    el.textContent = Math.floor(current).toLocaleString();
+    if(current >= target){ el.textContent = target.toLocaleString(); clearInterval(timer); }
+  }, 16);
+}
+document.querySelectorAll('.count-up').forEach(el => animateCountUp(el));
+
+const sidebar = document.getElementById('sidebar');
+const sidebarToggle = document.getElementById('sidebarToggle');
+const expandIconBtn = document.getElementById('expandIconBtn');
+const ancillaryTrigger = document.getElementById('ancillaryTrigger');
+const ancillarySubmenuItems = document.getElementById('ancillarySubmenuItems');
+document.getElementById('ancillaryTextLink').addEventListener('click', e => e.stopPropagation());
+expandIconBtn.addEventListener('click', function(e){
+  e.preventDefault(); e.stopPropagation();
+  const expanded = ancillaryTrigger.getAttribute('aria-expanded') === 'true';
+  ancillaryTrigger.setAttribute('aria-expanded', !expanded);
+  ancillarySubmenuItems.classList.toggle('expanded', !expanded);
+});
+sidebarToggle.addEventListener('click', function(e){
+  e.preventDefault(); e.stopPropagation();
+  const collapsed = sidebar.classList.toggle('collapsed');
+  const icon = this.querySelector('i');
+  icon.classList.toggle('fa-chevron-left', !collapsed);
+  icon.classList.toggle('fa-chevron-right', collapsed);
+  localStorage.setItem('sidebarCollapsed', collapsed);
+});
+if(localStorage.getItem('sidebarCollapsed') === 'true'){
+  sidebar.classList.add('collapsed');
+  sidebarToggle.querySelector('i').classList.replace('fa-chevron-left','fa-chevron-right');
+}
+document.getElementById('adminButton')?.addEventListener('click', () => window.location.href = '../../PSS Admin Module/Homepage/Homepage.html');
+
+/* ---------- alert data ---------- */
+const ALERTS = [
+  { flight:'BS101', route:'DAC → CGP', date:'Today, 06:00', cabin:'Y · Economy', capacity:178, booked:'172', available:6, lf:96.6, sev:'critical', action:'Consider capacity swap to higher-gauge aircraft' },
+  { flight:'BS321', route:'DAC → LHR', date:'Today, 20:00', cabin:'J · Business', capacity:24, booked:'24 (+3 WL)', available:0, lf:100, sev:'critical', action:'Review waitlist for upgrade / offload' },
+  { flight:'BS601', route:'CGP → DAC', date:'Today, 12:00', cabin:'Y · Economy', capacity:150, booked:'134', available:16, lf:89.3, sev:'warning', action:'Monitor — approaching threshold' },
+  { flight:'BS612', route:'DAC → MCT', date:'Tomorrow, 03:15', cabin:'Y · Economy', capacity:162, booked:'141', available:21, lf:87.0, sev:'warning', action:'Monitor — approaching threshold' }
+];
+
+new Chart(document.getElementById('loadChart').getContext('2d'), {
+  type:'bar',
+  data:{
+    labels: ALERTS.map(a=>a.flight),
+    datasets:[{ label:'Load Factor', data: ALERTS.map(a=>a.lf), backgroundColor: ALERTS.map(a=> a.sev==='critical' ? '#ef4444' : '#f59e0b'), borderRadius:5, barPercentage:0.55 }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    animation:{ duration:800, easing:'easeOutQuart' },
+    plugins:{
+      legend:{ display:false },
+      tooltip:{ callbacks:{ label: ctx => ctx.raw+'% load factor' } }
+    },
+    scales:{
+      x:{ grid:{ display:false }, ticks:{ font:{ family:'JetBrains Mono', size:9 }, color:'#475569' } },
+      y:{ min:0, max:100, grid:{ color:'rgba(0,0,0,0.04)' }, ticks:{ font:{ family:'JetBrains Mono', size:8.5 }, color:'#94a3b8', callback:v=>v+'%' } }
+    }
+  }
+});
+
+let activeSev = 'all';
+function renderAlerts(){
+  const rows = ALERTS.filter(a => activeSev==='all' || a.sev===activeSev);
+  const tbody = document.getElementById('alertsTbody');
+  if(rows.length===0){
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="10"><i class="fa-solid fa-circle-check" style="margin-right:6px;"></i>No alerts in this category.</td></tr>';
+  } else {
+    tbody.innerHTML = rows.map(a=>{
+      const color = a.sev==='critical' ? 'var(--danger)' : 'var(--warning)';
+      const pillCls = a.sev==='critical' ? 'pill-critical' : 'pill-warning';
+      const icon = a.sev==='critical' ? 'fa-triangle-exclamation' : 'fa-clock';
+      const label = a.sev==='critical' ? 'Critical' : 'Warning';
+      return `<tr>
+        <td><span class="flight-code">${a.flight}</span></td>
+        <td>${a.route}</td>
+        <td>${a.date}</td>
+        <td>${a.cabin}</td>
+        <td>${a.capacity}</td>
+        <td>${a.booked}</td>
+        <td style="color:${color};font-weight:700;">${a.available}</td>
+        <td style="color:${color};font-weight:700;">${a.lf===100 ? '100% (+WL)' : a.lf.toFixed(1)+'%'}</td>
+        <td><span class="status-pill ${pillCls}"><i class="fa-solid ${icon}" style="font-size:8.5px"></i>${label}</span></td>
+        <td style="font-size:10.5px;color:var(--gray-500);">${a.action}</td>
+      </tr>`;
+    }).join('');
+  }
+  document.getElementById('shownCount').textContent = rows.length + ' flight' + (rows.length===1?'':'s');
+}
+renderAlerts();
+
+document.querySelectorAll('#severityFilter .pill-filter').forEach(btn=>{
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('#severityFilter .pill-filter').forEach(b=>b.classList.remove('active','crit-active','warn-active'));
+    this.classList.add('active');
+    activeSev = this.dataset.sev;
+    if(activeSev==='critical') this.classList.add('crit-active');
+    if(activeSev==='warning') this.classList.add('warn-active');
+    renderAlerts();
+  });
+});
+</script>
+
+</body>
+</html>

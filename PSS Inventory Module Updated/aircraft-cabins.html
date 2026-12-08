@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Aircraft Cabins | US-Bangla Inventory</title>
+    <link rel="stylesheet" href="css/aircraft-cabins.css">
+</head>
+<body>
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+    <a href="index.html" class="sidebar-brand-link">
+        <div class="sidebar-brand">
+            <div class="brand-content">
+                <i class="fa-solid fa-plane-up brand-icon"></i>
+                <span class="sidebar-brand-text">PSS-Inventory</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+        </div>
+    </a>
+    <div class="sidebar-menu">
+        <div class="submodule-header">Aircraft Manage</div>
+        <a href="aircraft-cabins.html" class="feature-link active"><i class="fa-solid fa-chair"></i><span>Aircraft Cabins</span></a>
+        <a href="aircraft-types.html" class="feature-link"><i class="fa-solid fa-plane"></i><span>Aircraft Types</span></a>
+        <a href="aircraft-configuration.html" class="feature-link"><i class="fa-solid fa-jet-fighter-up"></i><span>Aircraft Configuration</span></a>
+        <a href="seat-mapping.html" class="feature-link"><i class="fa-solid fa-map"></i><span>Seat Mapping</span></a>
+
+        <div class="submenu-container">
+            <div class="feature-link submenu-trigger" id="ancillaryTrigger" aria-expanded="false">
+                <a class="link-content" href="ancillary-management.html" id="ancillaryTextLink">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Ancillary &amp; SSR Groups</span>
+                </a>
+                <span class="toggle-icon" id="expandIconBtn"><i class="fa-solid fa-chevron-right"></i></span>
+            </div>
+            <div class="submenu-items" id="ancillarySubmenuItems">
+                <a href="ancillary-management.html" class="submenu-item" id="ancillaryManagementLink"><i class="fa-solid fa-cube"></i><span>Ancillary Management</span></a>
+                <a href="ssr-management.html" class="submenu-item" id="ssrManagementLink"><i class="fa-solid fa-tag"></i><span>SSR Management</span></a>
+            </div>
+        </div>
+
+        <a href="rbds-setup.html" class="feature-link"><i class="fa-solid fa-cube"></i><span>RBDs Setup</span></a>
+        <a href="offer-template.html" class="feature-link"><i class="fa-solid fa-file-contract"></i><span>Offer Template</span></a>
+
+        <div class="submodule-header">Airport Manage</div>
+        <a href="operating-airports.html" class="feature-link"><i class="fa-solid fa-building"></i><span>Operating Airports</span></a>
+        <a href="dcs-airports.html" class="feature-link"><i class="fa-solid fa-terminal"></i><span>DCS Airports</span></a>
+        <a href="city-pairs.html" class="feature-link"><i class="fa-solid fa-route"></i><span>City Pairs (Route)</span></a>
+        <a href="metropoliton-city.html" class="feature-link"><i class="fa-solid fa-city"></i><span>Metropoliton City</span></a>
+
+        <div class="submodule-header">Flight Schedule</div>
+        <a href="flight-schedules.html" class="feature-link"><i class="fa-solid fa-calendar-week"></i><span>Flight Schedules</span></a>
+        <a href="flight-lists.html" class="feature-link"><i class="fas fa-list"></i><span>Flight Lists</span></a>
+        <a href="connecting-flights.html" class="feature-link"><i class="fa-solid fa-link"></i><span>Connecting Flights</span></a>
+        <a href="flight-timetable.html" class="feature-link"><i class="fa-solid fa-calendar-alt"></i><span>Flight Timetable</span></a>
+        <a href="availabilities-tracking.html" class="feature-link"><i class="fa-solid fa-chart-line"></i><span>Availabilities Tracking</span></a>
+    </div>
+</nav>
+
+<!-- TOP BAR -->
+<header class="top-bar">
+    <div class="module-buttons">
+        <button class="module-btn inventory active"><i class="fa-solid fa-boxes-stacked"></i>Inventory</button>
+        <button class="module-btn pricing"><i class="fa-solid fa-dollar-sign"></i>Pricing</button>
+        <button class="module-btn sales"><i class="fa-solid fa-shopping-cart"></i>Sales</button>
+        <button class="module-btn postflight"><i class="fa-solid fa-plane-arrival"></i>Post Flight Management</button>
+        <button class="module-btn reports"><i class="fa-solid fa-chart-pie"></i>Reports</button>
+        <button class="module-btn administration" id="adminButton"><i class="fa-solid fa-cogs"></i>Administration</button>
+    </div>
+    <div class="topbar-right">
+        <div class="admin-login">
+            <div class="admin-icon"><i class="fa-solid fa-user-tie"></i></div>
+            <div class="admin-info">
+                <span class="admin-name">Admin User</span>
+                <span class="admin-status"><span class="status-dot"></span>Online</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+    <div class="page-header">
+        <div class="page-title"><i class="fa-solid fa-chair"></i>Aircraft Cabins</div>
+        <div class="action-buttons">
+            <button class="btn btn-primary-custom" id="addCabinBtn"><i class="fa-solid fa-plus"></i>Add New Cabin</button>
+            <button class="btn btn-info-custom" id="activityLogsBtn"><i class="fa-solid fa-history"></i>Activity Logs</button>
+        </div>
+    </div>
+
+    <div class="search-panel">
+        <h6><i class="fa-solid fa-search"></i> Search & Filter</h6>
+        <div class="filter-grid">
+            <div class="filter-group"><label>Name / Cabin Code</label>
+                <input type="text" class="form-control-custom" id="searchFilter" placeholder="Search by name or cabin code">
+            </div>
+            <div class="filter-group"><label>Status</label>
+                <select class="form-select-custom" id="statusFilter"><option value="">All Status</option><option value="active">Active</option><option value="inactive">Inactive</option></select>
+            </div>
+            <div class="filter-group"><label>Show BO</label>
+                <select class="form-select-custom" id="boFilter"><option value="">All</option><option value="yes">Yes</option><option value="no">No</option></select>
+            </div>
+            <div class="filter-group"><label>Show FO</label>
+                <select class="form-select-custom" id="foFilter"><option value="">All</option><option value="yes">Yes</option><option value="no">No</option></select>
+            </div>
+            <div class="filter-group"><label>Show Agency</label>
+                <select class="form-select-custom" id="agencyFilter"><option value="">All</option><option value="yes">Yes</option><option value="no">No</option></select>
+            </div>
+            <div class="filter-group"><label>Language</label>
+                <select class="form-select-custom" id="languageFilter"><option value="" disabled>Language</option><option disabled>-----------------</option><option value="en" selected>English</option><option value="fr">French</option><option value="pt">Portuguese</option><option value="es">Spanish</option></select>
+            </div>
+        </div>
+    </div>
+
+    <div class="data-table-card">
+        <div class="table-container">
+            <table class="table table-custom" id="cabinsTable">
+                <thead>
+                    <tr>
+                        <th>Name</th><th>Cabin Code</th><th><span class="th-with-icon">Position<button type="button" class="info-tip-btn" id="positionInfoBtn" aria-label="About Position" aria-describedby="positionTooltip"><i class="fa-solid fa-info"></i></button></span></th><th>Show BO</th><th>Show FO</th><th>Show Agency</th><th>Status</th><th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+        <div class="table-footer">
+            <div class="entries-info" id="pageInfo">Showing 1 to 15 of 30 entries</div>
+            <div class="pagination-controls">
+                <button class="pagination-btn" id="firstPage"><i class="fas fa-angle-double-left"></i></button>
+                <button class="pagination-btn" id="prevPage"><i class="fas fa-angle-left"></i></button>
+                <div class="pagination-numbers" id="pageNumbers"></div>
+                <button class="pagination-btn" id="nextPage"><i class="fas fa-angle-right"></i></button>
+                <button class="pagination-btn" id="lastPage"><i class="fas fa-angle-double-right"></i></button>
+                <div><span>Go to:</span><input type="number" min="1" class="page-input" id="pageInput"></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Add/Edit Modal -->
+<div class="modal fade modal-custom" id="cabinModal" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title" id="modalTitle">Add Cabin</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+            <p class="text-muted mb-4">Add cabin details for display in the BO, FO, and Agency.</p>
+            <form id="cabinForm">
+                <input type="hidden" id="cabinId">
+                <div class="form-grid-2">
+                <div class="form-group"><label class="form-label">Cabin Name</label><input type="text" class="form-control" id="cabinName" placeholder="Write here" required></div>
+                <div class="form-group"><label class="form-label">Cabin Code</label>
+                    <select class="form-control" id="cabinCode" required><option value="">Select</option></select>
+                </div>
+                <div class="form-group"><label class="form-label">Position</label><input type="number" min="1" step="1" class="form-control" id="cabinPosition" placeholder="e.g. 1"></div>
+                <div class="form-group"><label class="form-label">Status</label>
+                    <select class="form-control" id="cabinStatus" required><option value="">Select</option><option value="active">Active</option><option value="inactive">Inactive</option></select>
+                </div>
+                </div>
+                <div class="check-row">
+                    <label class="check-item"><input type="checkbox" class="show-check" id="showBO"><span>Show BO</span></label>
+                    <label class="check-item"><input type="checkbox" class="show-check" id="showFO"><span>Show FO</span></label>
+                    <label class="check-item"><input type="checkbox" class="show-check" id="showAgency"><span>Show Agency</span></label>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary" id="saveCabinBtn">Save</button>
+        </div>
+    </div></div>
+</div>
+
+<!-- View Modal -->
+<div class="modal fade modal-custom" id="viewModal" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">Cabin Details</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+            <div class="detail-item"><strong>Cabin Name:</strong><span id="detailName"></span></div>
+            <div class="detail-item"><strong>Cabin Code:</strong><span id="detailCode"></span></div>
+            <div class="detail-item"><strong>Position:</strong><span id="detailPosition"></span></div>
+            <div class="detail-item"><strong>Status:</strong><span id="detailStatus"></span></div>
+            <div class="detail-item"><strong>Show in Back Office:</strong><span id="detailBO"></span></div>
+            <div class="detail-item"><strong>Show in Front Office:</strong><span id="detailFO"></span></div>
+            <div class="detail-item"><strong>Show in Agency:</strong><span id="detailAgency"></span></div>
+            <div class="detail-item"><strong>Created:</strong><span id="detailCreated"></span></div>
+            <div class="detail-item"><strong>Last Updated:</strong><span id="detailUpdated"></span></div>
+            <div class="detail-item"><strong>Updated By:</strong><span id="detailUpdatedBy"></span></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+    </div></div>
+</div>
+
+<!-- Activity Logs Modal -->
+<div class="modal fade modal-custom" id="activityLogsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg"><div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">Activity Logs - Aircraft Cabins</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+            <div class="mb-3">
+                <div class="input-group">
+                    <input type="text" class="form-control" id="logSearchInput" placeholder="Search activity logs...">
+                    <button class="btn btn-outline-secondary" type="button" id="clearLogSearch"><i class="fa-solid fa-times"></i></button>
+                </div>
+            </div>
+            <div id="activityLogsContainer" style="max-height:400px;overflow-y:auto"></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+    </div></div>
+</div>
+
+<!-- Delete Modal -->
+<div class="modal fade modal-custom" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">Confirm Delete</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+            <p>Are you sure you want to delete this cabin? This action cannot be undone.</p>
+            <p><strong>Cabin:</strong> <span id="deleteCabinName"></span></p>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+        </div>
+    </div></div>
+</div>
+
+<!-- Status Modal -->
+<div class="modal fade modal-custom" id="statusModal" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">Confirm Status Change</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+            <p>Are you sure you want to change the status of this cabin?</p>
+            <p><strong>Cabin:</strong> <span id="statusCabinName"></span></p>
+            <p><strong>Current Status:</strong> <span id="currentStatus"></span></p>
+            <p><strong>New Status:</strong> <span id="newStatus"></span></p>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary" id="confirmStatusBtn">Update Status</button>
+        </div>
+    </div></div>
+</div>
+
+
+
+    <!-- COLOR CUSTOMIZER TOGGLE -->
+    <button class="color-customizer-toggle" id="customizerToggleBtn" title="Customize Theme">
+        <i class="fa-solid fa-palette"></i>
+        THEME
+    </button>
+
+    <!-- COLOR CUSTOMIZER PANEL -->
+    <div class="color-customizer-panel" id="customizerPanel">
+        <div class="customizer-header">
+            <h6><i class="fa-solid fa-palette"></i> Color Customizer</h6>
+            <button class="customizer-close" id="customizerClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="customizer-body">
+            <!-- Presets -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Theme Presets</div>
+                <div class="preset-swatches" id="presetSwatches">
+                    <div class="preset-swatch active" data-preset="navy" style="background:#00275e" title="Navy Blue (Default)"></div>
+                    <div class="preset-swatch" data-preset="teal" style="background:#0d6e6e" title="Teal"></div>
+                    <div class="preset-swatch" data-preset="slate" style="background:#1e293b" title="Dark Slate"></div>
+                    <div class="preset-swatch" data-preset="emerald" style="background:#065f46" title="Emerald"></div>
+                    <div class="preset-swatch" data-preset="crimson" style="background:#7f1d1d" title="Crimson"></div>
+                    <div class="preset-swatch" data-preset="purple" style="background:#4c1d95" title="Purple"></div>
+                    <div class="preset-swatch" data-preset="indigo" style="background:#312e81" title="Indigo"></div>
+                    <div class="preset-swatch" data-preset="orange" style="background:#7c2d12" title="Burnt Orange"></div>
+                    <div class="preset-swatch" data-preset="rose" style="background:#9f1239" title="Rose"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Sidebar</div>
+                <div class="color-row">
+                    <label>Sidebar Background</label>
+                    <input type="color" id="cc-sidebar-bg" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Header Highlight</label>
+                    <input type="color" id="cc-header-highlight" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Hover Border</label>
+                    <input type="color" id="cc-hover-border" value="#d32f2f">
+                </div>
+            </div>
+
+            <!-- Primary Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Primary Brand</div>
+                <div class="color-row">
+                    <label>Primary Color</label>
+                    <input type="color" id="cc-primary" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Primary Light</label>
+                    <input type="color" id="cc-primary-light" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Table Header</label>
+                    <input type="color" id="cc-table-header" value="#00275e">
+                </div>
+            </div>
+
+            <!-- Status Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Status Colors</div>
+                <div class="color-row">
+                    <label>Success</label>
+                    <input type="color" id="cc-success" value="#10b981">
+                </div>
+                <div class="color-row">
+                    <label>Warning</label>
+                    <input type="color" id="cc-warning" value="#f59e0b">
+                </div>
+                <div class="color-row">
+                    <label>Danger</label>
+                    <input type="color" id="cc-danger" value="#ef4444">
+                </div>
+            </div>
+
+            <!-- Page Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Page & Content</div>
+                <div class="color-row">
+                    <label>Page Background</label>
+                    <input type="color" id="cc-bg-body" value="#f4f7fa">
+                </div>
+                <div class="color-row">
+                    <label>Day Box Selected</label>
+                    <input type="color" id="cc-day-selected" value="#00275e">
+                </div>
+            </div>
+        </div>
+        <div class="customizer-footer">
+            <button class="customizer-btn reset" id="customizerReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <button class="customizer-btn apply" id="customizerApply"><i class="fa-solid fa-check"></i> Apply & Save</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/aircraft-cabins.js"></script>
+</body>
+</html>

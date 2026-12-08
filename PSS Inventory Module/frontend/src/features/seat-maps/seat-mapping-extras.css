@@ -1,0 +1,4 @@
+/* Seat Mapping list: small additions to the shared table styles. */
+.smap-name-cell { display: inline-flex; align-items: center; gap: 6px; }
+.smap-actions { justify-content: center; flex-wrap: wrap; align-items: center; }
+a.btn-app { text-decoration: none; }

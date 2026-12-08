@@ -1,0 +1,7 @@
+/* Page-level layout for the Connecting Flights screen (the prototype's fixed-height <main class="main-content">). */
+.cf-proto { display: block; background: transparent; font-family: 'Inter', system-ui, sans-serif; }
+.cf-proto .cf-page { display: flex; flex-direction: column; height: calc(100vh - var(--topbar-height, 70px) - 28px); overflow: hidden; min-width: 0; }
+.cf-proto .cf-bs-modal { width: 500px !important; border-radius: 12px !important; }
+.cf-proto .cf-bs-modal .modal-header { padding: 16px 20px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
+.cf-proto .cf-bs-modal .modal-body { padding: 20px; }
+.cf-proto .cf-bs-modal .modal-footer { padding: 12px 20px; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 8px; }

@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Seat Configuration | US-Bangla Inventory</title>
+    <link rel="stylesheet" href="css/seat-mapping.css">
+</head>
+<body>
+    <nav class="sidebar" id="sidebar">
+        <a href="index.html" class="sidebar-brand-link">
+            <div class="sidebar-brand">
+                <div class="brand-content">
+                    <i class="fa-solid fa-plane-up brand-icon"></i>
+                    <span class="sidebar-brand-text">PSS-Inventory</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+        </a>
+        <div class="sidebar-menu">
+            <!-- Aircraft Manage -->
+            <div class="submodule-header">Aircraft Manage</div>
+            <a href="aircraft-cabins.html" class="feature-link"><i class="fa-solid fa-chair"></i><span>Aircraft Cabins</span></a>
+            <a href="aircraft-types.html" class="feature-link"><i class="fa-solid fa-plane"></i><span>Aircraft Types</span></a>
+            <a href="aircraft-configuration.html" class="feature-link"><i class="fa-solid fa-jet-fighter-up"></i><span>Aircraft Configuration</span></a>
+            <a href="seat-mapping.html" class="feature-link active"><i class="fa-solid fa-map"></i><span>Seat Mapping</span></a>
+
+            <!-- Ancillary & SSR Groups (expandable) -->
+            <div class="submenu-container">
+                <div class="feature-link submenu-trigger" id="ancillaryTrigger" aria-expanded="false">
+                    <a class="link-content" href="ancillary-management.html" id="ancillaryTextLink">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Ancillary &amp; SSR Groups</span>
+                    </a>
+                    <span class="toggle-icon" id="expandIconBtn">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </span>
+                </div>
+                <div class="submenu-items" id="ancillarySubmenuItems">
+                    <a href="ancillary-management.html" class="submenu-item">
+                        <i class="fa-solid fa-cube"></i><span>Ancillary Management</span>
+                    </a>
+                    <a href="ssr-management.html" class="submenu-item">
+                        <i class="fa-solid fa-tag"></i><span>SSR Management</span>
+                    </a>
+                </div>
+            </div>
+
+            <a href="rbds-setup.html" class="feature-link"><i class="fa-solid fa-cube"></i><span>RBDs Setup</span></a>
+            <a href="offer-template.html" class="feature-link"><i class="fa-solid fa-file-contract"></i><span>Offer Template</span></a>
+
+            <!-- Airport Manage -->
+            <div class="submodule-header">Airport Manage</div>
+            <a href="operating-airports.html" class="feature-link"><i class="fa-solid fa-building"></i><span>Operating Airports</span></a>
+            <a href="dcs-airports.html" class="feature-link"><i class="fa-solid fa-terminal"></i><span>DCS Airports</span></a>
+            <a href="city-pairs.html" class="feature-link"><i class="fa-solid fa-route"></i><span>City Pairs (Route)</span></a>
+            <a href="metropoliton-city.html" class="feature-link"><i class="fa-solid fa-city"></i><span>Metropoliton City</span></a>
+
+            <!-- Flight Schedule -->
+            <div class="submodule-header">Flight Schedule</div>
+            <a href="flight-schedules.html" class="feature-link"><i class="fa-solid fa-calendar-week"></i><span>Flight Schedules</span></a>
+            <a href="flight-lists.html" class="feature-link"><i class="fas fa-list"></i><span>Flight Lists</span></a>
+            <a href="connecting-flights.html" class="feature-link"><i class="fa-solid fa-link"></i><span>Connecting Flights</span></a>
+            <a href="flight-timetable.html" class="feature-link"><i class="fa-solid fa-calendar-alt"></i><span>Flight Timetable</span></a>
+            <a href="availabilities-tracking.html" class="feature-link"><i class="fa-solid fa-chart-line"></i><span>Availabilities Tracking</span></a>
+        </div>
+    </nav>
+    <header class="top-bar">
+        <div class="module-buttons">
+            <button class="module-btn inventory active"><i class="fa-solid fa-boxes-stacked"></i>Inventory</button>
+            <button class="module-btn pricing"><i class="fa-solid fa-dollar-sign"></i>Pricing</button>
+            <button class="module-btn sales"><i class="fa-solid fa-shopping-cart"></i>Sales</button>
+            <button class="module-btn postflight"><i class="fa-solid fa-plane-arrival"></i>Post Flight Management</button>
+            <button class="module-btn reports"><i class="fa-solid fa-chart-pie"></i>Reports</button>
+            <button class="module-btn administration" id="adminButton"><i class="fa-solid fa-cogs"></i>Administration</button>
+        </div>
+        <div class="topbar-right"><div class="admin-login"><div class="admin-icon"><i class="fa-solid fa-user-tie"></i></div><div class="admin-info"><span class="admin-name">Admin User</span><span class="admin-status"><span class="status-dot"></span>Online</span></div></div></div>
+    </header>
+    <main class="main-content">
+        <!-- Page header (shown only in table view) -->
+        <div class="page-header">
+          <h1 class="page-title">Seat Configuration</h1>
+          <div class="header-actions">
+            <button class="action-btn" id="addSeatMapBtn"><i class="fa-solid fa-plus"></i>Add New Seat Map</button>
+            <div class="search-wrapper">
+              <i class="fa-solid fa-search search-icon"></i>
+              <input type="text" class="search-input-icon" id="globalSearchInput" placeholder="Search Aircraft Type, Seat Maps, or Aircraft..." autocomplete="off">
+            </div>
+            <button class="action-btn secondary" id="activityLogsBtn"><i class="fa-solid fa-history"></i>Activity Logs</button>
+
+          </div>
+        </div>
+
+        <!-- TABLE VIEW -->
+        <div id="tableView">
+          <div class="full-table-container">
+            <div class="full-data-table-container">
+              <table class="data-table" id="seatConfigTable">
+                <thead><tr>
+                  <th>Aircraft Type</th>
+                  <th>Seat Maps</th>
+                  <th style="text-align:center">Aircraft Registration</th>
+                  <th>Row 13 Availability</th>
+                  <th>Actions</th>
+                </tr></thead>
+                <tbody id="tableBody"></tbody>
+              </table>
+              <div id="noResultsMessage" class="no-results" style="display: none;">
+                <i class="fa-solid fa-plane-slash"></i>
+                <p>No seat configurations found matching your search criteria.</p>
+              </div>
+            </div>
+            <div class="table-footer">
+              <div class="entries-info" id="pageInfo"></div>
+              <div class="pagination-controls">
+                <button class="pagination-btn" id="firstPage"><i class="fas fa-angle-double-left"></i></button>
+                <button class="pagination-btn" id="prevPage"><i class="fas fa-angle-left"></i></button>
+                <div class="pagination-numbers" id="pageNumbers"></div>
+                <button class="pagination-btn" id="nextPage"><i class="fas fa-angle-right"></i></button>
+                <button class="pagination-btn" id="lastPage"><i class="fas fa-angle-double-right"></i></button>
+                <div><span>Go to:</span><input type="number" min="1" class="page-input" id="pageInput"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AIRCRAFT CONFIGURATION PANEL -->
+        <div id="ac-config-panel" style="display:none;">
+          <div class="ac-config-inner">
+<!-- ═══════════════════ HEADER ═══════════════════ -->
+<div class="card header-card">
+  <div class="header-inner" style="padding:0;">
+
+    <!-- SINGLE ROW: icon+title LEFT | stats+close RIGHT -->
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;gap:16px;">
+
+      <!-- Left: icon + title -->
+      <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+        <div style="width:36px;height:36px;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.28);border-radius:9px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+          </svg>
+        </div>
+        <span style="font-size:16px;font-weight:700;color:white;letter-spacing:-0.01em;">Aircraft Details</span>
+      </div>
+
+      <!-- Right: stat chips + close X -->
+      <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+        <div style="display:flex;gap:8px;" id="seat-stats">
+          <div class="stat" style="padding:7px 18px;min-width:100px;text-align:center;">
+            <div class="stat-label" style="font-size:9px;letter-spacing:0.1em;">TOTAL SEATS</div>
+            <div class="stat-value blue" id="stat-total" style="font-size:22px;font-weight:800;">0</div>
+          </div>
+          <div class="stat" id="stat-blocked-wrap" style="display:none;padding:7px 18px;min-width:100px;text-align:center;">
+            <div class="stat-label" style="font-size:9px;letter-spacing:0.1em;">BLOCKED</div>
+            <div class="stat-value red" id="stat-blocked" style="font-size:22px;font-weight:800;">0</div>
+          </div>
+          <div class="stat" style="padding:7px 18px;min-width:100px;text-align:center;">
+            <div class="stat-label" style="font-size:9px;letter-spacing:0.1em;">AVAILABLE SEATS</div>
+            <div class="stat-value green" id="stat-available" style="font-size:22px;font-weight:800;">0</div>
+          </div>
+        </div>
+        <!-- Close X -->
+        <button onclick="showTableView()" title="Back to List"
+          style="width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.12);color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.18s;flex-shrink:0;"
+          onmouseover="this.style.background='rgba(255,255,255,0.28)';this.style.borderColor='rgba(255,255,255,0.65)'"
+          onmouseout="this.style.background='rgba(255,255,255,0.12)';this.style.borderColor='rgba(255,255,255,0.35)'">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- FIELDS ROW — 4 equal columns, no dividers, subtle padding -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;padding:0 20px 18px;gap:16px;">
+
+      <!-- Aircraft Type (read-only from data table) -->
+      <div>
+        <div style="font-size:11px;font-weight:600;color:rgba(255,255,255,0.75);letter-spacing:0.04em;margin-bottom:6px;text-transform:uppercase;">Aircraft Type</div>
+        <div style="display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid rgba(255,255,255,0.22);border-radius:8px;background:rgba(255,255,255,0.93);">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1558F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+          <span id="aircraft-type-display" style="font-size:13px;font-weight:600;color:#1e293b;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">—</span>
+          <input type="hidden" id="aircraft-type" value=""/>
+        </div>
+      </div>
+
+      <!-- Registration No. -->
+      <div>
+        <div style="font-size:11px;font-weight:600;color:rgba(255,255,255,0.75);letter-spacing:0.04em;margin-bottom:6px;text-transform:uppercase;">Registration No.</div>
+        <input id="reg-no" placeholder="N123AA"
+          style="width:100%;height:40px;padding:0 12px;border:1px solid rgba(255,255,255,0.22);border-radius:8px;background:rgba(255,255,255,0.93);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:#1e293b;outline:none;transition:border-color 0.15s,box-shadow 0.15s;"
+          onfocus="this.style.borderColor='rgba(255,255,255,0.7)';this.style.boxShadow='0 0 0 3px rgba(255,255,255,0.15)'"
+          onblur="this.style.borderColor='rgba(255,255,255,0.22)';this.style.boxShadow='none'"/>
+      </div>
+
+      <!-- Aircraft Status -->
+      <div>
+        <div style="font-size:11px;font-weight:600;color:rgba(255,255,255,0.75);letter-spacing:0.04em;margin-bottom:6px;text-transform:uppercase;">Aircraft Status</div>
+        <select id="aircraft-status"
+          style="width:100%;height:40px;padding:0 12px;border:1px solid rgba(255,255,255,0.22);border-radius:8px;background:rgba(255,255,255,0.93);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:#1e293b;outline:none;cursor:pointer;appearance:auto;transition:border-color 0.15s,box-shadow 0.15s;"
+          onfocus="this.style.borderColor='rgba(255,255,255,0.7)';this.style.boxShadow='0 0 0 3px rgba(255,255,255,0.15)'"
+          onblur="this.style.borderColor='rgba(255,255,255,0.22)';this.style.boxShadow='none'">
+          <option value="">Select Status</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+      </div>
+
+      <!-- Jump Seats -->
+      <div>
+        <div style="font-size:11px;font-weight:600;color:rgba(255,255,255,0.75);letter-spacing:0.04em;margin-bottom:6px;text-transform:uppercase;">Jump Seats</div>
+        <input id="jump-seats" placeholder="4" type="number" min="0"
+          style="width:100%;height:40px;padding:0 12px;border:1px solid rgba(255,255,255,0.22);border-radius:8px;background:rgba(255,255,255,0.93);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:#1e293b;outline:none;transition:border-color 0.15s,box-shadow 0.15s;"
+          onfocus="this.style.borderColor='rgba(255,255,255,0.7)';this.style.boxShadow='0 0 0 3px rgba(255,255,255,0.15)'"
+          onblur="this.style.borderColor='rgba(255,255,255,0.22)';this.style.boxShadow='none'"/>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ CONFIG PANEL ═══════════════════ -->
+<div class="config-panel">
+
+<!-- ═══════════════════ TOOLBAR ═══════════════════ -->
+<div class="toolbar">
+  <div class="toolbar-left">
+    <span class="toolbar-label">Aircraft Seat Configuration</span>
+    <button class="drafts-btn" id="drafts-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Drafts
+      <span class="drafts-badge" id="drafts-count" style="display:none">0</span>
+    </button>
+    <div class="deck-switcher" id="deck-switcher">
+      <button class="deck-btn active" data-deck="1" onclick="switchDeck(1)">Deck 1</button>
+      <span id="deck2-btn-wrap" style="display:none">
+        <div style="display:flex;align-items:center;border-radius:999px;background:transparent" id="deck2-active-wrap">
+          <button class="deck-btn" data-deck="2" onclick="switchDeck(2)">Deck 2</button>
+          <button class="icon-btn danger" title="Remove deck 2" onclick="removeDeck2()" style="margin-right:4px">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </span>
+      <button class="icon-btn" title="Add deck 2" id="add-deck2-btn" onclick="addDeck2()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="tab-group" id="toolbar-tabs">
+    <button class="tab-btn active" data-tab="cabin" onclick="handleTab('cabin')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 6V4M10 6V4M14 6V4M18 6V4"/><path d="M6 18v2M10 18v2M14 18v2M18 18v2"/></svg>
+      Cabin
+    </button>
+    <button class="tab-btn" onclick="openCabinListModal()" title="View all cabins" style="gap:5px;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      Cabin List
+      <span class="tab-badge" id="cabin-list-count" style="display:none;background:#1558F6;">0</span>
+    </button>
+    <button class="tab-btn" data-tab="zones" onclick="handleTab('zones')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+      Zones
+      <span class="tab-badge" id="selected-count-badge" style="display:none">0</span>
+    </button>
+    <button class="tab-btn" data-tab="wing" onclick="handleTab('wing')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+      Wing
+    </button>
+    <button class="tab-btn" data-tab="exit" onclick="handleTab('exit')" id="exit-tab">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Exit
+    </button>
+    <button class="tab-btn" data-tab="emgexit" onclick="handleTab('emgexit')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h20"/><path d="M13 20v-16a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v16"/></svg>
+      Emergency Exit
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════ SEAT MAP ═══════════════════ -->
+<!-- ═══════════════════ LEGEND & SUMMARY ═══════════════════ -->
+<div class="seat-legend" id="seat-legend"></div>
+
+<div class="seat-map-wrapper">
+  <!-- Tools sidebar -->
+  <div class="tools-sidebar" id="tools-sidebar">
+    <!-- Populated by JS -->
+  </div>
+
+  <!-- Map canvas -->
+  <div class="map-canvas" id="map-canvas">
+    <div class="map-scaler" id="map-scaler">
+    <div class="aircraft-body-wrap" id="aircraft-body-wrap">
+      <!-- Aircraft head — exact paths from HeadComponent React SVG -->
+      <div class="aircraft-head">
+        <svg
+          width="100%"
+          height="100%"
+          viewBox="0 0 185 312"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMid meet"
+        >
+          <!-- Fuselage body -->
+          <path
+            d="M0.332031 154.832C3.80043 141.068 12.6385 124.556 25.0791 107.509C37.5428 90.4312 53.5986 72.847 71.4238 56.9938C89.2496 41.14 108.835 27.0265 128.354 16.88C147.693 6.82736 166.935 0.686427 184.322 0.577443L184.322 311.129C149.333 310.896 105.83 287.68 69.79 256.562C51.6961 240.94 35.5096 223.347 23.2539 205.719C11.0203 188.123 2.72501 170.524 0.332031 154.832Z"
+            fill="white"
+            stroke="#C7D2FE"
+            stroke-width="2"
+            vector-effect="non-scaling-stroke"
+          />
+          <!-- Upper engine / wing detail — blade 1 -->
+          <path d="M81.7408 153.591L53.0879 153.959L81.2048 103.107L101.745 109.834L81.7408 153.591Z" fill="#6C6464"/>
+          <!-- Upper engine / wing detail — blade 2 -->
+          <path
+            d="M104.441 106.693L83.2102 99.1978C90.7586 90.401 110.739 78.6479 119.786 73.871L120.05 98.7243L104.441 106.693Z"
+            fill="#6C6464"
+          />
+          <!-- Upper engine / wing detail — blade 3 -->
+          <path
+            d="M124.561 73.8096L124.776 94.0029C131.343 91.3293 145.153 85.3519 147.855 82.8315C150.558 80.311 153.463 75.5095 154.578 73.4238L154.422 58.6671C145.17 61.2717 130.66 69.8474 124.561 73.8096Z"
+            fill="#6C6464"
+          />
+          <!-- Lower engine / wing detail — blade 1 -->
+          <path d="M81.7447 155.451L53.0898 155.338L81.6233 205.937L102.108 199.028L81.7447 155.451Z" fill="#6C6464"/>
+          <!-- Lower engine / wing detail — blade 2 -->
+          <path
+            d="M104.829 202.145L83.6607 209.829C91.2811 218.558 111.357 230.133 120.443 234.829L120.503 209.974L104.829 202.145Z"
+            fill="#6C6464"
+          />
+          <!-- Lower engine / wing detail — blade 3 -->
+          <path
+            d="M125.219 234.848L125.267 214.654C131.856 217.269 145.715 223.123 148.438 225.619C151.161 228.115 154.106 232.891 155.238 234.967L155.203 249.724C145.93 247.202 131.35 238.756 125.219 234.848Z"
+            fill="#6C6464"
+          />
+        </svg>
+      </div>
+
+      <!-- Cabins wrapper -->
+      <div class="cabins-wrapper" id="cabins-wrapper">
+        <div class="cabins-inner" id="cabins-inner">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div><!-- end aircraft-body-wrap -->
+    </div><!-- end map-scaler -->
+    <div class="selection-area-overlay" id="sel-overlay"></div>
+  </div>
+</div><!-- end seat-map-wrapper -->
+
+</div><!-- end config-panel -->
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<div class="footer-actions">
+  <span class="save-msg" id="save-msg" style="display:none">✓ Aircraft saved.</span>
+  <button class="btn-outline" onclick="clearAll()">Clear All</button>
+  <button class="btn-primary" id="save-btn" onclick="saveAircraft()">Save Aircraft</button>
+</div>
+          </div>
+        </div>
+
+        <!-- SEAT MAP VIEWER PANEL -->
+        <div id="seat-map-viewer" style="display:none;">
+          <div id="seat-map-render-area"></div>
+        </div>
+
+    </main>
+
+    <!-- ══════════ ACTIVITY LOGS MODAL (al-* timeline design) ══════════ -->
+    <div class="modal" id="activityLogsModal">
+      <div class="modal-content">
+        <!-- Header -->
+        <div class="al-header">
+          <div class="al-header-top">
+            <div class="al-header-left">
+              <div class="al-header-icon"><i class="fas fa-history"></i></div>
+              <div class="al-header-text">
+                <h2>Activity Log</h2>
+                <p>Track all seat map &amp; configuration changes</p>
+              </div>
+            </div>
+            <button class="al-close-btn" id="closeActivityModal" onclick="document.getElementById('activityLogsModal').style.display='none'" style="position:relative;z-index:10;"><i class="fas fa-times" style="pointer-events:none;"></i></button>
+          </div>
+          <div class="al-stats-bar">
+            <div class="al-stat"><i class="fas fa-plus-circle al-stat-icon added"></i><span class="al-stat-label">Added</span><span class="al-stat-count" id="alStatAdded">0</span></div>
+            <div class="al-stat"><i class="fas fa-edit al-stat-icon edited"></i><span class="al-stat-label">Edited</span><span class="al-stat-count" id="alStatEdited">0</span></div>
+            <div class="al-stat"><i class="fas fa-trash al-stat-icon deleted"></i><span class="al-stat-label">Deleted</span><span class="al-stat-count" id="alStatDeleted">0</span></div>
+            <div class="al-stat"><i class="fas fa-download al-stat-icon export"></i><span class="al-stat-label">Exports</span><span class="al-stat-count" id="alStatExport">0</span></div>
+          </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="al-toolbar">
+          <div class="al-filter-tabs" id="alFilterTabs">
+            <button class="al-filter-tab f-all" data-filter="all">All</button>
+            <button class="al-filter-tab"       data-filter="added">Added</button>
+            <button class="al-filter-tab"       data-filter="edited">Edited</button>
+            <button class="al-filter-tab"       data-filter="deleted">Deleted</button>
+            <button class="al-filter-tab"       data-filter="export">Export</button>
+          </div>
+          <div class="al-search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="alSearchInput" placeholder="Search logs…">
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="al-body">
+          <div class="al-timeline" id="alTimeline"></div>
+        </div>
+
+        <!-- Footer -->
+        <div class="al-footer">
+          <span class="al-count-text" id="alCountText">0 entries</span>
+          <button class="al-export-btn" id="alExportBtn"><i class="fas fa-download"></i> Export Log</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ DELETE CONFIRM MODAL ══════════ -->
+    <div class="modal" id="deleteModal">
+      <div class="modal-content" style="max-width:440px;">
+        <div class="modal-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="modal-header-icon danger">
+              <i class="fa-solid fa-trash-can" style="color:#e11d48;font-size:16px;"></i>
+            </div>
+            <div>
+              <div class="modal-title" style="font-size:16px;">Remove Seat Map Configuration</div>
+              <div class="modal-subtitle">The saved layout for this aircraft will be cleared.</div>
+            </div>
+          </div>
+          <button class="close-modal" id="closeDeleteModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div id="aircraftToDeleteInfo" style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:16px 18px;margin-bottom:14px;"></div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:flex-start;gap:10px;padding:12px 14px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:9px;">
+              <i class="fa-solid fa-triangle-exclamation" style="color:#D97706;font-size:14px;flex-shrink:0;margin-top:1px;"></i>
+              <p style="font-size:12.5px;color:#92400e;font-weight:500;margin:0;line-height:1.5;">The cabin layout, row blocking, and RBD assignments saved for this aircraft will be cleared and will need to be rebuilt from scratch.</p>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:10px;padding:12px 14px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;">
+              <i class="fa-solid fa-circle-info" style="color:#64748b;font-size:14px;flex-shrink:0;margin-top:1px;"></i>
+              <p style="font-size:12.5px;color:#475569;font-weight:500;margin:0;line-height:1.5;">The aircraft stays on this list marked <strong>Not Configured</strong> — you can set up and save a new seat map for it anytime.</p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn secondary" id="cancelDeleteBtn">Cancel</button>
+          <button class="modal-btn danger" id="confirmDeleteBtn"><i class="fa-solid fa-trash-can" style="margin-right:6px;"></i>Yes, Remove</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ EDIT AIRCRAFT TYPE MODAL ══════════ -->
+    <div class="modal edit-aircraft-modal" id="editAircraftModal">
+      <div class="modal-content" style="max-width:400px;">
+        <div class="modal-header">
+          <div class="modal-title" style="font-size:16px;"><i class="fa-solid fa-pencil" style="color:#1558F6;font-size:14px;"></i> Edit Aircraft Type</div>
+          <button class="close-modal" id="closeEditAircraftModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <label class="modal-form-label">Aircraft Type Name</label>
+          <input type="text" class="modal-form-input" id="aircraftNameInput" placeholder="e.g. Airbus A330-300">
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn secondary" id="cancelEditAircraftBtn">Cancel</button>
+          <button class="modal-btn primary" id="saveAircraftNameBtn">Save Changes</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ EDIT SEAT MAP MODAL ══════════ -->
+    <div class="modal edit-seatmap-modal" id="editSeatMapModal">
+      <div class="modal-content" style="max-width:400px;">
+        <div class="modal-header">
+          <div class="modal-title" style="font-size:16px;"><i class="fa-solid fa-pencil" style="color:#1558F6;font-size:14px;"></i> Edit Seat Map Name</div>
+          <button class="close-modal" id="closeEditSeatMapModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <label class="modal-form-label">Seat Map Name</label>
+          <input type="text" class="modal-form-input" id="seatMapNameInput" placeholder="e.g. Boeing737 - 01. 800-Y189">
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn secondary" id="cancelEditSeatMapBtn">Cancel</button>
+          <button class="modal-btn primary" id="saveSeatMapNameBtn">Save Changes</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ ADD NEW SEAT MAP MODAL ══════════ -->
+    <div class="modal" id="addSeatMapModal">
+      <div class="modal-content" style="max-width:520px;">
+        <div class="modal-header navy-header">
+          <div>
+            <div class="modal-title white">
+              <div class="modal-header-icon primary">
+                <i class="fa-solid fa-plus" style="color:white;font-size:16px;"></i>
+              </div>
+              Add New Seat Map
+            </div>
+            <div class="modal-subtitle white">Fill in aircraft details to create a new seat map entry</div>
+          </div>
+          <button class="close-modal white" id="closeAddSeatMapModal">&times;</button>
+        </div>
+        <div class="modal-body" style="padding:24px 28px;">
+          <div class="modal-form-group">
+            <label class="modal-form-label">Aircraft Type <span style="color:#e11d48;">*</span></label>
+            <select class="modal-form-select" id="newAircraftType">
+              <option value="">— Select Aircraft Type —</option>
+              <option value="Airbus A330-300">Airbus A330-300</option>
+              <option value="ATR 72-600">ATR 72-600</option>
+              <option value="Boeing 737-800">Boeing 737-800</option>
+              <option value="Boeing 737 MAX 8">Boeing 737 MAX 8</option>
+            </select>
+            <div id="newAircraftTypeErr" style="color:#e11d48;font-size:11.5px;margin-top:5px;display:none;">Please select an aircraft type.</div>
+          </div>
+          <div class="modal-form-group">
+            <label class="modal-form-label">Seat Map Name <span style="color:#e11d48;">*</span></label>
+            <input type="text" class="modal-form-input" id="newSeatMapName" placeholder="e.g. Boeing737 - 03. 800-Y189">
+            <div id="newSeatMapNameErr" style="color:#e11d48;font-size:11.5px;margin-top:5px;display:none;">Please enter a seat map name.</div>
+          </div>
+          <div class="modal-form-group">
+            <label class="modal-form-label">Aircraft Registration Code <span style="color:#e11d48;">*</span></label>
+            <input type="text" class="modal-form-input" id="newAircraftCode" placeholder="e.g. S2-ABC" style="text-transform:uppercase;">
+            <div id="newAircraftCodeErr" style="color:#e11d48;font-size:11.5px;margin-top:5px;display:none;">Please enter a registration code.</div>
+          </div>
+          <div class="modal-form-group" style="margin-bottom:0;">
+            <label class="modal-form-label">Row 13 Availability</label>
+            <label class="modal-form-checkbox-row" for="newRow13Available">
+              <input type="checkbox" class="modal-form-checkbox" id="newRow13Available" checked>
+              <div>
+                <div class="modal-form-checkbox-label">Row 13 is available</div>
+                <div style="font-size:11.5px;color:#64748b;margin-top:1px;">Uncheck if Row 13 should be excluded from seating</div>
+              </div>
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn secondary" id="cancelAddSeatMapBtn">Cancel</button>
+          <button class="modal-btn primary" id="confirmAddSeatMapBtn"><i class="fa-solid fa-plus" style="margin-right:6px;"></i>Add Seat Map</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AC Config modals -->
+    <!-- ══════════ CABIN LIST MODAL ══════════ -->
+    <div class="modal-backdrop" id="modal-cabin-list" style="z-index:1200;">
+      <div class="modal" style="width:820px;max-width:96vw;display:block !important;position:static !important;opacity:1 !important;height:auto !important;min-height:0 !important;max-height:none !important;overflow:visible !important;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,0.2);">
+        <!-- Header -->
+        <div style="background:linear-gradient(135deg,#00275e 0%,#1558F6 55%,#7C3AED 100%);border-radius:18px 18px 0 0;padding:20px 24px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:40px;height:40px;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.3);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 6V4M10 6V4M14 6V4M18 6V4"/><path d="M6 18v2M10 18v2M14 18v2M18 18v2"/></svg>
+              </div>
+              <div>
+                <div style="font-size:17px;font-weight:800;color:white;">List of Cabins</div>
+                <div style="font-size:11.5px;color:rgba(255,255,255,0.65);margin-top:2px;">All configured cabins for this aircraft</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:10px;padding:6px 14px;text-align:center;">
+                <div style="font-size:9px;font-weight:700;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:0.1em;">Cabins</div>
+                <div id="cabin-list-modal-count" style="font-size:20px;font-weight:800;color:#A5F3FC;line-height:1.2;">0</div>
+              </div>
+              <button onclick="closeModal('modal-cabin-list')" style="width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.12);color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;" onmouseover="this.style.background='rgba(255,255,255,0.28)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">&times;</button>
+            </div>
+          </div>
+        </div>
+        <!-- Table -->
+        <div style="overflow-y:auto;max-height:420px;background:white;">
+          <table style="width:100%;border-collapse:collapse;" id="cabin-list-table">
+            <thead>
+              <tr style="background:#f8faff;position:sticky;top:0;z-index:2;">
+                <th style="padding:11px 16px;text-align:left;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:#64748b;border-bottom:2px solid #e2e8f0;">Cabin</th>
+                <th style="padding:11px 16px;text-align:center;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:#64748b;border-bottom:2px solid #e2e8f0;">Deck</th>
+                <th style="padding:11px 16px;text-align:center;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:#64748b;border-bottom:2px solid #e2e8f0;">Rows</th>
+                <th style="padding:11px 16px;text-align:center;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:#64748b;border-bottom:2px solid #e2e8f0;">Configuration</th>
+                <th style="padding:11px 16px;text-align:center;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:#64748b;border-bottom:2px solid #e2e8f0;">Zone Code</th>
+                <th style="padding:11px 16px;text-align:center;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.07em;color:#64748b;border-bottom:2px solid #e2e8f0;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="cabin-list-tbody"></tbody>
+          </table>
+          <div id="cabin-list-empty" style="text-align:center;padding:50px 20px;display:none;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 12px;"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 6V4M10 6V4M14 6V4M18 6V4"/><path d="M6 18v2M10 18v2M14 18v2M18 18v2"/></svg>
+            <p style="color:#64748b;font-weight:700;font-size:15px;margin-bottom:4px;">No cabins added yet</p>
+            <p style="color:#94a3b8;font-size:13px;">Use the + button in the seat map to add cabins.</p>
+          </div>
+        </div>
+        <!-- Footer -->
+        <div style="padding:14px 24px;border-top:1px solid #f1f5f9;background:#fafbff;border-radius:0 0 18px 18px;display:flex;justify-content:flex-end;">
+          <button class="btn-outline" onclick="closeModal('modal-cabin-list')">Close</button>
+        </div>
+      </div>
+    </div>
+    <!-- ═══════════════════ DRAG GHOST ═══════════════════ -->
+<div id="drag-ghost">
+  <svg id="drag-ghost-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>
+  <span id="drag-ghost-label"></span>
+</div>
+
+<!-- ═══════════════════ CONTEXT MENU ═══════════════════ -->
+<div class="ctx-menu" id="ctx-menu"></div>
+
+<!-- ═══════════════════ MODALS ═══════════════════ -->
+<!-- Add Cabin Modal -->
+<div class="modal-backdrop" id="modal-add-cabin">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add Cabin</div>
+      <div class="modal-desc" id="cabin-modal-desc">Add a new cabin to the aircraft.</div>
+    </div>
+    <div class="modal-body">
+      <div class="form-row" style="align-items:center;">
+        <span class="form-label">Cabin Name</span>
+        <select class="form-select" id="cabin-type">
+          <option value="Y - Economy" selected>Y - Economy</option>
+          <option value="J - Business Class">J - Business Class</option>
+          <option value="F - First Class">F - First Class</option>
+          <option value="W - Premium Economy">W - Premium Economy</option>
+        </select>
+      </div>
+      <div class="form-row" style="align-items:center;">
+        <span class="form-label">Rows</span>
+        <div style="flex:1;">
+          <div class="input-row">
+            <input class="form-input" id="cabin-row-from" type="number" min="1" placeholder="1" style="flex:1"/>
+            <span class="input-sep">to</span>
+            <input class="form-input" id="cabin-row-to" type="number" min="1" placeholder="10" style="flex:1"/>
+          </div>
+          <div class="form-error" id="cabin-row-error" style="display:none"></div>
+        </div>
+      </div>
+      <div class="form-row" style="align-items:center;margin-bottom:4px;">
+        <span class="form-label">Format</span>
+        <div style="flex:1;">
+          <input class="form-input" id="cabin-format" value="3-3" placeholder="e.g. 2-4-2"/>
+          <div class="form-error" id="cabin-format-error" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('modal-add-cabin')">Cancel</button>
+      <button class="btn-primary" onclick="submitAddCabin()">Apply</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Cabin Modal -->
+<div class="modal-backdrop" id="modal-edit-cabin">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">Edit Cabin</div></div>
+    <div class="modal-body">
+      <div class="form-row">
+        <span class="form-label">Cabin Name</span>
+        <select class="form-select" id="edit-cabin-type">
+          <option value="Y - Economy">Y - Economy</option>
+          <option value="J - Business Class">J - Business Class</option>
+          <option value="F - First Class">F - First Class</option>
+          <option value="W - Premium Economy">W - Premium Economy</option>
+        </select>
+      </div>
+      <div class="form-row" style="align-items:flex-start">
+        <span class="form-label" style="margin-top:8px">Rows</span>
+        <div>
+          <div class="input-row">
+            <input class="form-input" id="edit-cabin-row-from" type="number" min="1" style="flex:1"/>
+            <span class="input-sep">to</span>
+            <input class="form-input" id="edit-cabin-row-to" type="number" min="1" style="flex:1"/>
+          </div>
+          <div class="form-error" id="edit-cabin-row-error" style="display:none"></div>
+        </div>
+      </div>
+      <div class="form-row" style="align-items:flex-start">
+        <span class="form-label" style="margin-top:8px">Format</span>
+        <div>
+          <input class="form-input" id="edit-cabin-format"/>
+          <div class="form-error" id="edit-cabin-format-error" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('modal-edit-cabin')">Cancel</button>
+      <button class="btn-primary" onclick="submitEditCabin()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Zone Modal -->
+<div class="modal-backdrop" id="modal-add-zone">
+  <div class="modal" style="width:460px">
+    <div class="modal-header">
+      <div class="modal-title">Assign Zone</div>
+      <div class="modal-desc" id="zone-modal-desc">Select a row range and assign a zone name and color.</div>
+    </div>
+    <div class="modal-body">
+      <!-- Zone name -->
+      <div class="form-row">
+        <span class="form-label">Zone Name</span>
+        <input class="form-input" id="zone-name" placeholder="e.g. Business Class, Exit Zone…"/>
+      </div>
+      <div class="form-error" id="zone-name-error" style="display:none;margin-top:-8px;margin-bottom:8px;padding-left:102px;"></div>
+      <!-- Color swatches -->
+      <div class="form-row" style="align-items:center;">
+        <span class="form-label">Color</span>
+        <div class="color-swatches" id="zone-color-swatches"></div>
+      </div>
+      <!-- Row-range selector -->
+      <div class="form-row" id="zone-row-range-wrap" style="align-items:center;">
+        <span class="form-label">Rows</span>
+        <div style="flex:1;width:100%;">
+          <div class="input-row">
+            <input class="form-input" id="zone-row-from" type="number" min="1" placeholder="1" style="flex:1"/>
+            <span class="input-sep">to</span>
+            <input class="form-input" id="zone-row-to" type="number" min="1" placeholder="10" style="flex:1"/>
+          </div>
+          <div style="font-size:11px;color:#94a3b8;margin-top:5px;line-height:1.4">All seats in this row range will be included in the zone.</div>
+          <div class="form-error" id="zone-row-error" style="display:none"></div>
+        </div>
+      </div>
+      <!-- Seat summary -->
+      <div class="form-row" id="zone-seat-count-wrap" style="margin-bottom:4px;">
+        <span class="form-label"></span>
+        <div style="display:flex;align-items:center;gap:8px;padding:9px 14px;background:#EFF6FF;border-radius:9px;border:1px solid #BFDBFE;flex:1">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="3"/></svg>
+          <span id="zone-seat-count" style="font-size:12.5px;font-weight:600;color:#2563EB">0 seats will be included</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('modal-add-zone')">Cancel</button>
+      <button class="btn-primary" onclick="submitAddZone()">Add Zone</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Wing Modal -->
+<div class="modal-backdrop" id="modal-add-wing">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Configure Wings</div>
+      <div class="modal-desc">Set row ranges for left and right wings.</div>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:10px;margin-top:2px;">Left Wing</div>
+      <div class="form-row" style="align-items:center;">
+        <span class="form-label">Rows</span>
+        <div style="flex:1;">
+          <div class="input-row">
+            <input class="form-input" id="wing-lf" type="number" placeholder="From" style="flex:1"/>
+            <span class="input-sep">to</span>
+            <input class="form-input" id="wing-lt" type="number" placeholder="To" style="flex:1"/>
+          </div>
+          <div class="form-error" id="wing-left-error" style="display:none"></div>
+        </div>
+      </div>
+      <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:10px;margin-top:4px;">Right Wing</div>
+      <div class="form-row" style="align-items:center;">
+        <span class="form-label">Rows</span>
+        <div style="flex:1;">
+          <div class="input-row">
+            <input class="form-input" id="wing-rf" type="number" placeholder="From" style="flex:1"/>
+            <span class="input-sep">to</span>
+            <input class="form-input" id="wing-rt" type="number" placeholder="To" style="flex:1"/>
+          </div>
+          <div class="form-error" id="wing-right-error" style="display:none"></div>
+        </div>
+      </div>
+      <div class="form-row" style="align-items:center;margin-top:4px;margin-bottom:4px;">
+        <span class="form-label">Height</span>
+        <input class="form-input" id="wing-height" type="number" value="28" min="10" max="100"/>
+      </div>
+      <div class="form-error" id="wing-height-error" style="display:none"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('modal-add-wing')">Cancel</button>
+      <button class="btn-primary" onclick="submitAddWing()">Save Wings</button>
+    </div>
+  </div>
+</div>
+
+<!-- Emergency Exit Modal -->
+<div class="modal-backdrop" id="modal-emgexit">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add Emergency Exit</div>
+      <div class="modal-desc">Select a row to mark as emergency exit. All seats in that row will be removed.</div>
+    </div>
+    <div class="modal-body">
+      <div class="form-row" style="align-items:flex-start">
+        <span class="form-label" style="margin-top:8px">Row</span>
+        <div>
+          <input class="form-input" id="emgexit-row" type="number" min="1" placeholder="Row number"/>
+          <div class="form-error" id="emgexit-error" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('modal-emgexit')">Cancel</button>
+      <button class="btn-primary" onclick="submitEmgExit()">Add Exit</button>
+    </div>
+  </div>
+</div>
+
+<!-- Rename Label Modal -->
+<div class="modal-backdrop" id="modal-rename">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="rename-title">Rename Label</div>
+      <div class="modal-desc" id="rename-desc"></div>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <span class="form-label">Label</span>
+        <input class="form-input" id="rename-input" placeholder="New label"/>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('modal-rename')">Cancel</button>
+      <button class="btn-primary" onclick="submitRename()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Drafts Modal -->
+<div class="modal-backdrop" id="modal-drafts">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Saved Drafts</div>
+      <div class="modal-desc">Load or manage your saved configurations.</div>
+    </div>
+    <div class="modal-body">
+      <div id="drafts-list"></div>
+      <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--gray-100)">
+        <div style="font-size:12px;font-weight:600;color:var(--gray-500);margin-bottom:8px">Save current as draft:</div>
+        <div class="input-row">
+          <input class="form-input" id="new-draft-name" placeholder="Draft name..." style="flex:1"/>
+          <button class="btn-primary" onclick="saveNewDraft()" style="padding:10px 16px;font-size:12px">Save</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('modal-drafts')">Close</button>
+    </div>
+  </div>
+</div>
+
+    
+
+    <!-- SEAT MAPPING DATA & TABLE LOGIC -->
+    
+
+    <!-- AIRCRAFT CONFIGURATION ENGINE -->
+    
+
+    <!-- COLOR CUSTOMIZER TOGGLE -->
+    <button class="color-customizer-toggle" id="customizerToggleBtn" title="Customize Theme">
+        <i class="fa-solid fa-palette"></i>
+        THEME
+    </button>
+
+    <!-- COLOR CUSTOMIZER PANEL -->
+    <div class="color-customizer-panel" id="customizerPanel">
+        <div class="customizer-header">
+            <h6><i class="fa-solid fa-palette"></i> Color Customizer</h6>
+            <button class="customizer-close" id="customizerClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="customizer-body">
+            <!-- Presets -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Theme Presets</div>
+                <div class="preset-swatches" id="presetSwatches">
+                    <div class="preset-swatch active" data-preset="navy" style="background:#00275e" title="Navy Blue (Default)"></div>
+                    <div class="preset-swatch" data-preset="teal" style="background:#0d6e6e" title="Teal"></div>
+                    <div class="preset-swatch" data-preset="slate" style="background:#1e293b" title="Dark Slate"></div>
+                    <div class="preset-swatch" data-preset="emerald" style="background:#065f46" title="Emerald"></div>
+                    <div class="preset-swatch" data-preset="crimson" style="background:#7f1d1d" title="Crimson"></div>
+                    <div class="preset-swatch" data-preset="purple" style="background:#4c1d95" title="Purple"></div>
+                    <div class="preset-swatch" data-preset="indigo" style="background:#312e81" title="Indigo"></div>
+                    <div class="preset-swatch" data-preset="orange" style="background:#7c2d12" title="Burnt Orange"></div>
+                    <div class="preset-swatch" data-preset="rose" style="background:#9f1239" title="Rose"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Sidebar</div>
+                <div class="color-row">
+                    <label>Sidebar Background</label>
+                    <input type="color" id="cc-sidebar-bg" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Header Highlight</label>
+                    <input type="color" id="cc-header-highlight" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Hover Border</label>
+                    <input type="color" id="cc-hover-border" value="#d32f2f">
+                </div>
+            </div>
+
+            <!-- Primary Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Primary Brand</div>
+                <div class="color-row">
+                    <label>Primary Color</label>
+                    <input type="color" id="cc-primary" value="#00275e">
+                </div>
+                <div class="color-row">
+                    <label>Primary Light</label>
+                    <input type="color" id="cc-primary-light" value="#1A3C7A">
+                </div>
+                <div class="color-row">
+                    <label>Table Header</label>
+                    <input type="color" id="cc-table-header" value="#00275e">
+                </div>
+            </div>
+
+            <!-- Status Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Status Colors</div>
+                <div class="color-row">
+                    <label>Success</label>
+                    <input type="color" id="cc-success" value="#10b981">
+                </div>
+                <div class="color-row">
+                    <label>Warning</label>
+                    <input type="color" id="cc-warning" value="#f59e0b">
+                </div>
+                <div class="color-row">
+                    <label>Danger</label>
+                    <input type="color" id="cc-danger" value="#ef4444">
+                </div>
+            </div>
+
+            <!-- Page Colors -->
+            <div class="customizer-section">
+                <div class="customizer-section-title">Page & Content</div>
+                <div class="color-row">
+                    <label>Page Background</label>
+                    <input type="color" id="cc-bg-body" value="#f4f7fa">
+                </div>
+                <div class="color-row">
+                    <label>Day Box Selected</label>
+                    <input type="color" id="cc-day-selected" value="#00275e">
+                </div>
+            </div>
+        </div>
+        <div class="customizer-footer">
+            <button class="customizer-btn reset" id="customizerReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            <button class="customizer-btn apply" id="customizerApply"><i class="fa-solid fa-check"></i> Apply & Save</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/seat-mapping.js"></script>
+</body>
+</html>

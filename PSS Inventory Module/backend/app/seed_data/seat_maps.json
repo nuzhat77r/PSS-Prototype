@@ -1,0 +1,770 @@
+[
+ {
+  "name": "Boeing 737-800 – J12 Y150",
+  "aircraftCode": "738",
+  "hasRow13": true,
+  "registrations": [
+   "S2-AGF",
+   "S2-AGT"
+  ],
+  "decks": [
+   {
+    "firstRow": 1,
+    "cabins": [
+     {
+      "id": "c1",
+      "cabinCode": "J",
+      "rows": 3,
+      "seatFormat": "2-2",
+      "columns": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     },
+     {
+      "id": "c2",
+      "cabinCode": "Y",
+      "rows": 25,
+      "seatFormat": "3-3",
+      "columns": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ]
+     }
+    ],
+    "seatStates": {
+     "c2:24:C": "blocked",
+     "c2:24:D": "blocked"
+    },
+    "seatFeatures": {
+     "c2:0:D": [
+      "BASSINET"
+     ],
+     "c2:1:C": [
+      "WHEELCHAIR"
+     ],
+     "c1:0:A": [
+      "VIP"
+     ],
+     "c1:0:D": [
+      "VIP"
+     ]
+    },
+    "exitRows": [
+     {
+      "cabinId": "c2",
+      "rowIndex": 11
+     },
+     {
+      "cabinId": "c2",
+      "rowIndex": 12
+     }
+    ],
+    "facilities": [
+     {
+      "id": "f1",
+      "afterCabin": -1,
+      "kind": "DOOR",
+      "side": "LEFT"
+     },
+     {
+      "id": "f2",
+      "afterCabin": -1,
+      "kind": "GALLEY",
+      "side": "RIGHT"
+     },
+     {
+      "id": "f3",
+      "afterCabin": 0,
+      "kind": "LAV",
+      "side": "LEFT"
+     },
+     {
+      "id": "f4",
+      "afterCabin": 1,
+      "kind": "LAV",
+      "side": "LEFT"
+     },
+     {
+      "id": "f5",
+      "afterCabin": 1,
+      "kind": "GALLEY",
+      "side": "CENTER"
+     },
+     {
+      "id": "f6",
+      "afterCabin": 1,
+      "kind": "DOOR",
+      "side": "RIGHT"
+     }
+    ],
+    "wing": {
+     "from": {
+      "cabinId": "c2",
+      "rowIndex": 8
+     },
+     "to": {
+      "cabinId": "c2",
+      "rowIndex": 16
+     }
+    },
+    "zones": [
+     {
+      "id": "z1",
+      "name": "Business",
+      "color": "#2a78d6",
+      "seats": [
+       "c1:0:A",
+       "c1:0:B",
+       "c1:0:C",
+       "c1:0:D",
+       "c1:1:A",
+       "c1:1:B",
+       "c1:1:C",
+       "c1:1:D",
+       "c1:2:A",
+       "c1:2:B",
+       "c1:2:C",
+       "c1:2:D"
+      ]
+     },
+     {
+      "id": "z2",
+      "name": "Extra legroom",
+      "color": "#1baf7a",
+      "seats": [
+       "c2:0:A",
+       "c2:0:B",
+       "c2:0:C",
+       "c2:0:D",
+       "c2:0:E",
+       "c2:0:F",
+       "c2:11:A",
+       "c2:11:B",
+       "c2:11:C",
+       "c2:11:D",
+       "c2:11:E",
+       "c2:11:F",
+       "c2:12:A",
+       "c2:12:B",
+       "c2:12:C",
+       "c2:12:D",
+       "c2:12:E",
+       "c2:12:F"
+      ]
+     },
+     {
+      "id": "z3",
+      "name": "Front economy",
+      "color": "#eda100",
+      "seats": [
+       "c2:1:A",
+       "c2:1:B",
+       "c2:1:C",
+       "c2:1:D",
+       "c2:1:E",
+       "c2:1:F",
+       "c2:2:A",
+       "c2:2:B",
+       "c2:2:C",
+       "c2:2:D",
+       "c2:2:E",
+       "c2:2:F",
+       "c2:3:A",
+       "c2:3:B",
+       "c2:3:C",
+       "c2:3:D",
+       "c2:3:E",
+       "c2:3:F",
+       "c2:4:A",
+       "c2:4:B",
+       "c2:4:C",
+       "c2:4:D",
+       "c2:4:E",
+       "c2:4:F",
+       "c2:5:A",
+       "c2:5:B",
+       "c2:5:C",
+       "c2:5:D",
+       "c2:5:E",
+       "c2:5:F",
+       "c2:6:A",
+       "c2:6:B",
+       "c2:6:C",
+       "c2:6:D",
+       "c2:6:E",
+       "c2:6:F"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Boeing 737 MAX 8 – J8 Y192",
+  "aircraftCode": "7M8",
+  "hasRow13": false,
+  "registrations": [
+   "S2-AGG"
+  ],
+  "decks": [
+   {
+    "firstRow": 1,
+    "cabins": [
+     {
+      "id": "c1",
+      "cabinCode": "J",
+      "rows": 2,
+      "seatFormat": "2-2",
+      "columns": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     },
+     {
+      "id": "c2",
+      "cabinCode": "Y",
+      "rows": 32,
+      "seatFormat": "3-3",
+      "columns": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ]
+     }
+    ],
+    "seatStates": {},
+    "seatFeatures": {},
+    "exitRows": [
+     {
+      "cabinId": "c2",
+      "rowIndex": 11
+     },
+     {
+      "cabinId": "c2",
+      "rowIndex": 12
+     }
+    ],
+    "facilities": [
+     {
+      "id": "f1",
+      "afterCabin": -1,
+      "kind": "DOOR",
+      "side": "LEFT"
+     },
+     {
+      "id": "f2",
+      "afterCabin": -1,
+      "kind": "LAV",
+      "side": "RIGHT"
+     },
+     {
+      "id": "f3",
+      "afterCabin": 1,
+      "kind": "GALLEY",
+      "side": "CENTER"
+     },
+     {
+      "id": "f4",
+      "afterCabin": 1,
+      "kind": "LAV",
+      "side": "LEFT"
+     },
+     {
+      "id": "f5",
+      "afterCabin": 1,
+      "kind": "DOOR",
+      "side": "RIGHT"
+     }
+    ],
+    "wing": {
+     "from": {
+      "cabinId": "c2",
+      "rowIndex": 8
+     },
+     "to": {
+      "cabinId": "c2",
+      "rowIndex": 16
+     }
+    },
+    "zones": [
+     {
+      "id": "z1",
+      "name": "Business",
+      "color": "#2a78d6",
+      "seats": [
+       "c1:0:A",
+       "c1:0:B",
+       "c1:0:C",
+       "c1:0:D",
+       "c1:1:A",
+       "c1:1:B",
+       "c1:1:C",
+       "c1:1:D"
+      ]
+     },
+     {
+      "id": "z2",
+      "name": "Extra legroom",
+      "color": "#1baf7a",
+      "seats": [
+       "c2:0:A",
+       "c2:0:B",
+       "c2:0:C",
+       "c2:0:D",
+       "c2:0:E",
+       "c2:0:F",
+       "c2:11:A",
+       "c2:11:B",
+       "c2:11:C",
+       "c2:11:D",
+       "c2:11:E",
+       "c2:11:F",
+       "c2:12:A",
+       "c2:12:B",
+       "c2:12:C",
+       "c2:12:D",
+       "c2:12:E",
+       "c2:12:F"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "ATR 72-600 – Y70",
+  "aircraftCode": "ATT",
+  "hasRow13": true,
+  "registrations": [
+   "S2-AGE"
+  ],
+  "decks": [
+   {
+    "firstRow": 1,
+    "cabins": [
+     {
+      "id": "c1",
+      "cabinCode": "Y",
+      "rows": 18,
+      "seatFormat": "2-2",
+      "columns": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     }
+    ],
+    "seatStates": {
+     "c1:17:C": "removed",
+     "c1:17:D": "removed"
+    },
+    "seatFeatures": {},
+    "exitRows": [
+     {
+      "cabinId": "c1",
+      "rowIndex": 0
+     }
+    ],
+    "facilities": [
+     {
+      "id": "f1",
+      "afterCabin": -1,
+      "kind": "CLOSET",
+      "side": "RIGHT"
+     },
+     {
+      "id": "f2",
+      "afterCabin": 0,
+      "kind": "DOOR",
+      "side": "LEFT"
+     },
+     {
+      "id": "f3",
+      "afterCabin": 0,
+      "kind": "LAV",
+      "side": "RIGHT"
+     }
+    ],
+    "wing": {
+     "from": {
+      "cabinId": "c1",
+      "rowIndex": 4
+     },
+     "to": {
+      "cabinId": "c1",
+      "rowIndex": 10
+     }
+    },
+    "zones": [
+     {
+      "id": "z1",
+      "name": "Front",
+      "color": "#2a78d6",
+      "seats": [
+       "c1:0:A",
+       "c1:0:B",
+       "c1:0:C",
+       "c1:0:D",
+       "c1:1:A",
+       "c1:1:B",
+       "c1:1:C",
+       "c1:1:D",
+       "c1:2:A",
+       "c1:2:B",
+       "c1:2:C",
+       "c1:2:D",
+       "c1:3:A",
+       "c1:3:B",
+       "c1:3:C",
+       "c1:3:D"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Dash 8-Q400 – Y78",
+  "aircraftCode": "DH4",
+  "hasRow13": true,
+  "registrations": [
+   "S2-AGH",
+   "S2-AGR"
+  ],
+  "decks": [
+   {
+    "firstRow": 1,
+    "cabins": [
+     {
+      "id": "c1",
+      "cabinCode": "Y",
+      "rows": 20,
+      "seatFormat": "2-2",
+      "columns": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     }
+    ],
+    "seatStates": {
+     "c1:0:A": "removed",
+     "c1:0:B": "removed"
+    },
+    "seatFeatures": {
+     "c1:1:B": [
+      "WHEELCHAIR"
+     ]
+    },
+    "exitRows": [
+     {
+      "cabinId": "c1",
+      "rowIndex": 0
+     },
+     {
+      "cabinId": "c1",
+      "rowIndex": 19
+     }
+    ],
+    "facilities": [
+     {
+      "id": "f1",
+      "afterCabin": -1,
+      "kind": "LAV",
+      "side": "LEFT"
+     },
+     {
+      "id": "f2",
+      "afterCabin": 0,
+      "kind": "DOOR",
+      "side": "LEFT"
+     },
+     {
+      "id": "f3",
+      "afterCabin": 0,
+      "kind": "GALLEY",
+      "side": "RIGHT"
+     }
+    ],
+    "wing": {
+     "from": {
+      "cabinId": "c1",
+      "rowIndex": 3
+     },
+     "to": {
+      "cabinId": "c1",
+      "rowIndex": 9
+     }
+    },
+    "zones": []
+   }
+  ]
+ },
+ {
+  "name": "Airbus A310 – J20 Y220",
+  "aircraftCode": "312",
+  "hasRow13": true,
+  "registrations": [
+   "S2-AGJ"
+  ],
+  "decks": [
+   {
+    "firstRow": 1,
+    "cabins": [
+     {
+      "id": "c1",
+      "cabinCode": "J",
+      "rows": 5,
+      "seatFormat": "2-2",
+      "columns": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     },
+     {
+      "id": "c2",
+      "cabinCode": "Y",
+      "rows": 28,
+      "seatFormat": "2-4-2",
+      "columns": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H"
+      ]
+     }
+    ],
+    "seatStates": {
+     "c2:27:C": "lav",
+     "c2:27:D": "lav",
+     "c2:27:E": "lav",
+     "c2:27:F": "lav"
+    },
+    "seatFeatures": {
+     "c2:0:D": [
+      "BASSINET"
+     ],
+     "c2:0:E": [
+      "BASSINET"
+     ],
+     "c2:1:C": [
+      "WHEELCHAIR"
+     ],
+     "c2:1:F": [
+      "WHEELCHAIR"
+     ]
+    },
+    "exitRows": [
+     {
+      "cabinId": "c2",
+      "rowIndex": 0
+     },
+     {
+      "cabinId": "c2",
+      "rowIndex": 13
+     }
+    ],
+    "facilities": [
+     {
+      "id": "f1",
+      "afterCabin": -1,
+      "kind": "GALLEY",
+      "side": "CENTER"
+     },
+     {
+      "id": "f2",
+      "afterCabin": -1,
+      "kind": "DOOR",
+      "side": "LEFT"
+     },
+     {
+      "id": "f3",
+      "afterCabin": 0,
+      "kind": "LAV",
+      "side": "LEFT"
+     },
+     {
+      "id": "f4",
+      "afterCabin": 0,
+      "kind": "LAV",
+      "side": "RIGHT"
+     },
+     {
+      "id": "f5",
+      "afterCabin": 1,
+      "kind": "GALLEY",
+      "side": "CENTER"
+     },
+     {
+      "id": "f6",
+      "afterCabin": 1,
+      "kind": "LAV",
+      "side": "LEFT"
+     },
+     {
+      "id": "f7",
+      "afterCabin": 1,
+      "kind": "LAV",
+      "side": "RIGHT"
+     }
+    ],
+    "wing": {
+     "from": {
+      "cabinId": "c2",
+      "rowIndex": 6
+     },
+     "to": {
+      "cabinId": "c2",
+      "rowIndex": 16
+     }
+    },
+    "zones": [
+     {
+      "id": "z1",
+      "name": "Business",
+      "color": "#2a78d6",
+      "seats": [
+       "c1:0:A",
+       "c1:0:B",
+       "c1:0:C",
+       "c1:0:D",
+       "c1:1:A",
+       "c1:1:B",
+       "c1:1:C",
+       "c1:1:D",
+       "c1:2:A",
+       "c1:2:B",
+       "c1:2:C",
+       "c1:2:D",
+       "c1:3:A",
+       "c1:3:B",
+       "c1:3:C",
+       "c1:3:D",
+       "c1:4:A",
+       "c1:4:B",
+       "c1:4:C",
+       "c1:4:D"
+      ]
+     },
+     {
+      "id": "z2",
+      "name": "Extra legroom",
+      "color": "#1baf7a",
+      "seats": [
+       "c2:0:A",
+       "c2:0:B",
+       "c2:0:C",
+       "c2:0:D",
+       "c2:0:E",
+       "c2:0:F",
+       "c2:0:G",
+       "c2:0:H",
+       "c2:13:A",
+       "c2:13:B",
+       "c2:13:C",
+       "c2:13:D",
+       "c2:13:E",
+       "c2:13:F",
+       "c2:13:G",
+       "c2:13:H"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Boeing 737-800 – Y189 (all economy)",
+  "aircraftCode": "738",
+  "hasRow13": true,
+  "registrations": [],
+  "decks": [
+   {
+    "firstRow": 1,
+    "cabins": [
+     {
+      "id": "c1",
+      "cabinCode": "Y",
+      "rows": 32,
+      "seatFormat": "3-3",
+      "columns": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ]
+     }
+    ],
+    "seatStates": {
+     "c1:31:A": "removed",
+     "c1:31:B": "removed",
+     "c1:31:C": "removed"
+    },
+    "seatFeatures": {},
+    "exitRows": [
+     {
+      "cabinId": "c1",
+      "rowIndex": 14
+     },
+     {
+      "cabinId": "c1",
+      "rowIndex": 15
+     }
+    ],
+    "facilities": [
+     {
+      "id": "f1",
+      "afterCabin": -1,
+      "kind": "DOOR",
+      "side": "LEFT"
+     },
+     {
+      "id": "f2",
+      "afterCabin": 0,
+      "kind": "LAV",
+      "side": "LEFT"
+     },
+     {
+      "id": "f3",
+      "afterCabin": 0,
+      "kind": "DOOR",
+      "side": "RIGHT"
+     }
+    ],
+    "wing": {
+     "from": {
+      "cabinId": "c1",
+      "rowIndex": 11
+     },
+     "to": {
+      "cabinId": "c1",
+      "rowIndex": 19
+     }
+    },
+    "zones": []
+   }
+  ]
+ }
+]

@@ -1,0 +1,581 @@
+/* --- CORE VARIABLES --- */
+        .tt-proto {
+            /* Sidebar Colors */
+            --sidebar-bg: #00275e;
+            --header-highlight-bg: #1A3C7A;
+            --hover-bg: rgba(255, 255, 255, 0.1);
+            --hover-border: #d32f2f;
+            --sidebar-width: 260px;
+            --sidebar-collapsed-width: 60px;
+            --text-grey: #b0c4de;
+            
+            /* Page Colors */
+            --bg-body: #f4f7fa;
+            --card-bg: #ffffff;
+            --text-main: #333;
+            --border-color: #e2e8f0;
+            --input-bg: #f8fafc;
+            
+            /* Top Bar Colors */
+            --topbar-bg: #ffffff;
+            --topbar-height: 70px;
+            --topbar-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            --module-hover-bg: #d2e3fc;
+            
+            /* Module Button Colors */
+            --module-inventory: #e8f5e9;
+            --module-pricing: #e3f2fd;
+            --module-sales: #fff3e0;
+            --module-postflight: #f3e5f5;
+            --module-reports: #eceff1;
+            --module-admin: #ffebee;
+            
+            /* Module Text Colors */
+            --module-inventory-text: #2e7d32;
+            --module-pricing-text: #1565c0;
+            --module-sales-text: #ef6c00;
+            --module-postflight-text: #7b1fa2;
+            --module-reports-text: #455a64;
+            --module-admin-text: #c62828;
+            
+            /* Days of Operation Colors (from Connecting Flights) */
+            --day-box-bg: #e8f4fd;
+            --day-box-selected: #00275e;
+            --day-box-text: #000000;
+            --day-box-selected-text: #ffffff;
+        }
+
+        .tt-proto {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            padding: 0;
+            transition: margin-left 0.3s ease;
+        }
+
+        /* --- 1. SIDEBAR STYLES --- */
+
+        /* Sub-Module Headers */
+
+        /* Feature Links */
+
+        /* Submenu */
+
+        /* Scrollbar for Sidebar */
+
+        /* --- 2. TOP BAR STYLES --- */
+
+        /* Module Buttons Section */
+
+        /* Hide scrollbar but keep functionality */
+
+        /* Inventory Button */
+
+        /* Pricing Button */
+
+        /* Sales Button */
+
+        /* Post Flight Button */
+
+        /* Reports Button */
+
+        /* Administration Button */
+
+        /* Right Section with Admin Login */
+
+        /* --- FLIGHT TIMETABLE SPECIFIC STYLES --- */
+        .tt-proto .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .tt-proto .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #00275e;
+            margin: 0;
+        }
+
+        .tt-proto .action-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* Flight Type Filter Group */
+        .tt-proto .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tt-proto .filter-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #00275e;
+        }
+
+        .tt-proto .action-btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Export Button - Yellow */
+        .tt-proto .export-btn {
+            background-color: #FFC107;
+            color: #000;
+            border: 1px solid #FFB300;
+        }
+
+        .tt-proto .export-btn:hover {
+            background-color: #FFB300;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(255, 179, 0, 0.3);
+        }
+
+        /* Publish Button - Navy Blue with White Text */
+        .tt-proto .publish-btn {
+            background-color: #00275e;
+            color: #ffffff;
+            border: 1px solid #001f4d;
+        }
+
+        .tt-proto .publish-btn:hover {
+            background-color: #001f4d;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 39, 94, 0.3);
+        }
+
+        /* Type Filter Dropdown */
+        .tt-proto .type-filter-dropdown {
+            padding: 10px 16px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            background-color: white;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .tt-proto .type-filter-dropdown:focus {
+            border-color: #00275e;
+        }
+
+        .tt-proto .date-filter-container {
+            background-color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .tt-proto .filter-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #00275e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .tt-proto .filter-title i {
+            color: #0066cc;
+        }
+
+        .tt-proto .date-filter {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .tt-proto .date-input-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .tt-proto .date-input-group label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .tt-proto .date-input-group input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            min-width: 140px;
+        }
+
+        .tt-proto .date-input-group input:focus {
+            border-color: #0066cc;
+            outline: none;
+        }
+
+        /* Flight Timetable Tables */
+        .tt-proto .flight-timetable-table {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-top: 20px;
+        }
+
+        .tt-proto .table-header {
+            background-color: #00275e;
+            color: white;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .tt-proto .route-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .tt-proto .flight-status-badge {
+            background-color: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .tt-proto .flight-status-badge.domestic {
+            background-color: #2e7d32;
+            color: white;
+        }
+        .tt-proto .flight-status-badge.international {
+            background-color: #1565c0;
+            color: white;
+        }
+
+        .tt-proto table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .tt-proto thead {
+            background-color: #f0f7ff;
+        }
+
+        .tt-proto th {
+            padding: 15px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #00275e;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .tt-proto th:nth-child(1),
+        .tt-proto th:nth-child(2) {
+            text-align: left;
+        }
+
+        .tt-proto th:nth-child(3),
+        .tt-proto th:nth-child(4),
+        .tt-proto th:nth-child(5),
+        .tt-proto th:nth-child(6),
+        .tt-proto th:nth-child(7),
+        .tt-proto th:nth-child(8) {
+            text-align: center;
+        }
+
+        .tt-proto td {
+            padding: 15px;
+            font-size: 14px;
+            color: #333;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+
+        .tt-proto td:nth-child(1),
+        .tt-proto td:nth-child(2) {
+            text-align: left;
+        }
+
+        .tt-proto td:nth-child(3),
+        .tt-proto td:nth-child(4),
+        .tt-proto td:nth-child(5),
+        .tt-proto td:nth-child(6),
+        .tt-proto td:nth-child(7),
+        .tt-proto td:nth-child(8) {
+            text-align: center;
+        }
+
+        .tt-proto tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .tt-proto .days-operation {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3px;
+            flex-wrap: wrap;
+        }
+
+        .tt-proto .day-box {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            font-weight: 600;
+            background-color: var(--day-box-bg);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            transition: all 0.2s ease;
+            color: var(--day-box-text);
+        }
+
+        .tt-proto .day-box.selected {
+            background-color: var(--day-box-selected);
+            color: var(--day-box-selected-text);
+            border-color: var(--day-box-selected);
+        }
+
+        .tt-proto .no-data {
+            text-align: center;
+            padding: 40px;
+            color: #777;
+            font-style: italic;
+        }
+
+        .tt-proto .notification-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #00275e;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            max-width: 300px;
+        }
+
+        .tt-proto .notification-toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .tt-proto .notification-toast.success i {
+            color: #4caf50;
+        }
+
+        .tt-proto .notification-toast.info i {
+            color: #2196f3;
+        }
+
+        .tt-proto .notification-toast.warning i {
+            color: #ff9800;
+        }
+
+        .tt-proto .clear-filter-btn {
+            padding: 8px 15px;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .tt-proto .clear-filter-btn:hover {
+            background-color: #5a6268;
+        }
+        
+        /* Hide table containers based on filter */
+        .tt-proto .table-container-hidden {
+            display: none;
+        }
+
+/* ====== COLOR CUSTOMIZER PANEL (SHARED COMPONENT) ====== */
+
+        /* Docked to the left edge — mirror of the default right dock */
+
+        /* Dropped away from an edge — becomes a normal floating pill button */
+        /* ===== Generate Timetable panel ===== */
+        .tt-proto .gen-panel { background: #fff; border-radius: 20px; padding: 30px 34px 28px; margin: 8px auto 24px; max-width: 720px; text-align: center; transition: box-shadow .3s, transform .3s; box-shadow: 0 6px 24px rgba(0, 39, 94, .08); position: relative; overflow: hidden; }
+        .tt-proto .gen-panel::after { content: ''; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(0, 39, 94, .07), transparent 70%); pointer-events: none; }
+        .tt-proto .gen-panel:hover { box-shadow: 0 12px 34px rgba(0, 39, 94, .14); }
+        .tt-proto .gen-panel::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 90px; background: linear-gradient(180deg, #eaf0fb, rgba(234, 240, 251, 0)); pointer-events: none; }
+        .tt-proto .gen-head { position: relative; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 14px; margin-bottom: 24px; }
+        .tt-proto .gen-icon { animation: genFloat 3.2s ease-in-out infinite; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 20px; color: #fff; background: linear-gradient(135deg, #00275e, #1a3c7a); box-shadow: 0 6px 16px rgba(0, 39, 94, .3); }
+        @keyframes tt-proto-genFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+        .tt-proto .gen-head h2 { margin: 0; font-size: 22px; font-weight: 800; color: #00275e; }
+        .tt-proto .gen-head p { margin: 2px 0 0; font-size: 13px; color: #64748b; }
+        .tt-proto .gen-fields { position: relative; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: center; text-align: left; }
+        .tt-proto .gen-field { display: flex; flex-direction: column; gap: 6px; flex: 1 1 190px; min-width: 170px; }
+        .tt-proto .gen-field label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: #64748b; }
+        .tt-proto .gen-field input { border: none; background: #eef2f8; border-radius: 10px; padding: 12px 14px; font-size: 14px; font-weight: 600; color: #0f172a; font-family: inherit; transition: all .2s; }
+        .tt-proto .gen-field input:hover { background: #e6ecf5; }
+        .tt-proto .gen-field input:focus { outline: none; background: #fff; box-shadow: 0 0 0 3px rgba(0, 39, 94, .18), 0 4px 12px rgba(0, 39, 94, .08); }
+        .tt-proto .gen-actions { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+        .tt-proto .gen-btn { border: none; border-radius: 10px; padding: 12px 24px; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: #fff; transition: all .2s; font-family: inherit; }
+        .tt-proto .gen-btn.create { background: linear-gradient(135deg, #16a34a, #22c55e); box-shadow: 0 6px 16px rgba(34, 197, 94, .35); }
+        .tt-proto .gen-btn.publish { background: linear-gradient(135deg, #00275e, #1a3c7a); box-shadow: 0 6px 16px rgba(0, 39, 94, .3); }
+        .tt-proto .gen-btn.reset { background: #eef2f8; color: #475569; padding: 12px 16px; }
+        .tt-proto .gen-btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+        .tt-proto .gen-btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+        .tt-proto .gen-quick { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 18px; font-size: 12px; font-weight: 600; color: #64748b; }
+        .tt-proto .gen-chip { border: none; background: #eef2f8; color: #00275e; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 6px 14px; cursor: pointer; transition: all .15s; font-family: inherit; }
+        .tt-proto .gen-chip:hover { background: #00275e; color: #fff; }
+        .tt-proto .gen-empty, .tt-proto .gen-loading { background: #fff; border-radius: 20px; padding: 48px 20px; text-align: center; max-width: 720px; margin: 0 auto 24px; box-shadow: 0 6px 24px rgba(0, 39, 94, .06); }
+        .tt-proto .gen-empty i { font-size: 44px; color: #c7d4ea; margin-bottom: 14px; }
+        .tt-proto .gen-empty h3, .tt-proto .gen-loading h3 { margin: 0 0 6px; font-size: 18px; font-weight: 800; color: #00275e; }
+        .tt-proto .gen-empty p, .tt-proto .gen-loading p { margin: 0; font-size: 13.5px; color: #64748b; }
+        .tt-proto .gen-spinner { width: 54px; height: 54px; margin: 0 auto 18px; border-radius: 50%; border: 5px solid #e2e8f0; border-top-color: #00275e; animation: genSpin .8s linear infinite; }
+        @keyframes tt-proto-genSpin { to { transform: rotate(360deg); } }
+        .tt-proto .gen-progress { width: min(360px, 80%); height: 6px; background: #e2e8f0; border-radius: 99px; margin: 18px auto 0; overflow: hidden; }
+        .tt-proto .gen-progress i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #00275e, #0d4fa8); transition: width .15s linear; }
+        .tt-proto .gen-bar { display: flex; align-items: center; gap: 18px; width: 100%; background: #fff; border-radius: 18px; padding: 14px 18px; margin-bottom: 22px; box-shadow: 0 6px 22px rgba(0, 39, 94, .08); }
+        .tt-proto .gen-summary { flex: 1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 0; }
+        .tt-proto .gen-summary .gen-stat { flex: 1 1 0; min-width: 96px; background: #f3f6fb; box-shadow: none; }
+        .tt-proto .gen-summary .gen-stat:hover { background: #eaf0fb; box-shadow: none; }
+        .tt-proto .gen-bar-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+        .tt-proto .gen-filter { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: #64748b; }
+        .tt-proto .gen-filter select { appearance: none; -webkit-appearance: none; border: none; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 600; color: #00275e; border-radius: 10px; padding: 12px 40px 12px 14px; background: #eef2f8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2300275e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center; transition: background-color .2s, box-shadow .2s; }
+        .tt-proto .gen-filter select:hover { background-color: #e2e9f4; }
+        .tt-proto .gen-filter select:focus { outline: none; background-color: #fff; box-shadow: 0 0 0 3px rgba(0, 39, 94, .18); }
+        .tt-proto .gen-export { display: inline-flex; align-items: center; gap: 9px; border: none; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 700; color: #00275e; background: #e3ebf8; border-radius: 10px; padding: 12px 20px; white-space: nowrap; position: relative; overflow: hidden; transition: background .25s, color .25s, transform .2s, box-shadow .25s; }
+        .tt-proto .gen-export i { font-size: 15px; transition: transform .25s; }
+        .tt-proto .gen-export:hover:not(:disabled) { background: linear-gradient(135deg, #00275e, #1a3c7a); color: #fff; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 39, 94, .3); }
+        .tt-proto .gen-export:hover:not(:disabled) i { transform: translateY(2px) scale(1.12); }
+        .tt-proto .gen-export:active:not(:disabled) { transform: translateY(0) scale(.97); }
+        .tt-proto .gen-export.busy { background: #e3ebf8; color: #475569; cursor: progress; }
+        .tt-proto .gen-export.done { background: #d1fae5; color: #047857; }
+        .tt-proto .gen-export:disabled { opacity: .5; cursor: not-allowed; }
+        /* --- Light route title bars: soft mint for domestic, soft lavender for international --- */
+        .tt-proto .flight-timetable-table { border-radius: 14px; box-shadow: 0 6px 20px rgba(0, 39, 94, .07); }
+        .tt-proto .flight-timetable-table .table-header { padding: 14px 18px; color: #0f2a52; }
+        .tt-proto .flight-timetable-table .table-header { background: linear-gradient(135deg, var(--h1, #d9f5ec) 0%, var(--h2, #f3fbf8) 100%); }
+        .tt-proto .flight-timetable-table .route-title { gap: 12px; }
+        .tt-proto .flight-timetable-table .route-title i { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; font-size: 14px; color: #fff; background: linear-gradient(135deg, var(--c1, #0f9f78), var(--c2, #2dd4a8)); box-shadow: 0 4px 10px rgba(0, 39, 94, .2); }
+        .tt-proto .flight-timetable-table .part-tag { background: #fff; color: #334155; border-radius: 6px; box-shadow: 0 2px 6px rgba(0, 39, 94, .1); }
+        .tt-proto .flight-timetable-table .flight-status-badge { display: inline-flex; align-items: center; gap: 8px; border-radius: 8px; padding: 8px 16px; font-size: 12.5px; font-weight: 800; letter-spacing: 1px; color: #fff; box-shadow: 0 6px 14px rgba(0, 39, 94, .22); }
+        .tt-proto .flight-timetable-table .flight-status-badge i { width: auto; height: auto; background: none; box-shadow: none; font-size: 13px; color: inherit; }
+        .tt-proto .flight-timetable-table .flight-status-badge.domestic { background: linear-gradient(135deg, #0b7a5c, #16a37f); }
+        .tt-proto .flight-timetable-table .flight-status-badge.international { background: linear-gradient(135deg, #3b2fb8, #6d4fe0); }
+        /* --- Publish confirmation modal --- */
+        .tt-proto .pub-overlay { position: fixed; inset: 0; z-index: 5000; display: none; align-items: center; justify-content: center; background: rgba(10, 22, 48, .45); backdrop-filter: blur(1px); }
+        .tt-proto .pub-overlay.open { display: flex; animation: pubFade .18s ease-out; }
+        @keyframes tt-proto-pubFade { from { opacity: 0; } to { opacity: 1; } }
+        .tt-proto .pub-card { width: min(440px, 92vw); background: #fff; border-radius: 22px; padding: 34px 30px 28px; text-align: center; box-shadow: 0 30px 70px rgba(0, 20, 60, .35); animation: pubPop .22s cubic-bezier(.2, .9, .3, 1.2); }
+        @keyframes tt-proto-pubPop { from { transform: translateY(14px) scale(.96); } to { transform: none; } }
+        .tt-proto .pub-icon { width: 74px; height: 74px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center; background: #eaf0fb; }
+        .tt-proto .pub-icon i { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-size: 16px; color: #fff; background: linear-gradient(135deg, #00275e, #1a3c7a); box-shadow: 0 6px 14px rgba(0, 39, 94, .35); }
+        .tt-proto .pub-card h3 { margin: 0 0 10px; font-size: 19px; font-weight: 800; color: #0f172a; }
+        .tt-proto .pub-card p { margin: 0 auto 26px; max-width: 340px; font-size: 14px; line-height: 1.55; color: #475569; }
+        .tt-proto .pub-card p b { color: #00275e; }
+        .tt-proto .pub-actions { display: flex; gap: 14px; }
+        .tt-proto .pub-btn { flex: 1; padding: 13px 0; border-radius: 10px; font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; transition: all .2s; }
+        .tt-proto .pub-btn.cancel { background: #fff; color: #1e293b; border: 1px solid #e2e8f0; }
+        .tt-proto .pub-btn.cancel:hover { background: #f1f5f9; }
+        .tt-proto .pub-btn.confirm { border: none; color: #fff; background: linear-gradient(135deg, #00275e, #1a3c7a); box-shadow: 0 8px 18px rgba(0, 39, 94, .3); }
+        .tt-proto .pub-btn.confirm:hover { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(0, 39, 94, .38); }
+        /* --- Results bar (navy banner) --- */
+        .tt-proto .gen-bar { background: linear-gradient(135deg, #00275e 0%, #1a3c7a 55%, #0d4fa8 100%); border-radius: 20px; padding: 18px 24px; gap: 22px; box-shadow: 0 14px 34px rgba(0, 39, 94, .28); position: relative; overflow: hidden; }
+        .tt-proto .gen-bar::before { content: ''; position: absolute; right: -60px; top: -80px; width: 240px; height: 240px; border-radius: 50%; background: rgba(255, 255, 255, .06); pointer-events: none; }
+        .tt-proto .gen-bar .gen-summary { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 14px 28px; flex: 1; }
+        .tt-proto .gb-program { display: flex; flex-direction: column; gap: 4px; padding-right: 28px; position: relative; }
+        .tt-proto .gb-program::after { content: ''; position: absolute; right: 0; top: 4px; bottom: 4px; width: 1px; background: rgba(255, 255, 255, .22); }
+        .tt-proto .gb-label { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255, 255, 255, .65); }
+        .tt-proto .gb-range { display: flex; align-items: center; gap: 12px; color: #fff; }
+        .tt-proto .gb-range b { font-size: 18px; font-weight: 800; letter-spacing: .2px; white-space: nowrap; }
+        .tt-proto .gb-range i { font-size: 15px; color: #7fb0ff; }
+        .tt-proto .gb-stat { display: flex; align-items: center; gap: 12px; color: #fff; }
+        .tt-proto .gb-ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 16px; background: rgba(255, 255, 255, .14); transition: transform .2s, background .2s; }
+        .tt-proto .gb-stat:hover .gb-ico { transform: translateY(-2px) rotate(-6deg); background: rgba(255, 255, 255, .24); }
+        .tt-proto .gb-stat > div { display: flex; flex-direction: column-reverse; gap: 4px; }
+        .tt-proto .gb-stat b { display: block; font-size: 22px; font-weight: 800; line-height: 1.1; }
+        .tt-proto .gb-stat div > span { font-size: 11px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
+        .tt-proto .gen-bar .gen-filter { color: rgba(255, 255, 255, .7); }
+        .tt-proto .gen-bar .gen-filter select { color: #fff; background-color: rgba(255, 255, 255, .14); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); }
+        .tt-proto .gen-bar .gen-filter select option { color: #0f172a; background: #fff; }
+        .tt-proto .gen-bar .gen-filter select:hover { background-color: rgba(255, 255, 255, .22); }
+        .tt-proto .gen-bar .gen-filter select:focus { background-color: rgba(255, 255, 255, .26); box-shadow: 0 0 0 3px rgba(255, 255, 255, .25); }
+        .tt-proto .gen-bar .gen-export { background: #fff; color: #00275e; box-shadow: 0 6px 16px rgba(0, 0, 0, .18); }
+        .tt-proto .gen-bar .gen-export:hover:not(:disabled) { background: #dbe7ff; color: #00275e; box-shadow: 0 10px 22px rgba(0, 0, 0, .28); }
+        .tt-proto .gen-bar .gen-export.busy { background: #e3ebf8; }
+        .tt-proto .gen-bar .gen-export.done { background: #d1fae5; color: #047857; }
+        @media (max-width: 1100px) { .tt-proto .gb-program::after { display: none; } }        @media (max-width: 1100px) { .tt-proto .gen-bar { flex-direction: column; align-items: stretch; } .tt-proto .gen-bar-actions { justify-content: center; } }
+        .tt-proto .gen-stat { background: #fff; border-radius: 14px; padding: 12px 20px; box-shadow: 0 4px 14px rgba(0, 39, 94, .07); display: flex; flex-direction: column; align-items: center; text-align: center; transition: transform .2s, box-shadow .2s; }
+        .tt-proto .gen-stat:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0, 39, 94, .14); }
+        .tt-proto .gen-stat b { font-size: 20px; font-weight: 800; color: #00275e; line-height: 1.2; }
+        .tt-proto .dp-wrap { position: relative; }
+        .tt-proto .dp-wrap input[type=text] { width: 100%; cursor: pointer; padding-right: 40px; }
+        .tt-proto .dp-wrap i { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: #00275e; font-size: 15px; pointer-events: none; }
+        .tt-proto .dp-pop { position: fixed; z-index: 4000; width: 304px; background: #fff; border-radius: 16px; box-shadow: 0 20px 50px rgba(0, 20, 60, .28); overflow: hidden; display: none; animation: dpIn .16s ease-out; }
+        @keyframes tt-proto-dpIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+        .tt-proto .dp-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 12px; color: #fff; background: linear-gradient(135deg, #00275e 0%, #1a3c7a 55%, #0d4fa8 100%); }
+        .tt-proto .dp-title { text-align: center; line-height: 1.2; }
+        .tt-proto .dp-title b { display: block; font-size: 16px; font-weight: 800; }
+        .tt-proto .dp-title span { font-size: 11px; font-weight: 600; letter-spacing: 1px; opacity: .75; }
+        .tt-proto .dp-nav { display: flex; gap: 2px; }
+        .tt-proto .dp-nav button { width: 30px; height: 30px; border: none; border-radius: 50%; background: rgba(255, 255, 255, .14); color: #fff; font-size: 12px; cursor: pointer; transition: background .15s; }
+        .tt-proto .dp-nav button:hover { background: rgba(255, 255, 255, .3); }
+        .tt-proto .dp-body { padding: 12px 14px 6px; }
+        .tt-proto .dp-week, .tt-proto .dp-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+        .tt-proto .dp-week span { text-align: center; font-size: 11px; font-weight: 700; color: #94a3b8; padding: 4px 0 8px; text-transform: uppercase; }
+        .tt-proto .dp-day { height: 36px; display: grid; place-items: center; font-size: 13px; font-weight: 600; color: #1e293b; cursor: pointer; border: none; background: none; border-radius: 10px; margin: 1px; font-family: inherit; transition: background .12s, color .12s; }
+        .tt-proto .dp-day:hover:not(.dis):not(.sel) { background: #eaf0fb; color: #00275e; }
+        .tt-proto .dp-day.other { color: #cbd5e1; font-weight: 500; }
+        .tt-proto .dp-day.we { color: #b91c1c; }
+        .tt-proto .dp-day.today { background: #fff3d6; color: #b45309; font-weight: 800; }
+        .tt-proto .dp-day.range { background: #eaf0fb; color: #00275e; border-radius: 0; margin: 1px 0; }
+        .tt-proto .dp-day.sel { background: linear-gradient(135deg, #00275e, #1a3c7a); color: #fff; font-weight: 800; box-shadow: 0 4px 10px rgba(0, 39, 94, .35); }
+        .tt-proto .dp-day.dis { color: #e2e8f0; cursor: not-allowed; }
+        .tt-proto .dp-foot { display: flex; justify-content: space-between; padding: 8px 14px 14px; }
+        .tt-proto .dp-foot button { border: none; background: #eef2f8; color: #00275e; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 6px 16px; cursor: pointer; font-family: inherit; transition: all .15s; }
+        .tt-proto .dp-foot button:hover { background: #00275e; color: #fff; }
+        .tt-proto .gen-field select { appearance: none; -webkit-appearance: none; padding-right: 42px !important; background: #eef2f8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2300275e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center; }
+        .tt-proto .gen-field select:hover, .tt-proto .gen-field select:focus { background-color: #e6ecf5; }
+        .tt-proto .gen-field select { border: none; background-color: #eef2f8; border-radius: 10px; padding: 12px 14px; font-size: 14px; font-weight: 600; color: #0f172a; font-family: inherit; cursor: pointer; transition: all .2s; }
+        .tt-proto .gen-field select:hover { background-color: #e6ecf5; }
+        .tt-proto .gen-field select:focus { outline: none; background-color: #fff; box-shadow: 0 0 0 3px rgba(0, 39, 94, .18), 0 4px 12px rgba(0, 39, 94, .08); }
+        .tt-proto .gen-btn.export { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #1f2937; box-shadow: 0 6px 16px rgba(245, 158, 11, .35); }
+        .tt-proto .gen-status { display: inline-block; align-self: center; font-size: 13px !important; padding: 3px 12px; border-radius: 999px; }
+        .tt-proto .gen-status.draft { color: #b45309; background: #fef3c7; }
+        .tt-proto .gen-status.live { color: #047857; background: #d1fae5; }
+        .tt-proto .part-tag { margin-left: 10px; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: rgba(255, 255, 255, .18); color: #fff; }
+        .tt-proto .gen-stat span { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: #64748b; }

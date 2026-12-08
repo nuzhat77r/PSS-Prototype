@@ -1,0 +1,5 @@
+{
+  "user": "pss",
+  "password": "QbL566FEDRdX",
+  "note": "Shared sign-in for the PSS screens from other devices in Wi-Fi mode (run_all.py --lan). Change the password with: python run_all.py --lan --lan-password NEW"
+}

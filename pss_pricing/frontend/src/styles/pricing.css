@@ -1,0 +1,69 @@
+/* Pricing-specific additions on top of the Inventory styles (same tokens, pricing accent colour). */
+.page-title i, .panel-title i { color: var(--module-pricing-text); }
+
+.submodule-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; border: none; color: #fff; text-align: left; cursor: pointer; }
+.submodule-toggle i { font-size: 10px; transition: transform 0.2s; }
+.submodule-toggle i.rotated { transform: rotate(-90deg); }
+
+.check-group { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.check-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--gray-300); border-radius: 16px; background: #fff; font-size: 0.82rem; cursor: pointer; }
+.check-pill input { margin: 0; }
+
+.json-box { max-height: 320px; overflow: auto; margin: 0; padding: 10px; background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 6px; font-size: 0.75rem; white-space: pre-wrap; word-break: break-word; }
+
+.phase-notice { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; padding: 12px 16px; border: 1px solid #fcd34d; border-left: 4px solid var(--warning); border-radius: 8px; background: #fffbeb; color: #78350f; font-size: 0.88rem; }
+.phase-notice i { margin-top: 2px; color: var(--warning); }
+.prototype-disabled { opacity: 0.6; pointer-events: none; user-select: none; }
+
+.grid-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.grid-table th { padding: 6px; background: var(--gray-50); color: var(--gray-600); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; text-align: left; border-bottom: 1px solid var(--gray-200); white-space: nowrap; }
+.grid-table td { padding: 4px 6px; border-bottom: 1px solid var(--gray-100); vertical-align: middle; }
+.grid-table .input-app { height: 2rem; padding: 0.25rem 0.5rem; font-size: 0.8rem; }
+.grid-table tr.has-error td { background: #fef2f2; }
+.grid-wrap { overflow-x: auto; border: 1px solid var(--gray-200); border-radius: 8px; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.kpi { padding: 14px; }
+.kpi .kpi-value { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
+.kpi .kpi-label { font-size: 0.8rem; color: var(--gray-500); }
+a.kpi { text-decoration: none; color: inherit; display: block; }
+a.kpi:hover { border-color: var(--module-pricing-text); }
+
+.fare-calc { padding: 10px 14px; border-radius: 8px; background: #0f172a; color: #e2e8f0; font-family: ui-monospace, Consolas, monospace; font-size: 0.85rem; word-break: break-all; }
+.money { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.total-row td { font-weight: 700; background: var(--gray-50); }
+.seg-row { display: grid; grid-template-columns: 100px 100px 150px 90px 120px 80px 90px 40px; gap: 8px; align-items: end; margin-bottom: 8px; }
+@media (max-width: 1100px) { .seg-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.seg-row .field { margin-bottom: 0; }
+.trace-pass { color: #065f46; }
+.trace-fail { color: #b91c1c; }
+
+.tabs-app { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 12px; border-bottom: 1px solid var(--gray-200); }
+.tabs-app button { padding: 8px 14px; border: 1px solid transparent; border-bottom: none; border-radius: 8px 8px 0 0; background: none; color: var(--gray-600); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.tabs-app button.active { background: #fff; border-color: var(--gray-200); color: var(--primary); margin-bottom: -1px; }
+
+.category-list { display: flex; flex-direction: column; gap: 2px; max-height: 70vh; overflow: auto; }
+.category-item { display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 10px; border: none; border-radius: 6px; background: none; font: inherit; font-size: 0.85rem; text-align: left; cursor: pointer; color: var(--gray-700); }
+.category-item:hover { background: var(--gray-100); }
+.category-item.active { background: #e3f2fd; color: var(--module-pricing-text); font-weight: 600; }
+.category-item .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gray-300); flex-shrink: 0; }
+.category-item .dot.on { background: var(--success); }
+.schema-array-item { padding: 10px; margin-bottom: 8px; border: 1px solid var(--gray-200); border-radius: 8px; background: var(--gray-50); }
+.two-col { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+
+.field-grid .span-2 { grid-column: span 2; }
+.field-grid .span-3 { grid-column: 1 / -1; }
+@media (max-width: 600px) { .field-grid .span-2 { grid-column: auto; } }
+
+/* Fares Setup: in-place editing and "Save All Changes" */
+.grid-table td.grid-edit { padding: 0.2rem 0.25rem; }
+.grid-table td.grid-edit .input-app { min-width: 5.5rem; text-align: right; }
+.grid-table td.grid-edit input[type='date'].input-app { min-width: 8.5rem; text-align: left; }
+.grid-table td.cell-changed .input-app { border-color: #d97706; background: #fffbeb; }
+.grid-table tr.row-dirty > td:first-child { box-shadow: inset 3px 0 0 #d97706; }
+.grid-table tr.row-error > td { background: #fef2f2; }
+.grid-table tr.row-error-detail > td { background: #fef2f2; color: #b91c1c; font-size: 0.8rem; padding-top: 0; }
+.btn-app-save { background: #10b981; border-color: #10b981; color: #fff; }
+.btn-app-save:hover:not(:disabled) { background: #059669; border-color: #059669; color: #fff; }
+.btn-app-save:disabled { opacity: 0.55; }
